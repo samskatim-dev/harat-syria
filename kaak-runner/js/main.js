@@ -57,7 +57,7 @@ try {
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xd98a5e, 34, 112);
 const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 420);
-camera.position.set(0, 3.15, 7.4);
+camera.position.set(0, 3.05, 6.7);
 camera.lookAt(0, 1.12, -9);
 
 const SUN_DIR = new THREE.Vector3(-0.3, 0.12, -1).normalize();
@@ -515,7 +515,7 @@ function updateLongScenery(ds) {
 
 // ------------------------------------------------------------------ hero
 let heroRoot = null, heroSpin = null, heroModel = null;
-const HERO = { baseY: 0.42, scale: 4.6, radius: 0.36 };
+const HERO = { baseY: 0.56, scale: 6.3, radius: 0.5 };
 let heroAirSpin = 0;
 let heroBobT = 0;
 
@@ -532,7 +532,7 @@ function buildHero() {
     model.position.y = -(s.y * HERO.scale) / 2;
   } else {
     model = buildFallbackKaak();
-    model.scale.setScalar(4.5);
+    model.scale.setScalar(6.0);
   }
   model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
   heroSpin.add(model);
@@ -542,7 +542,7 @@ function buildHero() {
 
   // warm rim glow under hero
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: 0xffb066, transparent: true, opacity: 0.35, depthWrite: false }));
-  glow.position.set(0, -0.15, 0); glow.scale.set(1.7, 1.0, 1);
+  glow.position.set(0, -0.22, 0); glow.scale.set(2.3, 1.35, 1);
   heroRoot.add(glow);
 }
 
@@ -710,7 +710,7 @@ function buildPools() {
     pools[type] = arr;
   }
   // sesame
-  const sesGeo = new THREE.SphereGeometry(0.085, 10, 8);
+  const sesGeo = new THREE.SphereGeometry(0.125, 10, 8);
   sesGeo.scale(1.0, 0.55, 1.35);
   const sesMat = new THREE.MeshStandardMaterial({ color: 0xf2c14e, roughness: 0.35, metalness: 0.35, emissive: 0x8a5400, emissiveIntensity: 0.55 });
   pools.sesame = [];
@@ -724,12 +724,12 @@ function buildPools() {
   for (let i = 0; i < POOL_COUNT.kaak; i++) {
     const g = new THREE.Group();
     let k;
-    if (TPL.kaak) { k = TPL.kaak.clone(true); k.scale.setScalar(2.7); const s = TPL.kaak.userData.size; k.position.y = -(s.y * 2.7) / 2; }
-    else { k = buildFallbackKaak(); k.scale.setScalar(2.8); }
+    if (TPL.kaak) { k = TPL.kaak.clone(true); k.scale.setScalar(3.6); const s = TPL.kaak.userData.size; k.position.y = -(s.y * 3.6) / 2; }
+    else { k = buildFallbackKaak(); k.scale.setScalar(3.4); }
     k.traverse(o => { if (o.isMesh) o.castShadow = false; });
     g.add(k);
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: 0xffc46a, transparent: true, opacity: 0.65, depthWrite: false }));
-    glow.scale.set(1.9, 1.9, 1); g.add(glow);
+    glow.scale.set(2.6, 2.6, 1); g.add(glow);
     g.visible = false;
     scene.add(g); pools.kaak.push(g);
   }
@@ -743,6 +743,10 @@ function acquireMesh(type) {
   return pool[0];
 }
 function releaseMesh(m) { if (m) m.visible = false; }
+function clearEntityMeshes() {
+  for (const [, rec] of entityMeshes) releaseMesh(rec.mesh);
+  entityMeshes.clear();
+}
 
 // ------------------------------------------------------------------ particles + speed lines
 const PT_N = 90;
@@ -992,6 +996,7 @@ function showMenu() {
   $('gameover').classList.add('hidden');
   $('menu').classList.remove('hidden');
   document.body.classList.remove('playing');
+  clearEntityMeshes();
   core.toMenu();
   updateMenus();
   updateHud();
@@ -1002,6 +1007,7 @@ function startGame() {
   $('pause').classList.add('hidden');
   $('shop').classList.add('hidden');
   shopOpen = false; paused = false;
+  clearEntityMeshes();
   document.body.classList.add('playing');
   core.startRun();
   botAuto = false;
@@ -1184,6 +1190,7 @@ function syncEntities(pausedFrame) {
     if (e.dead || e.collected) continue;
     alive.add(e.id);
     let rec = entityMeshes.get(e.id);
+    if (rec && rec.type !== e.type) { releaseMesh(rec.mesh); entityMeshes.delete(e.id); rec = null; }
     if (!rec) {
       const mesh = acquireMesh(e.type);
       if (!mesh) continue;
@@ -1196,7 +1203,7 @@ function syncEntities(pausedFrame) {
     }
     const m = rec.mesh;
     if (e.cat === 'sesame') {
-      m.position.set(e.x, 0.82 + Math.sin(simTime * 3.2 + (e.ph || 0)) * 0.12, e.z);
+      m.position.set(e.x, 0.88 + Math.sin(simTime * 3.2 + (e.ph || 0)) * 0.14, e.z);
       m.rotation.y = simTime * 2.6 + (e.ph || 0);
       m.rotation.z = Math.sin(simTime * 1.7 + (e.ph || 0)) * 0.3;
     } else if (e.cat === 'kaak') {
@@ -1222,7 +1229,7 @@ function syncHero(dt) {
   const hop = core.mode === 'running' ? Math.abs(Math.sin(heroBobT * 7.5)) * 0.06 : Math.abs(Math.sin(heroBobT * 2.4)) * 0.1;
   let targetY = HERO.baseY + core.y + hop - 0.03;
   let targetSY = 1;
-  if (core.slideT > 0) { targetY = 0.24 + core.y; targetSY = 0.5; }
+  if (core.slideT > 0) { targetY = 0.34 + core.y; targetSY = 0.5; }
   const k = Math.min(1, dt * 16);
   heroRoot.position.x = core.x;
   heroRoot.position.y = lerp(heroRoot.position.y, targetY, k);
@@ -1258,8 +1265,8 @@ function render(dt) {
   }
   const baseFov = camera.fovBase || (camera.fovBase = 54);
   const targetFov = camera.fovBase + (core.mode === 'running' ? clamp((core.speed - CFG.baseSpeed) / (CFG.maxSpeed - CFG.baseSpeed), 0, 1) * 9 : 0);
-  camera.position.y = lerp(camera.position.y, 3.15 + shakeY + (core.mode === 'menu' ? 0.25 : 0), Math.min(1, dt * 4));
-  camera.position.z = 7.4;
+  camera.position.y = lerp(camera.position.y, 3.05 + shakeY + (core.mode === 'menu' ? 0.25 : 0), Math.min(1, dt * 4));
+  camera.position.z = 6.7;
   camera.lookAt(core.x * 0.28 + shakeX, 1.15, -9);
   if (Math.abs(camera.fov - targetFov) > 0.05 && window.innerHeight > 0) {
     // keep portrait fov adjust from onResize: only apply in landscape-ish
