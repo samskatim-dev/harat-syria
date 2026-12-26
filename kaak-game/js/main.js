@@ -51,12 +51,12 @@ scene.fog = new THREE.Fog(0xd98a5e, 15, 72);
 const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 220);
 const CAM = { pos: new THREE.Vector3(2.35, 2.02, 4.6), look: new THREE.Vector3(0.12, 1.12, 0.25), fov: 38 };
 
-const SUN_DIR = new THREE.Vector3(-0.42, 0.05, -1).normalize();
-const SLOT_ANGLES = [-64, -32, 0, 32, 64].map(d => d * Math.PI / 180);
-const SLOT_R = 0.42;
-const KAAK_SCALE = 1.7;
-const Q_SPOTS = [[0.62, 2.08], [-0.28, 2.34], [1.44, 2.46]];
-const WALK_START_X = 6.6, WALK_Z = 2.62;
+const SUN_DIR = new THREE.Vector3(-0.26, 0.055, -1).normalize();
+const SLOT_ANGLES = [-66, -33, 0, 33, 66].map(d => d * Math.PI / 180);
+const SLOT_R = 0.45;
+const KAAK_SCALE = 1.35;
+const Q_SPOTS = [[-0.85, 1.75], [-2.0, 1.25], [-2.55, 1.95]];
+const WALK_START_X = -6.6, WALK_Z = 2.4;
 const CART_FACE = new THREE.Vector3(0, -0.4);
 
 // ------------------------------------------------------------------ textures
@@ -102,7 +102,7 @@ const awningTex = mkTex(256, 128, (g) => {
 
 const hotTex = new THREE.CanvasTexture(mkCanvas(128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64);
-  gr.addColorStop(0, 'rgba(255,150,50,0.95)'); gr.addColorStop(0.45, 'rgba(190,70,10,0.5)'); gr.addColorStop(1, 'rgba(60,20,0,0)');
+  gr.addColorStop(0, 'rgba(255,175,75,1)'); gr.addColorStop(0.45, 'rgba(215,85,18,0.7)'); gr.addColorStop(1, 'rgba(60,20,0,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
 }));
 hotTex.colorSpace = THREE.SRGBColorSpace;
@@ -217,7 +217,7 @@ function buildSea() {
     fog: false,
     uniforms: {
       t: { value: 0 }, cDeep: { value: new THREE.Color(0x0a2238) }, cMid: { value: new THREE.Color(0x1a4a63) },
-      cHor: { value: new THREE.Color(0xd97a55) }, cSun: { value: new THREE.Color(0xffc274) }, sunX: { value: -24.0 },
+      cHor: { value: new THREE.Color(0xd97a55) }, cSun: { value: new THREE.Color(0xffc274) }, sunX: { value: -15.0 },
     },
     vertexShader: `varying vec3 vW; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
     fragmentShader: `
@@ -266,8 +266,8 @@ function buildGround() {
   rail.castShadow = true; scene.add(rail);
 
   // skyline
-  const sky = new THREE.Mesh(new THREE.PlaneGeometry(110, 13), new THREE.MeshBasicMaterial({ map: skylineTex, transparent: true, depthWrite: false }));
-  sky.position.set(-14, 4.2, -52); scene.add(sky);
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(120, 10.5), new THREE.MeshBasicMaterial({ map: skylineTex, transparent: true, depthWrite: false }));
+  sky.position.set(-16, 3.4, -58); scene.add(sky);
 
   // pigeon rocks
   const rockMat = new THREE.MeshStandardMaterial({ color: 0x6e5a4a, roughness: 1, flatShading: true });
@@ -297,8 +297,8 @@ function buildGround() {
   boat.userData.bob = true; scene.add(boat); boatRef = boat;
 
   // palms
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6a4a2e, roughness: 0.95 });
-  const leafMat = new THREE.MeshStandardMaterial({ color: 0x2f6b34, roughness: 0.95, side: THREE.DoubleSide });
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x7a5836, roughness: 0.95 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: 0x3f8545, roughness: 0.9, emissive: 0x0e2410, emissiveIntensity: 0.35, side: THREE.DoubleSide });
   const frondGeo = (() => {
     const geo = new THREE.PlaneGeometry(0.34, 1.7, 2, 8);
     const p = geo.attributes.position;
@@ -407,10 +407,6 @@ function buildCart() {
   }
   const awning = new THREE.Mesh(awnGeo, new THREE.MeshStandardMaterial({ map: awningTex, roughness: 0.9, side: THREE.DoubleSide }));
   awning.castShadow = true; cart.add(awning);
-  // valance strip
-  add(new THREE.PlaneGeometry(2.62, 0.2), new THREE.MeshStandardMaterial({ map: awningTex, roughness: 0.9, side: THREE.DoubleSide }), 0, 2.08, 0.39, 0.12);
-  // back cloth
-  add(new THREE.PlaneGeometry(2.3, 1.0), new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.95 }), 0, 1.72, -1.05, 0, 0, 0, false);
 
   // sign (front panel)
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 0.5), new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.7, emissive: 0x3a2410, emissiveIntensity: 0.35 }));
@@ -424,7 +420,7 @@ function buildCart() {
   lant.add(lanternBulb);
   const base = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.075, 0.035, 8), metal); base.position.y = -0.09; lant.add(base);
   lant.position.set(1.06, 1.92, 0.26); cart.add(lant);
-  lanternLight = new THREE.PointLight(0xffb45a, 7, 4.2, 2); lanternLight.position.set(1.02, 1.86, 0.34); cart.add(lanternLight);
+  lanternLight = new THREE.PointLight(0xffb45a, 9, 4.6, 2); lanternLight.position.set(0.55, 1.9, 0.05); cart.add(lanternLight);
 
   // props on the counter
   const paperStack = add(new THREE.BoxGeometry(0.3, 0.05, 0.24), new THREE.MeshStandardMaterial({ color: 0xf2ecdd, roughness: 0.95 }), -0.92, 1.285, -0.3, 0, 0.15);
@@ -460,35 +456,35 @@ function buildCart() {
 function buildSaj() {
   // stove base (upright, not tilted)
   const baseMat = new THREE.MeshStandardMaterial({ color: 0x2b2622, roughness: 0.55, metalness: 0.55 });
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.46, 0.62, 18), baseMat);
-  base.position.set(0.02, 0.31, 0.72); base.castShadow = true; scene.add(base);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.4, 0.56, 16), baseMat);
+  base.position.set(0.06, 0.28, 0.74); base.castShadow = true; scene.add(base);
   // vents (glow)
   const ventMat = new THREE.MeshStandardMaterial({ color: 0xff7a22, emissive: 0xff5a10, emissiveIntensity: 2.2, roughness: 0.6 });
   for (let i = 0; i < 4; i++) {
-    const v = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.045, 0.03), ventMat);
+    const v = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.04, 0.03), ventMat);
     const a = i * Math.PI / 2 + 0.4;
-    v.position.set(0.02 + Math.sin(a) * 0.4, 0.26, 0.72 + Math.cos(a) * 0.4);
+    v.position.set(0.06 + Math.sin(a) * 0.33, 0.24, 0.74 + Math.cos(a) * 0.33);
     v.rotation.y = a; scene.add(v);
   }
   emberLight = new THREE.PointLight(0xff7a2a, 4.5, 2.6, 2);
-  emberLight.position.set(0.02, 0.72, 0.86); scene.add(emberLight);
+  emberLight.position.set(0.06, 0.82, 0.84); scene.add(emberLight);
 
   // tilted saj plate
   sajGroup = new THREE.Group();
-  sajGroup.position.set(0.02, 0.82, 0.78);
-  sajGroup.rotation.x = 0.44;
-  const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.6, 0.07, 36), new THREE.MeshStandardMaterial({ color: 0x27221e, roughness: 0.38, metalness: 0.72 }));
+  sajGroup.position.set(0.06, 0.9, 0.72);
+  sajGroup.rotation.x = 0.32;
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.585, 0.53, 0.06, 36), new THREE.MeshStandardMaterial({ color: 0x3a322b, roughness: 0.42, metalness: 0.55 }));
   plate.castShadow = true; plate.receiveShadow = true; sajGroup.add(plate);
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.655, 0.028, 8, 40), new THREE.MeshStandardMaterial({ color: 0x8a6a3a, roughness: 0.4, metalness: 0.7 }));
-  rim.rotation.x = Math.PI / 2; rim.position.y = 0.03; sajGroup.add(rim);
-  hotMat = new THREE.MeshBasicMaterial({ map: hotTex, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending });
-  hotMesh = new THREE.Mesh(new THREE.CircleGeometry(0.58, 32), hotMat);
-  hotMesh.rotation.x = -Math.PI / 2; hotMesh.position.y = 0.037; sajGroup.add(hotMesh);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.024, 8, 40), new THREE.MeshStandardMaterial({ color: 0x9a7642, roughness: 0.4, metalness: 0.7 }));
+  rim.rotation.x = Math.PI / 2; rim.position.y = 0.026; sajGroup.add(rim);
+  hotMat = new THREE.MeshBasicMaterial({ map: hotTex, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending });
+  hotMesh = new THREE.Mesh(new THREE.CircleGeometry(0.525, 32), hotMat);
+  hotMesh.rotation.x = -Math.PI / 2; hotMesh.position.y = 0.041; sajGroup.add(hotMesh);
 
   for (let i = 0; i < SLOTS; i++) {
     const a = SLOT_ANGLES[i];
     const anchor = new THREE.Object3D();
-    anchor.position.set(Math.sin(a) * SLOT_R, 0.085, Math.cos(a) * SLOT_R);
+    anchor.position.set(Math.sin(a) * SLOT_R, 0.075, Math.cos(a) * SLOT_R);
     anchor.rotation.y = a + Math.PI / 2;
     sajGroup.add(anchor);
     slotAnchors.push(anchor);
@@ -627,7 +623,7 @@ function applyUpgradeVisual(id, fx) {
   if (id === 'sign' && signGroup) signGroup.visible = true;
   if (id === 'sesame' && sesameProps) sesameProps.visible = true;
   if (id === 'helper' && helperGroup) { helperGroup.visible = true; helperVisible = true; }
-  if (id === 'oven') { if (hotMat) hotMat.opacity = 0.78; if (emberLight) emberLight.intensity = 7; }
+  if (id === 'oven') { if (hotMat) hotMat.opacity = 0.95; if (emberLight) emberLight.intensity = 7; }
 }
 
 // ------------------------------------------------------------------ audio

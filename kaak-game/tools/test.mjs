@@ -49,6 +49,7 @@ async function openPage(url) {
   page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
   page.on('pageerror', e => errs.push('pageerror: ' + e.message));
   page.on('requestfailed', r => { const u = r.url(); if (!/fonts\.g/.test(u)) errs.push('requestfailed: ' + u + ' ' + (r.failure() && r.failure().errorText)); });
+  page.on('response', r => { if (r.status() >= 400) errs.push('http ' + r.status() + ': ' + r.url()); });
   await page.goto(url, { waitUntil: 'load', timeout: 180000 });
   await page.waitForFunction('window.__kaak && window.__kaak.ready === true', { timeout: 120000 });
   await sleep(350);
