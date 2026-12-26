@@ -1,5 +1,5 @@
 {
- "when": "2026-12-26T11:27:04.655Z",
+ "when": "2026-12-26T11:41:50.215Z",
  "checks": {
   "all_loaded": true,
   "no_js_errors": true,
@@ -7,28 +7,10 @@
   "rig_ok": true,
   "cities": 20,
   "border_pts": 40,
-  "loot_total": 102,
+  "loot_total": 106,
   "sys_ok": false,
   "sys_fails": [
-   "city_built",
-   "freefall",
-   "chute_opens",
-   "chute_lands",
-   "pickup_ammo",
-   "pickup_med",
-   "use_med",
-   "pickup_armor",
-   "armor_soaks",
-   "weapon_akm",
-   "weapon_akc",
-   "auto_fire",
-   "semi_fire",
-   "reload",
-   "bot_damage",
-   "bot_kill",
-   "bot_drop",
-   "zone_damage",
-   "nade_boom"
+   "fps_gun_visible"
   ],
   "sys_error": null,
   "shots_ok": 12,
@@ -61,7 +43,7 @@
   "botPool": 3,
   "rigOk": true,
   "zoneOn": true,
-  "loot": 102,
+  "loot": 106,
   "borderPts": 40,
   "roads": 28,
   "landmarks": 2,
@@ -76,34 +58,35 @@
   "checks": {
    "district_built": true,
    "district_loot": true,
-   "city_built": false,
+   "city_built": true,
    "syria_cities": true,
    "syria_border": true,
    "syria_loot": true,
    "plane_start": true,
    "plane_moves": true,
-   "freefall": false,
-   "chute_opens": false,
-   "chute_lands": false,
-   "pickup_ammo": false,
-   "pickup_med": false,
-   "use_med": false,
-   "pickup_armor": false,
-   "armor_soaks": false,
-   "weapon_akm": false,
-   "weapon_akc": false,
-   "auto_fire": false,
-   "semi_fire": false,
-   "reload": false,
-   "bot_damage": false,
-   "bot_kill": false,
-   "bot_drop": false,
-   "zone_damage": false,
+   "freefall": true,
+   "chute_opens": true,
+   "chute_lands": true,
+   "pickup_ammo": true,
+   "pickup_med": true,
+   "use_med": true,
+   "pickup_armor": true,
+   "armor_soaks": true,
+   "weapon_akm": true,
+   "weapon_akc": true,
+   "auto_fire": true,
+   "semi_fire": true,
+   "reload": true,
+   "bot_damage": true,
+   "bot_kill": true,
+   "bot_drop": true,
+   "zone_damage": true,
    "fps_gun_close": true,
+   "fps_gun_visible": false,
    "tps_gun_far": true,
    "view_toggle": true,
    "nade_thrown": true,
-   "nade_boom": false,
+   "nade_boom": true,
    "gfx_presets": true,
    "settings_saved": true,
    "hud_ok": true
@@ -116,7 +99,7 @@
    },
    "district_loot": 18,
    "city_built": {
-    "b": 16,
+    "b": 32,
     "loot": 48,
     "zone": 235
    },
@@ -129,53 +112,57 @@
     "roads": 28,
     "land": 2
    },
-   "syria_loot": 99,
+   "syria_loot": 100,
    "plane_start": "plane",
    "plane_moves": 176,
    "freefall": {
-    "y": 172,
-    "vy": 0
+    "y": 169,
+    "vy": -11
    },
-   "chute_opens": "free",
+   "chute_opens": "chute",
    "chute_lands": {
-    "state": "free",
-    "y": 172.49997868241434
+    "state": "ground",
+    "y": 0
    },
-   "pickup_ammo": 0,
-   "pickup_med": 0,
-   "use_med": 40,
-   "pickup_armor": 0,
+   "pickup_ammo": 90,
+   "pickup_med": 1,
+   "use_med": 85,
+   "pickup_armor": 50,
    "armor_soaks": {
-    "hp": 60,
-    "armor": 0
+    "hp": 84,
+    "armor": 26
    },
    "weapon_akm": {
-    "w": "ak47",
-    "ammo": 30
+    "w": "akm",
+    "ammo": 45
    },
    "weapon_akc": {
-    "w": "ak47",
-    "ammo": 30
+    "w": "akc",
+    "ammo": 12
    },
    "auto_fire": {
-    "shots": 0,
-    "ammo": 30
+    "shots": 5,
+    "ammo": 25
    },
-   "semi_fire": 0,
+   "semi_fire": 1,
    "reload": {
-    "ammo": 5,
-    "reserve": 50
+    "ammo": 12,
+    "reserve": 43
    },
    "bot_damage": {
-    "hp": 100,
-    "alive": true
+    "hp": -20,
+    "alive": false
    },
    "bot_kill": {
-    "kills": 0
+    "kills": 1
    },
-   "bot_drop": 0,
-   "zone_damage": 100,
-   "fps_gun_close": 0.38,
+   "bot_drop": 1,
+   "zone_damage": 97,
+   "fps_gun_close": 0.5,
+   "fps_gun_visible": {
+    "x": -475.08,
+    "y": 1.13
+   },
    "tps_gun_far": 3.92,
    "view_toggle": {
     "v0": "tps",
@@ -185,8 +172,8 @@
     "live": 1
    },
    "nade_boom": {
-    "hp": 100,
-    "ex": 0
+    "hp": 0,
+    "ex": 1
    },
    "gfx": {
     "low": {
@@ -216,7 +203,7 @@
     "pool": 12
    },
    "settings_saved": 1.7,
-   "hud_ok": "30 / 150"
+   "hud_ok": "18 / 150"
   },
   "error": null
  },
