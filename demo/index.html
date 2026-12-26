@@ -71,7 +71,7 @@ const showUI = !shot && !bench && params.get('ui') !== '0';
 const DEMO = window.__demo = {
   ready:false, benchDone:false, setting, shot,
   fps:0, fpsAvg:0, frames:0, elapsed:0,
-  errors:[], loaded:[], placeholder:[], tris:{}, rendererTris:0, calls:0,
+  errors:[], loaded:[], placeholder:[], tris:{}, sizes:{}, rendererTris:0, calls:0,
   viewport:[innerWidth, innerHeight]
 };
 
@@ -95,7 +95,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xd8c19b);
 const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.fog = new THREE.Fog(0xd8c19b, Q.fogNear, Q.fogFar);
 
 const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.05, 400);
@@ -131,18 +131,26 @@ const actor = new THREE.Group();
 scene.add(actor);
 
 let soldierRoot = null, mixer = null, handBone = null, gunPivot = null;
-let armR = null, foreR = null, armL = null, foreL = null;
-const poseQ = {
-  armR: new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.15, 0, 0.22)),
-  foreR: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.85, 0, 0)),
-  armL: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.75, 0, -0.35)),
-  foreL: new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.05, 0, 0))
+const poseWorld = {
+  UpperArm_R: new THREE.Euler(-1.12, 0.0, 0.12),
+  LowerArm_R: new THREE.Euler(-0.72, 0.0, 0.0),
+  UpperArm_L: new THREE.Euler(-0.82, 0.0, -0.28),
+  LowerArm_L: new THREE.Euler(-0.95, 0.0, 0.0)
 };
+const poseDeltas = [];
+function computePoseDeltas() {
+  poseDeltas.length = 0;
+  for (const [name, eul] of Object.entries(poseWorld)) {
+    const bone = soldierRoot && soldierRoot.getObjectByName(name);
+    if (!bone || !bone.parent) continue;
+    const pq = new THREE.Quaternion(); bone.parent.getWorldQuaternion(pq);
+    const rw = new THREE.Quaternion().setFromEuler(eul);
+    const delta = pq.clone().invert().multiply(rw).multiply(pq);
+    poseDeltas.push([bone, delta]);
+  }
+}
 function applyPose() {
-  if (armR) armR.quaternion.multiply(poseQ.armR);
-  if (foreR) foreR.quaternion.multiply(poseQ.foreR);
-  if (armL) armL.quaternion.multiply(poseQ.armL);
-  if (foreL) foreL.quaternion.multiply(poseQ.foreL);
+  for (const [bone, delta] of poseDeltas) bone.quaternion.premultiply(delta);
 }
 let carPos = new THREE.Vector3(3.6, 0, 2.6), bldPos = new THREE.Vector3(-5.2, 0, -3.2), palmPos = new THREE.Vector3(2.6, 0, -3.4);
 
@@ -203,21 +211,23 @@ function positionFor(id) {
 }
 
 function setupSoldier(root, gltf) {
-  fitAxis(root, 1.79, 'y', true);
-  soldierRoot = root;
   actor.add(root);
+  root.updateMatrixWorld(true);
+  const b = bboxOf(root); const c = b.getCenter(new THREE.Vector3());
+  root.position.x -= c.x; root.position.z -= c.z; root.position.y -= b.min.y;
+  root.updateMatrixWorld(true);
+  soldierRoot = root;
   if (gltf.animations && gltf.animations.length) {
     mixer = new THREE.AnimationMixer(root);
-    const clip = gltf.animations.find(c => /idle/i.test(c.name)) || gltf.animations[0];
+    const clip = gltf.animations.find(c2 => /idle/i.test(c2.name)) || gltf.animations[0];
     mixer.clipAction(clip).play();
     mixer.update(0);
   }
-  armR = root.getObjectByName('UpperArm_R'); foreR = root.getObjectByName('LowerArm_R');
-  armL = root.getObjectByName('UpperArm_L'); foreL = root.getObjectByName('LowerArm_L');
+  root.updateMatrixWorld(true);
+  computePoseDeltas();
   applyPose();
   root.updateMatrixWorld(true);
   root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; o.frustumCulled = false; } });
-  root.updateMatrixWorld(true);
   handBone = root.getObjectByName('Hand_R') || root.getObjectByName('HandR') || null;
   DEMO.soldier = { bones: 0, anims: (gltf.animations || []).map(a => a.name) };
   root.traverse(o => { if (o.isBone) DEMO.soldier.bones++; });
@@ -246,23 +256,30 @@ function attachGun(gltf) {
   }
 }
 
-function tuneMaterials(root) {
+function tuneMaterials(root, withEnv) {
   root.traverse(o => {
     if (o.isMesh && o.material) {
       const mats = Array.isArray(o.material) ? o.material : [o.material];
-      for (const m of mats) { if ('envMapIntensity' in m) m.envMapIntensity = 0.75; }
+      for (const m of mats) {
+        if (withEnv && 'envMap' in m) { m.envMap = envTex; m.envMapIntensity = 1.0; m.needsUpdate = true; }
+      }
     }
   });
 }
 function place(a, gltf) {
   const root = gltf.scene;
-  tuneMaterials(root);
+  tuneMaterials(root, a.id === 'ak47' || a.id === 'car');
   if (a.id === 'soldier') { setupSoldier(root, gltf); }
   else if (a.id === 'ak47') { attachGun(gltf); }
   else if (a.id === 'car') { fitAxis(root, 4.3, 'max', true); root.position.copy(carPos); root.rotation.y = -0.55; root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } }); scene.add(root); }
   else if (a.id === 'building') { fitAxis(root, 6.6, 'y', true); root.position.copy(bldPos); root.rotation.y = 0.72; root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } }); scene.add(root); }
   else if (a.id === 'palm') { fitAxis(root, 6.2, 'y', true); root.position.copy(palmPos); root.rotation.y = 0.4; root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } }); scene.add(root); }
   else { fitAxis(root, 2, 'max', true); root.position.copy(positionFor(a.id)); scene.add(root); }
+  scene.updateMatrixWorld(true);
+  if (a.id !== 'ak47') {
+    const sb = bboxOf(a.id === 'soldier' ? actor : root).getSize(new THREE.Vector3());
+    DEMO.sizes[a.id] = [Math.round(sb.x * 100) / 100, Math.round(sb.y * 100) / 100, Math.round(sb.z * 100) / 100];
+  }
 }
 
 // ---- الكاميرا ----
@@ -281,8 +298,8 @@ function setShot(name) {
   const v = new THREE.Vector3();
   if (name === 'char') {
     if (handBone) handBone.getWorldPosition(v); else v.set(0, 1.2, 0);
-    camera.position.set(v.x - 1.05, v.y + 0.62, v.z + 2.35);
-    camera.lookAt(v.x + 0.08, v.y + 0.18, v.z + 0.05);
+    camera.position.set(v.x - 1.55, v.y + 0.55, v.z + 1.55);
+    camera.lookAt(v.x + 0.22, v.y + 0.16, v.z + 0.06);
   } else if (name === 'car') {
     camera.position.set(carPos.x + 4.4, 2.25, carPos.z + 5.4);
     camera.lookAt(carPos.x, 0.85, carPos.z);
