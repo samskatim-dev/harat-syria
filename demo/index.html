@@ -228,6 +228,7 @@ function setupSoldier(root, gltf) {
   applyPose();
   root.updateMatrixWorld(true);
   root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; o.frustumCulled = false; } });
+  root.traverse(o => { if (o.isMesh && o.material && /map/i.test(o.material.name || '')) o.visible = false; });
   handBone = root.getObjectByName('Hand_R') || root.getObjectByName('HandR') || null;
   DEMO.soldier = { bones: 0, anims: (gltf.animations || []).map(a => a.name) };
   root.traverse(o => { if (o.isBone) DEMO.soldier.bones++; });
@@ -273,7 +274,7 @@ function place(a, gltf) {
   else if (a.id === 'ak47') { attachGun(gltf); }
   else if (a.id === 'car') { fitAxis(root, 4.3, 'max', true); root.position.copy(carPos); root.rotation.y = -0.55; root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } }); scene.add(root); }
   else if (a.id === 'building') { fitAxis(root, 6.6, 'y', true); root.position.copy(bldPos); root.rotation.y = 0.72; root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } }); scene.add(root); }
-  else if (a.id === 'palm') { fitAxis(root, 6.2, 'y', true); root.position.copy(palmPos); root.rotation.y = 0.4; root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } }); scene.add(root); }
+  else if (a.id === 'palm') { fitAxis(root, 12.0, 'y', true); root.position.copy(palmPos); root.rotation.y = 0.4; root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } }); scene.add(root); }
   else { fitAxis(root, 2, 'max', true); root.position.copy(positionFor(a.id)); scene.add(root); }
   scene.updateMatrixWorld(true);
   if (a.id !== 'ak47') {
@@ -298,8 +299,8 @@ function setShot(name) {
   const v = new THREE.Vector3();
   if (name === 'char') {
     if (handBone) handBone.getWorldPosition(v); else v.set(0, 1.2, 0);
-    camera.position.set(v.x - 1.55, v.y + 0.55, v.z + 1.55);
-    camera.lookAt(v.x + 0.22, v.y + 0.16, v.z + 0.06);
+    camera.position.set(v.x - 1.85, v.y + 0.72, v.z + 1.95);
+    camera.lookAt(v.x + 0.02, v.y + 0.28, v.z + 0.0);
   } else if (name === 'car') {
     camera.position.set(carPos.x + 4.4, 2.25, carPos.z + 5.4);
     camera.lookAt(carPos.x, 0.85, carPos.z);
@@ -307,8 +308,8 @@ function setShot(name) {
     camera.position.set(bldPos.x + 10.5, 5.2, bldPos.z + 13.5);
     camera.lookAt(bldPos.x, 3.2, bldPos.z);
   } else if (name === 'palm') {
-    camera.position.set(palmPos.x + 5.2, 4.3, palmPos.z + 8.4);
-    camera.lookAt(palmPos.x, 3.3, palmPos.z);
+    camera.position.set(palmPos.x + 6.2, 5.0, palmPos.z + 9.8);
+    camera.lookAt(palmPos.x, 4.2, palmPos.z);
   } else if (name === 'wide') {
     camera.position.set(11.5, 5.6, 15.5);
     camera.lookAt(-0.6, 1.7, -0.8);
