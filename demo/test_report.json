@@ -1,13 +1,13 @@
 {
-  "when": "2026-12-26T08:29:36.745Z",
+  "when": "2026-12-26T08:31:01.545Z",
   "viewport": "390x844 @2x (mobile)",
   "browser": "Chrome/159.0.8154.58",
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "settings": {
     "low": {
-      "fpsAvg": 12,
-      "frames": 73,
-      "elapsed": 5.0665,
+      "fpsAvg": 5,
+      "frames": 37,
+      "elapsed": 5.149799999999999,
       "loaded": [
         "soldier",
         "ak47",
@@ -23,6 +23,28 @@
         "car": 19940,
         "building": 19524,
         "palm": 19602
+      },
+      "sizes": {
+        "soldier": [
+          1.39,
+          1.79,
+          0.36
+        ],
+        "car": [
+          3.89,
+          1.35,
+          4.67
+        ],
+        "building": [
+          13.64,
+          6.6,
+          13.61
+        ],
+        "palm": [
+          5.33,
+          6.2,
+          5.24
+        ]
       },
       "rendererTris": 92454,
       "calls": 83,
@@ -34,9 +56,9 @@
       "consoleErrors": []
     },
     "medium": {
-      "fpsAvg": 3,
-      "frames": 23,
-      "elapsed": 5.0331,
+      "fpsAvg": 2,
+      "frames": 18,
+      "elapsed": 5.466399999999999,
       "loaded": [
         "soldier",
         "ak47",
@@ -53,8 +75,30 @@
         "building": 19524,
         "palm": 19602
       },
-      "rendererTris": 92454,
-      "calls": 83,
+      "sizes": {
+        "soldier": [
+          1.39,
+          1.79,
+          0.36
+        ],
+        "car": [
+          3.89,
+          1.35,
+          4.67
+        ],
+        "building": [
+          13.64,
+          6.6,
+          13.61
+        ],
+        "palm": [
+          5.33,
+          6.2,
+          5.24
+        ]
+      },
+      "rendererTris": 0,
+      "calls": 0,
       "viewport": [
         390,
         844
@@ -63,9 +107,9 @@
       "consoleErrors": []
     },
     "high": {
-      "fpsAvg": 3,
-      "frames": 23,
-      "elapsed": 5.333199999999999,
+      "fpsAvg": 2,
+      "frames": 17,
+      "elapsed": 5.099799999999999,
       "loaded": [
         "soldier",
         "ak47",
@@ -82,8 +126,30 @@
         "building": 19524,
         "palm": 19602
       },
-      "rendererTris": 92454,
-      "calls": 83,
+      "sizes": {
+        "soldier": [
+          1.39,
+          1.79,
+          0.36
+        ],
+        "car": [
+          3.89,
+          1.35,
+          4.67
+        ],
+        "building": [
+          13.64,
+          6.6,
+          13.61
+        ],
+        "palm": [
+          5.33,
+          6.2,
+          5.24
+        ]
+      },
+      "rendererTris": 0,
+      "calls": 0,
       "viewport": [
         390,
         844
