@@ -1,0 +1,368 @@
+{
+  "when": "2026-12-26T17:26:27.613Z",
+  "url": "http://127.0.0.1:8123/kaak-runner/",
+  "viewport": "844x390 @1x (landscape, isMobile/hasTouch)",
+  "checks": {
+    "ready": true,
+    "kaak_glb_loaded": true,
+    "palm_glb_loaded": true,
+    "building_glb_loaded": true,
+    "car_glb_loaded": true,
+    "loader_hidden": true,
+    "menu_shown": true,
+    "render_calls": true,
+    "start_click_runs": true,
+    "key_left": true,
+    "key_right": true,
+    "key_jump_started": true,
+    "jump_rises": true,
+    "jump_lands": true,
+    "key_slide_started": true,
+    "slide_ends": true,
+    "touch_swipe_left": true,
+    "touch_swipe_right": true,
+    "touch_swipe_up_jump": true,
+    "touch_swipe_down_slide": true,
+    "collect_sesame": true,
+    "collect_kaak": true,
+    "cart_collision_loses_heart": true,
+    "collision_invuln": true,
+    "jump_clears_barrier": true,
+    "slide_clears_overhead": true,
+    "overhead_hits_standing": true,
+    "buy_shield_api": true,
+    "shield_absorbs_hit": true,
+    "shop_opens": true,
+    "shop_buy_magnet_click": true,
+    "shop_closes": true,
+    "death_after_hits": true,
+    "best_saved_on_death": true,
+    "localstorage_saved": true,
+    "restart_click": true,
+    "run60_alive": true,
+    "run60_elapsed": true,
+    "run60_distance": true,
+    "run60_speed_up": true,
+    "run60_score": true,
+    "run60_collected": true,
+    "run60_entities_ok": true,
+    "persist_best_after_reload": true,
+    "persist_upgrades_after_reload": true,
+    "persist_sesame_after_reload": true,
+    "live_loop_runs": true,
+    "live_fps_reported": true,
+    "fallback_ready": true,
+    "fallback_runs": true,
+    "no_console_or_page_errors": true,
+    "no_game_js_errors": true
+  },
+  "detail": {
+    "kaak_glb_loaded": "gltf",
+    "palm_glb_loaded": {
+      "kaak": "gltf",
+      "palm": "gltf",
+      "building": "gltf",
+      "car": "gltf"
+    },
+    "building_glb_loaded": {
+      "kaak": "gltf",
+      "palm": "gltf",
+      "building": "gltf",
+      "car": "gltf"
+    },
+    "car_glb_loaded": {
+      "kaak": "gltf",
+      "palm": "gltf",
+      "building": "gltf",
+      "car": "gltf"
+    },
+    "render_calls": {
+      "calls": 71,
+      "triangles": 201272
+    },
+    "start_click_runs": {
+      "mode": "running",
+      "elapsed": 0.1,
+      "distance": 1.3,
+      "score": 1,
+      "best": 0,
+      "sesame": 0,
+      "runSesame": 0,
+      "runKaak": 0,
+      "hearts": 3,
+      "shield": 0,
+      "speed": 13.03,
+      "maxSpeed": 13.03,
+      "lane": 1,
+      "x": 0,
+      "y": 0,
+      "slideT": 0,
+      "onGround": true,
+      "invuln": 0,
+      "entities": 0,
+      "rows": 0,
+      "hits": 0,
+      "newBest": false,
+      "mult": 1,
+      "magnetR": 0,
+      "upgrades": {
+        "magnet": 0,
+        "mult": 0,
+        "shield": 0
+      },
+      "runs": 0,
+      "ready": true,
+      "glb": "gltf",
+      "assets": {
+        "kaak": "gltf",
+        "palm": "gltf",
+        "building": "gltf",
+        "car": "gltf"
+      },
+      "paused": false,
+      "shopOpen": false,
+      "botAuto": false,
+      "manual": false,
+      "fps": 24,
+      "menuVisible": false,
+      "gameoverVisible": false,
+      "shopVisible": false,
+      "pauseVisible": false,
+      "loaderHidden": true,
+      "audioOn": true,
+      "renderInfo": {
+        "calls": 70,
+        "triangles": 188744
+      },
+      "errors": []
+    },
+    "key_left": 0,
+    "key_right": 2,
+    "key_jump_started": {
+      "onGround": false,
+      "y": 0
+    },
+    "jump_rises": 1.07,
+    "jump_lands": {
+      "onGround": true,
+      "y": 0
+    },
+    "key_slide_started": 0.72,
+    "slide_ends": 0,
+    "touch_swipe_left": 0,
+    "touch_swipe_right": 1,
+    "touch_swipe_up_jump": {
+      "onGround": false,
+      "y": 0
+    },
+    "touch_swipe_down_slide": 0.72,
+    "collect_sesame": 1,
+    "collect_kaak": {
+      "kaak": 1,
+      "sesame": 11
+    },
+    "cart_collision_loses_heart": {
+      "hearts": 2,
+      "hits": 1
+    },
+    "collision_invuln": 1.1,
+    "jump_clears_barrier": {
+      "hearts": 3,
+      "hits": 0
+    },
+    "slide_clears_overhead": {
+      "hearts": 3,
+      "hits": 0
+    },
+    "overhead_hits_standing": 2,
+    "shield_absorbs_hit": {
+      "hearts": 3,
+      "shield": 0
+    },
+    "shop_buy_magnet_click": {
+      "up": {
+        "magnet": 1,
+        "mult": 0,
+        "shield": 1
+      },
+      "ses": 420,
+      "before": 440
+    },
+    "death_after_hits": {
+      "mode": "over",
+      "hearts": 0,
+      "go": true
+    },
+    "best_saved_on_death": {
+      "best": 131,
+      "score": 131
+    },
+    "localstorage_saved": {
+      "best": 131,
+      "sesame": 420,
+      "upgrades": {
+        "magnet": 1,
+        "mult": 0,
+        "shield": 1
+      },
+      "sound": true,
+      "runs": 1
+    },
+    "restart_click": {
+      "mode": "running",
+      "elapsed": 0,
+      "distance": 0,
+      "score": 0,
+      "best": 131,
+      "sesame": 420,
+      "runSesame": 0,
+      "runKaak": 0,
+      "hearts": 3,
+      "shield": 1,
+      "speed": 13,
+      "maxSpeed": 13,
+      "lane": 1,
+      "x": 0,
+      "y": 0,
+      "slideT": 0,
+      "onGround": true,
+      "invuln": 0,
+      "entities": 0,
+      "rows": 0,
+      "hits": 0,
+      "newBest": false,
+      "mult": 1,
+      "magnetR": 2.35,
+      "upgrades": {
+        "magnet": 1,
+        "mult": 0,
+        "shield": 1
+      },
+      "runs": 1,
+      "ready": true,
+      "glb": "gltf",
+      "assets": {
+        "kaak": "gltf",
+        "palm": "gltf",
+        "building": "gltf",
+        "car": "gltf"
+      },
+      "paused": false,
+      "shopOpen": false,
+      "botAuto": false,
+      "manual": true,
+      "fps": 20,
+      "menuVisible": false,
+      "gameoverVisible": false,
+      "shopVisible": false,
+      "pauseVisible": false,
+      "loaderHidden": true,
+      "audioOn": true,
+      "renderInfo": {
+        "calls": 70,
+        "triangles": 188744
+      },
+      "errors": []
+    },
+    "run60": {
+      "mode": "running",
+      "elapsed": 60,
+      "distance": 1320.1,
+      "score": 2720,
+      "best": 131,
+      "sesame": 686,
+      "runSesame": 266,
+      "runKaak": 7,
+      "hearts": 3,
+      "shield": 0,
+      "speed": 31,
+      "maxSpeed": 31,
+      "lane": 2,
+      "x": 2.2,
+      "y": 0,
+      "slideT": 0,
+      "onGround": true,
+      "invuln": 0,
+      "entities": 13,
+      "rows": 55,
+      "hits": 0,
+      "newBest": false,
+      "mult": 1,
+      "magnetR": 2.35,
+      "upgrades": {
+        "magnet": 1,
+        "mult": 0,
+        "shield": 1
+      },
+      "runs": 1
+    },
+    "run60_alive": {
+      "mode": "running",
+      "hearts": 3
+    },
+    "run60_elapsed": 60,
+    "run60_distance": 1320.1,
+    "run60_speed_up": {
+      "speed": 31,
+      "max": 31
+    },
+    "run60_score": 2720,
+    "run60_collected": 266,
+    "run60_entities_ok": 13,
+    "persist_best_after_reload": {
+      "best": 131,
+      "saved": 131
+    },
+    "persist_upgrades_after_reload": {
+      "magnet": 1,
+      "mult": 0,
+      "shield": 1
+    },
+    "persist_sesame_after_reload": {
+      "s2": 686,
+      "ls": 686
+    },
+    "live_loop_runs": {
+      "mode": "running",
+      "elapsed": 1.09,
+      "fps": 23
+    },
+    "live_fps_reported": 23,
+    "live": {
+      "fps": 23,
+      "elapsed": 1.09,
+      "score": 14,
+      "renderInfo": {
+        "calls": 82,
+        "triangles": 189112
+      }
+    },
+    "fallback_ready": {
+      "glb": "none"
+    },
+    "fallback_runs": {
+      "mode": "running",
+      "dist": 83.4
+    },
+    "no_console_or_page_errors": [],
+    "no_game_js_errors": []
+  },
+  "shots": [
+    "kaak-runner/shots/00_menu.jpg",
+    "kaak-runner/shots/01_jump.jpg",
+    "kaak-runner/shots/02_slide.jpg",
+    "kaak-runner/shots/03_obstacles.jpg",
+    "kaak-runner/shots/04_hit.jpg",
+    "kaak-runner/shots/05_slide_bar.jpg",
+    "kaak-runner/shots/06_shop.jpg",
+    "kaak-runner/shots/07_gameover.jpg",
+    "kaak-runner/shots/08_after_60s.jpg",
+    "kaak-runner/shots/09_live.jpg",
+    "kaak-runner/shots/10_fallback.jpg"
+  ],
+  "errors": [],
+  "pass": 52,
+  "fail": 0,
+  "total": 52,
+  "ok": true
+}
