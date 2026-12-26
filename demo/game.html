@@ -251,6 +251,7 @@ const G = window.__game = {
   rendererTris: 0, calls: 0, tier: settings.tier, phase: 'menu', view: settings.view,
   shotsFired: 0, kills: 0, alive: 100, cities: 0, buildings: 0, palms: 0, signs: 0,
   lootTotal: 0, lootTaken: 0, weapon: 'ak47', armor: 0, meds: 0, nades: 0, borderPts: 0, roads: 0, landmarks: 0,
+  roadSegs: 0, roadKm: 0, roadClasses: [], gasStations: 0, prefabs: 0, prefabTypes: 0, fields: 0, signsAtlas: 0, ridges: 0, biomeSamples: {},
   sys: null, checks: {}
 };
 window.addEventListener('error', e => { G.errors.push('err: ' + (e.message || e)); });
@@ -780,181 +781,1640 @@ function pointInPoly(x, z, poly) {
   return inside;
 }
 
+// ============================================================
+//  v17 — خريطة سوريا: جغرافيا حقيقية (بيئات) + طرق سورية + مباني متنوعة
+// ============================================================
+
+// ---------- 1) المدن الرئيسية والبلدات (إحداثيات lon/lat حقيقية) ----------
 const SYRIA_CITIES = [
-  { n: 'دمشق', lon: 36.2765, lat: 33.5138, big: 1 }, { n: 'حلب', lon: 37.1343, lat: 36.2021, big: 1 },
-  { n: 'حمص', lon: 36.7137, lat: 34.7324 }, { n: 'حماة', lon: 36.7578, lat: 35.1318 },
-  { n: 'اللاذقية', lon: 35.86, lat: 35.52 }, { n: 'طرطوس', lon: 35.95, lat: 34.89 },
-  { n: 'تدمر', lon: 38.2840, lat: 34.5560 }, { n: 'دير الزور', lon: 40.1408, lat: 35.3359 },
-  { n: 'الرقة', lon: 38.9981, lat: 35.9594 }, { n: 'الحسكة', lon: 40.7477, lat: 36.5074 },
-  { n: 'إدلب', lon: 36.6339, lat: 35.9306 }, { n: 'درعا', lon: 36.14, lat: 32.64 },
-  { n: 'السويداء', lon: 36.5694, lat: 32.7094 }, { n: 'البوكمال', lon: 40.88, lat: 34.45 },
-  { n: 'منبج', lon: 37.9550, lat: 36.5286 }, { n: 'عفرين', lon: 36.8681, lat: 36.5119 },
-  { n: 'القامشلي', lon: 41.19, lat: 37.0523 }, { n: 'جبلة', lon: 35.98, lat: 35.36 },
-  { n: 'السلمية', lon: 37.0531, lat: 35.0111 }, { n: 'النبك', lon: 36.7333, lat: 34.0333 }
+{ n: 'دمشق', en: 'Damascus', lon: 36.2765, lat: 33.5138, big: 1, bio: 'ghouta' },
+{ n: 'حلب', en: 'Aleppo', lon: 37.1343, lat: 36.2021, big: 1, bio: 'aleppo' },
+{ n: 'حمص', en: 'Homs', lon: 36.7137, lat: 34.7324, big: 1, bio: 'homs' },
+{ n: 'حماة', en: 'Hama', lon: 36.7578, lat: 35.1318, big: 0, bio: 'ghab' },
+{ n: 'اللاذقية', en: 'Latakia', lon: 35.86, lat: 35.52, big: 0, bio: 'coast' },
+{ n: 'طرطوس', en: 'Tartus', lon: 35.95, lat: 34.89, big: 0, bio: 'coast' },
+{ n: 'تدمر', en: 'Palmyra', lon: 38.2840, lat: 34.5560, big: 0, bio: 'oasis' },
+{ n: 'دير الزور', en: 'Deir ez-Zor', lon: 40.1408, lat: 35.3359, big: 0, bio: 'euph' },
+{ n: 'الرقة', en: 'Raqqa', lon: 38.9981, lat: 35.9594, big: 0, bio: 'euph' },
+{ n: 'الحسكة', en: 'Hasakah', lon: 40.7477, lat: 36.5074, big: 0, bio: 'jazira' },
+{ n: 'إدلب', en: 'Idlib', lon: 36.6339, lat: 35.9306, big: 0, bio: 'aleppo' },
+{ n: 'درعا', en: 'Daraa', lon: 36.14, lat: 32.64, big: 0, bio: 'hauran' },
+{ n: 'السويداء', en: 'As-Suwayda', lon: 36.5694, lat: 32.7094, big: 0, bio: 'hauran' },
+{ n: 'البوكمال', en: 'Al-Bukamal', lon: 40.88, lat: 34.45, big: 0, bio: 'euph' },
+{ n: 'منبج', en: 'Manbij', lon: 37.9550, lat: 36.5286, big: 0, bio: 'aleppo' },
+{ n: 'عفرين', en: 'Afrin', lon: 36.8681, lat: 36.5119, big: 0, bio: 'aleppo' },
+{ n: 'القامشلي', en: 'Qamishli', lon: 41.19, lat: 37.0523, big: 0, bio: 'jazira' },
+{ n: 'جبلة', en: 'Jableh', lon: 35.98, lat: 35.36, big: 0, bio: 'coast' },
+{ n: 'السلمية', en: 'Salamiyah', lon: 37.0531, lat: 35.0111, big: 0, bio: 'homs' },
+{ n: 'النبك', en: 'Al-Nabk', lon: 36.7333, lat: 34.0333, big: 0, bio: 'homs' }
+];
+const SYRIA_TOWNS = [
+{ n: 'إزرع', en: 'Izra', lon: 36.25, lat: 32.87, bio: 'hauran' },
+{ n: 'شهبا', en: 'Shahba', lon: 36.63, lat: 32.85, bio: 'hauran' },
+{ n: 'نوى', en: 'Nawa', lon: 36.04, lat: 32.89, bio: 'hauran' },
+{ n: 'الصنمين', en: 'Al-Sanamayn', lon: 36.18, lat: 33.07, bio: 'hauran' },
+{ n: 'الكسوة', en: 'Al-Kiswah', lon: 36.24, lat: 33.36, bio: 'ghouta' },
+{ n: 'دوما', en: 'Douma', lon: 36.40, lat: 33.57, bio: 'ghouta' },
+{ n: 'يبرود', en: 'Yabroud', lon: 36.65, lat: 33.97, bio: 'homs' },
+{ n: 'الضمير', en: 'Ad-Dumayr', lon: 36.69, lat: 33.64, bio: 'homs' },
+{ n: 'مهين', en: 'Mahin', lon: 36.66, lat: 34.25, bio: 'homs' },
+{ n: 'القريتين', en: 'Al-Qaryatayn', lon: 37.02, lat: 34.22, bio: 'homs' },
+{ n: 'تلكلخ', en: 'Talkalakh', lon: 36.35, lat: 34.80, bio: 'coast' },
+{ n: 'الرستن', en: 'Al-Rastan', lon: 36.73, lat: 34.92, bio: 'ghab' },
+{ n: 'مصياف', en: 'Masyaf', lon: 36.47, lat: 35.07, bio: 'coast' },
+{ n: 'خان شيخون', en: 'Khan Shaykhun', lon: 36.65, lat: 35.44, bio: 'aleppo' },
+{ n: 'معرة النعمان', en: 'Maarat al-Numan', lon: 36.68, lat: 35.65, bio: 'aleppo' },
+{ n: 'سراقب', en: 'Saraqib', lon: 36.59, lat: 35.88, bio: 'aleppo' },
+{ n: 'أريحا', en: 'Ariha', lon: 36.60, lat: 35.82, bio: 'aleppo' },
+{ n: 'جسر الشغور', en: 'Jisr al-Shughur', lon: 36.32, lat: 35.81, bio: 'ghab' },
+{ n: 'الحفة', en: 'Al-Haffah', lon: 36.20, lat: 35.58, bio: 'coast' },
+{ n: 'كسب', en: 'Kasab', lon: 35.98, lat: 35.82, bio: 'coast' },
+{ n: 'صافيتا', en: 'Safita', lon: 36.12, lat: 34.82, bio: 'coast' },
+{ n: 'بانياس', en: 'Baniyas', lon: 35.95, lat: 35.18, bio: 'coast' },
+{ n: 'الباب', en: 'Al-Bab', lon: 37.50, lat: 36.37, bio: 'aleppo' },
+{ n: 'أعزاز', en: 'Azaz', lon: 37.05, lat: 36.52, bio: 'aleppo' },
+{ n: 'جرابلس', en: 'Jarabulus', lon: 37.95, lat: 36.82, bio: 'euph' },
+{ n: 'الطبقة', en: 'Al-Tabqah', lon: 38.55, lat: 35.84, bio: 'euph' },
+{ n: 'الميادين', en: 'Al-Mayadin', lon: 40.23, lat: 35.02, bio: 'euph' },
+{ n: 'السخنة', en: 'Al-Sukhnah', lon: 38.30, lat: 34.89, bio: 'sand' },
+{ n: 'الشدادي', en: 'Al-Shaddadi', lon: 40.05, lat: 35.93, bio: 'jazira' },
+{ n: 'مركدة', en: 'Markada', lon: 40.62, lat: 36.30, bio: 'jazira' },
+{ n: 'عامودا', en: 'Amuda', lon: 40.90, lat: 37.03, bio: 'jazira' },
+{ n: 'رأس العين', en: 'Ras al-Ayn', lon: 40.07, lat: 36.85, bio: 'jazira' },
+{ n: 'تل أبيض', en: 'Tal Abyad', lon: 38.95, lat: 36.70, bio: 'jazira' },
+{ n: 'صدد', en: 'Sadad', lon: 36.68, lat: 34.15, bio: 'homs' },
+{ n: 'الحارة', en: 'Al-Hara', lon: 36.10, lat: 32.99, bio: 'hauran' }
 ];
 for (const c of SYRIA_CITIES) { c.x = Math.round(geoX(c.lon) * 10) / 10; c.z = Math.round(geoZ(c.lat) * 10) / 10; }
-const SYRIA_ROADS = [
-  ['دمشق', 'حمص'], ['دمشق', 'درعا'], ['دمشق', 'السويداء'], ['دمشق', 'تدمر'], ['دمشق', 'النبك'], ['حمص', 'حماة'],
-  ['حمص', 'طرطوس'], ['حمص', 'تدمر'], ['حمص', 'اللاذقية'], ['حمص', 'السلمية'], ['حماة', 'حلب'], ['حماة', 'اللاذقية'],
-  ['حماة', 'إدلب'], ['حماة', 'السلمية'], ['حلب', 'إدلب'], ['حلب', 'الرقة'], ['حلب', 'منبج'], ['حلب', 'عفرين'],
-  ['حلب', 'اللاذقية'], ['الرقة', 'دير الزور'], ['الرقة', 'الحسكة'], ['الرقة', 'منبج'], ['دير الزور', 'البوكمال'],
-  ['دير الزور', 'الحسكة'], ['الحسكة', 'القامشلي'], ['طرطوس', 'اللاذقية'], ['جبلة', 'اللاذقية'], ['طرطوس', 'جبلة']
+for (const c of SYRIA_TOWNS) { c.x = Math.round(geoX(c.lon) * 10) / 10; c.z = Math.round(geoZ(c.lat) * 10) / 10; c.town = 1; }
+const PLACE_BY_NAME = {};
+for (const c of SYRIA_CITIES) PLACE_BY_NAME[c.n] = c;
+for (const c of SYRIA_TOWNS) PLACE_BY_NAME[c.n] = c;
+const ALL_PLACES = SYRIA_CITIES.concat(SYRIA_TOWNS);
+const ROAD_DEFS = [
+{ id: 'm5', name: 'أوتوستراد M5 — درعا دمشق حمص حماة حلب', cls: 1, via: ['درعا', 'إزرع', 'الصنمين', 'الكسوة', 'دمشق', 'دوما', 'الضمير', 'يبرود', 'النبك', 'مهين', 'حمص', 'الرستن', 'حماة', 'خان شيخون', 'معرة النعمان', 'سراقب', 'حلب'] },
+{ id: 'coast', name: 'طريق الساحل — طرطوس بانياس جبلة اللاذقية كسب', cls: 1, via: ['طرطوس', 'بانياس', 'جبلة', 'اللاذقية', 'كسب'] },
+{ id: 'palmyra', name: 'دمشق – تدمر – دير الزور', cls: 1, via: ['دمشق', 'دوما', 'الضمير', 'تدمر', 'السخنة', 'دير الزور'] },
+{ id: 'jazira', name: 'حلب – الرقة – الحسكة – القامشلي', cls: 1, via: ['حلب', 'الباب', 'منبج', 'الرقة', [39.55, 36.25], 'الشدادي', 'الحسكة', 'القامشلي'] },
+{ id: 'homs_tartus', name: 'حمص – طرطوس', cls: 1, via: ['حمص', 'تلكلخ', [36.10, 34.87], 'طرطوس'] },
+{ id: 'lat_aleppo', name: 'اللاذقية – حلب (M4)', cls: 1, via: ['اللاذقية', 'الحفة', 'جسر الشغور', 'أريحا', 'سراقب', 'حلب'] },
+{ id: 'homs_palmyra', name: 'حمص – تدمر', cls: 2, via: ['حمص', 'القريتين', 'تدمر'] },
+{ id: 'dam_swaida', name: 'دمشق – السويداء', cls: 2, via: ['دمشق', [36.42, 33.38], 'السويداء'] },
+{ id: 'swaida_daraa', name: 'السويداء – درعا', cls: 2, via: ['السويداء', 'شهبا', 'إزرع', 'درعا'] },
+{ id: 'hama_sal', name: 'حماة – السلمية', cls: 2, via: ['حماة', 'السلمية'] },
+{ id: 'sal_palmyra', name: 'السلمية – تدمر', cls: 2, via: ['السلمية', [37.75, 34.85], 'تدمر'] },
+{ id: 'aleppo_afrin', name: 'حلب – عفرين', cls: 2, via: ['حلب', 'عفرين'] },
+{ id: 'aleppo_azaz', name: 'حلب – أعزاز', cls: 2, via: ['حلب', 'أعزاز'] },
+{ id: 'deir_hass', name: 'دير الزور – الحسكة', cls: 2, via: ['دير الزور', [40.38, 35.92], 'الحسكة'] },
+{ id: 'deir_buk', name: 'دير الزور – البوكمال', cls: 2, via: ['دير الزور', 'الميادين', 'البوكمال'] },
+{ id: 'hass_ras', name: 'الحسكة – رأس العين – القامشلي', cls: 2, via: ['الحسكة', 'رأس العين', 'القامشلي'] },
+{ id: 'raqqa_deir', name: 'الرقة – دير الزور (الفرات)', cls: 2, via: ['الرقة', [39.9, 35.72], 'دير الزور'] },
+{ id: 'raqqa_tabqah', name: 'الرقة – الطبقة', cls: 2, via: ['الرقة', 'الطبقة'] },
+{ id: 'tartus_safita', name: 'طرطوس – صافيتا', cls: 2, via: ['طرطوس', 'صافيتا'] },
+{ id: 'lat_slinfah', name: 'اللاذقية – صلنفة', cls: 2, via: ['اللاذقية', [36.06, 35.60], [36.16, 35.64]] },
+{ id: 'idlib_saraqib', name: 'إدلب – سراقب', cls: 2, via: ['إدلب', 'سراقب'] },
+{ id: 'idlib_ariha', name: 'إدلب – أريحا', cls: 2, via: ['إدلب', 'أريحا'] },
+{ id: 'hama_masyaf', name: 'حماة – مصياف', cls: 2, via: ['حماة', 'مصياف'] },
+{ id: 'daraa_nawa', name: 'درعا – نوى – الصنمين', cls: 2, via: ['درعا', 'نوى', 'الصنمين'] },
+{ id: 'nabk_homs2', name: 'النبك – صدد – حمص', cls: 2, via: ['النبك', 'صدد', 'حمص'] }
 ];
-function roadSegmentGeo(x1, z1, x2, z2, w) {
-  const dx = x2 - x1, dz = z2 - z1;
-  const len = Math.sqrt(dx * dx + dz * dz);
-  const g = new THREE.PlaneGeometry(len, w || 7);
-  g.rotateX(-Math.PI / 2);
-  g.rotateY(-Math.atan2(dz, dx));
-  g.translate((x1 + x2) / 2, 0.03, (z1 + z2) / 2);
-  return g;
+const ROADS = [];
+const PLACE_ANG = {}, PLACE_ANG_CLS = {};
+function buildRoadData() {
+if (ROADS.length) return;
+for (const def of ROAD_DEFS) {
+const pts = [];
+for (const v of def.via) {
+if (typeof v === 'string') { const c = PLACE_BY_NAME[v]; if (!c) continue; pts.push({ x: c.x, z: c.z, n: v, place: c }); }
+else pts.push({ x: geoX(v[0]), z: geoZ(v[1]), n: null, place: null });
 }
-function cityNameSprite(name, x, z, big) {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 128;
-  const g = c.getContext('2d');
-  g.clearRect(0, 0, 512, 128);
-  g.font = (big ? '900 86px' : '700 68px') + ' Cairo, "DejaVu Sans", Tahoma, sans-serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
-  g.lineWidth = 12; g.strokeStyle = 'rgba(20,12,6,0.85)'; g.strokeText(name, 256, 68);
-  g.fillStyle = big ? '#ffe0a0' : '#f1dfb8'; g.fillText(name, 256, 68);
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false }));
-  sp.position.set(x, big ? 46 : 38, z); sp.scale.set(big ? 62 : 46, big ? 15.5 : 11.5, 1);
-  return sp;
+const cum = [0];
+for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].z - pts[i - 1].z));
+ROADS.push({ id: def.id, name: def.name, cls: def.cls, pts, cum, len: cum[cum.length - 1] });
+for (let i = 0; i < pts.length; i++) {
+if (!pts[i].n) continue;
+const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+const ang = Math.atan2(b.x - a.x, b.z - a.z);
+if (PLACE_ANG[pts[i].n] === undefined || (def.cls === 1 && PLACE_ANG_CLS[pts[i].n] !== 1)) {
+PLACE_ANG[pts[i].n] = ang; PLACE_ANG_CLS[pts[i].n] = def.cls;
+}
+}
+}
+}
+function mkRng(seed) {
+let s = (seed >>> 0) || 1;
+return function () { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+}
+function hashStr(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+function arDigits(n) { return String(n).replace(/[0-9]/g, d => AR_DIGITS[+d]); }
+function _ss(a, b, x) { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+function hash2(i, j) { const n = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return n - Math.floor(n); }
+function vnoise(x, y) {
+const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+const a = hash2(ix, iy), b = hash2(ix + 1, iy), c = hash2(ix, iy + 1), d = hash2(ix + 1, iy + 1);
+return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+}
+function distPolyLL(lon, lat, pts, lonK) {
+let best = 1e9; const px = lon * lonK, py = lat;
+for (let i = 0; i < pts.length - 1; i++) {
+const ax = pts[i][0] * lonK, ay = pts[i][1], bx = pts[i + 1][0] * lonK, by = pts[i + 1][1];
+const dx = bx - ax, dy = by - ay; const l2 = dx * dx + dy * dy || 1e-9;
+let t = ((px - ax) * dx + (py - ay) * dy) / l2; t = Math.max(0, Math.min(1, t));
+const qx = ax + dx * t - px, qy = ay + dy * t - py;
+const d = Math.sqrt(qx * qx + qy * qy);
+if (d < best) best = d;
+}
+return best;
+}
+const BIO = { lon0: 33.3, lon1: 43.1, lat0: 30.6, lat1: 38.6, N: 1024 };
+const BIO_X0 = geoX(BIO.lon0), BIO_X1 = geoX(BIO.lon1), BIO_Z0 = geoZ(BIO.lat1), BIO_Z1 = geoZ(BIO.lat0);
+const BI = { sand: 0, coast: 1, mount: 2, ghab: 3, ghouta: 4, hauran: 5, jazira: 6, aleppo: 7, homs: 8, euph: 9, oasis: 10, steppe: 11 };
+const BIOME_IDS = ['coast', 'mount', 'ghab', 'ghouta', 'hauran', 'jazira', 'aleppo', 'homs', 'euph', 'oasis'];
+const _bw = new Float32Array(12);
+const COAST_CREST = [[35.98, 34.95], [36.02, 35.18], [36.04, 35.42], [36.06, 35.62], [36.14, 35.80], [36.26, 36.00]];
+const EUPH_LL = [[38.01, 36.82], [38.35, 36.6], [38.75, 36.2], [39.01, 35.95], [39.5, 35.65], [40.14, 35.33], [40.5, 35.0], [40.92, 34.45]];
+function biomeWeightsInto(lon, lat, w) {
+const lonK = 0.82;
+w[BI.coast] = (1 - _ss(35.97, 36.15, lon)) * _ss(34.5, 34.7, lat) * (1 - _ss(35.88, 36.06, lat));
+w[BI.mount] = (lat > 34.6 && lat < 36.35) ? Math.max(0, 1 - distPolyLL(lon, lat, COAST_CREST, lonK) / 0.19) : 0;
+{ let g = 1 - Math.hypot((lon - 36.36) / 0.30, (lat - 35.60) / 0.46); if (g < 0) g = 0; w[BI.ghab] = g * g * (3 - 2 * g); }
+{ let g = 1 - Math.hypot((lon - 36.36) / 0.30, (lat - 33.48) / 0.24); if (g < 0) g = 0; w[BI.ghouta] = g * g * (3 - 2 * g); }
+w[BI.hauran] = (1 - _ss(32.92, 33.14, lat)) * _ss(35.62, 35.88, lon) * (1 - _ss(37.15, 37.45, lon));
+w[BI.jazira] = _ss(39.0, 39.4, lon) * _ss(35.2, 35.55, lat);
+w[BI.aleppo] = _ss(36.38, 36.55, lon) * (1 - _ss(37.75, 38.15, lon)) * _ss(35.42, 35.68, lat) * (1 - _ss(36.64, 36.9, lat));
+{ let g = 1 - Math.hypot((lon - 36.78) / 0.55, (lat - 34.92) / 0.50); if (g < 0) g = 0; w[BI.homs] = g * g * (3 - 2 * g) * (lat < 34.05 ? 0.45 : 1); }
+w[BI.euph] = (lat > 33.9 && lat < 37.1 && lon > 37.55) ? Math.max(0, 1 - distPolyLL(lon, lat, EUPH_LL, lonK) / 0.17) : 0;
+{ let g = 1 - Math.hypot((lon - 38.284) / 0.10, (lat - 34.556) / 0.085); if (g < 0) g = 0; w[BI.oasis] = g * g * (3 - 2 * g) * 0.9; }
+w[BI.steppe] = _ss(34.35, 34.95, lat) * (1 - _ss(35.7, 36.35, lat)) * _ss(36.95, 37.65, lon) * (1 - _ss(39.25, 39.9, lon)) * 0.9;
+w[BI.aleppo] *= (1 - 0.85 * w[BI.ghab]) * (1 - 0.6 * w[BI.mount]);
+w[BI.homs] *= (1 - 0.7 * w[BI.ghab]) * (1 - 0.5 * w[BI.ghouta]);
+w[BI.sand] = 1;
+}
+function biomeAt(lon, lat) {
+biomeWeightsInto(lon, lat, _bw);
+let best = 'sand', bv = 0.42;
+for (const id of BIOME_IDS) { const v = _bw[BI[id]]; if (v > bv) { bv = v; best = id; } }
+return best;
+}
+const FIELDPAL = [[126, 164, 72], [160, 166, 84], [88, 134, 58], [150, 130, 74], [106, 146, 64], [178, 168, 92]];
+function fieldHash(lon, lat) {
+const i = Math.floor(lon * 48 + lat * 19), j = Math.floor(lat * 48 - lon * 19);
+return hash2(i, j);
+}
+function fieldCol(fh, out) {
+const k = Math.min(FIELDPAL.length - 1, Math.floor(fh * FIELDPAL.length));
+const c = FIELDPAL[k]; out[0] = c[0]; out[1] = c[1]; out[2] = c[2]; return out;
+}
+const _fc = [0, 0, 0];
+function biomeRGB(lon, lat, out) {
+biomeWeightsInto(lon, lat, _bw);
+const n1 = vnoise(lon * 22, lat * 22), n2 = vnoise(lon * 70 + 9.1, lat * 70 - 3.3);
+let r = 198, g = 172, b = 124;
+const nv = 0.93 + 0.14 * n1;
+r *= nv; g *= nv; b *= nv;
+const st = vnoise(lon * 9 + 3.3, lat * 30);
+if (st > 0.62) { const q = (st - 0.62) * 1.6; r += 16 * q; g += 13 * q; b += 7 * q; }
+const mg = vnoise(lon * 5.3 + 4.1, lat * 5.3 - 2.2);
+if (mg > 0.52) { const q = (mg - 0.52) * 2.2; r -= 26 * q; g -= 20 * q; b -= 10 * q; } else if (mg < 0.34) { const q = (0.34 - mg) * 1.8; r += 12 * q; g += 10 * q; b += 4 * q; }
+const mix = (cr, cg, cb, wgt) => { if (wgt <= 0) return; const k = wgt > 1 ? 1 : wgt; r += (cr - r) * k; g += (cg - g) * k; b += (cb - b) * k; };
+let w, fh, gi, gj;
+w = _bw[BI.aleppo];
+if (w > 0.02) {
+fh = fieldHash(lon, lat); fieldCol(fh, _fc);
+let cr = 148 + 10 * n1, cg = 96, cb = 66;
+if (fh < 0.40) { cr = _fc[0] * 0.92; cg = _fc[1] * 0.88; cb = _fc[2] * 0.8; }
+gi = Math.floor(lon * 330); gj = Math.floor(lat * 330);
+if (fh >= 0.40 && hash2(gi, gj) < 0.32) { cr = 72; cg = 94; cb = 56; }
+mix(cr, cg, cb, w);
+}
+w = _bw[BI.homs];
+if (w > 0.02) { fh = fieldHash(lon + 0.31, lat + 0.17); fieldCol(fh, _fc); mix(_fc[0] * 0.84 + 20, _fc[1] * 0.84 + 16, _fc[2] * 0.8 + 8, w * 0.85); }
+w = _bw[BI.hauran];
+if (w > 0.02) {
+let cr = 60 + 9 * n2, cg = 57 + 9 * n2, cb = 53 + 8 * n2;
+fh = fieldHash(lon + 0.13, lat - 0.22);
+if (fh < 0.16) { cr = 158; cg = 142; cb = 84; }
+gi = Math.floor(lon * 300); gj = Math.floor(lat * 300);
+if (fh >= 0.16 && hash2(gi, gj) < 0.24) { cr = 40; cg = 39; cb = 37; }
+mix(cr, cg, cb, w);
+}
+w = _bw[BI.jazira];
+if (w > 0.02) { fh = fieldHash(lon - 0.21, lat + 0.11); fieldCol(fh, _fc); mix(_fc[0] * 0.98 + 14, _fc[1] * 0.98 + 10, _fc[2] * 0.94, w); }
+w = _bw[BI.ghab];
+if (w > 0.02) { fh = fieldHash(lon + 0.07, lat + 0.33); fieldCol(fh, _fc); mix(_fc[0] * 0.97, _fc[1] * 0.98, _fc[2] * 0.96, w); }
+w = _bw[BI.ghouta];
+if (w > 0.02) { fh = fieldHash(lon + 0.41, lat + 0.05); fieldCol(fh, _fc); mix(_fc[0] * 0.70 + 18, _fc[1] * 0.92 + 12, _fc[2] * 0.70, w); }
+w = _bw[BI.coast];
+if (w > 0.02) mix(56 + 14 * n1, 114 + 16 * n1, 50 + 8 * n1, w * 0.95);
+w = _bw[BI.mount];
+if (w > 0.02) {
+let cr = 42 + 12 * n2, cg = 84 + 14 * n2, cb = 46 + 8 * n2;
+gi = Math.floor(lon * 360); gj = Math.floor(lat * 360);
+if (hash2(gi, gj) < 0.34) { cr = 30; cg = 62; cb = 36; }
+if (n1 > 0.62) { cr = 98; cg = 102; cb = 86; }
+mix(cr, cg, cb, w);
+}
+w = _bw[BI.steppe];
+if (w > 0.02) {
+let cr = 166 + 10 * n1, cg = 152 + 10 * n1, cb = 98;
+gi = Math.floor(lon * 280); gj = Math.floor(lat * 280);
+if (hash2(gi, gj) < 0.26) { cr = 112; cg = 114; cb = 70; }
+mix(cr, cg, cb, w * 0.8);
+}
+w = _bw[BI.euph];
+if (w > 0.02) mix(84 + 14 * n1, 128 + 10 * n1, 64, w * 0.92);
+w = _bw[BI.oasis];
+if (w > 0.02) mix(66 + 12 * n1, 112 + 12 * n1, 54, w);
+const f = 0.95 + 0.1 * n2;
+r *= f; g *= f; b *= f;
+out[0] = r < 0 ? 0 : (r > 255 ? 255 : r | 0);
+out[1] = g < 0 ? 0 : (g > 255 ? 255 : g | 0);
+out[2] = b < 0 ? 0 : (b > 255 ? 255 : b | 0);
+return out;
+}
+let biomeState = null;
+function ensureBiome() {
+if (biomeState) return biomeState;
+const N = settings.g === 'low' ? 768 : BIO.N;
+const cv = document.createElement('canvas'); cv.width = N; cv.height = N;
+const ctx = cv.getContext('2d');
+const img = ctx.createImageData(N, N);
+const data = img.data;
+const dLon = (BIO.lon1 - BIO.lon0) / N, dLat = (BIO.lat1 - BIO.lat0) / N;
+const rgb = [0, 0, 0];
+let di = 0;
+for (let py = 0; py < N; py++) {
+const lat = BIO.lat1 - (py + 0.5) * dLat;
+for (let px = 0; px < N; px++) {
+const lon = BIO.lon0 + (px + 0.5) * dLon;
+biomeRGB(lon, lat, rgb);
+data[di++] = rgb[0]; data[di++] = rgb[1]; data[di++] = rgb[2]; data[di++] = 255;
+}
+}
+ctx.putImageData(img, 0, 0);
+const tex = new THREE.CanvasTexture(cv);
+tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+const dt = canvasTex(256, 256, (g, w, h) => {
+noiseFill(g, w, h, '#808080', 8000, 0.45, 2);
+for (let k = 0; k < 30; k++) { g.fillStyle = 'rgba(' + (Math.random() > 0.5 ? 255 : 0) + ',' + (Math.random() > 0.5 ? 255 : 0) + ',' + (Math.random() > 0.5 ? 255 : 0) + ',0.10)'; g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 8 + Math.random() * 26, 6 + Math.random() * 18, Math.random() * 3, 0, 6.29); g.fill(); }
+}, 1, 1);
+dt.colorSpace = THREE.NoColorSpace;
+biomeState = { canvas: cv, tex, detailTex: dt, mm: null };
+return biomeState;
+}
+function addGroundDetail(mat, scale) {
+mat.onBeforeCompile = (shader) => {
+shader.uniforms.gdt = { value: biomeState.detailTex };
+shader.uniforms.gds = { value: scale };
+shader.vertexShader = shader.vertexShader
+.replace('#include <common>', '#include <common>\nvarying vec3 vGW;')
+.replace('#include <begin_vertex>', '#include <begin_vertex>\nvGW = (modelMatrix * vec4(position, 1.0)).xyz;');
+shader.fragmentShader = shader.fragmentShader
+.replace('#include <common>', '#include <common>\nvarying vec3 vGW;\nuniform sampler2D gdt;\nuniform float gds;')
+.replace('#include <map_fragment>', '#include <map_fragment>\nvec4 gd = texture2D(gdt, vGW.xz * gds);\ndiffuseColor.rgb *= (0.82 + 0.36 * gd.r);');
+};
+mat.customProgramCacheKey = () => 'gdetail' + scale;
+return mat;
 }
 function polyMesh(pts, y) {
-  const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], -p[1])));
-  const g = new THREE.ShapeGeometry(sh);
-  g.rotateX(-Math.PI / 2);
-  g.translate(0, y, 0);
-  return g;
+const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], -p[1])));
+const g = new THREE.ShapeGeometry(sh);
+g.rotateX(-Math.PI / 2);
+g.translate(0, y, 0);
+const pos = g.attributes.position;
+const uv = new Float32Array(pos.count * 2);
+const ux = 1 / (BIO_X1 - BIO_X0), uz = 1 / (BIO_Z1 - BIO_Z0);
+for (let i = 0; i < pos.count; i++) {
+uv[i * 2] = (pos.getX(i) - BIO_X0) * ux;
+uv[i * 2 + 1] = (pos.getZ(i) - BIO_Z0) * uz;
 }
-
+g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+return g;
+}
+function ridgeTexture(kind) {
+return canvasTex(256, 256, (g, w, h) => {
+if (kind === 'basalt') { noiseFill(g, w, h, '#3a3836', 6000, 0.16, 2.5); for (let k = 0; k < 16; k++) { g.fillStyle = 'rgba(80,78,72,0.25)'; g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 12 + Math.random() * 30, 8 + Math.random() * 18, Math.random() * 3, 0, 6.29); g.fill(); } }
+else if (kind === 'dry') { noiseFill(g, w, h, '#a89574', 6000, 0.1, 2.5); for (let k = 0; k < 16; k++) { g.fillStyle = 'rgba(120,104,78,0.28)'; g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 12 + Math.random() * 30, 8 + Math.random() * 18, Math.random() * 3, 0, 6.29); g.fill(); } }
+else {
+noiseFill(g, w, h, '#3c6a3a', 7000, 0.16, 2.4);
+for (let k = 0; k < 22; k++) { g.fillStyle = 'rgba(' + (Math.random() > 0.5 ? '86,96,78' : '28,58,36') + ',0.32)'; g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 10 + Math.random() * 30, 8 + Math.random() * 20, Math.random() * 3, 0, 6.29); g.fill(); }
+for (let k = 0; k < 260; k++) { g.fillStyle = 'rgba(26,54,32,0.5)'; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 0, 6.29); g.fill(); }
+}
+}, 4, 3);
+}
+const RIDGE_MATS = {};
+function ridgeMat(kind) {
+if (!RIDGE_MATS[kind]) RIDGE_MATS[kind] = new THREE.MeshStandardMaterial({ map: ridgeTexture(kind), roughness: 1, side: THREE.DoubleSide });
+return RIDGE_MATS[kind];
+}
+const RIDGE_DEFS = [
+{ id: 'coast', pts: COAST_CREST, h: 44, w: 22, mat: 'green' },
+{ id: 'anti', pts: [[36.00, 33.62], [36.03, 33.92], [36.10, 34.20], [36.22, 34.38]], h: 38, w: 20, mat: 'green' },
+{ id: 'zawiya', pts: [[36.46, 35.50], [36.52, 35.72]], h: 26, w: 16, mat: 'green' },
+{ id: 'arab', pts: [[36.68, 32.55], [36.76, 32.75], [36.70, 32.98]], h: 30, w: 16, mat: 'basalt' },
+{ id: 'abdulaziz', pts: [[40.36, 36.36], [40.56, 36.30]], h: 20, w: 14, mat: 'dry' },
+{ id: 'bishri', pts: [[39.15, 35.22], [39.5, 35.45]], h: 20, w: 14, mat: 'dry' }
+];
+function buildRidge(g, def) {
+const p3 = def.pts.map(p => new THREE.Vector3(geoX(p[0]), 0, geoZ(p[1])));
+const curve = new THREE.CatmullRomCurve3(p3, false, 'catmullrom', 0.35);
+const L = curve.getLength();
+const N = Math.max(10, Math.round(L / 12));
+const pos = [], uv = [], idx = [];
+const toff = [-1, -0.42, 0, 0.42, 1], yoff = [0, 0.48, 1, 0.48, 0];
+let dist = 0; const prev = new THREE.Vector3();
+for (let i = 0; i <= N; i++) {
+const t = i / N;
+const p = curve.getPoint(t), tan = curve.getTangent(t);
+if (i) dist += p.distanceTo(prev); prev.copy(p);
+const nx = tan.z, nz = -tan.x;
+const env = Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, t * 1.02 + 0.01))), 0.55);
+const hh = def.h * env * (0.78 + 0.22 * Math.sin(t * 23 + def.h));
+const ww = def.w * (0.78 + 0.22 * Math.sin(t * 11 + 1.3)) * (0.45 + 0.55 * env);
+for (let k = 0; k < 5; k++) {
+pos.push(p.x + nx * ww * toff[k], -0.3 + hh * yoff[k], p.z + nz * ww * toff[k]);
+uv.push(dist / 28, k / 4);
+}
+if (i > 0) {
+const a = (i - 1) * 5, b = i * 5;
+for (let k = 0; k < 4; k++) idx.push(a + k, b + k, a + k + 1, a + k + 1, b + k, b + k + 1);
+}
+}
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+geo.setIndex(idx);
+geo.computeVertexNormals();
+const m = new THREE.Mesh(geo, ridgeMat(def.mat));
+m.castShadow = false; m.receiveShadow = false;
+g.add(m);
+const nc = Math.max(3, Math.round(L / 26));
+for (let i = 0; i < nc; i++) {
+const p = curve.getPoint((i + 0.5) / nc);
+addCollider(p.x, p.z, def.w * 0.5, def.w * 0.5, def.h);
+}
+}
+function makeRoadTex(kind) {
+const t = canvasTex(512, 256, (g, w, h) => {
+g.fillStyle = kind === 1 ? '#34312e' : '#3a3733'; g.fillRect(0, 0, w, h);
+for (let i = 0; i < 6500; i++) { const v = Math.random() > 0.5 ? 255 : 0; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',' + (Math.random() * 0.05) + ')'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+for (let k = 0; k < 8; k++) { g.fillStyle = 'rgba(78,74,68,0.30)'; g.fillRect(Math.random() * w, Math.random() * h, 50 + Math.random() * 90, 24 + Math.random() * 44); }
+g.fillStyle = 'rgba(20,18,16,0.18)';
+if (kind === 1) { for (const f of [0.17, 0.36, 0.64, 0.83]) g.fillRect(0, h * f - 7, w, 14); }
+else { for (const f of [0.30, 0.70]) g.fillRect(0, h * f - 8, w, 16); }
+g.fillStyle = '#d8d3c4';
+const edge = kind === 1 ? h * 0.075 : h * 0.085;
+g.fillRect(0, edge, w, 5); g.fillRect(0, h - edge - 5, w, 5);
+if (kind === 1) {
+g.fillStyle = '#d8b23c';
+g.fillRect(0, h / 2 - 9, w, 5); g.fillRect(0, h / 2 + 4, w, 5);
+g.fillStyle = '#dcd7c8';
+for (let x = 0; x < w; x += 171) { g.fillRect(x, h * 0.25 - 2, 71, 5); g.fillRect(x, h * 0.75 - 2, 71, 5); }
+} else {
+g.fillStyle = '#dcd7c8';
+for (let x = 0; x < w; x += 128) g.fillRect(x, h / 2 - 3, 64, 6);
+}
+g.strokeStyle = 'rgba(14,12,10,0.35)'; g.lineWidth = 1.5;
+for (let k = 0; k < 5; k++) { g.beginPath(); let x = Math.random() * w, y = Math.random() * h; g.moveTo(x, y); for (let s = 0; s < 5; s++) { x += (Math.random() - 0.5) * 60; y += (Math.random() - 0.5) * 50; g.lineTo(x, y); } g.stroke(); }
+}, 1, 1);
+return t;
+}
+function RoadBatch() { this.pos = []; this.uv = []; this.idx = []; this.vi = 0; this.segs = 0; this.km = 0; }
+RoadBatch.prototype.addStrip = function (ax, az, bx, bz, width, u0, y) {
+const dx = bx - ax, dz = bz - az, len = Math.hypot(dx, dz);
+if (len < 0.4) return u0;
+const nx = dz / len, nz = -dx / len, hw = width / 2;
+const u1 = u0 + len / 18;
+const p0 = [ax + nx * hw, y, az + nz * hw], p1 = [ax - nx * hw, y, az - nz * hw], p2 = [bx - nx * hw, y, bz - nz * hw], p3 = [bx + nx * hw, y, bz + nz * hw];
+this.pos.push(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], p2[0], p2[1], p2[2], p3[0], p3[1], p3[2]);
+this.uv.push(u0, 0, u0, 1, u1, 1, u1, 0);
+const ax2 = p1[0] - p0[0], az2 = p1[2] - p0[2], bx2 = p2[0] - p0[0], bz2 = p2[2] - p0[2];
+const yc = az2 * bx2 - ax2 * bz2;
+if (yc >= 0) this.idx.push(this.vi, this.vi + 1, this.vi + 2, this.vi, this.vi + 2, this.vi + 3);
+else this.idx.push(this.vi, this.vi + 2, this.vi + 1, this.vi, this.vi + 3, this.vi + 2);
+this.vi += 4; this.segs++; this.km += len * 0.37;
+return u1;
+};
+RoadBatch.prototype.mesh = function (mat) {
+const g = new THREE.BufferGeometry();
+g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
+g.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2));
+g.setIndex(this.idx);
+g.computeVertexNormals();
+const m = new THREE.Mesh(g, mat); m.receiveShadow = true;
+return m;
+};
+function roadClassWidth(cls) { return cls === 1 ? 21 : 11.5; }
+const SIGN_REQS = [];
+const SIGN_STYLES = {
+hw: { tw: 512, th: 128, cols: 4, rows: 16 },
+city: { tw: 512, th: 256, cols: 4, rows: 8 }
+};
+function drawArText(g, txt, cx, cy, sizePx, col, weight, maxW) {
+g.save(); g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle';
+g.font = (weight || 900) + ' ' + Math.round(sizePx) + 'px Cairo, "DejaVu Sans", Tahoma, sans-serif';
+g.fillStyle = col;
+if (maxW) { const m = g.measureText(txt).width; if (m > maxW) { g.translate(cx, cy); g.scale(maxW / m, 1); g.fillText(txt, 0, 0); g.restore(); return; } }
+g.fillText(txt, cx, cy); g.restore();
+}
+function paintSignTile(g, x0, y0, tw, th, q) {
+g.save(); g.beginPath(); g.rect(x0, y0, tw, th); g.clip();
+if (q.style === 'hw') {
+g.fillStyle = '#0a6136'; g.fillRect(x0, y0, tw, th);
+const gr = g.createLinearGradient(0, y0, 0, y0 + th); gr.addColorStop(0, 'rgba(255,255,255,0.12)'); gr.addColorStop(0.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.16)');
+g.fillStyle = gr; g.fillRect(x0, y0, tw, th);
+g.strokeStyle = '#f1f4ee'; g.lineWidth = 6; g.strokeRect(x0 + 7, y0 + 7, tw - 14, th - 14);
+g.fillStyle = '#f1f4ee';
+const ax = x0 + 46, ay = y0 + th / 2;
+g.beginPath(); g.moveTo(ax - 4, ay); g.lineTo(ax + 22, ay - 26); g.lineTo(ax + 22, ay - 10); g.lineTo(ax + 56, ay - 10); g.lineTo(ax + 56, ay + 10); g.lineTo(ax + 22, ay + 10); g.lineTo(ax + 22, ay + 26); g.closePath(); g.fill();
+const txt = q.text + '  ' + arDigits(q.km) + ' كم';
+drawArText(g, txt, x0 + (tw + 50) / 2, y0 + th * 0.52, th * 0.52, '#f6f7f2', 900, tw - 190);
+} else {
+g.fillStyle = '#0d4a80'; g.fillRect(x0, y0, tw, th);
+const gr = g.createLinearGradient(0, y0, 0, y0 + th); gr.addColorStop(0, 'rgba(255,255,255,0.16)'); gr.addColorStop(0.55, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.20)');
+g.fillStyle = gr; g.fillRect(x0, y0, tw, th);
+g.strokeStyle = '#f4f6f2'; g.lineWidth = 8; g.strokeRect(x0 + 9, y0 + 9, tw - 18, th - 18);
+drawArText(g, q.ar, x0 + tw / 2, y0 + th * 0.40, th * 0.38, '#ffffff', 900, tw - 70);
+g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 ' + Math.round(th * 0.16) + 'px "DejaVu Sans", Arial, sans-serif'; g.fillStyle = '#e6edf4'; g.fillText(q.en, x0 + tw / 2, y0 + th * 0.77); g.restore();
+}
+g.restore();
+}
+function addHwSign(x, z, ry, text, km) { SIGN_REQS.push({ style: 'hw', text, km, x, z, ry, w: 7.4, h: 1.85, y: 3.15 }); }
+function addCitySign(x, z, ry, ar, en) { SIGN_REQS.push({ style: 'city', ar, en, x, z, ry, w: 8.4, h: 4.2, y: 4.25 }); }
+function buildSignMeshes(g) {
+let total = 0;
+for (const style of ['city', 'hw']) {
+const reqs = SIGN_REQS.filter(r => r.style === style);
+if (!reqs.length) continue;
+const S = SIGN_STYLES[style], per = S.cols * S.rows;
+for (let off = 0; off < reqs.length; off += per) {
+const chunk = reqs.slice(off, off + per);
+const rows = Math.ceil(chunk.length / S.cols);
+const cw = S.tw * S.cols, ch = S.th * rows;
+const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+const ctx = cv.getContext('2d');
+ctx.fillStyle = '#26312a'; ctx.fillRect(0, 0, cw, ch);
+const pos = [], uv = [], idx = []; let vi = 0;
+for (let i = 0; i < chunk.length; i++) {
+const q = chunk[i];
+const tx = (i % S.cols) * S.tw, ty = Math.floor(i / S.cols) * S.th;
+paintSignTile(ctx, tx, ty, S.tw, S.th, q);
+const u0 = tx / cw, u1 = (tx + S.tw) / cw, v1 = 1 - ty / ch, v0 = 1 - (ty + S.th) / ch;
+const hw = q.w / 2, hh = q.h / 2;
+const c = Math.cos(q.ry), s = Math.sin(q.ry);
+const corners = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]];
+for (const [lx, ly] of corners) {
+const wx = q.x + c * lx, wz = q.z - s * lx;
+pos.push(wx, q.y + ly, wz);
+}
+uv.push(u0, v0, u1, v0, u1, v1, u0, v1);
+idx.push(vi, vi + 1, vi + 2, vi, vi + 2, vi + 3);
+vi += 4;
+const lx = q.w * 0.32, ph = q.y - hh + 0.25;
+for (const sgn of [-1, 1]) {
+const px = q.x + c * lx * sgn, pz = q.z - s * lx * sgn;
+boxGeo(PROP_GEOS, 0.15, ph, 0.15, px, ph / 2, pz, 0x70757a);
+}
+total++;
+}
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+geo.setIndex(idx);
+geo.computeVertexNormals();
+const tex = new THREE.CanvasTexture(cv);
+tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, metalness: 0.05, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.22, side: THREE.DoubleSide });
+const m = new THREE.Mesh(geo, mat);
+g.add(m);
+}
+}
+SIGN_REQS.length = 0;
+W.signsAtlas = total;
+W.signs += total;
+return total;
+}
+const PREFABS = {};
+const PROP_GEOS = [];
+let PREFAB_USED = {};
+let PP = {};
+let VCOL_MAT = null;
+function vcolMat() { if (!VCOL_MAT) VCOL_MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0.02 }); return VCOL_MAT; }
+function addColAttr(g, col) {
+const c = new THREE.Color(col); const n = g.attributes.position.count;
+const arr = new Float32Array(n * 3);
+for (let i = 0; i < n; i++) { arr[i * 3] = c.r; arr[i * 3 + 1] = c.g; arr[i * 3 + 2] = c.b; }
+g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
+return g;
+}
+function boxGeo(list, w, h, d, x, y, z, col, ry, rx, rz) {
+const g = new THREE.BoxGeometry(w, h, d);
+if (rx) g.rotateX(rx); if (rz) g.rotateZ(rz); if (ry) g.rotateY(ry);
+g.translate(x, y, z);
+addColAttr(g, col); list.push(g); return g;
+}
+function cylGeo(list, rt, rb, h, x, y, z, col, seg) {
+const g = new THREE.CylinderGeometry(rt, rb, h, seg || 10);
+g.translate(x, y, z); addColAttr(g, col); list.push(g); return g;
+}
+function sphGeo(list, r, x, y, z, col, sx, sy, sz, rotx) {
+const g = new THREE.SphereGeometry(r, 10, 6);
+if (sx !== undefined) g.scale(sx, sy, sz);
+if (rotx) g.rotateX(rotx);
+g.translate(x, y, z); addColAttr(g, col); list.push(g); return g;
+}
+function domeGeo(list, r, x, y, z, col) {
+const g = new THREE.SphereGeometry(r, 14, 8, 0, TAU, 0, Math.PI / 2);
+g.translate(x, y, z); addColAttr(g, col); list.push(g); return g;
+}
+function mergeList(list) {
+if (!list || !list.length) return null;
+const m = BufferGeometryUtils.mergeGeometries(list, false);
+list.forEach(g => g.dispose());
+return m;
+}
+function wallGeo(list, w, h, x, y, z, ry, uv0) {
+const g = new THREE.PlaneGeometry(w, h);
+const uv = g.attributes.uv;
+for (let i = 0; i < uv.count; i++) uv.setXY(i, uv0[0] + uv.getX(i) * (uv0[2] - uv0[0]), uv0[1] + uv.getY(i) * (uv0[3] - uv0[1]));
+if (ry) g.rotateY(ry);
+g.translate(x, y, z);
+list.push(g);
+return g;
+}
+function newAtlas(wPx, hPx) {
+const c = document.createElement('canvas'); c.width = wPx; c.height = hPx;
+return { c, g: c.getContext('2d') };
+}
+function finishAtlas(A) {
+const tex = new THREE.CanvasTexture(A.c);
+tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92, metalness: 0 });
+return { tex, mat };
+}
+function tileEnv(g, x0, y0, tw, th, wM, hM) {
+const sx = tw / wM, sy = th / hM;
+return {
+g, x0, y0, tw, th, wM, hM, sx, sy,
+px: mx => x0 + mx * sx, py: my => y0 + th - my * sy,
+rect: (mx, my, mw, mh, col) => { g.fillStyle = col; g.fillRect(x0 + mx * sx, y0 + th - (my + mh) * sy, mw * sx + 0.4, mh * sy + 0.4); },
+text: (txt, mcx, mcy, msize, col, weight, maxWm) => {
+g.save(); g.beginPath(); g.rect(x0, y0, tw, th); g.clip();
+g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle';
+g.font = (weight || 900) + ' ' + Math.max(8, Math.round(msize * sy)) + 'px Cairo, "DejaVu Sans", Tahoma, sans-serif';
+g.fillStyle = col;
+const wpx = g.measureText(txt).width, mx = maxWm ? maxWm * sx : tw;
+if (wpx > mx) { g.translate(x0 + mcx * sx, y0 + th - mcy * sy); g.scale(mx / wpx, 1); g.fillText(txt, 0, 0); }
+else g.fillText(txt, x0 + mcx * sx, y0 + th - mcy * sy);
+g.restore();
+}
+};
+}
+function paintStone(e, o) {
+o = o || {};
+const g = e.g, rnd = o.rnd || Math.random;
+e.rect(0, 0, e.wM, e.hM, o.base || '#d6c6a6');
+const joint = o.joint || 'rgba(92,78,60,0.25)';
+const course = 0.36;
+g.fillStyle = joint;
+for (let y = course; y < e.hM; y += course) g.fillRect(e.x0, e.py(y), e.tw, 1.6);
+for (let y = 0, r = 0; y < e.hM; y += course, r++) {
+const off = (r % 2) * 0.42;
+for (let x = off; x < e.wM; x += 0.84) g.fillRect(e.px(x), e.py(y + course), 1.5, course * e.sy);
+}
+for (let k = 0; k < 7; k++) { g.fillStyle = 'rgba(' + (o.stain || '116,96,66') + ',' + (0.05 + rnd() * 0.07) + ')'; g.beginPath(); g.ellipse(e.x0 + rnd() * e.tw, e.y0 + rnd() * e.th, 16 + rnd() * 46, 12 + rnd() * 26, rnd() * 3, 0, 6.29); g.fill(); }
+if (o.ablaq) for (const by of o.ablaq) { e.rect(0, by, e.wM, 0.28, '#463c33'); e.rect(0, by + 0.28, e.wM, 0.24, '#e6dabe'); }
+g.fillStyle = 'rgba(56,46,34,0.24)'; g.fillRect(e.x0, e.py(0.32), e.tw, 0.32 * e.sy);
+}
+function paintPlaster(e, o) {
+o = o || {};
+const g = e.g, rnd = o.rnd || Math.random;
+e.rect(0, 0, e.wM, e.hM, o.base || '#d8cebb');
+g.fillStyle = 'rgba(86,78,66,0.10)';
+for (let y = 1.0; y < e.hM; y += 1.0) g.fillRect(e.x0, e.py(y), e.tw, 1.4);
+for (let k = 0; k < 10; k++) { g.fillStyle = 'rgba(96,84,66,' + (0.03 + rnd() * 0.06) + ')'; g.beginPath(); g.ellipse(e.x0 + rnd() * e.tw, e.y0 + rnd() * e.th, 18 + rnd() * 50, 12 + rnd() * 34, rnd() * 3, 0, 6.29); g.fill(); }
+g.fillStyle = 'rgba(60,52,42,0.18)'; g.fillRect(e.x0, e.py(0.28), e.tw, 0.28 * e.sy);
+}
+function drawWindow(e, mx, my, mw, mh, o) {
+o = o || {};
+const g = e.g;
+const fr = o.frame || '#8c7a5f';
+if (o.arch) { g.fillStyle = o.archCol || '#e2d6ba'; g.beginPath(); g.ellipse(e.px(mx + mw / 2), e.py(my + mh), (mw / 2 + 0.14) * e.sx, 0.30 * e.sy, 0, Math.PI, 0); g.fill(); }
+e.rect(mx - 0.11, my - 0.11, mw + 0.22, mh + 0.22, fr);
+e.rect(mx, my, mw, mh, '#1c2328');
+const gr = g.createLinearGradient(e.px(mx), e.py(my + mh), e.px(mx + mw), e.py(my));
+gr.addColorStop(0, '#647f8b'); gr.addColorStop(0.5, '#31444f'); gr.addColorStop(1, '#22303a');
+g.fillStyle = gr; g.fillRect(e.px(mx + 0.05), e.py(my + mh - 0.05), (mw - 0.1) * e.sx, (mh - 0.1) * e.sy);
+g.fillStyle = fr;
+g.fillRect(e.px(mx + mw / 2 - 0.035), e.py(my + mh), Math.max(2, 0.07 * e.sx), mh * e.sy);
+g.fillRect(e.px(mx), e.py(my + mh * 0.60), mw * e.sx, Math.max(2, 0.055 * e.sy));
+if (o.shutter) {
+e.rect(mx - 0.44, my - 0.05, 0.34, mh + 0.05, o.shutter);
+g.fillStyle = 'rgba(26,16,8,0.4)';
+for (let y = 0.08; y < mh; y += 0.12) g.fillRect(e.px(mx - 0.44), e.py(my + y), 0.34 * e.sx, 1.6);
+e.rect(mx + mw + 0.10, my - 0.05, 0.34, mh + 0.05, o.shutter);
+}
+e.rect(mx - 0.17, my - 0.12, mw + 0.34, 0.09, o.sill || '#c8b998');
+}
+function drawDoor(e, mx, my, mw, mh, o) {
+o = o || {};
+const g = e.g;
+e.rect(mx - 0.16, my, mw + 0.32, mh + 0.2, o.frame || '#b7a482');
+e.rect(mx, my, mw, mh, '#241b15');
+const gr = g.createLinearGradient(e.px(mx), 0, e.px(mx + mw), 0);
+gr.addColorStop(0, o.wood || '#5a3d24'); gr.addColorStop(0.5, o.wood2 || '#6d4b2c'); gr.addColorStop(1, o.wood || '#4e341f');
+g.fillStyle = gr; g.fillRect(e.px(mx + 0.05), e.py(my + mh - 0.04), (mw - 0.1) * e.sx, (mh - 0.05) * e.sy);
+g.fillStyle = 'rgba(20,12,6,0.5)';
+for (let i = 0; i < 3; i++) g.fillRect(e.px(mx + 0.16), e.py(my + 0.30 + i * 0.60), (mw - 0.32) * e.sx, Math.max(2, 0.028 * e.sy));
+g.fillStyle = '#c9a24a'; g.beginPath(); g.arc(e.px(mx + mw - 0.22), e.py(my + 1.02), Math.max(2, 0.055 * e.sx), 0, 6.29); g.fill();
+e.rect(mx - 0.26, 0, mw + 0.52, 0.14, '#9c9280');
+}
+function drawSignBoard(e, o) {
+const g = e.g;
+const x = o.x === undefined ? 0.3 : o.x, w = o.w || (e.wM - 0.6), y = o.y === undefined ? 2.65 : o.y, h = o.h || 1.0;
+e.rect(x - 0.04, y - 0.04, w + 0.08, h + 0.08, o.ac || '#d9b25a');
+e.rect(x, y, w, h, o.bg || '#7c1d12');
+g.strokeStyle = o.ac || '#d9b25a'; g.lineWidth = Math.max(2, 0.04 * e.sx);
+g.strokeRect(e.px(x + 0.07), e.py(y + h - 0.07), (w - 0.14) * e.sx, (h - 0.14) * e.sy);
+e.text(o.text, x + w / 2, y + h * 0.52, h * 0.56, o.fg || '#f8e7c4', 900, w - 0.45);
+}
+function drawShopFront(e, o) {
+const w = e.wM, g = e.g;
+const sy = o.sign;
+const sy0 = o.signY || 2.62, sh = o.signH || 1.02;
+drawSignBoard(e, { text: sy.text, bg: sy.bg, fg: sy.fg, ac: sy.ac, x: 0.32, y: sy0, h: sh, w: w - 0.64 });
+drawDoor(e, 0.72, 0, 1.15, 2.1, { frame: '#8d8474', wood: o.doorWood || '#2f2b27', wood2: o.doorWood2 || '#3c3732' });
+const gx = 2.18, gw = w - 2.18 - 0.5;
+if (o.style === 'shutter') {
+e.rect(gx, 0.05, gw, sy0 - 0.12, '#7c8084');
+g.fillStyle = 'rgba(40,44,48,0.45)';
+for (let y = 0.1; y < sy0 - 0.2; y += 0.14) g.fillRect(e.px(gx), e.py(y), gw * e.sx, 2);
+g.fillStyle = 'rgba(28,28,28,0.65)'; g.fillRect(e.px(gx), e.py(sy0 - 0.14), gw * e.sx, 4);
+} else {
+const gy = 0.45, gh = sy0 - 0.72;
+e.rect(gx, gy, gw, gh, '#1b2226');
+const gr = g.createLinearGradient(e.px(gx), e.py(gy + gh), e.px(gx + gw), e.py(gy));
+gr.addColorStop(0, 'rgba(128,158,168,0.55)'); gr.addColorStop(0.45, 'rgba(40,58,68,0.6)'); gr.addColorStop(1, 'rgba(76,102,114,0.45)');
+g.fillStyle = gr; g.fillRect(e.px(gx + 0.07), e.py(gy + gh - 0.07), (gw - 0.14) * e.sx, (gh - 0.14) * e.sy);
+g.fillStyle = 'rgba(214,196,156,0.32)';
+for (let yy = gy + 0.4; yy < gy + gh - 0.2; yy += 0.44) g.fillRect(e.px(gx + 0.12), e.py(yy), (gw - 0.24) * e.sx, 3);
+if (o.style === 'open') e.rect(gx + 0.35, gy, 1.3, gh, '#131719');
+g.fillStyle = '#b9b2a2'; g.fillRect(e.px(gx), e.py(gy + gh), gw * e.sx, 5); g.fillRect(e.px(gx), e.py(gy), gw * e.sx, 5);
+}
+e.rect(0, 0, w, 0.2, '#6f6759');
+}
+function roofKit(det, w, d, h, rnd, nTank) {
+for (let i = 0; i < nTank; i++) {
+const tx = (rnd() - 0.5) * (w - 3.4), tz = -d / 2 + 1.5 + i * 2.1 + rnd() * 0.6;
+const col = rnd() < 0.5 ? 0x2f6fa8 : 0xd8dcde;
+boxGeo(det, 1.15, 0.34, 1.15, tx, h + 0.2, tz, 0x4c4a46);
+cylGeo(det, 0.54, 0.54, 1.15, tx, h + 0.37 + 0.58, tz, col, 12);
+}
+{ const dx = (rnd() - 0.5) * (w - 2.6), dz = d / 2 - 1.3;
+sphGeo(det, 0.46, dx, h + 0.52, dz, 0xc9c9c4, 1, 0.42, 1, -1.15);
+boxGeo(det, 0.06, 0.6, 0.06, dx, h + 0.26, dz, 0x55585a); }
+const ac = 1 + Math.floor(rnd() * 2);
+for (let i = 0; i < ac; i++) {
+const axx = (rnd() - 0.5) * (w - 2.4);
+const fy = Math.floor(rnd() * Math.max(1, Math.floor(Math.max(1, h - 1) / 3)));
+boxGeo(det, 0.85, 0.55, 0.34, axx, Math.min(h - 0.45, fy * 3.05 + 1.1), d / 2 + 0.18, 0xd9d6cd);
+}
+}
+function roofSlab(det, w, d, h, col) { boxGeo(det, w + 0.06, 0.16, d + 0.06, 0, h + 0.08, 0, col || 0x8f8878); }
+function parapet(det, w, d, h, col) {
+boxGeo(det, w + 0.3, 0.55, 0.26, 0, h + 0.44, d / 2 - 0.13, col);
+boxGeo(det, w + 0.3, 0.55, 0.26, 0, h + 0.44, -d / 2 + 0.13, col);
+boxGeo(det, 0.26, 0.55, d + 0.3, w / 2 - 0.13, h + 0.44, 0, col);
+boxGeo(det, 0.26, 0.55, d + 0.3, -w / 2 + 0.13, h + 0.44, 0, col);
+}
+function finalizePrefab(id, walls, wallMat, det, w, h, d, meta, cols) {
+const parts = [];
+if (walls && walls.length) parts.push({ rel: new THREE.Matrix4(), geom: mergeList(walls), mat: wallMat });
+if (det && det.length) parts.push({ rel: new THREE.Matrix4(), geom: mergeList(det), mat: vcolMat() });
+PREFABS[id] = { parts, size: { x: w, y: h, z: d }, cols: cols || [{ x: 0, z: 0, hx: w / 2, hz: d / 2, y1: h }], meta: meta || {} };
+return PREFABS[id];
+}
+function buildDarShami(id, o) {
+const w = o.w, d = o.d, h = o.h;
+const A = newAtlas(1024, 512), g = A.g;
+const eF = tileEnv(g, 0, 0, 512, 512, w, h);
+paintStone(eF, { base: o.base || '#d7c7a7', ablaq: o.ablaq, joint: o.joint, rnd: mkRng(o.seed || 11) });
+drawDoor(eF, 1.15, 0, 1.2, 2.1, { frame: '#c3b08c' });
+for (let x = 3.3; x < w - 1.5; x += 2.0) drawWindow(eF, x, 1.12, 1.1, 1.45, { shutter: '#5a4630', arch: true });
+if (h > 5.2) { const uy = 3.5; for (let x = 1.2; x < w - 1.6; x += 1.95) drawWindow(eF, x, uy, 1.05, 1.4, { shutter: '#5a4630', arch: true }); }
+const eS = tileEnv(g, 512, 0, 512, 512, d, h);
+paintStone(eS, { base: o.base || '#d7c7a7', ablaq: o.ablaq, joint: o.joint, rnd: mkRng((o.seed || 11) + 1) });
+for (let y = 1.1; y < h - 1.6; y += 3.0) for (let x = 1.4; x < d - 1.6; x += 2.7) drawWindow(eS, x, y, 1.05, 1.4, { shutter: '#5a4630', arch: true });
+const mat = finishAtlas(A);
+const walls = [];
+wallGeo(walls, w, h, 0, h / 2, d / 2, 0, [0, 0, 0.5, 1]);
+wallGeo(walls, w, h, 0, h / 2, -d / 2, Math.PI, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, w / 2, h / 2, 0, Math.PI / 2, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, -w / 2, h / 2, 0, -Math.PI / 2, [0.5, 0, 1, 1]);
+const det = [];
+boxGeo(det, 1.05, 2.02, 0.1, 1.15 + 0.6, 1.01, d / 2 + 0.02, 0x4a3220);
+boxGeo(det, 1.6, 0.16, 0.55, 1.15 + 0.6, 0.08, d / 2 + 0.22, 0x9c8f78);
+boxGeo(det, w + 1.0, 0.14, 1.1, 0, 2.42, d / 2 + 0.5, 0x6b5a42); // مظلة خشب فوق الباب
+if (o.balcony) {
+const by = o.balcony.y, bx = w * 0.58;
+boxGeo(det, 3.5, 0.16, 1.15, bx, by, d / 2 + 0.55, 0xbcae92);
+boxGeo(det, 3.5, 1.0, 0.08, bx, by + 0.62, d / 2 + 1.1, 0x5a4028);
+boxGeo(det, 0.08, 1.0, 1.15, bx - 1.73, by + 0.62, d / 2 + 0.55, 0x5a4028);
+boxGeo(det, 0.08, 1.0, 1.15, bx + 1.73, by + 0.62, d / 2 + 0.55, 0x5a4028);
+boxGeo(det, 3.6, 0.09, 1.35, bx, by + 2.3, d / 2 + 0.55, 0x8a6a42);
+}
+roofSlab(det, w, d, h);
+parapet(det, w, d, h, 0xcfc2a6);
+roofKit(det, w, d, h + 0.16, o.rnd || mkRng(5), 1);
+return finalizePrefab(id, walls, mat.mat, det, w, h + 0.72, d, { doorH: 2.1, kind: 'house' });
+}
+function buildBasalt(id, o) {
+const w = o.w, d = o.d, h = o.h;
+const A = newAtlas(1024, 512), g = A.g;
+const eF = tileEnv(g, 0, 0, 512, 512, w, h);
+paintStone(eF, { base: '#3f3e3b', joint: 'rgba(16,16,15,0.55)', stain: '26,24,22', rnd: mkRng(21) });
+drawDoor(eF, 1.2, 0, 1.15, 2.1, { frame: '#5a5750', wood: '#3a2a1c', wood2: '#4a3624' });
+drawWindow(eF, 3.6, 1.35, 0.95, 1.15, { frame: '#57544d', sill: '#6a665c' });
+drawWindow(eF, 5.4, 1.35, 0.95, 1.15, { frame: '#57544d', sill: '#6a665c' });
+drawWindow(eF, 7.4, 1.35, 0.95, 1.15, { frame: '#57544d', sill: '#6a665c' });
+const eS = tileEnv(g, 512, 0, 512, 512, d, h);
+paintStone(eS, { base: '#3c3b38', joint: 'rgba(14,14,13,0.55)', stain: '24,22,20', rnd: mkRng(22) });
+for (let x = 1.5; x < d - 1.4; x += 2.9) drawWindow(eS, x, 1.35, 0.95, 1.15, { frame: '#57544d', sill: '#6a665c' });
+const mat = finishAtlas(A);
+const walls = [];
+wallGeo(walls, w, h, 0, h / 2, d / 2, 0, [0, 0, 0.5, 1]);
+wallGeo(walls, w, h, 0, h / 2, -d / 2, Math.PI, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, w / 2, h / 2, 0, Math.PI / 2, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, -w / 2, h / 2, 0, -Math.PI / 2, [0.5, 0, 1, 1]);
+const det = [];
+boxGeo(det, 1.02, 2.02, 0.1, 1.2 + 0.57, 1.01, d / 2 + 0.02, 0x3b2a1c);
+boxGeo(det, 1.5, 0.16, 0.5, 1.2 + 0.57, 0.08, d / 2 + 0.18, 0x6e6a60);
+roofSlab(det, w, d, h, 0x353432);
+parapet(det, w, d, h, 0x4a4946);
+roofKit(det, w, d, h + 0.16, o.rnd || mkRng(23), 1);
+return finalizePrefab(id, walls, mat.mat, det, w, h + 0.72, d, { doorH: 2.1, kind: 'house' });
+}
+function buildApt(id, o) {
+const w = o.w, d = o.d, st = o.storeys, fh = 3.05, h = st * fh;
+const A = newAtlas(1024, 512), g = A.g;
+const eF = tileEnv(g, 0, 0, 512, 512, w, h);
+paintPlaster(eF, { base: o.base, rnd: mkRng(o.seed) });
+g.fillStyle = 'rgba(84,76,64,0.30)';
+for (let i = 1; i < st; i++) g.fillRect(eF.x0, eF.py(i * fh), eF.tw, 2.4);
+const doorX = o.doorX === undefined ? 1.0 : o.doorX;
+drawDoor(eF, doorX, 0, 1.25, 2.1, { frame: '#a89c88', wood: '#3e3a36', wood2: '#4c4741' });
+for (let f = 0; f < st; f++) {
+const y0 = f * fh;
+for (const wx of o.winXs) {
+if (f === 0 && Math.abs(wx + 0.6 - (doorX + 0.62)) < 1.9) continue;
+const isBalc = f > 0 && o.balcXs && o.balcXs.some(bx => Math.abs(bx - (wx + 0.6)) < 1.2);
+if (isBalc) drawWindow(eF, wx, y0 + 0.18, 1.45, 2.2, { frame: o.trim });
+else drawWindow(eF, wx, y0 + 1.0, 1.2, 1.45, { frame: o.trim });
+}
+if (f === 0 && o.shopSign) {
+drawSignBoard(eF, { text: o.shopSign, bg: o.shopBg || '#12294a', fg: '#f3e7c8', ac: '#e8b45a', x: w * 0.40, y: 2.6, h: 0.9, w: w * 0.56 });
+eF.rect(w * 0.42, 0.3, w * 0.52, 2.1, '#1b2226');
+g.fillStyle = 'rgba(128,158,168,0.4)'; g.fillRect(eF.px(w * 0.43), eF.py(2.3), (w * 0.50) * eF.sx, 1.9 * eF.sy);
+}
+}
+const eS = tileEnv(g, 512, 0, 512, 512, d, h);
+paintPlaster(eS, { base: o.base, rnd: mkRng(o.seed + 7) });
+g.fillStyle = 'rgba(84,76,64,0.30)';
+for (let i = 1; i < st; i++) g.fillRect(eS.x0, eS.py(i * fh), eS.tw, 2.4);
+for (let f = 0; f < st; f++) for (let x = 1.2; x < d - 1.5; x += 2.5) drawWindow(eS, x, f * fh + 1.05, 1.0, 1.4, { frame: o.trim });
+const mat = finishAtlas(A);
+const walls = [];
+wallGeo(walls, w, h, 0, h / 2, d / 2, 0, [0, 0, 0.5, 1]);
+wallGeo(walls, w, h, 0, h / 2, -d / 2, Math.PI, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, w / 2, h / 2, 0, Math.PI / 2, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, -w / 2, h / 2, 0, -Math.PI / 2, [0.5, 0, 1, 1]);
+const det = [];
+boxGeo(det, 1.12, 2.02, 0.1, doorX + 0.62, 1.01, d / 2 + 0.02, 0x3f3b37);
+if (o.balcXs) for (let f = 1; f < st; f++) for (const bx of o.balcXs) {
+const y = f * fh;
+boxGeo(det, 2.8, 0.16, 1.05, bx, y + 0.04, d / 2 + 0.52, 0xbdb6a8);
+boxGeo(det, 2.8, 0.95, 0.07, bx, y + 0.62, d / 2 + 1.02, 0x2e3338);
+boxGeo(det, 0.07, 0.95, 1.05, bx - 1.38, y + 0.62, d / 2 + 0.52, 0x2e3338);
+boxGeo(det, 0.07, 0.95, 1.05, bx + 1.38, y + 0.62, d / 2 + 0.52, 0x2e3338);
+if ((f + (o.seed || 0)) % 3 === 0) boxGeo(det, 2.6, 0.07, 1.15, bx, y + 1.95, d / 2 + 0.82, 0x9a3f32, 0, 0.2);
+}
+roofSlab(det, w, d, h);
+parapet(det, w, d, h, 0xb7ad9a);
+boxGeo(det, 3.0, 2.5, 2.6, -w / 2 + 2.3, h + 0.9, -d / 2 + 1.8, 0xb0a794);
+roofKit(det, w, d, h + 0.16, mkRng((o.seed || 0) + 21), st > 4 ? 2 : 1);
+for (let f = 0; f < st; f++) if ((f + (o.seed || 0)) % 2) boxGeo(det, 0.85, 0.55, 0.34, (o.seed % 2 ? 1 : -1) * (w / 2 - 1.6), f * fh + 1.25, d / 2 + 0.18, 0xd9d6cd);
+return finalizePrefab(id, walls, mat.mat, det, w, h + 0.72, d, { doorH: 2.1, kind: 'apt' });
+}
+function buildShop(id, o) {
+const w = o.w, d = o.d, h = o.h;
+const A = newAtlas(1024, 512), g = A.g;
+const eF = tileEnv(g, 0, 0, 512, 512, w, h);
+paintPlaster(eF, { base: o.base || '#d3c6ad', rnd: mkRng(o.seed || 31) });
+drawShopFront(eF, o);
+const eS = tileEnv(g, 512, 0, 512, 512, d, h);
+paintPlaster(eS, { base: o.base || '#d3c6ad', rnd: mkRng((o.seed || 31) + 3) });
+drawWindow(eS, 1.4, 1.15, 1.1, 1.4, { frame: '#93897a' });
+drawWindow(eS, 3.6, 1.15, 1.1, 1.4, { frame: '#93897a' });
+drawWindow(eS, 5.8, 1.15, 1.1, 1.4, { frame: '#93897a' });
+if (o.chimney) { eS.rect(d - 1.3, 0.2, 0.9, 2.0, '#5a5651'); }
+const mat = finishAtlas(A);
+const walls = [];
+wallGeo(walls, w, h, 0, h / 2, d / 2, 0, [0, 0, 0.5, 1]);
+wallGeo(walls, w, h, 0, h / 2, -d / 2, Math.PI, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, w / 2, h / 2, 0, Math.PI / 2, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, -w / 2, h / 2, 0, -Math.PI / 2, [0.5, 0, 1, 1]);
+const det = [];
+boxGeo(det, 1.05, 2.02, 0.1, 0.72 + 0.57, 1.01, d / 2 + 0.02, 0x2f2b27);
+const awnY = 2.5;
+boxGeo(det, w - 0.4, 0.07, 1.55, 0, awnY, d / 2 + 0.78, o.awn || 0x9a3a2e, 0, 0.24);
+boxGeo(det, 0.06, 0.85, 0.06, -(w / 2 - 0.5), awnY - 0.5, d / 2 + 1.38, 0x44484c);
+boxGeo(det, 0.06, 0.85, 0.06, (w / 2 - 0.5), awnY - 0.5, d / 2 + 1.38, 0x44484c);
+roofSlab(det, w, d, h);
+parapet(det, w, d, h, 0xc4b9a2);
+roofKit(det, w, d, h + 0.16, mkRng((o.seed || 31) + 5), 1);
+const cols = [{ x: 0, z: 0, hx: w / 2, hz: d / 2, y1: h }];
+if (o.chimney) { boxGeo(det, 0.6, 1.4, 0.6, w / 2 - 1.2, h + 0.86, -d / 2 + 1.2, 0x6a5a4c); cylGeo(det, 0.19, 0.19, 2.0, w / 2 - 1.2, h + 2.4, -d / 2 + 1.2, 0x3c3c3a, 8); }
+if (o.cross) { const cx = w / 2 - 0.6; boxGeo(det, 0.34, 1.15, 0.14, cx, h + 1.2, d / 2 - 0.3, 0x1f9a4a); boxGeo(det, 1.15, 0.34, 0.14, cx, h + 1.2, d / 2 - 0.3, 0x1f9a4a); }
+if (o.crates) {
+for (let i = 0; i < o.crates * 2; i++) { const crx = 2.4 + i * 0.75, crz = d / 2 + 0.85 + (i % 2) * 0.5; boxGeo(det, 0.62, 0.42, 0.46, crx, 0.21, crz, i % 2 ? 0x6b5330 : 0x2f6a46); if (i % 3 === 0) boxGeo(det, 0.5, 0.18, 0.36, crx, 0.52, crz, i % 2 ? 0xc25a2a : 0x4a8a3a); }
+}
+if (o.terrace) {
+boxGeo(det, w - 1.2, 0.08, 3.2, 0.2, 2.72, d / 2 + 1.7, 0x7a4a22, 0, 0.16);
+boxGeo(det, 0.08, 2.7, 0.08, -(w / 2 - 0.9), 1.35, d / 2 + 3.1, 0x4a4a48);
+boxGeo(det, 0.08, 2.7, 0.08, (w / 2 - 0.9), 1.35, d / 2 + 3.1, 0x4a4a48);
+for (let i = 0; i < 4; i++) {
+const tx = -w / 2 + 1.6 + i * 2.5, tz = d / 2 + 1.5;
+cylGeo(det, 0.42, 0.42, 0.05, tx, 0.74, tz, 0xd8d2c2, 12);
+cylGeo(det, 0.04, 0.06, 0.72, tx, 0.36, tz, 0x30302e, 6);
+boxGeo(det, 0.42, 0.42, 0.42, tx - 0.62, 0.41, tz, 0x3f5a4a); boxGeo(det, 0.42, 0.42, 0.42, tx + 0.62, 0.41, tz, 0x3f5a4a);
+cols.push({ x: tx, z: tz, hx: 0.42, hz: 0.42, y1: 0.8 });
+}
+}
+return finalizePrefab(id, walls, mat.mat, det, w, h + 0.72, d, { doorH: 2.1, kind: 'shop' }, cols);
+}
+function buildSchool(id, o) {
+const w = o.w, d = o.d, h = o.h, fh = 3.9;
+const A = newAtlas(1024, 512), g = A.g;
+const eF = tileEnv(g, 0, 0, 512, 512, w, h);
+paintPlaster(eF, { base: '#d8cbb0', rnd: mkRng(41) });
+eF.rect(0, 0, w, 1.0, '#b9a98a');
+g.fillStyle = 'rgba(84,76,64,0.30)'; g.fillRect(eF.x0, eF.py(fh), eF.tw, 2.6);
+drawDoor(eF, w / 2 - 1.7, 0, 3.4, 2.1, { frame: '#b3a488', wood: '#3a4a5a', wood2: '#46586a' });
+drawSignBoard(eF, { text: o.sign || 'مدرسة الشهيد', bg: '#1b3a5c', fg: '#f2ead4', ac: '#d9b25a', x: w * 0.5 - 4, y: 2.55, h: 0.95, w: 8 });
+for (let f = 0; f < 2; f++) for (let x = 1.2; x < w - 1.2; x += 2.3) {
+if (f === 0 && Math.abs(x - w / 2) < 3.2) continue;
+drawWindow(eF, x, f * fh + 1.05, 1.15, 1.65, { frame: '#a99b82' });
+}
+const eS = tileEnv(g, 512, 0, 512, 512, d, h);
+paintPlaster(eS, { base: '#d3c6aa', rnd: mkRng(42) });
+eS.rect(0, 0, d, 1.0, '#b9a98a');
+for (let f = 0; f < 2; f++) for (let x = 1.4; x < d - 1.4; x += 2.6) drawWindow(eS, x, f * fh + 1.05, 1.1, 1.6, { frame: '#a99b82' });
+const mat = finishAtlas(A);
+const walls = [];
+wallGeo(walls, w, h, 0, h / 2, d / 2, 0, [0, 0, 0.5, 1]);
+wallGeo(walls, w, h, 0, h / 2, -d / 2, Math.PI, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, w / 2, h / 2, 0, Math.PI / 2, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, -w / 2, h / 2, 0, -Math.PI / 2, [0.5, 0, 1, 1]);
+const det = [];
+boxGeo(det, 3.2, 2.02, 0.12, 0, 1.01, d / 2 + 0.02, 0x3a4a5a);
+boxGeo(det, 4.4, 0.16, 1.0, 0, 0.08, d / 2 + 0.5, 0xa89b84);
+boxGeo(det, 7.6, 0.12, 2.2, 0, 2.62, d / 2 + 1.2, 0x8a7a62); // مظلة المدخل
+roofSlab(det, w, d, h);
+parapet(det, w, d, h, 0xc8bca4);
+roofKit(det, w, d, h + 0.16, mkRng(43), 2);
+const fy = 1.0, fz = d / 2 + 3.2;
+boxGeo(det, w / 2 - 3.2, fy, 0.3, -(w / 4 + 1.6), fy / 2, fz, 0xcfc4ad);
+boxGeo(det, w / 2 - 3.2, fy, 0.3, (w / 4 + 1.6), fy / 2, fz, 0xcfc4ad);
+boxGeo(det, 0.32, fy, 5.2, -(w / 2 - 0.2), fy / 2, fz - 2.6 + 0.0, 0xcfc4ad);
+boxGeo(det, 0.32, fy, 5.2, (w / 2 - 0.2), fy / 2, fz - 2.6, 0xcfc4ad);
+cylGeo(det, 0.06, 0.08, 8.5, -w / 2 + 3.0, 4.25, d / 2 + 2.6, 0xb9bcc0, 6);
+boxGeo(det, 2.2, 1.3, 0.05, -w / 2 + 3.0 + 1.12, 7.6, d / 2 + 2.6, 0xc23b32);
+const cols = [{ x: 0, z: 0, hx: w / 2, hz: d / 2, y1: h },
+{ x: -(w / 4 + 1.6), z: fz, hx: w / 4 - 1.6, hz: 0.25, y1: fy },
+{ x: (w / 4 + 1.6), z: fz, hx: w / 4 - 1.6, hz: 0.25, y1: fy }];
+return finalizePrefab(id, walls, mat.mat, det, w, h + 0.72, d, { doorH: 2.1, kind: 'school' }, cols);
+}
+function buildMosque(id, o) {
+const w = o.w, d = o.d, h = o.h;
+const A = newAtlas(1024, 512), g = A.g;
+const eF = tileEnv(g, 0, 0, 512, 512, w, h);
+paintStone(eF, { base: '#d9cfb8', joint: 'rgba(110,96,74,0.25)', rnd: mkRng(51) });
+drawDoor(eF, w / 2 - 1.3, 0, 2.6, 2.6, { frame: '#c3b594', wood: '#3f5a45', wood2: '#4f6d55' });
+for (const wx of [2.2, w - 4.0]) drawWindow(eF, wx, 1.5, 1.2, 2.9, { frame: '#c3b594', arch: true, archCol: '#e6dcc4' });
+const eS = tileEnv(g, 512, 0, 512, 512, d, h);
+paintStone(eS, { base: '#d5cab2', joint: 'rgba(110,96,74,0.25)', rnd: mkRng(52) });
+for (const wx of [2.4, 6.4, 10.0]) drawWindow(eS, wx, 1.5, 1.2, 2.9, { frame: '#c3b594', arch: true, archCol: '#e6dcc4' });
+const mat = finishAtlas(A);
+const walls = [];
+wallGeo(walls, w, h, 0, h / 2, d / 2, 0, [0, 0, 0.5, 1]);
+wallGeo(walls, w, h, 0, h / 2, -d / 2, Math.PI, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, w / 2, h / 2, 0, Math.PI / 2, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, -w / 2, h / 2, 0, -Math.PI / 2, [0.5, 0, 1, 1]);
+const det = [];
+boxGeo(det, 2.5, 2.5, 0.12, 0, 1.25, d / 2 + 0.02, 0x3f5a45);
+roofSlab(det, w, d, h, 0x9a9484);
+parapet(det, w, d, h, 0xcfc4ac);
+cylGeo(det, 4.4, 4.4, 1.5, 0, h + 0.9, 0, 0xd9cfb8, 16);
+domeGeo(det, 4.4, 0, h + 1.65, 0, 0x5f8f7a);
+cylGeo(det, 0.08, 0.2, 1.2, 0, h + 6.1, 0, 0x3f5a45, 6);
+const mx = w / 2 - 1.6, mz = -d / 2 + 1.6;
+boxGeo(det, 2.3, 19, 2.3, mx, 9.5, mz, 0xd2c7ae);
+boxGeo(det, 3.3, 0.35, 3.3, mx, 14.4, mz, 0xbfb49c);
+boxGeo(det, 0.28, 1.0, 0.3, mx - 1.2, 14.9, mz, 0xbfb49c); boxGeo(det, 0.28, 1.0, 0.3, mx + 1.2, 14.9, mz, 0xbfb49c);
+cylGeo(det, 0.05, 1.5, 3.0, mx, 20.4, mz, 0x3f6f5a, 8);
+return finalizePrefab(id, walls, mat.mat, det, w, h + 7, d, { doorH: 2.6, kind: 'mosque' }, [{ x: 0, z: 0, hx: w / 2, hz: d / 2, y1: h }, { x: mx, z: mz, hx: 1.2, hz: 1.2, y1: 22 }]);
+}
+function buildContainer(id, col) {
+const w = 6.1, d = 2.44, h = 2.6;
+const A = newAtlas(1024, 512), g = A.g;
+const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512;
+const c = cv.getContext('2d');
+const base = col === 0x2f5f7a ? '#2f5f7a' : (col === 0x8a4a2a ? '#8a4a2a' : '#4a6a3a');
+c.fillStyle = base; c.fillRect(0, 0, 1024, 512);
+for (let x = 0; x < 1024; x += 22) { c.fillStyle = 'rgba(0,0,0,0.22)'; c.fillRect(x, 0, 7, 512); c.fillStyle = 'rgba(255,255,255,0.10)'; c.fillRect(x + 7, 0, 5, 512); }
+for (let k = 0; k < 30; k++) { c.fillStyle = 'rgba(120,70,40,' + (0.08 + Math.random() * 0.14) + ')'; c.beginPath(); c.ellipse(Math.random() * 1024, Math.random() * 512, 20 + Math.random() * 60, 10 + Math.random() * 30, Math.random() * 3, 0, 6.29); c.fill(); }
+c.fillStyle = 'rgba(20,20,20,0.5)'; c.fillRect(500, 30, 10, 460);
+c.fillStyle = '#9aa0a4'; for (const lx of [470, 540]) { c.fillRect(lx, 20, 8, 470); c.fillRect(lx - 22, 90, 52, 10); c.fillRect(lx - 22, 400, 52, 10); }
+c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(0, 0, 1024, 18); c.fillRect(0, 494, 1024, 18);
+const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, metalness: 0.2 });
+const walls = [];
+wallGeo(walls, w, h, 0, h / 2, d / 2, 0, [0, 0, 0.5, 1]);
+wallGeo(walls, w, h, 0, h / 2, -d / 2, Math.PI, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, w / 2, h / 2, 0, Math.PI / 2, [0.5, 0, 1, 1]);
+wallGeo(walls, d, h, -w / 2, h / 2, 0, -Math.PI / 2, [0.5, 0, 1, 1]);
+const det = [];
+boxGeo(det, w + 0.1, 0.1, d + 0.1, 0, h + 0.05, 0, 0x33383c);
+boxGeo(det, w, 0.12, d, 0, 0.06, 0, 0x2c2e30);
+return finalizePrefab(id, walls, mat, det, w, h + 0.1, d, { doorH: 2.1, kind: 'container' });
+}
+function buildBarrel(id) {
+const det = [];
+cylGeo(det, 0.29, 0.29, 0.86, 0, 0.43, 0, 0x2f5c7a, 12);
+cylGeo(det, 0.305, 0.305, 0.06, 0, 0.22, 0, 0x24485f, 12);
+cylGeo(det, 0.305, 0.305, 0.06, 0, 0.64, 0, 0x24485f, 12);
+cylGeo(det, 0.27, 0.27, 0.03, 0, 0.875, 0, 0x3a3a38, 12);
+return finalizePrefab(id, null, null, det, 0.62, 0.9, 0.62, { kind: 'prop' }, [{ x: 0, z: 0, hx: 0.32, hz: 0.32, y1: 0.9 }]);
+}
+function buildGas(id) {
+const w = 20, d = 14, H = 5.6;
+const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512;
+const c = cv.getContext('2d');
+const env1 = tileEnv(c, 0, 0, 512, 256, 4.6, 2.9);
+paintPlaster(env1, { base: '#d6cdb8', rnd: mkRng(61) });
+drawSignBoard(env1, { text: 'بقالة المحطة', bg: '#0c3b2e', fg: '#f2f0e4', ac: '#e9d8a6', x: 0.2, y: 2.05, h: 0.72, w: 4.2 });
+drawDoor(env1, 0.35, 0, 1.1, 2.1, { frame: '#a89c88', wood: '#2e3a46', wood2: '#3a4856' });
+drawWindow(env1, 1.9, 0.95, 1.4, 1.15, { frame: '#948a78' });
+drawWindow(env1, 3.5, 0.95, 0.9, 1.3, { frame: '#948a78' });
+const env2 = tileEnv(c, 512, 0, 512, 256, 14, 1.0);
+c.fillStyle = '#b02a20'; c.fillRect(512, 0, 512, 256);
+c.fillStyle = '#f2ede0'; c.fillRect(512, 196, 512, 24);
+drawArText(c, 'محطة بنزين', 768, 104, 118, '#ffffff', 900, 440);
+c.fillStyle = '#123b5c'; c.fillRect(0, 256, 512, 256);
+c.strokeStyle = '#e8b45a'; c.lineWidth = 10; c.strokeRect(12, 268, 488, 232);
+drawArText(c, 'بنزين 95', 256, 330, 62, '#ffffff', 900, 440);
+drawArText(c, 'مازوت', 256, 412, 62, '#ffe08a', 900, 440);
+const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, metalness: 0.05 });
+const det = [];
+boxGeo(det, 14, 0.5, 9, 0, 5.15, 0.5, 0xe4e0d6);
+boxGeo(det, 14.3, 0.55, 0.3, 0, 5.15, 5.05, 0xb02a20);   // واجهة حمرا (خلف البلاطة)
+boxGeo(det, 14.3, 0.55, 0.3, 0, 5.15, -4.05, 0xb02a20);
+for (const [px, pz] of [[-6.2, -3.4], [6.2, -3.4], [-6.2, 4.3], [6.2, 4.3]]) boxGeo(det, 0.5, 4.9, 0.5, px, 2.45, pz, 0xd9d5ca);
+for (const px of [-2.6, 2.6]) {
+boxGeo(det, 3.4, 0.22, 1.6, px, 0.11, 0.3, 0xb9b5aa);
+boxGeo(det, 0.95, 1.7, 0.62, px - 0.6, 1.0, 0.3, 0xe8e4da);
+boxGeo(det, 0.95, 1.7, 0.62, px + 0.6, 1.0, 0.3, 0xe8e4da);
+boxGeo(det, 0.5, 0.34, 0.05, px - 0.6, 1.42, 0.63, 0x1d2327);
+boxGeo(det, 0.5, 0.34, 0.05, px + 0.6, 1.42, 0.63, 0x1d2327);
+boxGeo(det, 0.8, 0.12, 0.5, px - 0.6, 1.92, 0.3, 0xb02a20);
+boxGeo(det, 0.8, 0.12, 0.5, px + 0.6, 1.92, 0.3, 0xb02a20);
+}
+boxGeo(det, 4.7, 2.95, 3.2, -6.4, 1.47, -3.0, 0xd8d0bc);
+boxGeo(det, 5.0, 0.14, 3.5, -6.4, 3.0, -3.0, 0xa8a190);
+boxGeo(det, 0.4, 3.7, 0.4, 8.6, 1.85, 5.5, 0x8f9498);
+const cols = [{ x: -6.4, z: -3.0, hx: 2.35, hz: 1.6, y1: 2.95 },
+{ x: 8.6, z: 5.5, hx: 0.25, hz: 0.25, y1: 6 },
+{ x: -6.2, z: -3.4, hx: 0.3, hz: 0.3, y1: 5 }, { x: 6.2, z: -3.4, hx: 0.3, hz: 0.3, y1: 5 },
+{ x: -6.2, z: 4.3, hx: 0.3, hz: 0.3, y1: 5 }, { x: 6.2, z: 4.3, hx: 0.3, hz: 0.3, y1: 5 },
+{ x: -2.6, z: 0.3, hx: 1.7, hz: 0.8, y1: 2 }, { x: 2.6, z: 0.3, hx: 1.7, hz: 0.8, y1: 2 }];
+const walls = [];
+const kioskWalls = [];
+const signGeo = [];
+wallGeo(signGeo, 4.6, 2.9, -6.4, 1.47, -3.0 + 1.62, 0, [0, 0.5, 0.5, 1]);
+wallGeo(signGeo, 14, 1.0, 0, 5.15, 5.21, 0, [0.5, 0.5, 1, 1]);
+wallGeo(signGeo, 2.4, 2.4, 8.6, 5.6, 5.5, 0, [0, 0, 0.5, 0.5]);
+const parts = [
+{ rel: new THREE.Matrix4(), geom: mergeList(det), mat: vcolMat() },
+{ rel: new THREE.Matrix4(), geom: mergeList(signGeo), mat: mat }
+];
+PREFABS[id] = { parts, size: { x: w, y: H + 2, z: d }, cols, meta: { doorH: 2.1, kind: 'gas' } };
+return PREFABS[id];
+}
+function ensurePrefabs() {
+if (PREFABS.dar_shami) return;
+buildDarShami('dar_shami', { w: 12, d: 9.5, h: 7.2, ablaq: [3.42], balcony: { y: 3.5 }, rnd: mkRng(101), seed: 11 });
+buildDarShami('dar_small', { w: 9.5, d: 8, h: 3.9, rnd: mkRng(102), seed: 13 });
+buildBasalt('basalt', { w: 10.5, d: 8.5, h: 4.0, rnd: mkRng(103) });
+buildApt('apt4', { w: 14, d: 11, storeys: 4, base: '#d8ceba', trim: '#a1978a', seed: 4, balcXs: [3.6, 10.2], winXs: [1.9, 5.4, 8.2, 11.6], doorX: 0.9 });
+buildApt('apt6', { w: 15, d: 12, storeys: 6, base: '#cfc4b2', trim: '#8f877b', seed: 6, balcXs: [3.8, 11.2], winXs: [2.0, 5.8, 8.8, 12.4], doorX: 1.0 });
+buildApt('apt8', { w: 16, d: 13, storeys: 8, base: '#d7cbb4', trim: '#9a8f80', seed: 8, balcXs: [4.0, 12.2], winXs: [2.2, 6.2, 9.6, 13.6], doorX: 1.0, shopSign: 'مصرف الشام' });
+buildShop('shop_mix', { w: 9.5, d: 8, h: 4.15, sign: { text: 'بقالة الحي', bg: '#12294a', fg: '#f3e7c8', ac: '#e8b45a' }, awn: 0x9a3a2e, style: 'glass', crates: 1, seed: 31 });
+buildShop('bakery', { w: 10, d: 8, h: 4.35, sign: { text: 'فرن الحارة', bg: '#7c1d12', fg: '#f8e7c4', ac: '#e8b45a' }, awn: 0xb98b2e, style: 'shutter', chimney: 1, crates: 1, seed: 33 });
+buildShop('pharmacy', { w: 9, d: 8, h: 4.2, sign: { text: 'صيدلية الشام', bg: '#0c3b2e', fg: '#f2f0e4', ac: '#e9d8a6' }, awn: 0x1f6e4a, style: 'glass', cross: 1, seed: 35 });
+buildShop('grocery', { w: 9.5, d: 8, h: 4.1, sign: { text: 'بقالة أبو أحمد', bg: '#5b3a12', fg: '#ffe9b8', ac: '#e8b45a' }, awn: 0x2e6b4a, style: 'open', crates: 2, seed: 37 });
+buildShop('cafe', { w: 12.5, d: 8.6, h: 4.3, sign: { text: 'مقهى النخلة', bg: '#2a1c10', fg: '#f0d7a0', ac: '#c98a3c' }, awn: 0x7a4a22, style: 'glass', terrace: 1, seed: 39 });
+buildShop('mobiles', { w: 8.5, d: 7.5, h: 4.05, sign: { text: 'موبايلات الشام', bg: '#17171b', fg: '#ffffff', ac: '#4aa3ff' }, awn: 0x2a4a7a, style: 'glass', seed: 41 });
+buildShop('barber', { w: 8.5, d: 7.5, h: 4.05, sign: { text: 'حلاق عصام', bg: '#5b1220', fg: '#f6e3c0', ac: '#e9d8a6' }, awn: 0x8a2a3a, style: 'glass', seed: 43 });
+buildSchool('school', { w: 23, d: 11, h: 8.3, sign: 'مدرسة الشهيد' });
+buildMosque('mosque', { w: 14, d: 14, h: 6.6 });
+buildContainer('container', 0x2f5f7a);
+buildContainer('container2', 0x8a4a2a);
+buildGas('gas');
+buildBarrel('barrel');
+}
+function addPrefab(id, x, z, ry, sx, sy) {
+const pf = PREFABS[id]; if (!pf) return null;
+sx = sx || 1; sy = sy === undefined ? sx : sy;
+(PP[id] = PP[id] || []).push(composeM4(x, 0, z, ry || 0, sx, sy, sx));
+const c = Math.cos(ry || 0), s = Math.sin(ry || 0);
+for (const b of pf.cols) {
+const lx = b.x * sx, lz = b.z * sx;
+const wx = x + c * lx + s * lz, wz = z - s * lx + c * lz;
+const hx = b.hx * sx, hz = b.hz * sx;
+const ex = Math.abs(c) * hx + Math.abs(s) * hz, ez = Math.abs(s) * hx + Math.abs(c) * hz;
+W.colliders.push({ x0: wx - ex, x1: wx + ex, z0: wz - ez, z1: wz + ez, y1: b.y1 || pf.size.y });
+}
+W.buildings++; W.prefabs = (W.prefabs || 0) + 1;
+PREFAB_USED[id] = (PREFAB_USED[id] || 0) + 1;
+return pf;
+}
+const GROUND_MATS = {};
+const BIO_GROUND = { coast: 'coast', mount: 'grass', ghab: 'grass', ghouta: 'grass', hauran: 'basalt', jazira: 'wheat', aleppo: 'redsoil', homs: 'dirt', euph: 'grass', oasis: 'sand', sand: 'sand' };
+function groundMat(kind) {
+if (GROUND_MATS[kind]) return GROUND_MATS[kind];
+const P = ({
+grass: ['#4d7a39', '#6b9a4a'], redsoil: ['#95603f', '#a8704a'], basalt: ['#3c3b38', '#4a4844'],
+sand: ['#c4aa7e', '#d2ba90'], wheat: ['#b89b52', '#c8ab60'], dirt: ['#93805f', '#a08c6a'],
+coast: ['#527d3c', '#6c9a4e']
+})[kind] || ['#93805f', '#a08c6a'];
+const tex = canvasTex(256, 256, (g, w, h) => {
+noiseFill(g, w, h, P[0], 5200, 0.075, 2.2);
+for (let k = 0; k < 22; k++) { g.fillStyle = P[1]; g.globalAlpha = 0.10 + Math.random() * 0.12; g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 14 + Math.random() * 40, 10 + Math.random() * 24, Math.random() * 3, 0, 6.29); g.fill(); }
+g.globalAlpha = 1;
+if (kind === 'basalt') {
+g.strokeStyle = 'rgba(16,16,15,0.42)'; g.lineWidth = 2;
+for (let k = 0; k < 12; k++) { g.beginPath(); let x = Math.random() * w, y = Math.random() * h; g.moveTo(x, y); for (let s = 0; s < 4; s++) { x += (Math.random() - 0.5) * 50; y += (Math.random() - 0.5) * 40; g.lineTo(x, y); } g.stroke(); }
+}
+if (kind === 'wheat') { g.fillStyle = 'rgba(92,72,32,0.22)'; for (let x = 0; x < w; x += 10) g.fillRect(x, 0, 2, h); }
+}, 1, 1);
+const m = new THREE.MeshStandardMaterial({ map: tex, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+ensureBiome();
+addGroundDetail(m, 0.05);
+GROUND_MATS[kind] = m;
+return m;
+}
+function addCityPatch(x, z, r, bio) {
+const kind = BIO_GROUND[bio] || 'dirt';
+const gg = new THREE.CircleGeometry(r, 20);
+gg.rotateX(-Math.PI / 2);
+const pos = gg.attributes.position, uv = gg.attributes.uv;
+const ox = x * 0.13, oz = z * 0.17;
+for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + x) / 10 + ox, (pos.getZ(i) + z) / 10 + oz);
+gg.translate(x, 0.054, z);
+(PATCH_GEOS[kind] = PATCH_GEOS[kind] || []).push(gg);
+}
+const FIELD_KINDS = {
+wheat: ['#c6a64e', '#b08f3c', '#d8bb66'],
+green: ['#5a8a40', '#4a7634', '#72a452'],
+plowed: ['#7b5236', '#6a452c', '#8c6244'],
+olive: ['#8a7d56', '#7c7048', '#9a8c62']
+};
+const FIELD_MATS = {};
+function fieldMat(kind) {
+if (FIELD_MATS[kind]) return FIELD_MATS[kind];
+const P = FIELD_KINDS[kind] || FIELD_KINDS.wheat;
+const tex = canvasTex(256, 256, (g, w, h) => {
+g.fillStyle = P[0]; g.fillRect(0, 0, w, h);
+if (kind === 'olive') {
+for (let row = 0, y = 16; y < h; y += 32, row++) for (let x = 16; x < w; x += 32) {
+const cx = x + (row % 2) * 16;
+g.fillStyle = 'rgba(70,92,52,0.92)'; g.beginPath(); g.arc(cx, y, 9, 0, 6.29); g.fill();
+g.fillStyle = 'rgba(40,58,32,0.55)'; g.beginPath(); g.arc(cx - 2, y - 2, 4, 0, 6.29); g.fill();
+}
+} else {
+for (let i = 0, x = 0; x < w; x += 16, i++) { g.fillStyle = i % 2 ? P[1] : P[2]; g.globalAlpha = 0.45; g.fillRect(x, 0, 8, h); }
+g.globalAlpha = 1;
+for (let k = 0; k < 2400; k++) { g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+}
+}, 1, 1);
+FIELD_MATS[kind] = new THREE.MeshStandardMaterial({ map: tex, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+return FIELD_MATS[kind];
+}
+function addFieldQuad(kind, cx, cz, w, d, ry, y) {
+const g = new THREE.PlaneGeometry(w, d);
+g.rotateX(-Math.PI / 2);
+g.rotateY(ry || 0);
+const pos = g.attributes.position, uv = g.attributes.uv;
+for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + cx) / 7, (pos.getZ(i) + cz) / 7);
+g.translate(cx, y || 0.058, cz);
+(FIELD_GEOS[kind] = FIELD_GEOS[kind] || []).push(g);
+}
+let ROAD_SEGS = [];
+function segNear(x, z, lim) {
+for (let i = 0; i < ROAD_SEGS.length; i++) {
+const s = ROAD_SEGS[i]; const dx = s[2] - s[0], dz = s[3] - s[1]; const l2 = dx * dx + dz * dz || 1;
+let t = ((x - s[0]) * dx + (z - s[1]) * dz) / l2; t = Math.max(0, Math.min(1, t));
+const qx = s[0] + dx * t - x, qz = s[1] + dz * t - z;
+if (qx * qx + qz * qz < lim * lim) return true;
+}
+return false;
+}
+function rebuildRoadSegs() {
+ROAD_SEGS = [];
+for (const r of ROADS) for (let i = 0; i < r.pts.length - 1; i++) ROAD_SEGS.push([r.pts[i].x, r.pts[i].z, r.pts[i + 1].x, r.pts[i + 1].z]);
+}
+function placeFields() {
+rebuildRoadSegs();
+const rng = mkRng(77123);
+const zones = [
+{ lon: 36.36, lat: 35.56, rl: 0.26, rt: 0.30, n: 34, kinds: ['green', 'wheat', 'plowed'] },
+{ lon: 36.40, lat: 33.48, rl: 0.28, rt: 0.22, n: 30, kinds: ['green', 'green', 'olive'] },
+{ lon: 37.0, lat: 35.98, rl: 0.75, rt: 0.5, n: 46, kinds: ['olive', 'olive', 'wheat', 'plowed'] },
+{ lon: 40.2, lat: 36.1, rl: 1.2, rt: 0.55, n: 46, kinds: ['wheat', 'wheat', 'green', 'plowed'] },
+{ lon: 36.8, lat: 34.9, rl: 0.42, rt: 0.38, n: 26, kinds: ['wheat', 'green', 'plowed'] },
+{ lon: 35.92, lat: 35.15, rl: 0.22, rt: 0.45, n: 16, kinds: ['green', 'olive'] },
+{ lon: 36.35, lat: 32.78, rl: 0.5, rt: 0.28, n: 10, kinds: ['wheat', 'plowed'] },
+{ lon: 40.5, lat: 35.3, rl: 0.9, rt: 0.25, n: 12, kinds: ['green', 'wheat'] },
+{ lon: 38.9, lat: 36.05, rl: 0.5, rt: 0.35, n: 14, kinds: ['wheat', 'green'] }
+];
+let total = 0;
+for (const za of zones) {
+let placed = 0;
+for (let k = 0; k < za.n * 9 && placed < za.n; k++) {
+const lon = za.lon + (rng() * 2 - 1) * za.rl, lat = za.lat + (rng() * 2 - 1) * za.rt;
+const x = geoX(lon), z = geoZ(lat);
+if (!pointInPoly(x, z, GEO_SYR)) continue;
+if (segNear(x, z, 17)) continue;
+let nearPlace = false;
+for (const c of ALL_PLACES) {
+const pdx = x - c.x, pdz = z - c.z; if (Math.abs(pdx) > 260 || Math.abs(pdz) > 260) continue;
+const ca = PLACE_ANG[c.n] || 0, cdx = Math.sin(ca), cdz = Math.cos(ca);
+const al = Math.abs(pdx * cdx + pdz * cdz), pe = Math.abs(pdx * cdz - pdz * cdx);
+if (al < (c.big ? 225 : (c.town ? 72 : 132)) && pe < 60) { nearPlace = true; break; }
+}
+if (nearPlace) continue;
+if (W.gasPts && W.gasPts.some(gp => Math.hypot(gp.x - x, gp.z - z) < 30)) continue;
+const w = 42 + rng() * 52, d = 26 + rng() * 30;
+addFieldQuad(za.kinds[Math.floor(rng() * za.kinds.length)], x, z, w, d, rng() * Math.PI);
+placed++; total++;
+}
+}
+W.fields = total; G.fields = total;
+}
+function isFreeSpot(x, z, r) {
+for (let i = 0; i < W.colliders.length; i++) {
+const c = W.colliders[i];
+if (x > c.x0 - r && x < c.x1 + r && z > c.z0 - r && z < c.z1 + r) return false;
+}
+return true;
+}
+function scatterPalms(pl, rng) {
+const allow = { coast: 0.85, ghouta: 0.55, euph: 0.62, oasis: 1.0, ghab: 0.32, jazira: 0.12, aleppo: 0.16, homs: 0.20 };
+const budget = settings.g === 'low' ? 46 : 96;
+let placed = 0;
+const x0 = -680, x1 = 1050, z0 = -830, z1 = 720, step = 27;
+for (let gz = z0; gz < z1 && placed < budget; gz += step) {
+for (let gx = x0; gx < x1 && placed < budget; gx += step) {
+const x = gx + rng() * step, z = gz + rng() * step;
+if (!pointInPoly(x, z, GEO_SYR)) continue;
+const lon = x / GEO_KLON + GEO_LON0, lat = GEO_LAT0 - z / GEO_K;
+const b = biomeAt(lon, lat);
+const p = allow[b] || 0;
+if (p <= 0 || rng() > p) continue;
+if (segNear(x, z, 12)) continue;
+if (!isFreeSpot(x, z, 1.6)) continue;
+addPalm(pl, x, z, 5.5 + rng() * 3.8, rng() * TAU);
+placed++;
+}
+}
+const palmBio = { coast: 1, ghouta: 1, euph: 1, oasis: 1, ghab: 1 };
+for (const c of ALL_PLACES) {
+if (!palmBio[c.bio]) continue;
+const ang = PLACE_ANG[c.n] || 0;
+const dx = Math.sin(ang), dz = Math.cos(ang), rx = Math.cos(ang), rz = -Math.sin(ang);
+const n = c.big ? 4 : (c.town ? 1 : 2);
+for (let i = 0; i < n; i++) {
+const t = (rng() * 2 - 1) * (c.big ? 70 : 30), side = rng() < 0.5 ? -1 : 1;
+const x = c.x + dx * t + rx * side * (17 + rng() * 6), z = c.z + dz * t + rz * side * (17 + rng() * 6);
+if (pointInPoly(x, z, GEO_SYR) && isFreeSpot(x, z, 1.4)) addPalm(pl, x, z, 5.5 + rng() * 3.2, rng() * TAU);
+}
+}
+}
+function pickPrefab(c, rng, st) {
+const bio = c.bio || 'homs', big = !!c.big, town = !!c.town;
+if (!st.mosque && rng() < (big ? 0.030 : (town ? 0.10 : 0.055))) { st.mosque = 1; return 'mosque'; }
+if (!st.school && !town && rng() < (big ? 0.026 : 0.040)) { st.school = 1; return 'school'; }
+const shops = ['shop_mix', 'grocery', 'bakery', 'pharmacy', 'cafe', 'mobiles', 'barber'];
+const shop = () => shops[Math.floor(rng() * shops.length)];
+const r = rng();
+if (big) {
+if (r < 0.24) return rng() < 0.5 ? 'apt6' : 'apt8';
+if (r < 0.44) return 'apt4';
+if (r < 0.60) return bio === 'hauran' ? 'basalt' : 'dar_shami';
+if (r < 0.70) return 'dar_small';
+if (r < 0.95) return shop();
+return rng() < 0.5 ? 'container' : 'container2';
+}
+if (bio === 'hauran') { if (r < 0.46) return 'basalt'; if (r < 0.62) return 'dar_small'; if (r < 0.72) return 'apt4'; if (r < 0.95) return shop(); return 'container2'; }
+if (bio === 'coast') { if (r < 0.26) return rng() < 0.5 ? 'apt4' : 'apt6'; if (r < 0.50) return 'dar_shami'; if (r < 0.62) return 'dar_small'; if (r < 0.96) return shop(); return 'container'; }
+if (bio === 'jazira') { if (r < 0.26) return 'dar_small'; if (r < 0.38) return 'apt4'; if (r < 0.50) return 'dar_shami'; if (r < 0.74) return shop(); if (r < 0.9) return rng() < 0.5 ? 'container' : 'container2'; return 'basalt'; }
+if (bio === 'oasis' || bio === 'sand') { if (r < 0.28) return 'dar_shami'; if (r < 0.52) return 'dar_small'; if (r < 0.58) return 'apt4'; if (r < 0.92) return shop(); return 'basalt'; }
+if (r < 0.24) return 'dar_shami';
+if (r < 0.42) return 'dar_small';
+if (r < 0.58) return 'apt4';
+if (r < 0.66) return 'apt6';
+if (r < 0.95) return shop();
+return rng() < 0.5 ? 'container' : 'container2';
+}
+function rotBoxGeo(list, w, h, d, x, y, z, ry) {
+const g = new THREE.BoxGeometry(w, h, d);
+if (ry) g.rotateY(ry);
+g.translate(x, y, z);
+list.push(g);
+}
+function buildingRow(c, rng, st, shopPts, ox, oz, yawDir, t0, t1, sideSign, frontOff, skipFn) {
+const ddx = Math.sin(yawDir), ddz = Math.cos(yawDir);
+const rrx = Math.cos(yawDir), rrz = -Math.sin(yawDir);
+let t = t0;
+while (t < t1) {
+const id = pickPrefab(c, rng, st);
+const pf = PREFABS[id];
+const sx = 0.86 + rng() * 0.28, sy = 0.94 + rng() * 0.18;
+const wA = pf.size.x * sx, dep = pf.size.z * sx;
+const tt = t + wA / 2;
+if (tt + wA / 2 > t1 + 0.5) break;
+if (skipFn && skipFn(tt, wA)) { t += 2.6; continue; }
+const off = frontOff + dep / 2 + 0.35;
+const px = ox + ddx * tt + rrx * sideSign * off;
+const pz = oz + ddz * tt + rrz * sideSign * off;
+if (pointInPoly(px, pz, GEO_SYR)) {
+const ry = yawDir + (sideSign > 0 ? -Math.PI / 2 : Math.PI / 2);
+addPrefab(id, px, pz, ry, sx, sy);
+if (pf.meta.kind === 'shop' && shopPts) shopPts.push({ x: px, z: pz, ry: ry, w: wA });
+}
+t += wA + 0.7 + rng() * 2.4;
+}
+}
+function buildPlace(c, rng, pl) {
+const ang = PLACE_ANG[c.n] === undefined ? 0 : PLACE_ANG[c.n];
+const dx = Math.sin(ang), dz = Math.cos(ang), rx = Math.cos(ang), rz = -Math.sin(ang);
+const big = !!c.big, town = !!c.town;
+const L = big ? 190 : (town ? 56 : 112);
+const mainHalfW = 10.5, sw = 3.2;
+const crossAt = big ? [-48, 0, 48] : [0];
+const crossLen = big ? 68 : (town ? 36 : 58);
+addCityPatch(c.x, c.z, big ? 130 : (town ? 56 : 88), c.bio || 'homs');
+for (const s of crossAt) {
+const cx = c.x + dx * s, cz = c.z + dz * s;
+RB2.addStrip(cx - rx * crossLen, cz - rz * crossLen, cx + rx * crossLen, cz + rz * crossLen, 9, 0, 0.076);
+}
+const cuts = [-L - 3].concat(crossAt.slice().sort((a, b) => a - b), [L + 3]);
+for (let i = 0; i < cuts.length - 1; i++) {
+const t0 = cuts[i] + (i === 0 ? 0 : 5.2), t1 = cuts[i + 1] - (i === cuts.length - 2 ? 0 : 5.2);
+if (t1 - t0 < 2) continue;
+const tm = (t0 + t1) / 2, len = t1 - t0;
+for (const sgn of [-1, 1]) {
+rotBoxGeo(WALK_GEOS, len, 0.16, sw, c.x + dx * tm + rx * sgn * (mainHalfW + sw / 2 + 0.05), 0.08, c.z + dz * tm + rz * sgn * (mainHalfW + sw / 2 + 0.05), ang);
+rotBoxGeo(CURB_GEOS, len, 0.2, 0.26, c.x + dx * tm + rx * sgn * (mainHalfW + 0.1), 0.1, c.z + dz * tm + rz * sgn * (mainHalfW + 0.1), ang);
+}
+}
+for (const s of crossAt) {
+const ox = c.x + dx * s, oz = c.z + dz * s;
+for (const csign of [-1, 1]) {
+const d2x = Math.sin(ang + Math.PI / 2) * csign, d2z = Math.cos(ang + Math.PI / 2) * csign;
+const r2x = d2z, r2z = -d2x;
+const t0 = 15.5, t1 = crossLen - 2;
+if (t1 - t0 < 3) continue;
+const tm = (t0 + t1) / 2, len = t1 - t0;
+const yaw2 = Math.atan2(d2x, d2z);
+for (const sgn of [-1, 1]) {
+rotBoxGeo(WALK_GEOS, len, 0.16, 2.4, ox + d2x * tm + r2x * sgn * (4.5 + 1.2), 0.08, oz + d2z * tm + r2z * sgn * (4.5 + 1.2), yaw2);
+rotBoxGeo(CURB_GEOS, len, 0.2, 0.24, ox + d2x * tm + r2x * sgn * (4.5 + 0.1), 0.1, oz + d2z * tm + r2z * sgn * (4.5 + 0.1), yaw2);
+}
+}
+}
+const st = { school: 0, mosque: 0 };
+const shopPts = [];
+for (const side of [-1, 1]) {
+buildingRow(c, rng, st, shopPts, c.x, c.z, ang, 15, L, side, mainHalfW + sw, (tt, wA) => {
+for (const s of crossAt) if (Math.abs(tt - s) < wA / 2 + 22) return true;
+return false;
+});
+}
+if (big) {
+for (const side of [-1, 1]) buildingRow(c, rng, st, null, c.x, c.z, ang, 18, L - 12, side, mainHalfW + sw + 13.5, (tt, wA) => {
+for (const s of crossAt) if (Math.abs(tt - s) < wA / 2 + 22) return true;
+return false;
+});
+}
+if (!town) for (const s of crossAt) {
+const ox = c.x + dx * s, oz = c.z + dz * s;
+for (const csign of [-1, 1]) {
+const yawDir = ang + (csign > 0 ? Math.PI / 2 : -Math.PI / 2);
+for (const side of [-1, 1]) buildingRow(c, rng, st, shopPts, ox, oz, yawDir, 29.5, crossLen - 3, side, 4.5 + 1.5, null);
+}
+}
+for (const sp of shopPts) {
+const fx = Math.sin(sp.ry), fz = Math.cos(sp.ry), tx = Math.cos(sp.ry), tz = -Math.sin(sp.ry);
+const n = 1 + Math.floor(rng() * 3);
+for (let i = 0; i < n; i++) {
+const off = 5.1 + rng() * 1.3, along = (rng() - 0.5) * sp.w * 0.55;
+const bx = sp.x + fx * off + tx * along, bz = sp.z + fz * off + tz * along;
+if (isFreeSpot(bx, bz, 0.35)) addPrefab('barrel', bx, bz, rng() * TAU, 1, 1);
+}
+}
+const nCars = big ? 4 : (town ? 1 : 2);
+for (let i = 0; i < nCars; i++) {
+const t = (rng() * 2 - 1) * (L * 0.42), side = rng() < 0.5 ? -1 : 1;
+const cx = c.x + dx * t + rx * side * (mainHalfW - 2.1), cz = c.z + dz * t + rz * side * (mainHalfW - 2.1);
+if (pointInPoly(cx, cz, GEO_SYR)) addCar(pl, rng() < 0.45 ? 'taxi' : 'car', cx, cz, ang + (side > 0 ? 0 : Math.PI) + (rng() - 0.5) * 0.06);
+}
+const nCont = big ? 2 : (town ? 0 : 1);
+for (let i = 0; i < nCont; i++) {
+const t = (rng() * 2 - 1) * L * 0.7, side = rng() < 0.5 ? -1 : 1;
+const cx = c.x + dx * t + rx * side * (mainHalfW + sw + 22 + rng() * 10), cz = c.z + dz * t + rz * side * (mainHalfW + sw + 22 + rng() * 10);
+if (pointInPoly(cx, cz, GEO_SYR) && isFreeSpot(cx, cz, 3.6)) addPrefab(rng() < 0.5 ? 'container' : 'container2', cx, cz, ang + (rng() - 0.5) * 0.4, 1, 1);
+}
+if (!town) {
+{ const px = c.x + dx * (L + 16) - rx * 13, pz = c.z + dz * (L + 16) - rz * 13; if (pointInPoly(px, pz, GEO_SYR)) addCitySign(px, pz, ang, c.n, c.en); }
+if (big) { const px = c.x - dx * (L + 16) + rx * 13, pz = c.z - dz * (L + 16) + rz * 13; if (pointInPoly(px, pz, GEO_SYR)) addCitySign(px, pz, ang + Math.PI, c.n, c.en); }
+}
+}
+function placeGasStations() {
+W.gasPts = [];
+const cands = [];
+for (const r of ROADS) {
+if (r.cls !== 1) continue;
+for (let i = 0; i < r.pts.length - 1; i++) {
+const a = r.pts[i], b = r.pts[i + 1];
+const dx = b.x - a.x, dz = b.z - a.z, len = Math.hypot(dx, dz);
+if (len < 60) continue;
+for (const f of [0.5, 0.3, 0.7]) {
+const x = a.x + dx * f, z = a.z + dz * f;
+let dmin = 1e9;
+for (const c of ALL_PLACES) { const dd = Math.hypot(c.x - x, c.z - z); if (dd < dmin) dmin = dd; }
+cands.push({ x: x, z: z, dmin: dmin, dx: dx, dz: dz, len: len });
+}
+}
+}
+cands.sort((p, q) => q.dmin - p.dmin);
+for (const cd of cands) {
+if (W.gasPts.length >= 10) break;
+if (cd.dmin < 60) continue;
+if (!pointInPoly(cd.x, cd.z, GEO_SYR)) continue;
+let tooNear = false;
+for (const gp of W.gasPts) if (Math.hypot(gp.x - cd.x, gp.z - cd.z) < 140) { tooNear = true; break; }
+if (tooNear) continue;
+const ux = cd.dx / cd.len, uz = cd.dz / cd.len;
+const rx = uz, rz = -ux;
+let sx = cd.x + rx * 30, sz = cd.z + rz * 30;
+if (!pointInPoly(sx, sz, GEO_SYR)) { sx = cd.x - rx * 30; sz = cd.z - rz * 30; }
+if (!pointInPoly(sx, sz, GEO_SYR)) continue;
+const nx = cd.x - sx, nz = cd.z - sz, nl = Math.hypot(nx, nz) || 1;
+const ry = Math.atan2(nx / nl, nz / nl);
+addPrefab('gas', sx, sz, ry, 1, 1);
+addPavedRect(sx + nx / nl * 5, sz + nz / nl * 5, ry, 30, 24);
+W.gasStations = (W.gasStations || 0) + 1;
+W.gasPts.push({ x: sx, z: sz, ry: ry });
+}
+G.gasStations = W.gasStations;
+}
+function addPavedRect(cx, cz, ry, w, d) {
+const g = new THREE.PlaneGeometry(w, d);
+g.rotateX(-Math.PI / 2);
+g.rotateY(ry || 0);
+g.translate(cx, 0.067, cz);
+JUNC_GEOS.push(g);
+}
+function placeHwSigns() {
+for (const r of ROADS) {
+if (r.cls !== 1) continue;
+const named = [];
+for (let i = 0; i < r.pts.length; i++) if (r.pts[i].n) named.push({ i: i, n: r.pts[i].n, cum: r.cum[i] });
+if (named.length < 2) continue;
+for (let i = 0; i < r.pts.length - 1; i++) {
+const a = r.pts[i], b = r.pts[i + 1];
+const dx = b.x - a.x, dz = b.z - a.z, len = Math.hypot(dx, dz);
+if (len < 55) continue;
+let nextN = null; for (const q of named) if (q.i > i) { nextN = q; break; }
+const f = 0.5;
+const mx = a.x + dx * f, mz = a.z + dz * f;
+const rx = dz / len, rz = -dx / len;
+if (nextN) {
+const km = Math.max(5, Math.round((r.cum[nextN.i] - (r.cum[i] + len * f)) * 0.37 / 5) * 5);
+addHwSign(mx + rx * 15, mz + rz * 15, Math.atan2(-dx, -dz), nextN.n, km);
+}
+if (i % 2 === 0) {
+let prevN = null; for (let k = named.length - 1; k >= 0; k--) if (named[k].i <= i) { prevN = named[k]; break; }
+if (prevN) {
+const km = Math.max(5, Math.round(((r.cum[i] + len * f) - r.cum[prevN.i]) * 0.37 / 5) * 5);
+addHwSign(mx - rx * 15, mz - rz * 15, Math.atan2(dx, dz), prevN.n, km);
+}
+}
+}
+}
+}
+function addRiver(g, pts, rad, y) {
+const pts3 = pts.map(p => new THREE.Vector3(geoX(p[0]), 0, geoZ(p[1])));
+const curve = new THREE.CatmullRomCurve3(pts3, false, 'catmullrom', 0.3);
+const geo = new THREE.TubeGeometry(curve, Math.max(30, pts.length * 10), rad, 6, false);
+geo.scale(1, 0.05, 1); geo.translate(0, y || 0.12, 0);
+g.add(new THREE.Mesh(geo, MAT.water));
+}
+const ORONTES_TUBE = [[36.74, 34.45], [36.73, 34.73], [36.76, 35.13], [36.62, 35.42], [36.36, 35.55], [36.30, 35.78], [36.19, 36.05], [36.05, 36.25]];
+const BARADA_TUBE = [[36.10, 33.78], [36.22, 33.62], [36.31, 33.52], [36.45, 33.50], [36.60, 33.49]];
+const KHABUR_TUBE = [[40.07, 36.85], [40.35, 36.7], [40.75, 36.5], [40.55, 36.2], [40.45, 35.85], [40.35, 35.4], [40.25, 35.1]];
+function cityNameSprite(name, x, z, big) {
+const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+const g = c.getContext('2d');
+g.clearRect(0, 0, 512, 128);
+g.font = (big ? '900 86px' : '700 68px') + ' Cairo, "DejaVu Sans", Tahoma, sans-serif';
+g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
+g.lineWidth = 12; g.strokeStyle = 'rgba(20,12,6,0.85)'; g.strokeText(name, 256, 68);
+g.fillStyle = big ? '#ffe0a0' : '#f1dfb8'; g.fillText(name, 256, 68);
+const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false }));
+sp.position.set(x, big ? 46 : 38, z); sp.scale.set(big ? 62 : 46, big ? 15.5 : 11.5, 1);
+return sp;
+}
+let WALK_GEOS = [], CURB_GEOS = [], JUNC_GEOS = [], PATCH_GEOS = {}, FIELD_GEOS = {};
+let RB1 = null, RB2 = null;
+let SYRIA_MATS = null;
+function syriaMats() {
+if (SYRIA_MATS) return SYRIA_MATS;
+const bio = ensureBiome();
+const syrMat = new THREE.MeshStandardMaterial({ map: bio.tex, roughness: 1 });
+addGroundDetail(syrMat, 0.022);
+const nbrMat = new THREE.MeshStandardMaterial({ map: bio.tex, color: 0xa9a79e, roughness: 1 });
+const cypMat = new THREE.MeshStandardMaterial({ color: 0x8f8a68, roughness: 1 });
+const plainTex = asphaltTex.clone(); plainTex.needsUpdate = true; plainTex.repeat.set(8, 8);
+const juncMat = new THREE.MeshStandardMaterial({ map: plainTex, roughness: 0.96, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+const roadMat1 = new THREE.MeshStandardMaterial({ map: makeRoadTex(1), roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+const roadMat2 = new THREE.MeshStandardMaterial({ map: makeRoadTex(2), roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+SYRIA_MATS = { syrMat: syrMat, nbrMat: nbrMat, cypMat: cypMat, juncMat: juncMat, roadMat1: roadMat1, roadMat2: roadMat2 };
+return SYRIA_MATS;
+}
+function makeMinimapBiome() {
+const src = biomeState.canvas;
+const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256;
+const c = cv.getContext('2d');
+const ox = W.half + 20, span = ox * 2;
+const sx0 = (-ox - BIO_X0) / (BIO_X1 - BIO_X0) * src.width;
+const sx1 = (ox - BIO_X0) / (BIO_X1 - BIO_X0) * src.width;
+const sy0 = (-ox - BIO_Z0) / (BIO_Z1 - BIO_Z0) * src.height;
+const sy1 = (ox - BIO_Z0) / (BIO_Z1 - BIO_Z0) * src.height;
+const sw = sx1 - sx0, sh = sy1 - sy0;
+const cx0 = Math.max(0, sx0), cx1 = Math.min(src.width, sx1), cy0 = Math.max(0, sy0), cy1 = Math.min(src.height, sy1);
+if (cx1 > cx0 && cy1 > cy0) {
+const dx0 = (cx0 - sx0) / sw * 256, dx1 = (cx1 - sx0) / sw * 256;
+const dy0 = (cy0 - sy0) / sh * 256, dy1 = (cy1 - sy0) / sh * 256;
+c.drawImage(src, cx0, cy0, cx1 - cx0, cy1 - cy0, dx0, dy0, dx1 - dx0, dy1 - dy0);
+}
+return cv;
+}
+function buildLandmarks(g) {
+const stone = new THREE.MeshStandardMaterial({ color: 0xcbb48e, roughness: 0.88 });
+{
+const pal = PLACE_BY_NAME['تدمر'], ang = PLACE_ANG['تدمر'] || 0;
+const dx = Math.sin(ang), dz = Math.cos(ang), rx = Math.cos(ang), rz = -Math.sin(ang);
+const ox = pal.x - rx * 38, oz = pal.z - rz * 38;
+const colGeo = new THREE.CylinderGeometry(0.42, 0.52, 7.5, 10);
+const cols = [];
+for (let i = 0; i < 14; i++) cols.push(composeM4(ox + dx * (-26 + i * 4.2), 0, oz + dz * (-26 + i * 4.2), 0, 1, 1, 1));
+placeInstanced([{ rel: new THREE.Matrix4(), geom: colGeo, mat: stone }], cols, g);
+const ag = new THREE.BoxGeometry(30, 1.2, 2.2); ag.rotateY(ang); ag.translate(ox, 7.9, oz);
+g.add(new THREE.Mesh(ag, stone));
+}
+{
+const alc = PLACE_BY_NAME['حلب'], ang = PLACE_ANG['حلب'] || 0;
+const crx = Math.cos(ang), crz = -Math.sin(ang);
+const hx = alc.x + crx * 76, hz = alc.z + crz * 76;
+const mound = new THREE.Mesh(new THREE.CylinderGeometry(26, 40, 14, 22), new THREE.MeshStandardMaterial({ color: 0xc9b48f, roughness: 0.95 }));
+mound.position.set(hx, 7, hz); g.add(mound);
+const wall = new THREE.Mesh(new THREE.CylinderGeometry(25, 26, 7, 22, 1, true), new THREE.MeshStandardMaterial({ color: 0xd9c7a2, roughness: 0.9, side: THREE.DoubleSide }));
+wall.position.set(hx, 17.5, hz); g.add(wall);
+addCollider(hx, hz, 28, 28, 30);
+}
+G.landmarks = 2;
+}
 function buildSyria(pl) {
-  W.half = 1150;
-  const g = W.group;
-  // 1) البحر المتوسط — مستوى ماء كبير تحت كل اليابسة
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), MAT.water);
-  sea.rotation.x = -Math.PI / 2; sea.position.set(0, -0.5, 0);
-  g.add(sea);
-  // 2) أراضي الدول من الحدود الحقيقية (سوريا بلون رملي فاتح، الجيران أغمق)
-  const tN = desertTex.clone(); tN.needsUpdate = true; tN.repeat.set(0.035, 0.035);
-  const tS = desertTex.clone(); tS.needsUpdate = true; tS.repeat.set(0.045, 0.045);
-  const nbrMat = new THREE.MeshStandardMaterial({ map: tN, color: 0x8f8574, roughness: 1 });
-  const syrMat = new THREE.MeshStandardMaterial({ map: tS, color: 0xd8bf96, roughness: 1 });
-  for (const [pts, mat, y] of [[GEO_TUR, nbrMat, 0], [GEO_IRQ, nbrMat, 0], [GEO_JOR, nbrMat, 0], [GEO_ISR, nbrMat, 0], [GEO_LBN, nbrMat, 0], [GEO_CYP, nbrMat, 0], [GEO_SYR, syrMat, 0.04]]) {
-    const m = new THREE.Mesh(polyMesh(pts, y), mat);
-    m.receiveShadow = false;
-    g.add(m);
-  }
-  // 3) خط الحدود السوري: أنبوب مضيء + شريط عريض مسطّح يُرى من الجو
-  {
-    const pts3 = GEO_SYR.map(p => new THREE.Vector3(p[0], 0, p[1]));
-    const curve = new THREE.CatmullRomCurve3(pts3, true, 'catmullrom', 0.02);
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 260, 1.15, 6, true), new THREE.MeshStandardMaterial({ color: 0xf0b860, emissive: 0xc9862c, emissiveIntensity: 0.7, roughness: 0.45 }));
-    tube.position.y = 0.55; g.add(tube);
-    const band = new THREE.Mesh(new THREE.TubeGeometry(curve, 260, 5.5, 4, true), new THREE.MeshBasicMaterial({ color: 0xffcf7a, transparent: true, opacity: 0.32, depthWrite: false }));
-    band.scale.y = 0.02; band.position.y = 0.22; g.add(band);
-    G.borderPts = GEO_SYR.length;
-    G.borderY = 0;
-  }
-  // 4) نهر الفرات
-  {
-    const pts3 = EUPHRATES.map(p => new THREE.Vector3(p[0], 0, p[1]));
-    const curve = new THREE.CatmullRomCurve3(pts3, false, 'catmullrom', 0.35);
-    const river = new THREE.Mesh(new THREE.TubeGeometry(curve, 90, 8, 5, false), new THREE.MeshStandardMaterial({ color: 0x2c6a84, roughness: 0.14, metalness: 0.35, envMap: envTex, envMapIntensity: 1.1 }));
-    river.scale.y = 0.035; river.position.y = 0.16; g.add(river);
-  }
-  // 5) الطرق بين المدن
-  const rgeos = [];
-  for (const [a, b] of SYRIA_ROADS) {
-    const A = SYRIA_CITIES.find(c => c.n === a), B = SYRIA_CITIES.find(c => c.n === b);
-    if (!A || !B) continue;
-    rgeos.push(roadSegmentGeo(A.x, A.z, B.x, B.z, 7.5).translate(0, 0.01, 0));
-  }
-  if (rgeos.length) {
-    const merged = BufferGeometryUtils.mergeGeometries(rgeos, false);
-    rgeos.forEach(q => q.dispose());
-    const roadMat = new THREE.MeshStandardMaterial({ color: 0x47433f, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
-    const rm = new THREE.Mesh(merged, roadMat);
-    g.add(rm);
-    G.roads = SYRIA_ROADS.length;
-  }
-  // 6) المدن: شوارع + بنايات (تُبنى فقط داخل حدود سوريا) + نخيل + سيارات + أسماء
-  const btypes = ['b_a', 'b_b', 'b_c', 'b_d', 'b_e', 'b_f'];
-  let bi = 0, ci = 0;
-  const inSyria = (x, z) => pointInPoly(x, z, GEO_SYR);
-  for (const c of SYRIA_CITIES) {
-    const roadLen = c.big ? 170 : 120;
-    g.add(flatPlane(roadLen, 11, roadMatFor(roadLen, 11), c.x, 0.06, c.z));
-    const n = c.big ? 6 : 3;
-    const slots = [[-52, -1, 0], [-22, 1, Math.PI], [8, -1, 0], [38, 1, Math.PI], [62, -1, 0], [-46, 1, Math.PI]];
-    let built = 0;
-    for (let i = 0; i < n; i++) {
-      const s = slots[i];
-      const bx = c.x + s[0], bz = c.z + s[1] * 19;
-      if (!inSyria(bx, bz)) continue;
-      const t = btypes[(bi++) % btypes.length];
-      const w = 15 + (bi % 4) * 2.5;
-      const h = 9 + ((bi * 5) % 9);
-      addBld(pl, t, bx, bz, s[2], w, h);
-      built++;
-      if (c.big && built === 2) addSignMesh(g, ci++, bx, 3.9, bz - s[1] * 9.2, s[2]);
-    }
-    if (inSyria(c.x - 30, c.z + 8.6)) addPalm(pl, c.x - 30, c.z + 8.6, 7.6, 0.4);
-    if (inSyria(c.x + 26, c.z - 8.6)) addPalm(pl, c.x + 26, c.z - 8.6, 7.2, 1.4);
-    if (inSyria(c.x + 6, c.z + 2.6)) addCar(pl, 'taxi', c.x + 6, c.z + 2.6, 0.2);
-    if (inSyria(c.x - 18, c.z - 2.8)) addCar(pl, 'car', c.x - 18, c.z - 2.8, Math.PI + 0.1);
-    g.add(cityNameSprite(c.n, c.x, c.z, !!c.big));
-    W.cities.push({ name: c.n, x: c.x, z: c.z, big: !!c.big });
-  }
-  // 7) معلمان: أعمدة تدمر وآثارها، وقلعة حلب
-  {
-    const pal = SYRIA_CITIES.find(c => c.n === 'تدمر');
-    const colGeo = new THREE.CylinderGeometry(0.42, 0.52, 7.5, 10);
-    const colMat = new THREE.MeshStandardMaterial({ color: 0xcbb48e, roughness: 0.85 });
-    const cols = [];
-    for (let i = 0; i < 16; i++) cols.push(composeM4(pal.x - 34 + i * 4.4, 0, pal.z + 20, 0, 1, 1, 1));
-    placeInstanced([{ rel: new THREE.Matrix4(), geom: colGeo, mat: colMat }], cols, g);
-    const arch = new THREE.Mesh(new THREE.BoxGeometry(30, 1.2, 2.2), colMat);
-    arch.position.set(pal.x - 1, 7.9, pal.z + 20); g.add(arch);
-    const alc = SYRIA_CITIES.find(c => c.n === 'حلب');
-    const mound = new THREE.Mesh(new THREE.CylinderGeometry(30, 44, 14, 26), new THREE.MeshStandardMaterial({ color: 0xc9b48f, roughness: 0.95 }));
-    mound.position.set(alc.x + 10, 7, alc.z + 44); g.add(mound);
-    const wall = new THREE.Mesh(new THREE.CylinderGeometry(29, 30, 7, 26, 1, true), new THREE.MeshStandardMaterial({ color: 0xd9c7a2, roughness: 0.9, side: THREE.DoubleSide }));
-    wall.position.set(alc.x + 10, 17.5, alc.z + 44); g.add(wall);
-    G.landmarks = 2;
-  }
-  const dms = SYRIA_CITIES.find(c => c.n === 'دمشق');
-  W.spawn.set(dms.x, 0, dms.z + 9);
+buildRoadData();
+ensurePrefabs();
+const M = syriaMats();
+W.half = 1150;
+const g = W.group;
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), MAT.water);
+sea.rotation.x = -Math.PI / 2; sea.position.set(0, -0.5, 0); g.add(sea);
+for (const [pts, mat, y] of [[GEO_TUR, M.nbrMat, 0], [GEO_IRQ, M.nbrMat, 0], [GEO_JOR, M.nbrMat, 0], [GEO_ISR, M.nbrMat, 0], [GEO_LBN, M.nbrMat, 0], [GEO_CYP, M.cypMat, 0], [GEO_SYR, M.syrMat, 0.04]]) {
+const m = new THREE.Mesh(polyMesh(pts, y), mat);
+m.receiveShadow = false;
+g.add(m);
 }
-
+{
+const pts3 = GEO_SYR.map(p => new THREE.Vector3(p[0], 0, p[1]));
+const curve = new THREE.CatmullRomCurve3(pts3, true, 'catmullrom', 0.02);
+const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 260, 1.15, 6, true), new THREE.MeshStandardMaterial({ color: 0xf0b860, emissive: 0xc9862c, emissiveIntensity: 0.7, roughness: 0.45 }));
+tube.position.y = 0.55; g.add(tube);
+const band = new THREE.Mesh(new THREE.TubeGeometry(curve, 260, 5.5, 4, true), new THREE.MeshBasicMaterial({ color: 0xffcf7a, transparent: true, opacity: 0.32, depthWrite: false }));
+band.scale.y = 0.02; band.position.y = 0.22; g.add(band);
+G.borderPts = GEO_SYR.length;
+G.borderY = 0;
+}
+addRiver(g, EUPHRATES, 7, 0.1);
+addRiver(g, ORONTES_TUBE, 2.1, 0.1);
+addRiver(g, BARADA_TUBE, 1.0, 0.1);
+addRiver(g, KHABUR_TUBE, 1.7, 0.1);
+addRiver(g, [[36.30, 35.42], [36.42, 35.52], [36.50, 35.62]], 0.95, 0.1);
+addRiver(g, [[36.22, 35.50], [36.36, 35.62], [36.44, 35.74]], 0.95, 0.1);
+addRiver(g, [[36.08, 33.50], [36.20, 33.47], [36.33, 33.44]], 0.8, 0.1);
+for (const rd of RIDGE_DEFS) { buildRidge(g, rd); W.ridges = (W.ridges || 0) + 1; }
+RB1 = new RoadBatch(); RB2 = new RoadBatch();
+for (const r of ROADS) {
+const w = roadClassWidth(r.cls);
+const batch = r.cls === 1 ? RB1 : RB2;
+let u0 = 0;
+for (let i = 0; i < r.pts.length - 1; i++) u0 = batch.addStrip(r.pts[i].x, r.pts[i].z, r.pts[i + 1].x, r.pts[i + 1].z, w, u0, 0.076);
+for (let i = 0; i < r.pts.length; i++) {
+const p = r.pts[i];
+const cg = new THREE.CircleGeometry(w / 2 + 0.35, 14);
+cg.rotateX(-Math.PI / 2); cg.translate(p.x, 0.068, p.z);
+JUNC_GEOS.push(cg);
+}
+}
+const rng = mkRng(20261226);
+for (const c of ALL_PLACES) {
+buildPlace(c, rng, pl);
+W.cities.push({ name: c.n, x: c.x, z: c.z, big: !!c.big, town: !!c.town, bio: c.bio || 'homs' });
+}
+placeGasStations();
+placeFields();
+scatterPalms(pl, rng);
+placeHwSigns();
+const nSigns = buildSignMeshes(g);
+buildLandmarks(g);
+if (RB1.segs) g.add(RB1.mesh(M.roadMat1));
+if (RB2.segs) g.add(RB2.mesh(M.roadMat2));
+if (JUNC_GEOS.length) { const m = new THREE.Mesh(mergeList(JUNC_GEOS), M.juncMat); m.receiveShadow = gq().shadows; g.add(m); }
+for (const kind of Object.keys(PATCH_GEOS)) { const m = new THREE.Mesh(mergeList(PATCH_GEOS[kind]), groundMat(kind)); m.receiveShadow = gq().shadows; g.add(m); }
+for (const kind of Object.keys(FIELD_GEOS)) { const m = new THREE.Mesh(mergeList(FIELD_GEOS[kind]), fieldMat(kind)); m.receiveShadow = gq().shadows; g.add(m); }
+biomeState.mm = makeMinimapBiome();
+G.roads = RB1.segs + RB2.segs; G.roadSegs = G.roads;
+G.roadKm = Math.round((RB1.km + RB2.km) * 10) / 10;
+G.roadClasses = [{ cls: 1, w: 21, segs: RB1.segs, km: Math.round(RB1.km) }, { cls: 2, w: 11.5, segs: RB2.segs, km: Math.round(RB2.km) }];
+G.signsAtlas = nSigns;
+G.gasStations = W.gasStations || 0;
+G.fields = W.fields || 0;
+G.ridges = W.ridges || 0;
+const dms = PLACE_BY_NAME['دمشق'], dang = PLACE_ANG['دمشق'] || 0;
+W.spawn.set(dms.x + Math.sin(dang) * 5, 0, dms.z + Math.cos(dang) * 5);
+}
 function buildWorld(tier) {
-  if (W.group) {
-    scene.remove(W.group);
-  }
-  W.group = new THREE.Group();
-  W.colliders = []; W.cities = []; W.buildings = 0; W.palms = 0; W.signs = 0;
-  W.tier = tier;
-  scene.add(W.group);
-  const pl = { b_a: [], b_b: [], b_c: [], b_d: [], b_e: [], b_f: [], palm: [], car: [], taxi: [] };
-  if (tier === 'district') buildDistrict(pl);
-  else if (tier === 'city') buildCity(pl);
-  else buildSyria(pl);
-  for (const key of Object.keys(pl)) {
-    const arr = pl[key];
-    if (!arr.length) continue;
-    let tplKey = null;
-    for (const k of Object.keys(TPL)) { if (k.split('|')[0] === key) { tplKey = k; break; } }
-    if (!tplKey) continue;
-    placeInstanced(TPL[tplKey].parts, arr, W.group);
-  }
-  W.drawCallsProbe = 0;
-  if (W.tier === 'district') scene.fog.color.setHex(0xd9c3a0);
-  else if (W.tier === 'city') scene.fog.color.setHex(0xd6c2a2);
-  else scene.fog.color.setHex(0xdcc8a6);
-  applyFog();
-  return W;
+if (W.group) {
+scene.remove(W.group);
+}
+W.group = new THREE.Group();
+W.colliders = []; W.cities = []; W.buildings = 0; W.palms = 0; W.signs = 0;
+W.prefabs = 0; W.gasStations = 0; W.fields = 0; W.signsAtlas = 0; W.ridges = 0; W.gasPts = [];
+W.tier = tier;
+scene.add(W.group);
+PROP_GEOS.length = 0; SIGN_REQS.length = 0; PP = {}; PREFAB_USED = {};
+WALK_GEOS = []; CURB_GEOS = []; JUNC_GEOS = []; PATCH_GEOS = {}; FIELD_GEOS = {};
+const pl = { b_a: [], b_b: [], b_c: [], b_d: [], b_e: [], b_f: [], palm: [], car: [], taxi: [] };
+if (tier === 'district') buildDistrict(pl);
+else if (tier === 'city') buildCity(pl);
+else buildSyria(pl);
+for (const key of Object.keys(pl)) {
+const arr = pl[key];
+if (!arr.length) continue;
+let tplKey = null;
+for (const k of Object.keys(TPL)) { if (k.split('|')[0] === key) { tplKey = k; break; } }
+if (!tplKey) continue;
+placeInstanced(TPL[tplKey].parts, arr, W.group);
+}
+for (const pid of Object.keys(PP)) { if (PP[pid] && PP[pid].length) placeInstanced(PREFABS[pid].parts, PP[pid], W.group); }
+if (WALK_GEOS.length) { const m = new THREE.Mesh(mergeList(WALK_GEOS), MAT.walk); m.receiveShadow = gq().shadows; W.group.add(m); }
+if (CURB_GEOS.length) { const m = new THREE.Mesh(mergeList(CURB_GEOS), MAT.curb); m.receiveShadow = gq().shadows; W.group.add(m); }
+if (PROP_GEOS.length) { const m = new THREE.Mesh(mergeList(PROP_GEOS), vcolMat()); m.castShadow = gq().shadows; m.receiveShadow = gq().shadows; W.group.add(m); }
+W.drawCallsProbe = 0;
+if (W.tier === 'district') scene.fog.color.setHex(0xd9c3a0);
+else if (W.tier === 'city') scene.fog.color.setHex(0xd6c2a2);
+else scene.fog.color.setHex(0xcfc4ac);
+applyFog();
+return W;
 }
 // ============================================================
 //  rig الجندي + السلاح (منسوخ من المشهد التجريبي/الشارع — نفس المعايرة)
@@ -2569,6 +4029,26 @@ function sysTest() {
     ok('syria_cities', W.cities.length >= 18 && inside === W.cities.length, { cities: W.cities.length, inside });
     ok('syria_border', G.borderPts >= 20 && G.roads >= 20 && (G.landmarks || 0) >= 2, { border: G.borderPts, roads: G.roads, land: G.landmarks });
     ok('syria_loot', LOOT.length >= 80, LOOT.length);
+    // v17: طرق سورية + لافتات + محطات + بيئات + مباني متنوعة
+    ok('syria_roads', (G.roadSegs || 0) >= 60 && (G.roadKm || 0) >= 1500, { segs: G.roadSegs, km: G.roadKm });
+    ok('syria_road_widths', (G.roadClasses || []).length === 2 && G.roadClasses[0].w >= 18 && G.roadClasses[1].w >= 10, G.roadClasses);
+    ok('syria_signs', (G.signsAtlas || 0) >= 40, G.signsAtlas);
+    ok('syria_gas', (G.gasStations || 0) >= 8, G.gasStations);
+    const bioProbe = {};
+    for (const bpq of [['coast', 35.86, 35.52], ['mount', 36.06, 35.5], ['ghab', 36.37, 35.55], ['ghouta', 36.30, 33.50], ['hauran', 36.3, 32.7], ['jazira', 40.5, 36.3], ['aleppo', 37.1, 36.1], ['euph', 40.14, 35.34], ['sand', 38.9, 34.4], ['oasis', 38.284, 34.556], ['homs', 36.78, 34.92]]) bioProbe[bpq[0]] = biomeAt(bpq[1], bpq[2]);
+    out.nums.biomes = bioProbe;
+    ok('syria_biomes', bioProbe.coast === 'coast' && bioProbe.mount === 'mount' && bioProbe.ghab === 'ghab' && bioProbe.ghouta === 'ghouta' && bioProbe.hauran === 'hauran' && bioProbe.jazira === 'jazira' && bioProbe.aleppo === 'aleppo' && bioProbe.euph === 'euph' && bioProbe.sand === 'sand' && bioProbe.oasis === 'oasis' && bioProbe.homs === 'homs', bioProbe);
+    { const _r = [0, 0, 0];
+      biomeRGB(35.86, 35.52, _r); const coastG = _r[1] > _r[0] && _r[1] > _r[2];
+      biomeRGB(36.3, 32.7, _r); const haurD = _r[0] < 90;
+      biomeRGB(38.9, 34.4, _r); const sandL = _r[0] > 170;
+      ok('syria_biome_colors', coastG && haurD && sandL, { coastG: coastG, haurD: haurD, sandL: sandL });
+    }
+    ok('syria_prefabs', (W.prefabs || 0) >= 250 && Object.keys(PREFAB_USED).length >= 13, { n: W.prefabs, types: Object.keys(PREFAB_USED).length, used: PREFAB_USED });
+    ok('door_scale', PREFABS.dar_shami.meta.doorH === 2.1 && PREFABS.apt4.meta.doorH === 2.1 && PREFABS.bakery.meta.doorH === 2.1 && PREFABS.school.meta.doorH === 2.1, PREFABS.dar_shami.meta.doorH);
+    ok('prefab_colliders', W.colliders.length >= 150, W.colliders.length);
+    ok('syria_fields', (G.fields || 0) >= 80, G.fields);
+    ok('syria_ridges', (G.ridges || 0) >= 5 && (G.landmarks || 0) >= 2, { r: G.ridges, l: G.landmarks });
     ok('plane_start', G.phase === 'plane' && PL.state === 'plane', G.phase);
     const px0 = PLANE.x, pz0 = PLANE.z;
     step(3);
@@ -2742,11 +4222,20 @@ function drawMinimap() {
   c.fillRect(0, 0, w, h);
   if (W.tier === 'syria') {
     c.fillStyle = '#18455c'; c.fillRect(0, 0, w, h);
-    c.fillStyle = '#b79c72';
+    c.save();
     c.beginPath();
     GEO_SYR.forEach((p, i) => { const X = tx(p[0]), Z = tz(p[1]); if (i === 0) c.moveTo(X, Z); else c.lineTo(X, Z); });
-    c.closePath(); c.fill();
-    c.strokeStyle = '#ffd98a'; c.lineWidth = 2; c.stroke();
+    c.closePath(); c.clip();
+    if (biomeState && biomeState.mm) c.drawImage(biomeState.mm, 0, 0, w, h);
+    else { c.fillStyle = '#b79c72'; c.fillRect(0, 0, w, h); }
+    // الطرق
+    c.strokeStyle = 'rgba(30,28,26,0.75)'; c.lineWidth = 1.4;
+    for (const r of ROADS) { c.beginPath(); for (let i = 0; i < r.pts.length; i++) { const X = tx(r.pts[i].x), Z = tz(r.pts[i].z); if (i === 0) c.moveTo(X, Z); else c.lineTo(X, Z); } c.stroke(); }
+    c.restore();
+    c.strokeStyle = '#ffd98a'; c.lineWidth = 2;
+    c.beginPath();
+    GEO_SYR.forEach((p, i) => { const X = tx(p[0]), Z = tz(p[1]); if (i === 0) c.moveTo(X, Z); else c.lineTo(X, Z); });
+    c.closePath(); c.stroke();
     c.fillStyle = '#ffe6b8'; c.font = '600 13px Tahoma'; c.textAlign = 'center';
     for (const city of W.cities) if (city.big) c.fillText(city.name, tx(city.x), tz(city.z) - 6);
     c.fillStyle = '#f6e0b0';
@@ -2950,6 +4439,44 @@ function applyShot(name) {
     scene.fog.near = 3200; scene.fog.far = 7500;
     G.mapShot = true; return;
   }
+  if (name === 'biomes') {
+    if (G.tier !== 'syria' || !W.cities.length) startGame('syria');
+    G.camLock = true; G.phase = 'ground'; PL.state = 'ground'; G.tier = 'syria';
+    hideCentre(); closeChute(); { const bj = document.getElementById('bJumpPlane'); if (bj) bj.style.display = 'none'; }
+    camera.position.set(170, 2450, 330); camera.lookAt(170, 0, -20);
+    camera.fov = 60; camera.far = 9000; camera.updateProjectionMatrix();
+    scene.fog.near = 4500; scene.fog.far = 9000;
+    return;
+  }
+  if (name === 'roads' || name === 'gas' || name === 'coast' || name === 'ghab' || name === 'hauran') {
+    if (G.tier !== 'syria' || !W.cities.length) startGame('syria');
+    G.camLock = true; G.phase = 'ground'; PL.state = 'ground'; G.tier = 'syria';
+    hideCentre(); closeChute(); { const bj = document.getElementById('bJumpPlane'); if (bj) bj.style.display = 'none'; }
+    settings.view = 'tps'; G.view = 'tps';
+    if (name === 'coast') {
+      camera.position.set(geoX(35.55), 200, geoZ(34.95)); camera.lookAt(geoX(36.1), 0, geoZ(35.75));
+      camera.fov = 62; camera.far = 9000; camera.updateProjectionMatrix(); scene.fog.near = 1200; scene.fog.far = 5200; return;
+    }
+    if (name === 'ghab') {
+      camera.position.set(geoX(36.16), 210, geoZ(35.18)); camera.lookAt(geoX(36.42), 0, geoZ(35.7));
+      camera.fov = 62; camera.far = 9000; camera.updateProjectionMatrix(); scene.fog.near = 1200; scene.fog.far = 5200; return;
+    }
+    if (name === 'hauran') {
+      const hc = PLACE_BY_NAME['السويداء'], hang = PLACE_ANG['السويداء'] || 0;
+      placeAt(hc.x - Math.sin(hang) * 24, hc.z - Math.cos(hang) * 24, hang, -0.02);
+      simulate(0.8); updateCamera(0.016, true); G.camLock = true; return;
+    }
+    if (name === 'roads') {
+      const rc = PLACE_BY_NAME['الرستن'], rang = PLACE_ANG['الرستن'] || 0;
+      placeAt(rc.x - Math.sin(rang) * 46, rc.z - Math.cos(rang) * 46, rang, -0.015);
+      simulate(0.8); updateCamera(0.016, true); G.camLock = true; return;
+    }
+    if (name === 'gas') {
+      const gp = (W.gasPts || [])[0] || { x: 0, z: 0, ry: 0 };
+      placeAt(gp.x + Math.sin(gp.ry) * 30, gp.z + Math.cos(gp.ry) * 30, gp.ry + Math.PI, 0.02);
+      simulate(0.8); updateCamera(0.016, true); G.camLock = true; return;
+    }
+  }
   if (!W.cities.length || G.tier !== 'syria') {
     buildWorld('syria'); setupZone('syria'); buildLootForWorld('syria'); ensureBotPool(); initBots(); G.tier = 'syria';
   }
@@ -2971,7 +4498,7 @@ function applyShot(name) {
   }
   PL.hp = 100; updateHpUI();
   if (name === 'shoot') { INPUT.fire = true; simulate(0.35); INPUT.fire = false; }
-  else if (name === 'fps_shoot') { PL.fireCd = 0; INPUT.fire = true; simulate(0.05); INPUT.fire = false; }
+  else if (name === 'fps_shoot') { PL.fireCd = 0; INPUT.fire = true; simulate(0.02); INPUT.fire = false; }
   else if (name === 'scope') { PL.weapon = 'akc'; PL.ammo = 12; PL.reserve = 60; applyWeaponVisual(); INPUT.aim = true; simulate(0.7); }
   else if (name === 'walk') { KEYS['KeyW'] = true; simulate(0.6); KEYS['KeyW'] = false; }
   else simulate(1.4);
@@ -3005,7 +4532,7 @@ function loop(now) {
     if (!benchStart) benchStart = now;
     benchFrames++;
     const el = (now - benchStart) / 1000;
-    if (el >= 5) { G.fpsAvg = Math.round(benchFrames / el); G.benchDone = true; bench = false; }
+    if (el >= 5) { G.fpsAvg = Math.round(benchFrames / el); try { syncStats(); } catch (e) {} G.benchDone = true; bench = false; }
   }
 }
 function syncStats() {
@@ -3015,6 +4542,12 @@ function syncStats() {
   G.buildings = W.buildings;
   G.palms = W.palms;
   G.signs = W.signs;
+  G.prefabs = W.prefabs || 0;
+  G.prefabTypes = Object.keys(PREFAB_USED || {}).length;
+  G.gasStations = W.gasStations || 0;
+  G.fields = W.fields || 0;
+  G.signsAtlas = W.signsAtlas || 0;
+  G.ridges = W.ridges || 0;
   G.zoneOn = ZONE.on;
   G.zoneR = Math.round(ZONE.r);
   G.px = Math.round(PL.x); G.pz = Math.round(PL.z); G.py = Math.round(PL.y);

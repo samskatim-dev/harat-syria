@@ -1,4 +1,4 @@
-// اختبار اللعبة demo/game.html — بينش + اختبار الأنظمة (systest) + 12 لقطة (844x390 أفقي)
+// اختبار اللعبة demo/game.html — بينش + اختبار الأنظمة (systest) + 18 لقطة (844x390 أفقي)
 import fs from 'node:fs';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
@@ -45,10 +45,13 @@ try {
     palms: window.__game.palms, signs: window.__game.signs, botPool: window.__game.botPool,
     rigOk: window.__game.rigChecks ? window.__game.rigChecks.ok : null, zoneOn: window.__game.zoneOn,
     loot: window.__game.lootTotal, borderPts: window.__game.borderPts, roads: window.__game.roads, landmarks: window.__game.landmarks,
+    roadSegs: window.__game.roadSegs, roadKm: window.__game.roadKm, roadClasses: window.__game.roadClasses,
+    gasStations: window.__game.gasStations, prefabs: window.__game.prefabs, prefabTypes: window.__game.prefabTypes,
+    fields: window.__game.fields, signsAtlas: window.__game.signsAtlas, ridges: window.__game.ridges,
     gun: window.__game.gun ? { length: window.__game.gun.length, meshes: window.__game.gun.meshes } : null
   }));
   report.bench = { ...d, consoleErrors: errors };
-  console.log('GAME BENCH fps=', d.fpsAvg, 'calls=', d.calls, 'tris=', d.rendererTris, 'loaded=', (d.loaded || []).length, 'err=', JSON.stringify(d.errors), 'cities=', d.cities, 'bld=', d.buildings, 'loot=', d.loot, 'border=', d.borderPts);
+  console.log('GAME BENCH fps=', d.fpsAvg, 'calls=', d.calls, 'tris=', d.rendererTris, 'loaded=', (d.loaded || []).length, 'err=', JSON.stringify(d.errors), 'cities=', d.cities, 'bld=', d.prefabs, 'types=', d.prefabTypes, 'gas=', d.gasStations, 'fields=', d.fields, 'roadSegs=', d.roadSegs, 'roadKm=', d.roadKm, 'signs=', d.signsAtlas, 'ridges=', d.ridges);
   await page.close();
 } catch (e) { report.bench = { error: String(e && e.message || e) }; console.log('GAME BENCH FAIL', e.message); }
 
@@ -74,7 +77,13 @@ const shots = [
   ['game_loot', 'shot=loot', 'syria'],
   ['game_city', 'shot=city', 'city'],
   ['game_district', 'shot=district', 'district'],
-  ['game_map', 'shot=syria', 'syria']
+  ['game_map', 'shot=syria', 'syria'],
+  ['game_roads', 'shot=roads', 'syria'],
+  ['game_gas', 'shot=gas', 'syria'],
+  ['game_coast', 'shot=coast', 'syria'],
+  ['game_ghab', 'shot=ghab', 'syria'],
+  ['game_hauran', 'shot=hauran', 'syria'],
+  ['game_biomes', 'shot=biomes', 'syria']
 ];
 for (const [name, q, tier] of shots) {
   try {
@@ -98,6 +107,16 @@ report.checks = {
   cities: b.cities,
   border_pts: b.borderPts,
   loot_total: b.loot,
+  road_segs: b.roadSegs,
+  road_km: b.roadKm,
+  gas_stations: b.gasStations,
+  prefab_buildings: b.prefabs,
+  prefab_types: b.prefabTypes,
+  fields: b.fields,
+  signs_atlas: b.signsAtlas,
+  ridges: b.ridges,
+  calls: b.calls,
+  tris: b.rendererTris,
   sys_ok: !!(report.sys && report.sys.ok === true),
   sys_checks_pass: Object.keys(sc).filter(k => sc[k]).length,
   sys_checks_total: Object.keys(sc).length,
