@@ -225,7 +225,7 @@ html,body{ margin:0; padding:0; height:100%; background:#0a0705; overflow:hidden
 
   <div id="loading"><div class="spin"></div><div>عم نجّهز حارات سوريا…</div></div>
   <div id="errBox"></div>
-  <div id="credits">حارات سوريا · كل الرسوم والأصوات بالكود · Three.js</div>
+  <div id="credits">حارات سوريا · مجسمات 3D حقيقية (Quaternius · Ultimate Guns Pack — CC0) · Three.js</div>
 </div>
 
 <script>
@@ -276,6 +276,16 @@ all+=t;
       var st=new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
       var code=await new Response(st).text();
       var s=document.createElement('script'); s.textContent=code; document.body.appendChild(s);
+      if(ld) ld.lastChild.textContent='عم نجهّز الحارة…';
+      if(window.__astLoad){
+        try{
+          await window.__astLoad(function(f){
+            var pct=Math.round(f*100);
+            var box=ld? ld.lastChild : null;
+            if(box) box.innerHTML='عم نحمّل المجسمات '+pct+'%<div style="width:200px;height:6px;background:rgba(232,178,74,.18);border-radius:4px;margin:8px auto 0;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#e8b24a;transition:width .2s"></div></div>';
+          });
+        }catch(e){}
+      }
       if(ld) ld.lastChild.textContent='عم نجهّز الحارة…';
       window.initGame();
       window.__gameLoaded=true;
