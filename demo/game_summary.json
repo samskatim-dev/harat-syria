@@ -1,5 +1,5 @@
 {
- "when": "2026-12-26T13:51:06.865Z",
+ "when": "2026-12-26T14:57:52.459Z",
  "checks": {
   "all_loaded": true,
   "no_js_errors": true,
@@ -7,30 +7,44 @@
   "rig_ok": true,
   "cities": 55,
   "border_pts": 40,
-  "loot_total": 103,
+  "loot_total": 105,
   "road_segs": 132,
   "road_km": 5254.1,
   "gas_stations": 10,
   "prefab_buildings": 663,
   "prefab_types": 19,
-  "fields": 228,
+  "fields": 286,
   "signs_atlas": 69,
   "ridges": 6,
+  "trees": 590,
+  "flags": 65,
+  "posters": 0,
   "prefab_tris": 257376,
-  "calls": 134,
-  "tris": 2017533,
-  "sys_ok": true,
-  "sys_checks_pass": 45,
-  "sys_checks_total": 45,
-  "sys_fails": [],
+  "calls": 117,
+  "tris": 2016240,
+  "sys_ok": false,
+  "sys_checks_pass": 61,
+  "sys_checks_total": 63,
+  "sys_fails": [
+   "plane_geo_real",
+   "syria_posters"
+  ],
   "sys_error": null,
-  "shots_ok": 18,
-  "shots_total": 18
+  "shots_ok": 22,
+  "shots_total": 22,
+  "touch_view": false,
+  "touch_menu": true,
+  "touch_map_open": false,
+  "touch_map_close": true,
+  "touch_minimap": false,
+  "touch_jump_btn": true,
+  "touch_jump": true,
+  "touch_errors": true
  },
  "bench": {
   "fpsAvg": 1,
-  "calls": 134,
-  "rendererTris": 2017533,
+  "calls": 117,
+  "rendererTris": 2016240,
   "loaded": [
    "soldier",
    "ak47",
@@ -49,12 +63,12 @@
   "alive": 100,
   "cities": 55,
   "buildings": 663,
-  "palms": 66,
+  "palms": 68,
   "signs": 69,
   "botPool": 3,
   "rigOk": true,
   "zoneOn": true,
-  "loot": 103,
+  "loot": 105,
   "borderPts": 40,
   "roads": 132,
   "landmarks": 2,
@@ -66,6 +80,15 @@
     "parts": [
      208,
      22568
+    ],
+    "nan": 0,
+    "bbox": [
+     -598,
+     0,
+     -611,
+     550,
+     20,
+     354
     ]
    },
    "cafe": {
@@ -74,6 +97,15 @@
     "parts": [
      184,
      16652
+    ],
+    "nan": 0,
+    "bbox": [
+     -523,
+     0,
+     -651,
+     672,
+     5,
+     592
     ]
    },
    "dar_shami": {
@@ -82,6 +114,15 @@
     "parts": [
      808,
      35552
+    ],
+    "nan": 0,
+    "bbox": [
+     -602,
+     0,
+     -689,
+     702,
+     8,
+     368
     ]
    },
    "barber": {
@@ -90,6 +131,15 @@
     "parts": [
      152,
      5776
+    ],
+    "nan": 0,
+    "bbox": [
+     -547,
+     0,
+     -706,
+     778,
+     4,
+     562
     ]
    },
    "apt8": {
@@ -98,6 +148,15 @@
     "parts": [
      144,
      20160
+    ],
+    "nan": 0,
+    "bbox": [
+     -551,
+     0,
+     -609,
+     -125,
+     27,
+     368
     ]
    },
    "grocery": {
@@ -106,6 +165,15 @@
     "parts": [
      144,
      6768
+    ],
+    "nan": 0,
+    "bbox": [
+     -600,
+     0,
+     -610,
+     639,
+     5,
+     590
     ]
    },
    "pharmacy": {
@@ -114,6 +182,15 @@
     "parts": [
      184,
      7268
+    ],
+    "nan": 0,
+    "bbox": [
+     -553,
+     0,
+     -638,
+     662,
+     5,
+     513
     ]
    },
    "container2": {
@@ -122,6 +199,15 @@
     "parts": [
      200,
      600
+    ],
+    "nan": 0,
+    "bbox": [
+     -535,
+     0,
+     -690,
+     703,
+     3,
+     615
     ]
    },
    "apt4": {
@@ -130,6 +216,15 @@
     "parts": [
      664,
      50132
+    ],
+    "nan": 0,
+    "bbox": [
+     -564,
+     0,
+     -714,
+     770,
+     14,
+     624
     ]
    },
    "mobiles": {
@@ -138,6 +233,15 @@
     "parts": [
      216,
      7884
+    ],
+    "nan": 0,
+    "bbox": [
+     -564,
+     0,
+     -619,
+     688,
+     5,
+     587
     ]
    },
    "shop_mix": {
@@ -146,6 +250,15 @@
     "parts": [
      224,
      9520
+    ],
+    "nan": 0,
+    "bbox": [
+     -586,
+     0,
+     -732,
+     779,
+     5,
+     650
     ]
    },
    "dar_small": {
@@ -154,6 +267,15 @@
     "parts": [
      648,
      23652
+    ],
+    "nan": 0,
+    "bbox": [
+     -601,
+     0,
+     -724,
+     790,
+     4,
+     597
     ]
    },
    "container": {
@@ -162,6 +284,15 @@
     "parts": [
      160,
      480
+    ],
+    "nan": 0,
+    "bbox": [
+     -548,
+     0,
+     -706,
+     668,
+     3,
+     520
     ]
    },
    "bakery": {
@@ -170,6 +301,15 @@
     "parts": [
      192,
      8928
+    ],
+    "nan": 0,
+    "bbox": [
+     -564,
+     0,
+     -624,
+     697,
+     5,
+     570
     ]
    },
    "mosque": {
@@ -178,6 +318,15 @@
     "parts": [
      144,
      8100
+    ],
+    "nan": 0,
+    "bbox": [
+     -553,
+     0,
+     -706,
+     695,
+     7,
+     520
     ]
    },
    "barrel": {
@@ -185,6 +334,15 @@
     "tris": 16896,
     "parts": [
      16896
+    ],
+    "nan": 0,
+    "bbox": [
+     -590,
+     0,
+     -706,
+     776,
+     1,
+     645
     ]
    },
    "school": {
@@ -193,6 +351,15 @@
     "parts": [
      32,
      1744
+    ],
+    "nan": 0,
+    "bbox": [
+     -400,
+     0,
+     -464,
+     202,
+     9,
+     578
     ]
    },
    "basalt": {
@@ -201,6 +368,15 @@
     "parts": [
      216,
      7236
+    ],
+    "nan": 0,
+    "bbox": [
+     -561,
+     0,
+     -644,
+     714,
+     4,
+     627
     ]
    },
    "gas": {
@@ -209,6 +385,15 @@
     "parts": [
      2880,
      60
+    ],
+    "nan": 0,
+    "bbox": [
+     -409,
+     0,
+     -679,
+     668,
+     5,
+     189
     ]
    }
   },
@@ -231,9 +416,18 @@
   "gasStations": 10,
   "prefabs": 663,
   "prefabTypes": 19,
-  "fields": 228,
+  "fields": 286,
   "signsAtlas": 69,
   "ridges": 6,
+  "trees": 590,
+  "treeMeshes": 4,
+  "flags": 65,
+  "posters": 0,
+  "planePath": {
+   "ang": 3.441,
+   "off": -194,
+   "inside": 7
+  },
   "gun": {
    "length": 0.9,
    "meshes": 16
@@ -241,7 +435,7 @@
   "consoleErrors": []
  },
  "sys": {
-  "ok": true,
+  "ok": false,
   "checks": {
    "district_built": true,
    "district_loot": true,
@@ -287,7 +481,25 @@
    "nade_boom": true,
    "gfx_presets": true,
    "settings_saved": true,
-   "hud_ok": true
+   "hud_ok": true,
+   "plane_path_random": true,
+   "plane_dur": true,
+   "jump_btn_visible": true,
+   "plane_built": true,
+   "plane_geo_real": false,
+   "syria_flags": true,
+   "syria_posters": false,
+   "syria_trees": true,
+   "flag_tex_ok": true,
+   "poster_tex_ok": true,
+   "apt8_walls_geom": true,
+   "apt8_walls_mesh": true,
+   "flash_long": true,
+   "minimap_live": true,
+   "bigmap_opens": true,
+   "freefall_accel": true,
+   "chute_after": true,
+   "chute_lands_v19": true
   },
   "nums": {
    "district_built": {
@@ -310,7 +522,7 @@
     "roads": 132,
     "land": 2
    },
-   "syria_loot": 109,
+   "syria_loot": 108,
    "syria_roads": {
     "segs": 132,
     "km": 5254.1
@@ -389,16 +601,20 @@
    },
    "door_scale": 2.1,
    "prefab_colliders": 966,
-   "syria_fields": 228,
+   "syria_fields": 286,
    "syria_ridges": {
     "r": 6,
     "l": 2
    },
    "plane_start": "plane",
-   "plane_moves": 176,
+   "plane_moves": 348,
    "freefall": {
-    "y": 169,
-    "vy": -11
+    "v0": -3,
+    "v1": -14,
+    "v2": -48,
+    "y": 118,
+    "st": "free",
+    "pose": "skydive"
    },
    "chute_opens": "chute",
    "chute_lands": {
@@ -465,7 +681,7 @@
     "live": 1
    },
    "nade_boom": {
-    "hp": -18,
+    "hp": 0,
     "ex": 1
    },
    "gfx": {
@@ -496,7 +712,37 @@
     "pool": 12
    },
    "settings_saved": 1.7,
-   "hud_ok": "18 / 150"
+   "hud_ok": "18 / 150",
+   "planePaths": {
+    "distinct": 4,
+    "crossOk": 5
+   },
+   "plane_dur": 26,
+   "jump_btn_visible": "block",
+   "plane_built": 19,
+   "planeParts": {
+    "lathe": 3,
+    "extr": 5
+   },
+   "syria_flags": 65,
+   "syria_posters": 0,
+   "syria_trees": {
+    "n": 590,
+    "m": 4
+   },
+   "apt8_walls_geom": {
+    "cnt": 288,
+    "nan": 0,
+    "ymin": 0,
+    "ymax": 27
+   },
+   "flash": {
+    "okG": true,
+    "flashT": 0.095
+   },
+   "minimap_live": 9,
+   "chute_after": "chute",
+   "chute_lands_v19": "ground"
   },
   "error": null
  },
@@ -518,6 +764,71 @@
   "game_coast:ok",
   "game_ghab:ok",
   "game_hauran:ok",
-  "game_biomes:ok"
- ]
+  "game_biomes:ok",
+  "game_flags:ok",
+  "game_apt8:ok",
+  "game_freefall:ok",
+  "game_bigmap:ok"
+ ],
+ "touch": {
+  "view": {
+   "before": "tps",
+   "after": "tps",
+   "rect": {
+    "x": 807,
+    "y": 155,
+    "w": 54,
+    "h": 54,
+    "disp": "flex",
+    "vis": "visible",
+    "z": "6"
+   }
+  },
+  "menu": true,
+  "map": {
+   "rect": {
+    "x": 41,
+    "y": 139,
+    "w": 62,
+    "h": 46,
+    "disp": "flex",
+    "vis": "visible",
+    "z": "6"
+   },
+   "state": {
+    "on": false,
+    "vis": false,
+    "draws": 17
+   }
+  },
+  "mapClose": {
+   "on": false,
+   "vis": false
+  },
+  "minimap": {
+   "on": false,
+   "vis": false
+  },
+  "jump": {
+   "before": {
+    "phase": "plane",
+    "txt": "اقفز من الطيارة  ٢٦",
+    "disp": "block"
+   },
+   "rect": {
+    "x": 422,
+    "y": 304.609375,
+    "w": 220.03125,
+    "h": 46,
+    "disp": "block",
+    "vis": "visible",
+    "z": "8"
+   },
+   "after": {
+    "phase": "freefall"
+   },
+   "errors": []
+  },
+  "errors": []
+ }
 }
