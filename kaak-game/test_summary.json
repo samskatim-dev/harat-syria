@@ -1,11 +1,8 @@
 {
-  "when": "2026-12-26T15:36:20.978Z",
-  "ok": false,
+  "when": "2026-12-26T15:41:13.821Z",
+  "ok": true,
   "checks": 45,
-  "failed": [
-    "no_console_errors",
-    "fallback_no_errors"
-  ],
+  "failed": [],
   "version": null,
   "cycle": {
     "served": 1,
@@ -38,10 +35,10 @@
     }
   },
   "perf": {
-    "framesIn3s": 22,
-    "fps": 12,
-    "calls": 77,
-    "tris": 27978
+    "framesIn3s": 24,
+    "fps": 14,
+    "calls": 75,
+    "tris": 27966
   },
   "buttons": {
     "bake": {
@@ -100,10 +97,6 @@
     "kaak-game/shots/09_after3min.jpg",
     "kaak-game/shots/10_fallback.jpg"
   ],
-  "errors": [
-    "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-    "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-    "console: Failed to load resource: the server responded with a status of 404 (File not found)"
-  ],
+  "errors": [],
   "fatal": null
 }
