@@ -1,0 +1,55 @@
+name: kaak-fetch
+
+on:
+  push:
+    paths:
+      - '.github/workflows/kaak-fetch.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kaak-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: download kaak.glb + preview shots from release
+        run: |
+          set -e
+          base="https://github.com/samskatim-dev/harat-syria/releases/download/kaak-model-v1"
+          mkdir -p kaak/shots
+          curl -fsSL --retry 3 -o kaak/kaak.glb "$base/kaak.glb"
+          for s in top front side perspective; do
+            curl -fsSL --retry 3 -o "kaak/shots/shot_$s.jpg" "$base/shot_$s.jpg"
+          done
+          ls -l kaak kaak/shots
+          sha256sum kaak/kaak.glb
+      - name: verify glb
+        run: |
+          python3 - <<'PY'
+          import struct, json
+          d = open('kaak/kaak.glb', 'rb').read()
+          magic, ver, length = struct.unpack('<III', d[:12])
+          assert magic == 0x46546c67 and ver == 2 and length == len(d), 'bad glb header'
+          clen, ctype = struct.unpack('<II', d[12:20])
+          j = json.loads(d[20:20 + clen])
+          assert j['accessors'][3]['count'] % 3 == 0
+          print('glb ok:', len(d), 'bytes,', j['accessors'][3]['count'] // 3, 'tris')
+          PY
+      - name: commit
+        run: |
+          set -e
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add kaak/kaak.glb kaak/shots
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "kaak: add kaak.glb + preview shots from release"
+          git pull --rebase origin main || true
+          git push origin main
