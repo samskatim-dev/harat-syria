@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'demo/patch.py'
+      - 'demo/street.html.gz.b64'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +23,14 @@ jobs:
         with:
           ref: main
       - name: apply patch
+        if: ${{ hashFiles('demo/patch.py') != '' }}
         run: python3 demo/patch.py
+      - name: unpack street html
+        if: ${{ hashFiles('demo/street.html.gz.b64') != '' }}
+        run: |
+          base64 -d demo/street.html.gz.b64 | gunzip > demo/street.html
+          rm -f demo/street.html.gz.b64
+          python3 -c "import hashlib;h=open('demo/street.html','rb').read();print(len(h),hashlib.sha256(h).hexdigest());assert len(h)==56163"
       - name: commit changes
         run: |
           git config user.name "pally-build"
@@ -32,6 +40,10 @@ jobs:
           git diff --cached --quiet || git commit -m "demo: apply patch [skip ci]"
           git pull --rebase origin main || true
           git push origin main
+      - name: trigger asset build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run download-assets.yml --repo "$GITHUB_REPOSITORY" --ref main
       - name: trigger demo test
         env:
           GH_TOKEN: ${{ github.token }}

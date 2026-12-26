@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "updated": "2026-12-26",
+  "note": "مجسمات مشهد الشارع السوري demo/street.html — الـGitHub Action (download-demo-assets) بينزّلها ويحسّنها بنفس خط أنابيب demo/assets (gltf-transform: خامات 512 + WebP + join/simplify + Meshopt) وبيكتب demo/street_assets_manifest.json. كلها CC0 1.0 من mint.ط.",
+  "limits": {
+    "each_model_mb_max": 2,
+    "total_mb_max": 4,
+    "calls_max": 80,
+    "texture_size": 512,
+    "texture_format": "webp",
+    "geometry_compression": "meshopt"
+  },
+  "pipeline": {
+    "tool": "gltf-transform@4",
+    "order": ["dedup", "flatten", "join", "weld", "simplify?", "resize 512", "webp q80", "prune", "meshopt medium"]
+  },
+  "assets": [
+    {
+      "id": "taxi", "title": "Yellow Taxi Cab (تاكسي أصفر واقعي)", "file": "taxi_yellow.glb", "type": "vehicle",
+      "url": "https://mint.gg/free-3d-models/download/yellow-taxi-cab.glb",
+      "page": "https://mint.gg/free-3d-models/yellow-taxi-cab",
+      "author": "Mint", "license": "CC0 1.0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Yellow Taxi Cab — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "optimize": { "flatten": true, "join": true, "weld": true, "simplifyRatio": 0.55, "simplifyError": 0.005, "textureSize": 512, "webpQuality": 80, "compress": "meshopt" }
+    },
+    {
+      "id": "b_villa", "title": "Arabic Villa (فيلا عربية)", "file": "bld_arabic_villa.glb", "type": "building",
+      "url": "https://mint.gg/free-3d-models/download/arabic-villa.glb",
+      "page": "https://mint.gg/free-3d-models/arabic-villa",
+      "author": "Mint", "license": "CC0 1.0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Arabic Villa — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "optimize": { "flatten": true, "join": true, "weld": true, "simplifyRatio": 0.6, "simplifyError": 0.005, "textureSize": 512, "webpQuality": 80, "compress": "meshopt" }
+    },
+    {
+      "id": "b_old", "title": "Old House (بيت قديم)", "file": "bld_old_house.glb", "type": "building",
+      "url": "https://mint.gg/free-3d-models/download/old-house.glb",
+      "page": "https://mint.gg/free-3d-models/old-house",
+      "author": "Mint", "license": "CC0 1.0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Old House — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "optimize": { "flatten": true, "join": true, "weld": true, "simplifyRatio": 0.6, "simplifyError": 0.005, "textureSize": 512, "webpQuality": 80, "compress": "meshopt" }
+    },
+    {
+      "id": "b_row", "title": "Townhouse Row (صف بيوت حجرية)", "file": "bld_townhouse_row.glb", "type": "building",
+      "url": "https://mint.gg/free-3d-models/download/townhouse-row.glb",
+      "page": "https://mint.gg/free-3d-models/townhouse-row",
+      "author": "Mint", "license": "CC0 1.0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Townhouse Row — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "optimize": { "flatten": true, "join": true, "weld": true, "simplifyRatio": 0.55, "simplifyError": 0.005, "textureSize": 512, "webpQuality": 80, "compress": "meshopt" }
+    },
+    {
+      "id": "b_tower", "title": "Apartment Block (بناية سكنية)", "file": "bld_apartment_block.glb", "type": "building",
+      "url": "https://mint.gg/free-3d-models/download/apartment-tower-block.glb",
+      "page": "https://mint.gg/free-3d-models/apartment-tower-block",
+      "author": "Mint", "license": "CC0 1.0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Apartment Block — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "optimize": { "flatten": true, "join": true, "weld": true, "simplifyRatio": 0.55, "simplifyError": 0.005, "textureSize": 512, "webpQuality": 80, "compress": "meshopt" }
+    },
+    {
+      "id": "b_riad", "title": "Moroccan Riad House (دار دمشقي)", "file": "bld_riad_house.glb", "type": "building",
+      "url": "https://mint.gg/free-3d-models/download/moroccan-riad-house.glb",
+      "page": "https://mint.gg/free-3d-models/moroccan-riad-house",
+      "author": "Mint", "license": "CC0 1.0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Moroccan Riad House — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "optimize": { "flatten": true, "join": true, "weld": true, "simplifyRatio": 0.6, "simplifyError": 0.005, "textureSize": 512, "webpQuality": 80, "compress": "meshopt" }
+    }
+  ]
+}
