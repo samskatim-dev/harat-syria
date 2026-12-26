@@ -24,6 +24,8 @@
     sesameScore: 5,
     kaakScore: 60,
     kaakSesame: 10,
+    cheeseSesame: 2,
+    cheeseScore: 12,
     magnetBase: 1.4,
     magnetPerLevel: 0.95,
     multStep: 0.25,
@@ -40,6 +42,8 @@
     bar:       { kind: 'overhead', w: 6.4,  h: 2.1,  d: 0.8,  bottom: 0.9 },
   };
   const FULL_WIDTH = { wall: true, bar: true };
+  const CHEESE_TYPES = { cheeseCube: true, cheeseSlice: true, akkawi: true, cheeseTri: true };
+  const CHEESES = ['cheeseCube', 'cheeseSlice', 'akkawi', 'cheeseTri'];
 
   const UPGRADES = {
     magnet: { name: 'مغناطيس', desc: 'يجذب السمسم من بعيد', max: 5, costs: [20, 45, 80, 130, 200] },
@@ -95,6 +99,7 @@
       this.score = 0;
       this.runSesame = 0;
       this.runKaak = 0;
+      this.runCheese = 0;
       this.speed = CFG.baseSpeed;
       this.maxSpeed = CFG.baseSpeed;
       this.hearts = CFG.maxHearts;
@@ -233,10 +238,11 @@
       this.entities.push(e);
       return e;
     }
-    _addPickup(cat, lane, z, xOverride) {
+    _addPickup(type, lane, z) {
       const l = clamp(lane | 0, 0, MAX_LANE);
+      const cat = (type === 'sesame' || type === 'kaak') ? type : (CHEESE_TYPES[type] ? 'cheese' : 'sesame');
       const e = {
-        id: this.nextId++, cat: cat, type: cat, x: xOverride !== undefined ? xOverride : LANES[l], z: z,
+        id: this.nextId++, cat: cat, type: type, x: LANES[l], z: z,
         w: 0.5, h: 0.5, d: 0.5, kind: 'pickup', bottom: 0, lane: l,
         dead: false, collected: false, ph: this.rng() * 6.28,
       };
@@ -246,8 +252,13 @@
     // API للاختبار
     spawnEntity(type, lane, z) {
       if (OBSTACLES[type]) return this._addObstacle(type, lane, z);
-      if (type === 'sesame' || type === 'kaak') return this._addPickup(type, lane, z);
+      if (type === 'sesame' || type === 'kaak' || CHEESE_TYPES[type]) return this._addPickup(type, lane, z);
       return null;
+    }
+    _coinType(r) {
+      // الجبنة هي الأساس بالشوارع — السمسم نادر
+      if (r() < 0.12) return 'sesame';
+      return CHEESES[(r() * CHEESES.length) | 0];
     }
 
     rowInterval() {
@@ -294,14 +305,16 @@
         const type = r() < 0.55 ? pick(tallTypes) : pick(lowTypes);
         this._addObstacle(type, lane, z0);
         if (type === 'barrier' || type === 'chair') {
-          // قوس سمسم فوق العائق
+          // قوس سمسم/جبنة فوق العائق
           if (r() < 0.75) {
-            for (let i = -2; i <= 2; i++) this._addPickup('sesame', lane, z0 - i * 2.1);
+            const ct = this._coinType(r);
+            for (let i = -2; i <= 2; i++) this._addPickup(ct, lane, z0 - i * 2.1);
           }
         } else if (r() < 0.4) {
-          // سمسم بمسار تاني
+          // سمسم/جبنة بمسار تاني
           const other = (lane + 1 + ((r() * 2) | 0)) % 3;
-          for (let i = 0; i < 5; i++) this._addPickup('sesame', other, z0 - 2 - i * 2.2);
+          const ct = this._coinType(r);
+          for (let i = 0; i < 5; i++) this._addPickup(ct, other, z0 - 2 - i * 2.2);
         }
       } else if (pattern === 'double') {
         const free = (r() * 3) | 0;
@@ -309,19 +322,23 @@
           if (l === free) continue;
           this._addObstacle(pick(tallTypes), l, z0);
         }
-        for (let i = 0; i < 5; i++) this._addPickup('sesame', free, z0 - 4 - i * 2.2);
+        const ct = this._coinType(r);
+        for (let i = 0; i < 5; i++) this._addPickup(ct, free, z0 - 4 - i * 2.2);
       } else if (pattern === 'wall') {
         this._addObstacle('wall', 1, z0);
         const lane = (r() * 3) | 0;
-        for (let i = -2; i <= 2; i++) this._addPickup('sesame', lane, z0 - i * 2.0);
+        const ct = this._coinType(r);
+        for (let i = -2; i <= 2; i++) this._addPickup(ct, lane, z0 - i * 2.0);
       } else if (pattern === 'bar') {
         this._addObstacle('bar', 1, z0);
         const lane = (r() * 3) | 0;
-        for (let i = -1; i <= 3; i++) this._addPickup('sesame', lane, z0 - 2 - i * 1.9);
+        const ct = this._coinType(r);
+        for (let i = -1; i <= 3; i++) this._addPickup(ct, lane, z0 - 2 - i * 1.9);
       } else if (pattern === 'coins') {
         const lane = (r() * 3) | 0;
         const n = 6 + ((r() * 3) | 0);
-        for (let i = 0; i < n; i++) this._addPickup('sesame', lane, z0 - i * 2.2);
+        const ct = this._coinType(r);
+        for (let i = 0; i < n; i++) this._addPickup(ct, lane, z0 - i * 2.2);
       } else if (pattern === 'kaak') {
         const lane = (r() * 3) | 0;
         this._addPickup('kaak', lane, z0);
@@ -355,6 +372,13 @@
         this.runSesame++;
         this.score += CFG.sesameScore * this.mult;
         this.emit({ type: 'sesame', x: e.x, z: e.z });
+      } else if (e.cat === 'cheese') {
+        e.collected = true;
+        this.save.sesame += CFG.cheeseSesame;
+        this.runSesame += CFG.cheeseSesame;
+        this.runCheese++;
+        this.score += CFG.cheeseScore * this.mult;
+        this.emit({ type: 'cheese', kind: e.type, x: e.x, z: e.z });
       } else if (e.cat === 'kaak') {
         e.collected = true;
         this.save.sesame += CFG.kaakSesame;
@@ -429,7 +453,7 @@
         const dx = Math.abs(e.x - px);
         const dz = Math.abs(e.z);
 
-        if (e.cat === 'sesame' || e.cat === 'kaak') {
+        if (e.cat === 'sesame' || e.cat === 'cheese' || e.cat === 'kaak') {
           // مغناطيس
           if (magnetR > 0 && e.z < 14 && e.z > -magnetR - 2) {
             const dist = Math.hypot(e.x - px, e.z);
@@ -547,7 +571,7 @@
   }
 
   const api = {
-    SAVE_KEY, LANES, CFG, OBSTACLES, UPGRADES, RunnerCore,
+    SAVE_KEY, LANES, CFG, OBSTACLES, UPGRADES, CHEESE_TYPES, RunnerCore,
     defaultSave, normalizeSave, mulberry32,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

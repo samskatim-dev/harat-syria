@@ -230,6 +230,37 @@ function step(core, seconds, bot) {
   check('bot_survives_120s_some', ok >= 6, ok);
 }
 
+// 19) جمع الجبنة (مكعب جبنة بيضا / شريحة جبنة / شرائح عشقوان / مثلثات جبنة) — الجبنة أساس الشوارع
+{
+  const c = new RunnerCore({ seed: 19 }); c.startRun();
+  c.spawnTimer = 99;
+  const s0 = c.save.sesame;
+  for (const t of ['cheeseCube', 'cheeseSlice', 'akkawi', 'cheeseTri']) {
+    c.entities.length = 0;
+    const e = c.spawnEntity(t, 1, -5);
+    check('cheese_spawn_' + t, !!e && e.cat === 'cheese' && e.type === t, e && { cat: e.cat, type: e.type });
+    step(c, 0.6);
+  }
+  check('cheese_collect_all_four', c.runCheese === 4 && c.save.sesame === s0 + 8, { n: c.runCheese, s: c.save.sesame });
+  // spawnRow: الجبنة أكثر من السمسم بكتير
+  let cheeseFromRows = 0, sesameFromRows = 0, rowCheeseEnt = 0, rowSesameEnt = 0;
+  for (let seed = 300; seed < 312; seed++) {
+    const c2 = new RunnerCore({ seed });
+    c2.startRun();
+    step(c2, 25, true);
+    cheeseFromRows += c2.runCheese;
+    sesameFromRows += c2.runSesame;
+  }
+  for (let seed = 300; seed < 306; seed++) {
+    const c3 = new RunnerCore({ seed });
+    c3.startRun(); c3.spawnTimer = 99;
+    for (let r = 0; r < 40; r++) { c3.spawnRow(); }
+    for (const e of c3.entities) { if (e.cat === 'cheese') rowCheeseEnt++; else if (e.cat === 'sesame') rowSesameEnt++; }
+  }
+  check('rows_spawn_cheese', cheeseFromRows >= 20, { cheeseFromRows, sesameFromRows });
+  check('rows_cheese_dominates', rowCheeseEnt > rowSesameEnt * 2, { rowCheeseEnt, rowSesameEnt });
+}
+
 // 18) ما في NaN
 {
   const c = new RunnerCore({ seed: 18 }); c.startRun(); step(c, 60, true);

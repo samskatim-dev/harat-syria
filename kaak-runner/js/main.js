@@ -57,8 +57,8 @@ try {
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xd98a5e, 34, 112);
 const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 420);
-camera.position.set(0, 3.05, 6.7);
-camera.lookAt(0, 1.12, -9);
+camera.position.set(0, 2.35, 4.9);
+camera.lookAt(0, 1.15, -9);
 
 const SUN_DIR = new THREE.Vector3(-0.3, 0.12, -1).normalize();
 const SUN_LIGHT_DIR = new THREE.Vector3(-0.34, 0.52, -0.78).normalize();
@@ -395,9 +395,9 @@ function cloneTemplate(tpl, scale) {
 
 // fallback kaak if glb missing
 function buildFallbackKaak() {
+  // كعكة احتياطية واقفة عمودياً ووجهها للكاميرا (المستوى XY)
   const geo = new THREE.TorusGeometry(0.046, 0.026, 10, 28);
-  geo.scale(1.3, 0.62, 1.7);
-  geo.rotateX(-Math.PI / 2);
+  geo.scale(1.0, 1.35, 0.62);
   const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xc07a36, roughness: 0.8 }));
   m.castShadow = true;
   return m;
@@ -515,7 +515,7 @@ function updateLongScenery(ds) {
 
 // ------------------------------------------------------------------ hero
 let heroRoot = null, heroSpin = null, heroModel = null;
-const HERO = { baseY: 0.56, scale: 6.3, radius: 0.5 };
+const HERO = { baseY: 1.02, scale: 11.5, radius: 0.9 };
 let heroAirSpin = 0;
 let heroBobT = 0;
 
@@ -527,12 +527,13 @@ function buildHero() {
   if (TPL.kaak) {
     model = TPL.kaak.clone(true);
     model.scale.setScalar(HERO.scale);
-    // kaak template is normalized so its base sits at y=0; center it on the pivot
+    // وقوف عمودي: الكعكة واقفة على حرفها ووجهها للكاميرا (المستوى XY) بدل ما تكون ممدودة عالأرض
+    model.rotation.x = Math.PI / 2;
     const s = TPL.kaak.userData.size;
-    model.position.y = -(s.y * HERO.scale) / 2;
+    model.position.set(0, 0, -(s.y * HERO.scale) / 2);
   } else {
     model = buildFallbackKaak();
-    model.scale.setScalar(6.0);
+    model.scale.setScalar(12.0);
   }
   model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
   heroSpin.add(model);
@@ -540,10 +541,6 @@ function buildHero() {
   heroRoot.position.set(0, HERO.baseY, 0);
   scene.add(heroRoot);
 
-  // warm rim glow under hero
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: 0xffb066, transparent: true, opacity: 0.35, depthWrite: false }));
-  glow.position.set(0, -0.22, 0); glow.scale.set(2.3, 1.35, 1);
-  heroRoot.add(glow);
 }
 
 // ------------------------------------------------------------------ obstacles: builders + pools
@@ -696,8 +693,123 @@ const OB_BUILDERS = {
   cart: buildCartMesh, container: buildContainerMesh, palm: buildPalmObstacleMesh,
   barrier: buildBarrierMesh, chair: buildChairMesh, wall: buildWallMesh, bar: buildBarMesh,
 };
-const POOL_COUNT = { cart: 4, container: 3, palm: 4, barrier: 5, chair: 4, wall: 2, bar: 2, sesame: 80, kaak: 3 };
+const POOL_COUNT = { cart: 4, container: 3, palm: 4, barrier: 5, chair: 4, wall: 2, bar: 2, sesame: 60, kaak: 3, cheeseCube: 16, cheeseSlice: 16, akkawi: 14, cheeseTri: 16 };
 
+// جبنة: مكعب جبنة بيضا، شرائح عشقوان، مثلثات جبنة — مجسمات ناعمة مش مكعبات بدائية
+function roundedBoxGeo(sx, sy, sz, r, seg) {
+  const geo = new THREE.BoxGeometry(sx, sy, sz, seg, seg, seg);
+  const p = geo.attributes.position;
+  const hx = sx / 2 - r, hy = sy / 2 - r, hz = sz / 2 - r;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const cx = clamp(x, -hx, hx), cy = clamp(y, -hy, hy), cz = clamp(z, -hz, hz);
+    const dx = x - cx, dy = y - cy, dz = z - cz;
+    const len = Math.hypot(dx, dy, dz);
+    if (len > 1e-6) {
+      const k = r / len;
+      p.setXYZ(i, cx + dx * k, cy + dy * k, cz + dz * k);
+    }
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+function buildCheeseCubeMesh() {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color: 0xfbf6e8, roughness: 0.34, metalness: 0.03, emissive: 0x4a4024, emissiveIntensity: 0.5 });
+  const geo = roundedBoxGeo(0.46, 0.38, 0.46, 0.1, 4);
+  // لمسة يد: تماسيح خفيفة على السطح
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const n = 1 + 0.035 * Math.sin(x * 21 + y * 13) * Math.cos(z * 17 - y * 9);
+    p.setXYZ(i, x * n, y * n, z * n);
+  }
+  geo.computeVertexNormals();
+  const body = new THREE.Mesh(geo, mat);
+  body.position.y = 0.02; body.castShadow = true;
+  g.add(body);
+  // وجه مقطوع أنعم (شريحة رقيقة فوق)
+  const topSlice = new THREE.Mesh(roundedBoxGeo(0.38, 0.06, 0.38, 0.06, 3), new THREE.MeshStandardMaterial({ color: 0xfffdf6, roughness: 0.28, metalness: 0.02, emissive: 0x5a4d2a, emissiveIntensity: 0.5 }));
+  topSlice.position.y = 0.24; topSlice.rotation.y = 0.35; g.add(topSlice);
+  // رشة نعناع/زعتر أخضر صغيرة
+  const herb = new THREE.MeshStandardMaterial({ color: 0x4f8a3c, roughness: 0.8 });
+  for (let i = 0; i < 4; i++) {
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.018, 6, 5), herb);
+    h.position.set(Math.cos(i * 1.7) * 0.11, 0.3, Math.sin(i * 2.3) * 0.11);
+    g.add(h);
+  }
+  return g;
+}
+function buildAkkawiMesh() {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color: 0xf6dc90, roughness: 0.42, metalness: 0.02, emissive: 0x5c4715, emissiveIntensity: 0.52 });
+  const crust = new THREE.MeshStandardMaterial({ color: 0xebc468, roughness: 0.5, emissive: 0x4a360f, emissiveIntensity: 0.42 });
+  // 3 شرائح متراكمة مائلة شوي
+  const offs = [[0, 0, 0, 0.08], [0.06, 0.085, 0.035, -0.11], [-0.05, 0.17, -0.035, 0.05]];
+  for (let i = 0; i < offs.length; i++) {
+    const [ox, oy, oz, ry] = offs[i];
+    const slice = new THREE.Mesh(roundedBoxGeo(0.54, 0.07, 0.54, 0.06, 3), i === 1 ? crust : mat);
+    slice.position.set(ox, oy, oz); slice.rotation.y = ry; slice.rotation.x = i === 2 ? 0.08 : 0;
+    slice.castShadow = true; g.add(slice);
+  }
+  // ثقوب عشقوان صغيرة على الوجه
+  const holeMat = new THREE.MeshStandardMaterial({ color: 0xd9b25a, roughness: 0.7 });
+  for (const [hx, hz] of [[0.12, 0.1], [-0.11, 0.14], [0.04, -0.12], [-0.14, -0.06]]) {
+    const h = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.033, 0.024, 8), holeMat);
+    h.position.set(hx, 0.21, hz); g.add(h);
+  }
+  return g;
+}
+function buildCheeseTriMesh() {
+  const g = new THREE.Group();
+  // مثلث بزوايا مدوّرة (Extrude) — جبنة مثلثة متل البيكون
+  const R = 0.34;
+  const sh = new THREE.Shape();
+  for (let i = 0; i < 3; i++) {
+    const a = -Math.PI / 2 + i * (Math.PI * 2 / 3);
+    const x = Math.cos(a) * R, y = Math.sin(a) * R;
+    if (i === 0) sh.moveTo(x, y);
+    else {
+      const pa = -Math.PI / 2 + (i - 1) * (Math.PI * 2 / 3);
+      const px = Math.cos(pa) * R, py = Math.sin(pa) * R;
+      const mx = (px + x) / 2, my = (py + y) / 2;
+      // نقطة تحكّم مبعّدة شوي لبروز الزاوية بشكل مدوّر
+      sh.quadraticCurveTo(px * 0.58 + x * 0.42, py * 0.58 + y * 0.42, x * 0.86 + mx * 0.14, y * 0.86 + my * 0.14);
+    }
+  }
+  sh.closePath();
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.24, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 3, curveSegments: 6 });
+  geo.translate(0, 0, -0.12);
+  geo.rotateX(-Math.PI / 2);
+  const cheese = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xfbeab6, roughness: 0.36, metalness: 0.02, emissive: 0x5c4c1c, emissiveIntensity: 0.5 }));
+  cheese.castShadow = true; g.add(cheese);
+  // غلاف فويل أزرق على الزاوية العريضة (بلا أي كتابة/لوجو)
+  const foil = new THREE.Mesh(roundedBoxGeo(0.38, 0.14, 0.24, 0.05, 3), new THREE.MeshStandardMaterial({ color: 0x1f66b0, roughness: 0.32, metalness: 0.55, emissive: 0x0a2648, emissiveIntensity: 0.42 }));
+  foil.position.set(0, 0.095, 0.13); g.add(foil);
+  const foilRim = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.014, 6, 14), new THREE.MeshStandardMaterial({ color: 0xd8dde3, roughness: 0.3, metalness: 0.7 }));
+  foilRim.rotation.x = Math.PI / 2; foilRim.position.set(0.15, 0.175, 0.13); g.add(foilRim);
+  return g;
+}
+
+function buildCheeseSliceMesh() {
+  const g = new THREE.Group();
+  // شريحة جبنة: مربّع مدوّر الأطراف رقيق، أصفر-بيضا ولمّاع شوي
+  const mat = new THREE.MeshStandardMaterial({ color: 0xfdea9e, roughness: 0.32, metalness: 0.03, emissive: 0x604910, emissiveIntensity: 0.55 });
+  const slice = new THREE.Mesh(roundedBoxGeo(0.52, 0.075, 0.52, 0.075, 3), mat);
+  slice.castShadow = true; slice.rotation.y = 0.4; slice.position.y = 0.02; g.add(slice);
+  // حافّة أفتح شوي
+  const crust = new THREE.Mesh(roundedBoxGeo(0.56, 0.03, 0.56, 0.08, 3), new THREE.MeshStandardMaterial({ color: 0xf6d87a, roughness: 0.45, emissive: 0x4e3a0c, emissiveIntensity: 0.4 }));
+  crust.rotation.y = 0.4; g.add(crust);
+  // ثقوب جبنة صغيرة
+  const holeMat = new THREE.MeshStandardMaterial({ color: 0xe6c463, roughness: 0.65 });
+  for (const [hx, hz] of [[0.13, 0.09], [-0.11, 0.13], [0.02, -0.12], [-0.13, -0.06]]) {
+    const h = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.036, 0.11, 8), holeMat);
+    h.position.set(hx * 0.85, 0.02, hz * 0.85); g.add(h);
+  }
+  return g;
+}
+
+const PICKUP_BUILDERS = { cheeseCube: buildCheeseCubeMesh, cheeseSlice: buildCheeseSliceMesh, akkawi: buildAkkawiMesh, cheeseTri: buildCheeseTriMesh };
 function buildPools() {
   for (const type of Object.keys(OB_BUILDERS)) {
     const arr = [];
@@ -709,10 +821,21 @@ function buildPools() {
     }
     pools[type] = arr;
   }
+  // cheese pickups
+  for (const type of Object.keys(PICKUP_BUILDERS)) {
+    const arr = [];
+    for (let i = 0; i < POOL_COUNT[type]; i++) {
+      const m = PICKUP_BUILDERS[type]();
+      m.visible = false;
+      scene.add(m);
+      arr.push(m);
+    }
+    pools[type] = arr;
+  }
   // sesame
-  const sesGeo = new THREE.SphereGeometry(0.125, 10, 8);
-  sesGeo.scale(1.0, 0.55, 1.35);
-  const sesMat = new THREE.MeshStandardMaterial({ color: 0xf2c14e, roughness: 0.35, metalness: 0.35, emissive: 0x8a5400, emissiveIntensity: 0.55 });
+  const sesGeo = new THREE.SphereGeometry(0.17, 12, 10);
+  sesGeo.scale(1.0, 0.62, 1.42);
+  const sesMat = new THREE.MeshStandardMaterial({ color: 0xffe066, roughness: 0.26, metalness: 0.2, emissive: 0xcf9000, emissiveIntensity: 1.05 });
   pools.sesame = [];
   for (let i = 0; i < POOL_COUNT.sesame; i++) {
     const m = new THREE.Mesh(sesGeo, sesMat);
@@ -724,8 +847,8 @@ function buildPools() {
   for (let i = 0; i < POOL_COUNT.kaak; i++) {
     const g = new THREE.Group();
     let k;
-    if (TPL.kaak) { k = TPL.kaak.clone(true); k.scale.setScalar(3.6); const s = TPL.kaak.userData.size; k.position.y = -(s.y * 3.6) / 2; }
-    else { k = buildFallbackKaak(); k.scale.setScalar(3.4); }
+    if (TPL.kaak) { k = TPL.kaak.clone(true); k.scale.setScalar(4.8); k.rotation.x = Math.PI / 2; const s = TPL.kaak.userData.size; k.position.z = -(s.y * 4.8) / 2; }
+    else { k = buildFallbackKaak(); k.scale.setScalar(5.4); }
     k.traverse(o => { if (o.isMesh) o.castShadow = false; });
     g.add(k);
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: 0xffc46a, transparent: true, opacity: 0.65, depthWrite: false }));
@@ -899,6 +1022,7 @@ const SFX = (() => {
     land() { burst(0.09, 240, 0.9, 0.1); },
     coin() { tone(980, 0.08, 'sine', 0.09); tone(1420, 0.11, 'sine', 0.07, 0.055); },
     kaak() { tone(660, 0.1, 'triangle', 0.11); tone(880, 0.1, 'triangle', 0.1, 0.08); tone(1320, 0.16, 'triangle', 0.1, 0.16); },
+    cheese() { tone(760, 0.06, 'triangle', 0.08); tone(1180, 0.09, 'sine', 0.06, 0.045); },
     hit() { tone(170, 0.26, 'sawtooth', 0.16, 0, 60); burst(0.22, 180, 0.8, 0.24); },
     shield() { tone(1100, 0.26, 'triangle', 0.12, 0, 420); burst(0.18, 2400, 1.5, 0.1); },
     gameover() { tone(420, 0.22, 'sawtooth', 0.12, 0, 300); tone(300, 0.26, 'sawtooth', 0.12, 0.2, 200); tone(200, 0.5, 'sawtooth', 0.12, 0.42, 70); },
@@ -1148,6 +1272,7 @@ function drainEvents() {
       case 'dive': SFX.slide(); break;
       case 'land': SFX.land(); spawnParticles(heroRoot.position.x, 0.1, 0.2, 7, 0xf4d9ae, 1.5, 0.7, 0.45); break;
       case 'sesame': SFX.coin(); spawnParticles(ev.x, 0.9, ev.z, 4, 0xffd15a, 1.4, 1.6, 0.5); break;
+      case 'cheese': SFX.cheese(); spawnParticles(ev.x, 0.9, ev.z, 3, 0xfff0c8, 1.1, 1.3, 0.45); break;
       case 'kaak':
         SFX.kaak();
         spawnParticles(ev.x, 1.0, ev.z, 10, 0xffe08a, 2.2, 2.4, 0.7);
@@ -1196,7 +1321,7 @@ function syncEntities(pausedFrame) {
       if (!mesh) continue;
       rec = { mesh, type: e.type };
       entityMeshes.set(e.id, rec);
-      if (e.type === 'sesame' || e.type === 'kaak') {
+      if (e.cat === 'sesame' || e.cat === 'cheese' || e.cat === 'kaak') {
         // reset rotation
         mesh.rotation.set(0, 0, 0);
       }
@@ -1206,6 +1331,10 @@ function syncEntities(pausedFrame) {
       m.position.set(e.x, 0.88 + Math.sin(simTime * 3.2 + (e.ph || 0)) * 0.14, e.z);
       m.rotation.y = simTime * 2.6 + (e.ph || 0);
       m.rotation.z = Math.sin(simTime * 1.7 + (e.ph || 0)) * 0.3;
+    } else if (e.cat === 'cheese') {
+      m.position.set(e.x, 0.86 + Math.sin(simTime * 2.8 + (e.ph || 0)) * 0.14, e.z);
+      m.rotation.y = simTime * 1.9 + (e.ph || 0);
+      m.rotation.z = Math.sin(simTime * 1.5 + (e.ph || 0)) * 0.18;
     } else if (e.cat === 'kaak') {
       m.position.set(e.x, 0.95 + Math.sin(simTime * 2.6 + (e.ph || 0)) * 0.14, e.z);
       m.rotation.y = simTime * 1.8;
@@ -1229,7 +1358,7 @@ function syncHero(dt) {
   const hop = core.mode === 'running' ? Math.abs(Math.sin(heroBobT * 7.5)) * 0.06 : Math.abs(Math.sin(heroBobT * 2.4)) * 0.1;
   let targetY = HERO.baseY + core.y + hop - 0.03;
   let targetSY = 1;
-  if (core.slideT > 0) { targetY = 0.34 + core.y; targetSY = 0.5; }
+  if (core.slideT > 0) { targetY = 0.55 + core.y; targetSY = 0.5; }
   const k = Math.min(1, dt * 16);
   heroRoot.position.x = core.x;
   heroRoot.position.y = lerp(heroRoot.position.y, targetY, k);
@@ -1265,8 +1394,8 @@ function render(dt) {
   }
   const baseFov = camera.fovBase || (camera.fovBase = 54);
   const targetFov = camera.fovBase + (core.mode === 'running' ? clamp((core.speed - CFG.baseSpeed) / (CFG.maxSpeed - CFG.baseSpeed), 0, 1) * 9 : 0);
-  camera.position.y = lerp(camera.position.y, 3.05 + shakeY + (core.mode === 'menu' ? 0.25 : 0), Math.min(1, dt * 4));
-  camera.position.z = 6.7;
+  camera.position.y = lerp(camera.position.y, 2.35 + shakeY + (core.mode === 'menu' ? 0.25 : 0), Math.min(1, dt * 4));
+  camera.position.z = 4.9;
   camera.lookAt(core.x * 0.28 + shakeX, 1.15, -9);
   if (Math.abs(camera.fov - targetFov) > 0.05 && window.innerHeight > 0) {
     // keep portrait fov adjust from onResize: only apply in landscape-ish
@@ -1408,7 +1537,7 @@ function summary() {
   return {
     mode: core.mode, elapsed: +core.elapsed.toFixed(2), distance: +core.distance.toFixed(1),
     score: Math.floor(core.score), best: core.save.best, sesame: core.save.sesame,
-    runSesame: core.runSesame, runKaak: core.runKaak, hearts: core.hearts, shield: core.shield,
+    runSesame: core.runSesame, runKaak: core.runKaak, runCheese: core.runCheese, hearts: core.hearts, shield: core.shield,
     speed: +core.speed.toFixed(2), maxSpeed: +core.maxSpeed.toFixed(2), lane: core.lane,
     x: +core.x.toFixed(2), y: +core.y.toFixed(2), slideT: +core.slideT.toFixed(2), onGround: core.onGround,
     invuln: +core.invuln.toFixed(2), entities: core.entities.length, rows: core.rowsSpawned,
@@ -1476,6 +1605,27 @@ const api = {
     core.save.best = fresh.best; core.save.sesame = fresh.sesame; core.save.runs = 0;
     core.save.upgrades = fresh.upgrades;
     core.refreshStats(); updateMenus(); updateHud();
+  },
+  heroDebug() {
+    if (!heroRoot || !heroModel) return null;
+    heroRoot.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(heroModel);
+    const sz = b.getSize(new THREE.Vector3());
+    let minY = 1e9, maxY = -1e9, minX = 1e9, maxX = -1e9;
+    for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+      const v = new THREE.Vector3(x, y, z).project(camera);
+      minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y);
+      minX = Math.min(minX, v.x); maxX = Math.max(maxX, v.x);
+    }
+    return { size: [+sz.x.toFixed(2), +sz.y.toFixed(2), +sz.z.toFixed(2)], screenH: +((maxY - minY) / 2).toFixed(3), screenW: +((maxX - minX) / 2).toFixed(3), cameraZ: +camera.position.z.toFixed(2), cameraY: +camera.position.y.toFixed(2), boxMinY: +b.min.y.toFixed(2), boxMaxY: +b.max.y.toFixed(2) };
+  },
+  pickupStats() {
+    const out = {};
+    for (const t of ['sesame', 'cheeseCube', 'cheeseSlice', 'akkawi', 'cheeseTri', 'kaak']) {
+      const p = pools[t] || [];
+      out[t] = p.filter(m => m.visible).length;
+    }
+    return out;
   },
   _core: core,
 };

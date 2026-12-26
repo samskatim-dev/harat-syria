@@ -97,6 +97,11 @@ try {
   check('menu_shown', s.menuVisible === true && s.mode === 'menu');
   check('render_calls', s.renderInfo && s.renderInfo.calls > 0 && s.renderInfo.calls < 400, s.renderInfo);
   await shot(page, '00_menu');
+  const hd = await page.evaluate(() => window.__kaakRunner.heroDebug());
+  report.detail.heroDebug = hd;
+  check('hero_upright', !!hd && hd.size[1] > hd.size[2] * 1.5 && hd.size[1] >= hd.size[0], hd);
+  check('hero_screen_big', !!hd && hd.screenH >= 0.3 && hd.screenW >= 0.15, hd);
+  check('camera_close', !!hd && hd.cameraZ <= 5.2, hd && hd.cameraZ);
 
   // ===================================================== 2) ابدأ بلمسة حقيقية
   await page.click('#bStart');
@@ -157,6 +162,23 @@ try {
   check('collect_sesame', r.runSesame >= 1, r.runSesame);
   r = await adv(page, 0.4, false);
   check('collect_kaak', r.runKaak === 1 && r.runSesame >= 11, { kaak: r.runKaak, sesame: r.runSesame });
+  // جمع الجبنة: مكعب جبنة بيضا + شريحة جبنة + شرائح عشقوان + مثلث جبنة
+  await page.evaluate(() => {
+    const a = window.__kaakRunner;
+    a.start();
+    a.spawn('cheeseCube', 1, -5);
+    a.spawn('cheeseSlice', 1, -8);
+    a.spawn('akkawi', 1, -11);
+    a.spawn('cheeseTri', 1, -14);
+  });
+  r = await adv(page, 1.2, false);
+  check('collect_cheese_four_kinds', r.runCheese === 4 && r.runSesame === 8, { cheese: r.runCheese, sesame: r.runSesame });
+  // الجبنة تطلع وتنشاف بالشوارع خلال اللعب العادي
+  await page.evaluate(() => { const a = window.__kaakRunner; a.start(); a.setManual(true); });
+  await adv(page, 6, true);
+  const ps = await page.evaluate(() => window.__kaakRunner.pickupStats());
+  report.detail.pickups = ps;
+  check('cheese_visible_in_street', !!ps && (ps.cheeseCube + ps.cheeseSlice + ps.akkawi + ps.cheeseTri) >= 3, ps);
   // مشهد عوائق للقطة
   await page.evaluate(() => {
     const a = window.__kaakRunner;
@@ -165,8 +187,13 @@ try {
     a.spawn('barrier', 0, -9);
     a.spawn('container', 2, -24);
     a.spawn('palm', 0, -32);
-    for (let i = 0; i < 5; i++) a.spawn('sesame', 1, -16 - i * 2);
-    a.spawn('kaak', 2, -14);
+    a.spawn('cheeseCube', 0, -13);
+    a.spawn('cheeseSlice', 0, -16);
+    a.spawn('akkawi', 2, -13);
+    a.spawn('cheeseTri', 2, -16.5);
+    a.spawn('kaak', 2, -19);
+    a.spawn('sesame', 1, -15);
+    a.spawn('sesame', 1, -17.2);
   });
   await adv(page, 0.25, false);
   await shot(page, '03_obstacles');
@@ -253,6 +280,7 @@ try {
   check('run60_speed_up', s60.speed >= 30 && s60.maxSpeed >= 30 && s60.speed <= 34.01, { speed: s60.speed, max: s60.maxSpeed });
   check('run60_score', s60.score > 1500, s60.score);
   check('run60_collected', s60.runSesame >= 40, s60.runSesame);
+  check('run60_cheese_collected', s60.runCheese >= 5, s60.runCheese);
   check('run60_entities_ok', s60.entities < 60, s60.entities);
   await shot(page, '08_after_60s');
 
