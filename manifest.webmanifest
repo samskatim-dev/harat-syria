@@ -1,0 +1,12 @@
+{
+  "name": "حارات سوريا — Battle Royale",
+  "short_name": "حارات سوريا",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0a0705",
+  "theme_color": "#1a120c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
