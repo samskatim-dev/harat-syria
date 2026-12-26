@@ -1,0 +1,5 @@
+patch_v3 OK -> /tmp/v3_out.js 328008 chars
+live game.js chars: 310490 v3: False wrap: True
+v3 patched chars: 328008
+chunks 14 b64 128108 gz 96080
+EXIT=0

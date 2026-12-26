@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Rebuilds the Harat Syria bundle from the current r*.txt chunks:
-   - decodes current game.js (multi-member gzip inside base64 chunks, any count)
-   - if not already patched, applies the GLB-assets patch (scripts/patch_assets.py)
-   - wraps window.initGame so the game waits for the GLB assets to load (with % on the loading screen)
-   - re-encodes to exactly 14 chunks r1..r14 (index.html loader unchanged)
+"""Rebuilds the Harat Syria bundle (v3):
+   - decodes current r*.txt chunks (any count)
+   - applies patch_v3.py (AST module v3 + camera/spawn/sea/landmarks/labels)
+   - wraps window.initGame so it waits for the GLB assets (% loading)
+   - re-encodes to exactly 14 chunks r1..r14
    Usage: python3 scripts/build_game.py /path/to/GLTFLoader.js
 """
 import base64, gzip, io, os, re, subprocess, sys, zlib
 
 ROOT = os.getcwd()
 CH = 14
-MARK = 'AST = {'
+V3_MARK = 'V3_PATCH_OK'
 WRAP_MARK = '__astWrapDone'
 
 WRAP = """window.__astWrapDone = true;
@@ -25,7 +25,7 @@ window.initGame = function(){
   }
   if(typeof window.__astLoad === 'function'){
     try{ window.__astLoad(showPct).then(go, go); }catch(e){ go(); }
-    setTimeout(go, 16000);
+    setTimeout(go, 28000);
   } else { go(); }
 };
 """
@@ -49,23 +49,23 @@ def gunzip_all(data):
     return out
 
 def main():
-    loader_path = sys.argv[1]
     raw = gunzip_all(base64.b64decode(read_chunks()))
     js = raw.decode('utf-8', 'ignore')
-    print('base game.js chars:', len(js), 'patched already:', MARK in js)
+    print('live game.js chars:', len(js), 'v3:', V3_MARK in js, 'wrap:', WRAP_MARK in js)
 
-    if MARK not in js:
-        io.open('/tmp/base_game.js', 'w', encoding='utf-8').write(js)
-        subprocess.check_call([sys.executable, 'scripts/patch_assets.py', '/tmp/base_game.js', '/tmp/new_game.js',
-                               'scripts/assets_module.js', loader_path])
-        js = io.open('/tmp/new_game.js', encoding='utf-8').read()
-        print('patched game.js chars:', len(js))
+    if V3_MARK not in js:
+        io.open('/tmp/v3_in.js', 'w', encoding='utf-8').write(js)
+        subprocess.check_call([sys.executable, 'scripts/patch_v3.py', '/tmp/v3_in.js', '/tmp/v3_out.js', 'scripts/assets_module_v3.js'])
+        js = io.open('/tmp/v3_out.js', encoding='utf-8').read()
+        print('v3 patched chars:', len(js))
 
     if WRAP_MARK not in js:
         anchor = 'window.initGame = initGame;'
         if anchor not in js: raise SystemExit('initGame anchor missing')
         js = js.replace(anchor, anchor + '\n' + WRAP, 1)
         print('wrapped initGame')
+    else:
+        js = js.replace('setTimeout(go, 16000)', 'setTimeout(go, 28000)')
 
     gz = gzip.compress(js.encode('utf-8'), 9)
     b64 = base64.b64encode(gz).decode('ascii')
