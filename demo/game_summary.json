@@ -1,18 +1,43 @@
 {
- "when": "2026-12-26T11:03:37.367Z",
+ "when": "2026-12-26T11:27:04.655Z",
  "checks": {
   "all_loaded": true,
   "no_js_errors": true,
   "no_console_errors": true,
   "rig_ok": true,
-  "cities": 14,
-  "buildings": 46,
-  "shots_ok": 10
+  "cities": 20,
+  "border_pts": 40,
+  "loot_total": 102,
+  "sys_ok": false,
+  "sys_fails": [
+   "city_built",
+   "freefall",
+   "chute_opens",
+   "chute_lands",
+   "pickup_ammo",
+   "pickup_med",
+   "use_med",
+   "pickup_armor",
+   "armor_soaks",
+   "weapon_akm",
+   "weapon_akc",
+   "auto_fire",
+   "semi_fire",
+   "reload",
+   "bot_damage",
+   "bot_kill",
+   "bot_drop",
+   "zone_damage",
+   "nade_boom"
+  ],
+  "sys_error": null,
+  "shots_ok": 12,
+  "shots_total": 12
  },
  "bench": {
   "fpsAvg": 3,
-  "calls": 90,
-  "rendererTris": 1226545,
+  "calls": 115,
+  "rendererTris": 1572069,
   "loaded": [
    "soldier",
    "ak47",
@@ -29,18 +54,171 @@
   "errors": [],
   "phase": "plane",
   "alive": 100,
-  "cities": 14,
-  "buildings": 46,
-  "palms": 28,
-  "signs": 0,
+  "cities": 20,
+  "buildings": 56,
+  "palms": 37,
+  "signs": 2,
   "botPool": 3,
   "rigOk": true,
   "zoneOn": true,
+  "loot": 102,
+  "borderPts": 40,
+  "roads": 28,
+  "landmarks": 2,
   "gun": {
    "length": 0.9,
-   "meshes": 7
+   "meshes": 16
   },
   "consoleErrors": []
+ },
+ "sys": {
+  "ok": false,
+  "checks": {
+   "district_built": true,
+   "district_loot": true,
+   "city_built": false,
+   "syria_cities": true,
+   "syria_border": true,
+   "syria_loot": true,
+   "plane_start": true,
+   "plane_moves": true,
+   "freefall": false,
+   "chute_opens": false,
+   "chute_lands": false,
+   "pickup_ammo": false,
+   "pickup_med": false,
+   "use_med": false,
+   "pickup_armor": false,
+   "armor_soaks": false,
+   "weapon_akm": false,
+   "weapon_akc": false,
+   "auto_fire": false,
+   "semi_fire": false,
+   "reload": false,
+   "bot_damage": false,
+   "bot_kill": false,
+   "bot_drop": false,
+   "zone_damage": false,
+   "fps_gun_close": true,
+   "tps_gun_far": true,
+   "view_toggle": true,
+   "nade_thrown": true,
+   "nade_boom": false,
+   "gfx_presets": true,
+   "settings_saved": true,
+   "hud_ok": true
+  },
+  "nums": {
+   "district_built": {
+    "b": 6,
+    "p": 6,
+    "s": 6
+   },
+   "district_loot": 18,
+   "city_built": {
+    "b": 16,
+    "loot": 48,
+    "zone": 235
+   },
+   "syria_cities": {
+    "cities": 20,
+    "inside": 20
+   },
+   "syria_border": {
+    "border": 40,
+    "roads": 28,
+    "land": 2
+   },
+   "syria_loot": 99,
+   "plane_start": "plane",
+   "plane_moves": 176,
+   "freefall": {
+    "y": 172,
+    "vy": 0
+   },
+   "chute_opens": "free",
+   "chute_lands": {
+    "state": "free",
+    "y": 172.49997868241434
+   },
+   "pickup_ammo": 0,
+   "pickup_med": 0,
+   "use_med": 40,
+   "pickup_armor": 0,
+   "armor_soaks": {
+    "hp": 60,
+    "armor": 0
+   },
+   "weapon_akm": {
+    "w": "ak47",
+    "ammo": 30
+   },
+   "weapon_akc": {
+    "w": "ak47",
+    "ammo": 30
+   },
+   "auto_fire": {
+    "shots": 0,
+    "ammo": 30
+   },
+   "semi_fire": 0,
+   "reload": {
+    "ammo": 5,
+    "reserve": 50
+   },
+   "bot_damage": {
+    "hp": 100,
+    "alive": true
+   },
+   "bot_kill": {
+    "kills": 0
+   },
+   "bot_drop": 0,
+   "zone_damage": 100,
+   "fps_gun_close": 0.38,
+   "tps_gun_far": 3.92,
+   "view_toggle": {
+    "v0": "tps",
+    "v1": "fps"
+   },
+   "nade_thrown": {
+    "live": 1
+   },
+   "nade_boom": {
+    "hp": 100,
+    "ex": 0
+   },
+   "gfx": {
+    "low": {
+     "dpr": 1,
+     "shadow": false,
+     "pool": 3
+    },
+    "medium": {
+     "dpr": 1.5,
+     "shadow": true,
+     "pool": 5
+    },
+    "high": {
+     "dpr": 2,
+     "shadow": true,
+     "pool": 8
+    },
+    "ultra": {
+     "dpr": 2,
+     "shadow": true,
+     "pool": 12
+    }
+   },
+   "gfx_presets": {
+    "dpr": 2,
+    "shadow": true,
+    "pool": 12
+   },
+   "settings_saved": 1.7,
+   "hud_ok": "30 / 150"
+  },
+  "error": null
  },
  "shots": [
   "game_menu:ok",
@@ -50,6 +228,8 @@
   "game_tps:ok",
   "game_fps:ok",
   "game_shoot:ok",
+  "game_scope:ok",
+  "game_loot:ok",
   "game_city:ok",
   "game_district:ok",
   "game_map:ok"
