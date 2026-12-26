@@ -1,1 +1,53 @@
-__TESTWF__
+name: demo-test
+
+on:
+  workflow_run:
+    workflows: ["download-demo-assets"]
+    types: [completed]
+  push:
+    paths:
+      - 'demo/index.html'
+      - 'demo/tools/demo_test.mjs'
+      - '.github/workflows/demo-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: demo-test
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: install puppeteer-core (no bundled chromium)
+        run: |
+          mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null 2>&1 && npm i puppeteer-core@23 >/dev/null 2>&1
+          cp "$GITHUB_WORKSPACE/demo/tools/demo_test.mjs" /tmp/pt/test.mjs
+      - name: serve repo on 8123
+        run: |
+          (cd "$GITHUB_WORKSPACE" && nohup python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/http.log 2>&1 &)
+          for i in 1 2 3 4 5 6 7 8 9 10; do curl -fsS http://127.0.0.1:8123/demo/assets.json >/dev/null && break; sleep 1; done
+      - name: run FPS test + screenshots (390x844)
+        env:
+          DEMO_ROOT: ${{ github.workspace }}
+          DEMO_URL: http://127.0.0.1:8123/demo/
+        run: node /tmp/pt/test.mjs
+      - name: commit shots + report
+        if: always()
+        run: |
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add demo/shots demo/test_report.json || true
+          git diff --cached --quiet || git commit -m "demo: test report + screenshots [skip ci]"
+          git pull --rebase origin main || true
+          git push origin main

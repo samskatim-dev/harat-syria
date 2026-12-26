@@ -1,1 +1,355 @@
-__INDEX__
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15110d">
+<title>حارات سوريا — مشهد تجريبي</title>
+<style>
+  html,body{margin:0;height:100%;background:#15110d;color:#f1e6d6;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none}
+  canvas{display:block;width:100vw;height:100vh}
+  #hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  #top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .pill{background:rgba(15,12,9,.62);border:1px solid rgba(241,230,214,.14);border-radius:999px;padding:5px 11px;font-size:12px;line-height:1.35;backdrop-filter:blur(6px)}
+  #settings{display:flex;gap:6px;pointer-events:auto}
+  #settings button{background:rgba(15,12,9,.62);color:#f1e6d6;border:1px solid rgba(241,230,214,.18);border-radius:999px;padding:6px 10px;font-size:12px;font-family:inherit}
+  #settings button.on{background:#c98a3c;border-color:#c98a3c;color:#1b1208;font-weight:700}
+  #bottom{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  #stats{font-variant-numeric:tabular-nums}
+  #errs{max-width:100%;font-size:11px;color:#ffb4a2;background:rgba(60,15,10,.72);border-radius:10px;padding:6px 9px;display:none;white-space:pre-wrap;word-break:break-word}
+  #loading{position:fixed;inset:0;background:#15110d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .35s;z-index:10}
+  #loading.hide{opacity:0;pointer-events:none}
+  #loading h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.2px}
+  #bar{width:min(70vw,300px);height:6px;border-radius:999px;background:rgba(241,230,214,.14);overflow:hidden}
+  #bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#c98a3c,#f0c27a);transition:width .15s}
+  #pct{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+  #loadtxt{font-size:12px;opacity:.75;min-height:16px}
+  #log{font-size:11px;opacity:.6;max-width:80vw;text-align:center;min-height:16px}
+  .hidden{display:none!important}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="loading">
+  <h1>حارات سوريا — مشهد تجريبي</h1>
+  <div id="pct">0%</div>
+  <div id="bar"><i></i></div>
+  <div id="loadtxt">تحميل…</div>
+  <div id="log"></div>
+</div>
+<div id="hud" class="hidden">
+  <div id="top">
+    <div class="pill" id="fps">— FPS</div>
+    <div id="settings">
+      <button data-g="low">منخفض</button>
+      <button data-g="medium">متوسط</button>
+      <button data-g="high">عالي</button>
+    </div>
+  </div>
+  <div id="bottom">
+    <div class="pill" id="stats">—</div>
+    <div id="errs"></div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const params = new URLSearchParams(location.search);
+const setting = (['low','medium','high'].includes(params.get('g')) ? params.get('g') : 'medium');
+const shot = params.get('shot') || '';
+let bench = params.has('bench');
+const showUI = !shot && !bench && params.get('ui') !== '0';
+
+const DEMO = window.__demo = {
+  ready:false, benchDone:false, setting, shot,
+  fps:0, fpsAvg:0, frames:0, elapsed:0,
+  errors:[], loaded:[], placeholder:[], tris:{}, rendererTris:0, calls:0,
+  viewport:[innerWidth, innerHeight]
+};
+
+const Q = {
+  low:    { dpr:1,   shadows:false, shadowSize:0,    fogNear:14, fogFar:46, hemi:0.95, sun:1.25, antialias:false },
+  medium: { dpr:1.5, shadows:true,  shadowSize:1024, fogNear:18, fogFar:66, hemi:1.05, sun:1.6,  antialias:true  },
+  high:   { dpr:2,   shadows:true,  shadowSize:2048, fogNear:24, fogFar:92, hemi:1.15, sun:1.85, antialias:true  }
+}[setting];
+
+const canvas = document.createElement('canvas');
+document.body.prepend(canvas);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: Q.antialias, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, Q.dpr));
+renderer.setSize(innerWidth, innerHeight, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = Q.shadows;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xd8c19b);
+scene.fog = new THREE.Fog(0xd8c19b, Q.fogNear, Q.fogFar);
+
+const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.05, 400);
+
+const hemi = new THREE.HemisphereLight(0xfff1d6, 0x8a6b4a, Q.hemi);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffe3b8, Q.sun);
+sun.position.set(8, 14, 6);
+if (Q.shadows) {
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(Q.shadowSize, Q.shadowSize);
+  sun.shadow.camera.left = -14; sun.shadow.camera.right = 14;
+  sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -14;
+  sun.shadow.camera.near = 1; sun.shadow.camera.far = 60;
+  sun.shadow.bias = -0.0006;
+}
+scene.add(sun);
+
+// الأرض: مستوى كبير + شارع
+const groundMat = new THREE.MeshStandardMaterial({ color: 0xb3926a, roughness: 1, metalness: 0 });
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), groundMat);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = Q.shadows;
+scene.add(ground);
+const road = new THREE.Mesh(new THREE.PlaneGeometry(260, 7.5), new THREE.MeshStandardMaterial({ color: 0x4b443c, roughness: 0.95 }));
+road.rotation.x = -Math.PI / 2;
+road.position.set(0, 0.012, 6.2);
+road.receiveShadow = Q.shadows;
+scene.add(road);
+
+const loader = new GLTFLoader();
+const actor = new THREE.Group();
+scene.add(actor);
+
+let soldierRoot = null, mixer = null, handBone = null, gunPivot = null;
+let carPos = new THREE.Vector3(3.6, 0, 2.6), bldPos = new THREE.Vector3(-5.2, 0, -3.2), palmPos = new THREE.Vector3(2.6, 0, -3.4);
+
+function setLoad(pct, txt) {
+  const p = Math.max(0, Math.min(100, Math.round(pct)));
+  document.getElementById('pct').textContent = p + '%';
+  document.querySelector('#bar i').style.width = p + '%';
+  if (txt !== undefined) document.getElementById('loadtxt').textContent = txt;
+}
+function logLoad(t) { document.getElementById('log').textContent = t; }
+
+function bboxOf(obj) { return new THREE.Box3().setFromObject(obj); }
+function countTris(obj) {
+  let n = 0;
+  obj.traverse(o => {
+    if (o.isMesh && o.geometry) {
+      const g = o.geometry;
+      n += g.index ? g.index.count / 3 : (g.attributes.position ? g.attributes.position.count / 3 : 0);
+    }
+  });
+  return Math.round(n);
+}
+function fitAxis(root, target, axis, groundIt) {
+  const b = bboxOf(root); const s = b.getSize(new THREE.Vector3());
+  const cur = axis === 'y' ? s.y : axis === 'z' ? s.z : axis === 'x' ? s.x : Math.max(s.x, s.y, s.z);
+  if (cur > 0) root.scale.multiplyScalar(target / cur);
+  const b2 = bboxOf(root); const c = b2.getCenter(new THREE.Vector3());
+  root.position.x -= c.x; root.position.z -= c.z;
+  if (groundIt) root.position.y -= b2.min.y; else root.position.y -= c.y;
+  return root;
+}
+function makeLabelSprite(text) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgba(90,20,20,0.92)'; g.fillRect(0, 0, 512, 128);
+  g.fillStyle = '#fff'; g.font = 'bold 44px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text.slice(0, 24), 256, 64);
+  const tex = new THREE.CanvasTexture(c);
+  const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+  spr.scale.set(2.6, 0.65, 1); spr.position.y = 2.6;
+  return spr;
+}
+function addPlaceholder(a) {
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.8, 1.8), new THREE.MeshStandardMaterial({ color: 0x8a2b2b, roughness: 0.8 }));
+  box.position.copy(positionFor(a.id));
+  box.position.y = 0.9;
+  box.name = 'PLACEHOLDER_' + a.id;
+  box.add(makeLabelSprite('بديل: ' + a.id));
+  box.castShadow = Q.shadows; box.receiveShadow = Q.shadows;
+  scene.add(box);
+  DEMO.placeholder.push(a.id);
+}
+function positionFor(id) {
+  if (id === 'car') return carPos;
+  if (id === 'building') return bldPos;
+  if (id === 'palm') return palmPos;
+  return new THREE.Vector3(0, 0, 0);
+}
+
+function setupSoldier(root, gltf) {
+  fitAxis(root, 1.79, 'y', true);
+  soldierRoot = root;
+  actor.add(root);
+  if (gltf.animations && gltf.animations.length) {
+    mixer = new THREE.AnimationMixer(root);
+    const clip = gltf.animations.find(c => /idle/i.test(c.name)) || gltf.animations[0];
+    mixer.clipAction(clip).play();
+    mixer.update(0);
+  }
+  root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; o.frustumCulled = false; } });
+  root.updateMatrixWorld(true);
+  handBone = root.getObjectByName('Hand_R') || root.getObjectByName('HandR') || null;
+  DEMO.soldier = { bones: 0, anims: (gltf.animations || []).map(a => a.name) };
+  root.traverse(o => { if (o.isBone) DEMO.soldier.bones++; });
+}
+
+function attachGun(gltf) {
+  const root = gltf.scene;
+  // وجّه أطول محور للسلاح على +Z (أمام الشخصية) ثم اضبط الطول على 0.9م
+  const b = bboxOf(root); const s = b.getSize(new THREE.Vector3());
+  if (s.x >= s.y && s.x >= s.z) root.rotation.y = -Math.PI / 2;
+  else if (s.y >= s.x && s.y >= s.z) root.rotation.x = Math.PI / 2;
+  root.updateMatrixWorld(true);
+  fitAxis(root, 0.9, 'max', false);
+  root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } });
+  gunPivot = new THREE.Group();
+  gunPivot.add(root);
+  scene.add(gunPivot);
+  gunPivot.updateMatrixWorld(true);
+  if (handBone) {
+    const hp = new THREE.Vector3(); handBone.getWorldPosition(hp);
+    const sq = new THREE.Quaternion(); actor.getWorldQuaternion(sq);
+    gunPivot.quaternion.copy(sq);
+    gunPivot.position.copy(hp).add(new THREE.Vector3(0, -0.02, 0.16));
+    handBone.attach(gunPivot);
+  } else {
+    gunPivot.position.set(0.35, 1.1, 0.5);
+  }
+}
+
+function place(a, gltf) {
+  const root = gltf.scene;
+  if (a.id === 'soldier') { setupSoldier(root, gltf); }
+  else if (a.id === 'ak47') { attachGun(gltf); }
+  else if (a.id === 'car') { fitAxis(root, 4.3, 'max', true); root.position.copy(carPos); root.rotation.y = -0.55; root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } }); scene.add(root); }
+  else if (a.id === 'building') { fitAxis(root, 6.6, 'y', true); root.position.copy(bldPos); root.rotation.y = 0.72; root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } }); scene.add(root); }
+  else if (a.id === 'palm') { fitAxis(root, 6.2, 'y', true); root.position.copy(palmPos); root.rotation.y = 0.4; root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } }); scene.add(root); }
+  else { fitAxis(root, 2, 'max', true); root.position.copy(positionFor(a.id)); scene.add(root); }
+}
+
+// ---- الكاميرا ----
+const cam = { az: 0.55, el: 1.16, dist: 7.4, tx: 0.4, ty: 1.15, tz: 0.2 };
+function applyOrbit() {
+  const x = cam.tx + cam.dist * Math.sin(cam.el) * Math.sin(cam.az);
+  const y = cam.ty + cam.dist * Math.cos(cam.el);
+  const z = cam.tz + cam.dist * Math.sin(cam.el) * Math.cos(cam.az);
+  camera.position.set(x, y, z);
+  camera.lookAt(cam.tx, cam.ty, cam.tz);
+}
+function setShot(name) {
+  const v = new THREE.Vector3();
+  if (name === 'char') {
+    if (handBone) handBone.getWorldPosition(v); else v.set(0, 1.2, 0);
+    camera.position.set(v.x - 0.5, v.y + 0.28, v.z + 1.05);
+    camera.lookAt(v.x + 0.06, v.y + 0.12, v.z + 0.12);
+  } else if (name === 'car') {
+    camera.position.set(carPos.x + 3.0, 1.75, carPos.z + 3.6);
+    camera.lookAt(carPos.x, 0.75, carPos.z);
+  } else if (name === 'building') {
+    camera.position.set(bldPos.x + 7.6, 3.9, bldPos.z + 8.6);
+    camera.lookAt(bldPos.x, 3.0, bldPos.z);
+  } else if (name === 'palm') {
+    camera.position.set(palmPos.x + 4.2, 3.2, palmPos.z + 5.6);
+    camera.lookAt(palmPos.x, 3.2, palmPos.z);
+  } else if (name === 'wide') {
+    camera.position.set(8.5, 4.6, 11.5);
+    camera.lookAt(-0.6, 1.6, -0.6);
+  }
+}
+
+// ---- إدخال اللمس للدوران ----
+let dragging = false, lastX = 0;
+canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; });
+addEventListener('pointerup', () => { dragging = false; });
+addEventListener('pointermove', e => {
+  if (!dragging || shot) return;
+  cam.az -= (e.clientX - lastX) * 0.006;
+  cam.el = Math.min(1.42, Math.max(0.55, cam.el));
+  lastX = e.clientX;
+});
+
+// ---- تحميل المجسمات ----
+async function boot() {
+  let list = [];
+  try {
+    const res = await fetch('./assets.json', { cache: 'no-store' });
+    const json = await res.json();
+    list = json.assets || json;
+  } catch (e) {
+    DEMO.errors.push('assets.json: ' + e.message);
+  }
+  const total = Math.max(1, list.length);
+  let done = 0;
+  for (const a of list) {
+    setLoad(done / total * 100, 'تحميل: ' + (a.title || a.id));
+    try {
+      const gltf = await loader.loadAsync('./assets/' + a.file, ev => {
+        const frac = ev.total ? ev.loaded / ev.total : 0.4;
+        setLoad((done + frac) / total * 100, 'تحميل: ' + (a.title || a.id));
+      });
+      place(a, gltf);
+      DEMO.loaded.push(a.id);
+      DEMO.tris[a.id] = countTris(gltf.scene);
+    } catch (e) {
+      DEMO.errors.push(a.id + ': ' + (e && e.message ? e.message : String(e)));
+      addPlaceholder(a);
+    }
+    done++;
+  }
+  setLoad(100, 'جاهز');
+  document.getElementById('errs').style.display = DEMO.errors.length || DEMO.placeholder.length ? 'block' : 'none';
+  document.getElementById('errs').textContent = DEMO.errors.join('\n') + (DEMO.placeholder.length ? '\nبدائل (مكعبات): ' + DEMO.placeholder.join(', ') : '');
+  document.getElementById('stats').textContent = DEMO.loaded.length + '/' + list.length + ' مجسم · ' + Object.values(DEMO.tris).reduce((x, y) => x + y, 0).toLocaleString('en') + ' مثلث · ' + ({ low: 'منخفض', medium: 'متوسط', high: 'عالي' }[setting]);
+  document.querySelectorAll('#settings button').forEach(b => {
+    b.classList.toggle('on', b.dataset.g === setting);
+    b.addEventListener('click', () => { const p = new URLSearchParams(location.search); p.set('g', b.dataset.g); location.search = '?' + p.toString(); });
+  });
+  if (showUI) document.getElementById('hud').classList.remove('hidden');
+  document.getElementById('loading').classList.add('hide');
+  scene.updateMatrixWorld(true);
+  if (shot) setShot(shot); else applyOrbit();
+  DEMO.ready = true;
+}
+
+// ---- الحلقة ----
+let fpsAcc = 0, fpsN = 0, last = performance.now(), benchStart = 0, benchFrames = 0;
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (mixer) mixer.update(dt);
+  if (!shot) { if (!dragging) cam.az += dt * 0.1; applyOrbit(); }
+  renderer.render(scene, camera);
+  DEMO.frames++; fpsAcc += dt; fpsN++;
+  if (fpsAcc >= 0.5) {
+    DEMO.fps = Math.round(fpsN / fpsAcc);
+    document.getElementById('fps').textContent = DEMO.fps + ' FPS · ' + ({ low: 'منخفض', medium: 'متوسط', high: 'عالي' }[setting]);
+    DEMO.rendererTris = renderer.info.render.triangles; DEMO.calls = renderer.info.render.calls;
+    fpsAcc = 0; fpsN = 0;
+  }
+  if (bench && DEMO.ready) {
+    if (!benchStart) benchStart = now;
+    benchFrames++;
+    const el = (now - benchStart) / 1000;
+    DEMO.elapsed = el;
+    if (el >= 5) { DEMO.fpsAvg = Math.round(benchFrames / el); DEMO.benchDone = true; bench = false; }
+  }
+  DEMO.viewport = [innerWidth, innerHeight];
+}
+addEventListener('resize', () => {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+});
+requestAnimationFrame(loop);
+boot();
+</script>
+</body>
+</html>

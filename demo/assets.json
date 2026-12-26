@@ -1,1 +1,79 @@
-__ASSETS__
+{
+  "version": 1,
+  "updated": "2026-12-26",
+  "note": "روابط مباشرة للمجسمات المستخدمة بالمشهد التجريبي demo/index.html — الـGitHub Action (download-demo-assets) بينزّلها لـdemo/assets/ ويكتب demo/assets_manifest.json بالأحجام وعدد المثلثات.",
+  "limits": {
+    "each_model_mb_max": 3,
+    "total_mb_max": 25,
+    "character_tris_max": 12000,
+    "weapon_tris_max": 8000,
+    "car_tris_max": 15000,
+    "textures": "512-1024"
+  },
+  "assets": [
+    {
+      "id": "soldier",
+      "title": "Desert Soldier — شخصية مرتبطة العظام (Idle/Walk/Run)",
+      "file": "soldier_desert.glb",
+      "type": "character",
+      "url": "https://vinish-models.pages.dev/soldiers/desert-soldier.glb",
+      "page": "https://vinish.dev/free-3d-models/soldiers",
+      "author": "vinish.dev",
+      "license": "CC BY 4.0",
+      "credit": "\"Desert Soldier\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+      "fallbacks": []
+    },
+    {
+      "id": "ak47",
+      "title": "AK-47 PBR — النسخة المخففة (1.6MB، خامات 1024)",
+      "file": "ak47.glb",
+      "type": "weapon",
+      "url": "https://raw.githubusercontent.com/samskatim-dev/harat-syria/main/assets/gun_ak47.glb",
+      "page": "https://github.com/samskatim-dev/harat-syria/blob/main/CREDITS.md",
+      "author": "المالك (محمد) — مخفّف بالكود",
+      "license": "غير محددة بعد (من محمد)",
+      "credit": "AK-47 model supplied by the owner (CREDITS.md: 45.7MB original → 1.6MB, textures 4096→1024)",
+      "fallbacks": []
+    },
+    {
+      "id": "car",
+      "title": "Realistic Car (سيارة سوداء واقعية)",
+      "file": "car_black.glb",
+      "type": "vehicle",
+      "url": "https://mint.gg/free-3d-models/download/black-car.glb",
+      "page": "https://mint.gg/free-3d-models/black-car",
+      "author": "Mint",
+      "license": "CC0 1.0",
+      "credit": "Realistic Car — mint.gg (CC0 1.0)",
+      "fallbacks": [
+        "https://raw.githubusercontent.com/samskatim-dev/harat-syria/main/assets/car_sedan.glb"
+      ]
+    },
+    {
+      "id": "building",
+      "title": "Traditional Arabic House (بيت عربي طيني)",
+      "file": "building_arabic_house.glb",
+      "type": "building",
+      "url": "https://mint.gg/free-3d-models/download/traditional-arabic-house.glb",
+      "page": "https://mint.gg/free-3d-models/traditional-arabic-house",
+      "author": "Mint",
+      "license": "CC0 1.0",
+      "credit": "Traditional Arabic House — mint.gg (CC0 1.0)",
+      "fallbacks": []
+    },
+    {
+      "id": "palm",
+      "title": "Date Palm Tree (نخلة تمر واقعية)",
+      "file": "palm_date.glb",
+      "type": "tree",
+      "url": "https://mint.gg/free-3d-models/download/date-palm-tree.glb",
+      "page": "https://mint.gg/free-3d-models/date-palm-tree",
+      "author": "Mint",
+      "license": "CC0 1.0",
+      "credit": "Date Palm Tree — mint.gg (CC0 1.0)",
+      "fallbacks": [
+        "https://raw.githubusercontent.com/samskatim-dev/harat-syria/main/assets/tree_palm.glb"
+      ]
+    }
+  ]
+}

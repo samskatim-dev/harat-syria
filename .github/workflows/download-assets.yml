@@ -1,1 +1,37 @@
-__DLWF__
+name: download-demo-assets
+
+on:
+  push:
+    paths:
+      - 'demo/assets.json'
+      - 'demo/tools/fetch_assets.py'
+      - '.github/workflows/download-assets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: demo-assets
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: fetch GLB assets from demo/assets.json
+        run: python3 demo/tools/fetch_assets.py
+      - name: commit assets + manifest
+        run: |
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add demo/assets demo/assets_manifest.json
+          git diff --cached --quiet || git commit -m "demo: fetch assets + manifest [skip ci]"
+          git pull --rebase origin main || true
+          git push origin main
