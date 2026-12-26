@@ -141,8 +141,54 @@ report.checks = {
   all_loaded: m.loaded ? (m.loaded.length === 5 && m.placeholder.length === 0 && m.errors.length === 0) : null,
   no_console_errors: m.consoleErrors ? m.consoleErrors.length === 0 : null,
   rig_ok: rc.anims ? !!rc.ok : null,
-  gun_parts_ok: (m.gunParts && m.gunParts.length) ? m.gunParts.every(p => p.size[0] < 0.16 && p.size[1] < 0.34 && p.size[2] < 0.98) : null
+  gun_parts_ok: (m.gunParts && m.gunParts.length) ? m.gunParts.every(p => p.size[0] < 0.16 && p.size[1] < 0.34 && p.size[2] < 0.98) : null,
+  street_ok: (report.street && report.street.bench && report.street.bench.loaded)
+    ? (report.street.bench.loaded.length === 11 && (report.street.bench.errors || []).length === 0 && report.street.bench.shotsFired > 0 &&
+       !!(report.street.bench.rigChecks && report.street.bench.rigChecks.ok) && (report.street.bench.consoleErrors || []).length === 0)
+    : null
 };
+
+
+// ===== street scene test (demo/street.html) =====
+if (fs.existsSync(path.join(ROOT, 'demo', 'street.html'))) {
+  const SSHOTS = path.join(ROOT, 'demo', 'street_shots');
+  fs.mkdirSync(SSHOTS, { recursive: true });
+  report.street = { shots: [] };
+  try {
+    const { page, errors } = await openPage(browser, `${BASE}street.html?g=low&bench=1`);
+    await page.waitForFunction('window.__street && window.__street.benchDone === true', { timeout: 180000 });
+    const d = await page.evaluate(() => ({
+      fpsAvg: window.__street.fpsAvg, calls: window.__street.calls, rendererTris: window.__street.rendererTris,
+      loaded: window.__street.loaded, errors: window.__street.errors, shotsFired: window.__street.shotsFired,
+      signs: window.__street.signs, buildings: window.__street.buildings, palms: window.__street.palms,
+      rigChecks: window.__street.rigChecks, gun: window.__street.gun, x0: window.__street.x, tris: window.__street.tris
+    }));
+    report.street.bench = { ...d, consoleErrors: errors };
+    console.log('STREET BENCH fps=', d.fpsAvg, 'calls=', d.calls, 'tris=', d.rendererTris, 'loaded=', d.loaded.length, 'errors=', JSON.stringify(d.errors), 'shots=', d.shotsFired, 'rig=', d.rigChecks && d.rigChecks.ok);
+    await page.close();
+  } catch (e) { report.street.bench = { error: String(e && e.message || e) }; console.log('STREET BENCH FAIL', e.message); }
+  const sshots = [
+    ['street_wide', 'shot=wide'],
+    ['street_street', 'shot=street'],
+    ['street_signs', 'shot=signs'],
+    ['street_taxi', 'shot=taxi'],
+    ['street_char', 'shot=char&t=0.5'],
+    ['street_shoot', 'shot=shoot&t=0.95'],
+    ['street_walk', 'shot=walk&t=4.6'],
+    ['street_run', 'shot=run&t=9.4']
+  ];
+  for (const [name, q] of sshots) {
+    try {
+      const { page, errors } = await openPage(browser, `${BASE}street.html?g=medium&${q}`);
+      await sleep(1500);
+      const file = path.join(SSHOTS, name + '.jpg');
+      await page.screenshot({ path: file, type: 'jpeg', quality: 88 });
+      report.street.shots.push({ name, file: 'demo/street_shots/' + name + '.jpg', errors });
+      console.log('STREET SHOT', name, fs.statSync(file).size);
+      await page.close();
+    } catch (e) { report.street.shots.push({ name, error: String(e && e.message || e) }); console.log('STREET SHOT FAIL', name, e.message); }
+  }
+}
 
 fs.writeFileSync(REPORT, JSON.stringify(report, null, 2));
 try {
@@ -153,7 +199,17 @@ try {
     calls: m.calls, tris: m.rendererTris,
     fps: { low: (report.settings.low || {}).fpsAvg, medium: (report.settings.medium || {}).fpsAvg, high: (report.settings.high || {}).fpsAvg },
     manifest: report.manifest ? { total_mb: report.manifest.total_mb, ok: report.manifest.ok, assets: (report.manifest.assets || []).map(a => [a.id, a.mb]) } : null,
-    shots: report.shots.map(x => x.name)
+    shots: report.shots.map(x => x.name),
+    street: report.street ? {
+      bench: report.street.bench ? {
+        fps: report.street.bench.fpsAvg, calls: report.street.bench.calls, tris: report.street.bench.rendererTris,
+        loaded: (report.street.bench.loaded || []).length, errors: report.street.bench.errors,
+        shotsFired: report.street.bench.shotsFired, signs: report.street.bench.signs, buildings: report.street.bench.buildings,
+        palms: report.street.bench.palms, rigOk: report.street.bench.rigChecks ? report.street.bench.rigChecks.ok : null,
+        rigFails: (report.street.bench.rigChecks && report.street.bench.rigChecks.fails) || null
+      } : null,
+      shots: (report.street.shots || []).map(x => x.name + ':' + (x.error ? 'FAIL' : 'ok'))
+    } : null
   };
   fs.writeFileSync(path.join(ROOT, 'demo', 'test_summary.json'), JSON.stringify(summ, null, 1));
 } catch (e) { console.log('summary fail', e.message); }

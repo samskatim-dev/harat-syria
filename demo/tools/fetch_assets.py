@@ -208,12 +208,15 @@ def optimize_file(src, dst, opt, tmpdir, tag):
     return steps
 
 
-def main():
-    with io.open(ASSETS_JSON, encoding='utf-8') as f:
+def main(conf_path=None, out_dir=None, manifest_path=None):
+    conf_path = conf_path or ASSETS_JSON
+    out_dir = out_dir or OUT_DIR
+    manifest_path = manifest_path or MANIFEST
+    with io.open(conf_path, encoding='utf-8') as f:
         conf = json.load(f)
     assets = conf.get('assets', conf)
     limits = conf.get('limits', {})
-    os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(out_dir, exist_ok=True)
     manifest = {
         'generated_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'limits': limits,
@@ -223,7 +226,7 @@ def main():
     total_raw_bytes = 0
     tmpdir = tempfile.mkdtemp(prefix='demoopt_')
     for a in assets:
-        dst = os.path.join(OUT_DIR, a['file'])
+        dst = os.path.join(out_dir, a['file'])
         entry = {'id': a.get('id'), 'file': a['file'], 'title': a.get('title'), 'page': a.get('page'),
                  'source': a.get('source'), 'license': a.get('license'), 'licenseUrl': a.get('licenseUrl'),
                  'credit': a.get('credit'), 'requested_url': a.get('url')}
@@ -311,7 +314,7 @@ def main():
         'each_under_%s_mb' % max_each: all((x.get('mb') or 99) < max_each for x in manifest['assets']),
         'total_under_%s_mb' % max_total: manifest['total_mb'] < max_total,
     }
-    with io.open(MANIFEST, 'w', encoding='utf-8') as f:
+    with io.open(manifest_path, 'w', encoding='utf-8') as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     print('TOTAL', manifest['total_raw_mb'], '->', manifest['total_mb'], 'MB ok=', manifest['ok'],
           'checks=', manifest['checks'], flush=True)
@@ -319,4 +322,8 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    rc = main()
+    street_conf = os.path.join(ROOT, 'demo', 'street_assets.json')
+    if os.path.exists(street_conf):
+        rc = rc or main(street_conf, os.path.join(ROOT, 'demo', 'street_assets'), os.path.join(ROOT, 'demo', 'street_assets_manifest.json'))
+    sys.exit(rc)
