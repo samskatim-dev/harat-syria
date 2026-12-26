@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""[v17] حارات سوريا — بيئات حقيقية + طرق سورية + مباني متنوعة + لافتات + محطات بنزين + اختبار systest جديد + ١٨ لقطة.
-يقرأ demo/v17_a.txt + v17_b.txt + v17_c.txt (مضغوطة) يتحقق من sha ثم يطبّق على demo/game.html و demo/tools/game_test.mjs."""
+# v17 harat-syria: apply block + reps from demo/v17_a.txt, v17_b.txt, v17_c.txt
 import base64, gzip, hashlib, io, json, lzma, os
 
 OLD_SHA = "7690983f2c3245315c7b2e5c8e3717b441dcef6a40325f1fcbcf093cfa062a4c"
@@ -30,16 +28,17 @@ def sha(s):
 def main():
     fs = ["demo/v17_a.txt", "demo/v17_b.txt", "demo/v17_c.txt"]
     if not all(os.path.exists(f) for f in fs):
-        print("v17 parts missing — assuming already applied")
+        print("v17 parts missing - assuming already applied")
         return
-    a = rd(fs[0]).strip(); b = rd(fs[1]).strip(); c = rd(fs[2]).strip()
+    a = rd(fs[0]).strip()
+    b = rd(fs[1]).strip()
+    c = rd(fs[2]).strip()
     if sha(a) != SHA_A or sha(b) != SHA_B or sha(c) != SHA_C:
         raise SystemExit("v17 part sha mismatch a=%s b=%s c=%s" % (sha(a) == SHA_A, sha(b) == SHA_B, sha(c) == SHA_C))
     block = lzma.decompress(base64.b64decode(a + b)).decode("utf-8")
     cparts = c.split("\n")
     reps = json.loads(gzip.decompress(base64.b64decode(cparts[0])).decode("utf-8"))
     test_js = lzma.decompress(base64.b64decode(cparts[1])).decode("utf-8")
-
     p = "demo/game.html"
     cur = rd(p)
     h = sha(cur)
