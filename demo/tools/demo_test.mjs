@@ -72,7 +72,7 @@ for (const g of ['low', 'medium', 'high']) {
       loaded: window.__demo.loaded, placeholder: window.__demo.placeholder, errors: window.__demo.errors,
       tris: window.__demo.tris, sizes: window.__demo.sizes, rendererTris: window.__demo.rendererTris, calls: window.__demo.calls,
       viewport: window.__demo.viewport, dpr: window.devicePixelRatio,
-      gun: window.__demo.gun, gunParts: window.__demo.gunParts, rigChecks: window.__demo.rigChecks, soldier: window.__demo.soldier, soldierMeshes: window.__demo.soldierMeshes
+      gun: window.__demo.gun, gunParts: window.__demo.gunParts, rigChecks: window.__demo.rigChecks, soldier: window.__demo.soldier, soldierMeshes: window.__demo.soldierMeshes, stripped: window.__demo.stripped || 0
     }));
     report.settings[g] = { ...d, consoleErrors: errors };
     console.log('BENCH', g, 'fpsAvg=', d.fpsAvg, 'tris=', d.rendererTris, 'calls=', d.calls, 'loaded=', d.loaded.join(','), 'placeholder=', d.placeholder.join(','), 'sizes=', JSON.stringify(d.sizes));

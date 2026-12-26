@@ -224,13 +224,13 @@ function solveArmIK(upper, lower, hand, target, aq, poleLocal) {
 
 const _m4 = new THREE.Matrix4();
 function readVec3(attr, i, out) {
-  const a = attr.array, n = attr.itemSize, o = i * n;
-  let x = a[o], y = a[o + 1], z = a[o + 2];
-  if (attr.normalized) {
-    const d = (a instanceof Int16Array) ? 32767 : (a instanceof Uint16Array) ? 65535 : (a instanceof Int8Array) ? 127 : 255;
-    x /= d; y /= d; z /= d;
-  }
-  return out.set(x, y, z);
+  return out.set(attr.getX(i), attr.getY(i), attr.getZ(i));
+}
+function getComp(attr, i, k) {
+  if (k === 0) return attr.getX(i);
+  if (k === 1) return attr.getY(i);
+  if (k === 2) return attr.getZ(i);
+  return attr.getW ? attr.getW(i) : 0;
 }
 function computePalmLocal(bone) {
   if (!bone || !soldierRoot) return null;
@@ -243,11 +243,9 @@ function computePalmLocal(bone) {
     const ji = o.skeleton.bones.indexOf(bone);
     if (ji < 0) return;
     const step = Math.max(1, Math.floor(pos.count / 800));
-    const wArr = sw.array, wNorm = sw.normalized, siArr = si.array;
-    const wDen = (wArr instanceof Uint8Array) ? 255 : (wArr instanceof Uint16Array) ? 65535 : 1;
     for (let i = 0; i < pos.count; i += step) {
       let w = 0;
-      for (let k = 0; k < 4; k++) if (siArr[i * 4 + k] === ji) w += wNorm ? wArr[i * 4 + k] / wDen : wArr[i * 4 + k];
+      for (let k = 0; k < 4; k++) if (Math.round(getComp(si, i, k)) === ji) w += getComp(sw, i, k);
       if (w <= 0.5) continue;
       readVec3(pos, i, v);
       if (o.applyBoneTransform) o.applyBoneTransform(i, v); else if (o.boneTransform) o.boneTransform(i, v);
@@ -258,6 +256,40 @@ function computePalmLocal(bone) {
   if (!cnt) return null;
   sum.multiplyScalar(1 / cnt);
   return bone.worldToLocal(sum.clone());
+}
+function stripHandProps(root) {
+  // يحذف الأغراض الممسوكة باليد من مجسم الجندي (خريطة/جراب Olive_Dark) لأن الجندي حامل AK
+  const props = /^map_paper$|^olive_dark$/i;
+  root.traverse(o => {
+    if (!o.isSkinnedMesh || !o.geometry || !o.geometry.index) return;
+    const mname = (o.material && o.material.name) || '';
+    if (!props.test(mname)) return;
+    const g = o.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
+    if (!si || !sw || !o.skeleton) return;
+    const handIdx = [];
+    o.skeleton.bones.forEach((b, i) => { if (b === handL || b === handR) handIdx.push(i); });
+    if (!handIdx.length) return;
+    const isHand = new Uint8Array(si.count);
+    for (let i = 0; i < si.count; i++) {
+      let wHand = 0, wAll = 0;
+      for (let k = 0; k < 4; k++) {
+        const w = getComp(sw, i, k);
+        wAll += w;
+        if (handIdx.indexOf(Math.round(getComp(si, i, k))) >= 0) wHand += w;
+      }
+      isHand[i] = (wAll > 0 && wHand / wAll > 0.6) ? 1 : 0;
+    }
+    const idx = g.index.array, keep = [];
+    for (let t = 0; t < idx.length; t += 3) {
+      if (isHand[idx[t]] && isHand[idx[t + 1]] && isHand[idx[t + 2]]) continue;
+      keep.push(idx[t], idx[t + 1], idx[t + 2]);
+    }
+    if (keep.length !== idx.length) {
+      const Arr = keep.length > 65535 ? Uint32Array : Uint16Array;
+      g.setIndex(new THREE.BufferAttribute(new Arr(keep), 1));
+      DEMO.stripped = (DEMO.stripped || 0) + (idx.length - keep.length) / 3;
+    }
+  });
 }
 function solveHandIK(upper, lower, hand, palmLocal, targetGunLocal, poleLocal) {
   if (!gunPivot) return;
@@ -369,6 +401,7 @@ function setupSoldier(root, gltf) {
   upR = findBone(root, 'UpperArm_R'); loR = findBone(root, 'LowerArm_R'); handR = findBone(root, 'Hand_R');
   chestBone = findBone(root, 'Chest');
   upL = findBone(root, 'UpperArm_L'); loL = findBone(root, 'LowerArm_L'); handL = findBone(root, 'Hand_L');
+  stripHandProps(root);
   if (gltf.animations && gltf.animations.length) {
     mixer = new THREE.AnimationMixer(root);
     for (const clip of gltf.animations) actions[String(clip.name || '').toLowerCase()] = mixer.clipAction(clip);
@@ -489,16 +522,16 @@ function attachGun(gltf) {
       if (v.y < yMin) yMin = v.y;
       xSum += v.x; nHg++;
     }
-    if (nHg > 8 && isFinite(yMin)) foregripTarget.set(Math.round(xSum / nHg * 1000) / 1000, Math.round((yMin - 0.008) * 1000) / 1000, 0.15);
+    if (nHg > 8 && isFinite(yMin)) foregripTarget.set(Math.round(xSum / nHg * 1000) / 1000, Math.round((yMin - 0.02) * 1000) / 1000, 0.15);
     else foregripTarget.set(0.009, 0.032, 0.15);
   }
   guardPts = []; gripPts = [];
   {
-    const step = Math.max(1, Math.ceil(verts.length / 260));
+    const step = Math.max(1, Math.ceil(verts.length / 700));
     for (let i = 0; i < verts.length; i += step) {
       const v = verts[i];
-      if (v.z > 0.09 && v.z < 0.21 && v.y > 0.02 && v.y < 0.11 && Math.abs(v.x) < 0.045) guardPts.push(v.clone());
-      if (v.z > -0.17 && v.z < -0.07 && v.y < -0.005 && v.y > -0.10 && Math.abs(v.x) < 0.05) gripPts.push(v.clone());
+      if (guardPts.length < 160 && v.distanceTo(foregripPoint) < 0.085 && v.y <= foregripPoint.y + 0.03 && v.y >= foregripPoint.y - 0.07) guardPts.push(v.clone());
+      if (gripPts.length < 160 && v.distanceTo(gripPoint) < 0.08) gripPts.push(v.clone());
     }
   }
   scene.add(gunPivot);
@@ -577,10 +610,10 @@ function tuneGunMaterials(root) {
     const mats = Array.isArray(o.material) ? o.material : [o.material];
     for (const m of mats) {
       const n = (m.name || '').toLowerCase();
-      if (n.indexOf('wood') >= 0) { m.color.setRGB(26, 22, 19); m.metalness = 0; m.roughness = 0.62; }
-      else if (n.indexOf('bakelite') >= 0) { m.color.setRGB(30, 27, 26); m.metalness = 0.05; m.roughness = 0.6; }
+      if (n.indexOf('wood') >= 0) { m.color.setRGB(21, 18, 16); m.metalness = 0; m.roughness = 0.62; }
+      else if (n.indexOf('bakelite') >= 0) { m.color.setRGB(13, 11, 10); m.metalness = 0.05; m.roughness = 0.6; }
       else if (n.indexOf('buttpad') >= 0 || n.indexOf('rubber') >= 0) { m.color.setRGB(9, 9, 9); }
-      else { m.color.setRGB(20, 22, 24); }
+      else { m.color.setRGB(18, 20, 22); }
       if ('envMap' in m) { m.envMap = envTex; m.envMapIntensity = 1.7; }
       m.needsUpdate = true;
     }
