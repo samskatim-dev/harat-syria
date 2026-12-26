@@ -137,14 +137,17 @@ scene.add(actor);
 
 // ====== الجندي + السلاح (ربط عظام + IK) ======
 let soldierRoot = null, mixer = null;
-let upR = null, loR = null, handR = null, upL = null, loL = null, handL = null;
+let upR = null, loR = null, handR = null, chestBone = null, upL = null, loL = null, handL = null;
 let gunPivot = null, gunHeld = false;
 const actions = {};
 let currentAnimName = '';
 const GUN_LEN = 0.9;
-const poseRUpper = new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.12, 0.0, 0.12));
-const poseRLower = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.72, 0.0, 0.0));
-const GUN_ORIENT = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.03, 0.12, 0.0, 'YXZ'));
+// إمساك السلاح: معصم الإيد اليمين قريب من وسط الصدر، والكوع ماتل برّا/ورا
+const handROffset = new THREE.Vector3(-0.06, -0.135, 0.17);
+const poleR = new THREE.Vector3(-0.55, -1.0, -0.35);
+const poleL = new THREE.Vector3(0.55, -1.0, -0.35);
+const palmOffLocal = new THREE.Vector3(0.0, -0.008, 0.012);
+const GUN_ORIENT = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.02, 0.30, 0.0, 'YXZ'));
 const gripPoint = new THREE.Vector3(0, -0.06, -0.11);      // قبضة المسدس (محلياً بالسلاح)
 const foregripPoint = new THREE.Vector3(0, 0.05, 0.16);    // المقدمة (handguard)
 const foregripTarget = new THREE.Vector3(0, 0.04, 0.10);   // مكان معصم اليد اليسرى
@@ -175,8 +178,8 @@ function applyWorldDelta(bone, qDelta) {
   setBoneWorldQuat(bone, qDelta.clone().multiply(wq));
 }
 
-// IK لعظمتين: الإيد اليسرى تمسك مقدمة السلاح
-function solveArmIK(upper, lower, hand, target, aq) {
+// IK لعظمتين
+function solveArmIK(upper, lower, hand, target, aq, poleLocal) {
   if (!upper || !lower || !hand) return;
   const S = _v1.setFromMatrixPosition(upper.matrixWorld);
   const E = new THREE.Vector3().setFromMatrixPosition(lower.matrixWorld);
@@ -194,7 +197,7 @@ function solveArmIK(upper, lower, hand, target, aq) {
   const cosA = THREE.MathUtils.clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1);
   const angA = Math.acos(cosA);
   // اتجاه الكوع: لتحت وبرّا (يسار الشخصية) وورا شوي
-  const pole = new THREE.Vector3(0.45, -1.0, -0.25).applyQuaternion(aq);
+  const pole = (poleLocal || new THREE.Vector3(0.45, -1.0, -0.25)).clone().applyQuaternion(aq);
   const perp = pole.clone().addScaledVector(dir, -pole.dot(dir));
   if (perp.lengthSq() < 1e-6) perp.set(0, -1, 0);
   perp.normalize();
@@ -211,22 +214,39 @@ function solveArmIK(upper, lower, hand, target, aq) {
   soldierRoot.updateMatrixWorld(true);
 }
 
+const _m4 = new THREE.Matrix4();
 function applyHold() {
   if (!soldierRoot) return;
   soldierRoot.updateMatrixWorld(true);
   actor.getWorldQuaternion(_aq);
-  if (upR) {
-    setBoneWorldQuat(upR, _aq.clone().multiply(poseRUpper));
-    soldierRoot.updateMatrixWorld(true);
+  // 1) الإيد اليمين: IK لمعصم قريب من الصدر
+  if (chestBone && upR && loR && handR) {
+    chestBone.getWorldPosition(_v1);
+    const targetR = _v1.clone().add(handROffset.clone().applyQuaternion(_aq));
+    solveArmIK(upR, loR, handR, targetR, _aq, poleR);
+  } else if (upR) {
+    setBoneWorldQuat(upR, _aq.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.12, 0.0, 0.12))));
+    if (loR) setBoneWorldQuat(loR, _aq.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.72, 0.0, 0.0))));
   }
-  if (loR) {
-    setBoneWorldQuat(loR, _aq.clone().multiply(poseRLower));
-    soldierRoot.updateMatrixWorld(true);
-  }
-  if (gunPivot && upL && loL && handL) {
+  soldierRoot.updateMatrixWorld(true);
+  // 2) السلاح: مثبّت بعظمة Hand_R بثبات تام نسبة للشخصية (قبضة عند الكف)
+  if (gunPivot && handR) {
+    handR.getWorldPosition(_v2);
+    const gripWorld = _v2.clone().add(palmOffLocal.clone().applyQuaternion(_aq));
+    const qGunWorld = _aq.clone().multiply(GUN_ORIENT);
+    const posGunWorld = gripWorld.clone().sub(gripPoint.clone().applyQuaternion(qGunWorld));
+    _m4.makeRotationFromQuaternion(qGunWorld);
+    _m4.setPosition(posGunWorld);
+    const inv = handR.matrixWorld.clone().invert();
+    gunPivot.matrix.copy(inv.multiply(_m4));
+    gunPivot.matrix.decompose(gunPivot.position, gunPivot.quaternion, gunPivot.scale);
     gunPivot.updateMatrixWorld(true);
+  }
+  // 3) الإيد اليسرى: IK على مقدمة السلاح
+  if (gunPivot && upL && loL && handL) {
+    const inv2 = gunPivot.matrixWorld.clone().invert();
     const target = foregripTarget.clone().applyMatrix4(gunPivot.matrixWorld);
-    solveArmIK(upL, loL, handL, target, _aq);
+    solveArmIK(upL, loL, handL, target, _aq, poleL);
   }
 }
 
@@ -288,6 +308,7 @@ function setupSoldier(root, gltf) {
   root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; o.frustumCulled = false; } });
   root.traverse(o => { if (o.isMesh && o.material && /map/i.test(o.material.name || '')) o.visible = false; });
   upR = findBone(root, 'UpperArm_R'); loR = findBone(root, 'LowerArm_R'); handR = findBone(root, 'Hand_R');
+  chestBone = findBone(root, 'Chest');
   upL = findBone(root, 'UpperArm_L'); loL = findBone(root, 'LowerArm_L'); handL = findBone(root, 'Hand_L');
   if (gltf.animations && gltf.animations.length) {
     mixer = new THREE.AnimationMixer(root);
@@ -303,7 +324,7 @@ function setupSoldier(root, gltf) {
   applyHold();
   DEMO.soldier = {
     bones: 0, anims: (gltf.animations || []).map(a => a.name), playing: currentAnimName,
-    foundBones: { UpperArm_R: !!upR, LowerArm_R: !!loR, Hand_R: !!handR, UpperArm_L: !!upL, LowerArm_L: !!loL, Hand_L: !!handL }
+    foundBones: { UpperArm_R: !!upR, LowerArm_R: !!loR, Hand_R: !!handR, Hand_L: !!handL, Chest: !!chestBone }
   };
   root.traverse(o => { if (o.isBone) DEMO.soldier.bones++; });
 }
@@ -400,18 +421,10 @@ function attachGun(gltf) {
 
   gunPivot.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } });
 
-  // 5) التثبيت بيد اليمين: القبضة عند معصم Hand_R
-  gunPivot.updateMatrixWorld(true);
-  const aq = new THREE.Quaternion(); actor.getWorldQuaternion(aq);
-  const qGun = aq.clone().multiply(GUN_ORIENT);
-  const handPos = new THREE.Vector3();
-  if (handR) handR.getWorldPosition(handPos); else handPos.set(0, 1.05, 0.15);
-  const palmOff = new THREE.Vector3(0.0, -0.008, 0.012).applyQuaternion(aq);
-  const worldPos = handPos.clone().add(palmOff).sub(gripPoint.clone().applyQuaternion(qGun));
-  gunPivot.position.copy(worldPos);
-  gunPivot.quaternion.copy(qGun);
+  // 5) التثبيت بعظمة الإيد اليمين (Transform يُحسب كل فريم في applyHold)
   scene.add(gunPivot);
   scene.updateMatrixWorld(true);
+  applyHold();
   if (handR) { handR.attach(gunPivot); gunHeld = true; } else { gunHeld = false; }
   scene.updateMatrixWorld(true);
   applyHold();
