@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-26T17:44:14.028Z",
+  "when": "2026-12-26T17:45:57.269Z",
   "url": "http://127.0.0.1:8123/kaak-runner/",
   "viewport": "844x390 @1x (landscape, isMobile/hasTouch)",
   "checks": {
@@ -88,49 +88,49 @@
     },
     "heroDebug": {
       "size": [
-        1.54,
+        1.53,
         1.96,
-        0.78
+        0.75
       ],
-      "screenH": 0.419,
-      "screenW": 0.153,
+      "screenH": 0.417,
+      "screenW": 0.152,
       "cameraZ": 4.9,
-      "cameraY": 2.57,
-      "boxMinY": 0.1,
-      "boxMaxY": 2.06
+      "cameraY": 2.56,
+      "boxMinY": 0.09,
+      "boxMaxY": 2.05
     },
     "hero_upright": {
       "size": [
-        1.54,
+        1.53,
         1.96,
-        0.78
+        0.75
       ],
-      "screenH": 0.419,
-      "screenW": 0.153,
+      "screenH": 0.417,
+      "screenW": 0.152,
       "cameraZ": 4.9,
-      "cameraY": 2.57,
-      "boxMinY": 0.1,
-      "boxMaxY": 2.06
+      "cameraY": 2.56,
+      "boxMinY": 0.09,
+      "boxMaxY": 2.05
     },
     "hero_screen_big": {
       "size": [
-        1.54,
+        1.53,
         1.96,
-        0.78
+        0.75
       ],
-      "screenH": 0.419,
-      "screenW": 0.153,
+      "screenH": 0.417,
+      "screenW": 0.152,
       "cameraZ": 4.9,
-      "cameraY": 2.57,
-      "boxMinY": 0.1,
-      "boxMaxY": 2.06
+      "cameraY": 2.56,
+      "boxMinY": 0.09,
+      "boxMaxY": 2.05
     },
     "camera_close": 4.9,
     "start_click_runs": {
       "mode": "running",
-      "elapsed": 0.05,
-      "distance": 0.7,
-      "score": 0,
+      "elapsed": 0.1,
+      "distance": 1.3,
+      "score": 1,
       "best": 0,
       "sesame": 0,
       "runSesame": 0,
@@ -138,8 +138,8 @@
       "runCheese": 0,
       "hearts": 3,
       "shield": 0,
-      "speed": 13.02,
-      "maxSpeed": 13.02,
+      "speed": 13.03,
+      "maxSpeed": 13.03,
       "lane": 1,
       "x": 0,
       "y": 0,
@@ -170,7 +170,7 @@
       "shopOpen": false,
       "botAuto": false,
       "manual": false,
-      "fps": 23,
+      "fps": 24,
       "menuVisible": false,
       "gameoverVisible": false,
       "shopVisible": false,
@@ -394,17 +394,17 @@
     },
     "live_loop_runs": {
       "mode": "running",
-      "elapsed": 0.92,
-      "fps": 20
+      "elapsed": 0.98,
+      "fps": 23
     },
-    "live_fps_reported": 20,
+    "live_fps_reported": 23,
     "live": {
-      "fps": 20,
-      "elapsed": 0.92,
+      "fps": 23,
+      "elapsed": 0.98,
       "score": 12,
       "renderInfo": {
-        "calls": 72,
-        "triangles": 188858
+        "calls": 74,
+        "triangles": 188982
       }
     },
     "fallback_ready": {
