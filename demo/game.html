@@ -733,7 +733,6 @@ function buildCity(pl) {
     for (const [ox, oz, ry] of [[-27, -27, 0], [27, -27, 0], [-27, 27, Math.PI], [27, 27, Math.PI]]) {
       const x = bx + ox, z = bz + oz;
       if (Math.abs(x) > 188 || Math.abs(z) > 188) continue;
-      if (gq().palms > 1 && (bi % 2 === 1)) { bi++; continue; }
       const t = btypes[(bi++) % btypes.length];
       addBld(pl, t, x, z, ry, 19, 9.5 + ((bi * 7) % 6));
       if (bi % 5 === 2) addSignMesh(g, ci++, x, 3.9, z - Math.sign(oz || 1) * 9.0, ry);
@@ -1172,8 +1171,8 @@ function applyHold() {
       _fpsF.set(0, 0, -1).applyQuaternion(_fpsQ);
       _fpsR.set(1, 0, 0).applyQuaternion(_fpsQ);
       _fpsU.set(0, 1, 0).applyQuaternion(_fpsQ);
-      _fpsP.set(PL.x, eyeY, PL.z).addScaledVector(_fpsF, 0.17 + 0.32).addScaledVector(_fpsR, 0.15).addScaledVector(_fpsU, -0.14);
-      _fpsGQ.copy(_fpsQ).multiply(_fpsOff.setFromEuler(_fpsE2.set(-0.012, Math.PI + 0.13, 0.05, 'YXZ')));
+      _fpsP.set(PL.x, eyeY, PL.z).addScaledVector(_fpsF, 0.17 + 0.45).addScaledVector(_fpsR, 0.16).addScaledVector(_fpsU, -0.15);
+      _fpsGQ.copy(_fpsQ).multiply(_fpsOff.setFromEuler(_fpsE2.set(-0.02, Math.PI + 0.16, 0.06, 'YXZ')));
       if (recoil > 0.00005) {
         _fpsP.addScaledVector(_fpsF, -recoil);
         _rq.setFromEuler(_re.set(-recoil * 2.6, 0, 0));
@@ -2205,7 +2204,7 @@ function jumpFromPlane() {
   PL.x = PLANE.x + (Math.random() - 0.5) * 3; PL.z = PLANE.z + (Math.random() - 0.5) * 3; PL.y = PLANE.y;
   document.getElementById('bJumpPlane').style.display = 'none';
   showCentre('اهبط بالباراشوت!');
-  applyFog();
+  setPlanePhase('freefall');
 }
 function setPlanePhase(p) {
   G.phase = p;
@@ -2407,7 +2406,7 @@ function toast(txt) {
 }
 function applyWeaponVisual() {
   const w = WEAPONS[PL.weapon] || WEAPONS.ak47;
-  PL.mag = w.mag;
+  PL.mag = w.mag; PL.firePrev = false;
   if (gunAttach) {
     if (gunAttach.scope) gunAttach.scope.visible = (w.id === 'akc');
     if (gunAttach.drum) gunAttach.drum.visible = (w.id === 'akm');
@@ -2541,7 +2540,7 @@ function sysTest() {
   const out = { checks: {}, nums: {} };
   const ok = (k, v, extra) => { out.checks[k] = !!v; if (extra !== undefined) out.nums[k] = extra; return !!v; };
   const step = (sec) => { simulate(sec); updateCamera(0.016, true); };
-  const savedView = settings.view, savedG = settings.g;
+  const savedView = settings.view, savedG = settings.g, savedTier = settings.tier;
   const begin = (tier) => { settings.tier = tier; startGame(tier); G.camLock = true; };
   const W1 = new THREE.Vector3();
   try {
@@ -2628,9 +2627,12 @@ function sysTest() {
     PL.x = W.spawn.x; PL.z = W.spawn.z; PL.y = 0; PL.hp = 100; PL.alive = true; PL.state = 'ground';
     settings.view = 'fps'; G.view = 'fps'; step(0.15);
     const dF = camera.position.distanceTo(gunPivot.getWorldPosition(W1));
+    camera.updateMatrixWorld(true);
+    const ndcFps = gunPivot.getWorldPosition(W1).project(camera);
     settings.view = 'tps'; G.view = 'tps'; step(0.2);
     const dT = camera.position.distanceTo(gunPivot.getWorldPosition(W1));
     ok('fps_gun_close', dF < 0.85, Math.round(dF * 100) / 100);
+    ok('fps_gun_visible', Math.abs(ndcFps.x) < 0.95 && ndcFps.y > -0.95 && ndcFps.y < 0.9 && ndcFps.z < 1, { x: Math.round(ndcFps.x * 100) / 100, y: Math.round(ndcFps.y * 100) / 100 });
     ok('tps_gun_far', dT > 1.2, Math.round(dT * 100) / 100);
     const v0 = settings.view; toggleView(); const v1 = settings.view; toggleView();
     ok('view_toggle', v0 === 'tps' && v1 === 'fps' && settings.view === 'tps', { v0, v1 });
@@ -2656,7 +2658,8 @@ function sysTest() {
   } catch (e) {
     out.error = String(e && e.stack ? e.stack : e);
   }
-  settings.view = savedView; G.view = savedView; settings.g = savedG; try { applySettings(); } catch (e) {}
+  settings.view = savedView; G.view = savedView; settings.g = savedG; settings.tier = savedTier; try { applySettings(); } catch (e) {}
+  try { saveSettings(); } catch (e) {}
   out.ok = Object.keys(out.checks).length > 0 && Object.values(out.checks).every(Boolean) && !out.error;
   G.sys = out; G.sysDone = true;
 }
@@ -2890,7 +2893,7 @@ function placeAt(x, z, yaw, pitch) {
   PL.yaw = yaw || 0; PL.pitch = pitch || 0;
   G.phase = 'ground';
   document.getElementById('bJumpPlane').style.display = 'none';
-  closeChute();
+  closeChute(); hideCentre();
   applyFog();
 }
 function applyShot(name) {
@@ -2903,7 +2906,7 @@ function applyShot(name) {
     G.camLock = true; return;
   }
   if (name === 'chute') {
-    simulate(10); jumpFromPlane(); PL.pitch = 0.26; simulate(6.2); updateCamera(0.016, true); G.camLock = true; return;
+    simulate(10); jumpFromPlane(); PL.pitch = 0.14; simulate(6.2); updateCamera(0.016, true); G.camLock = true; return;
   }
   if (name === 'city') {
     buildWorld('city'); setupZone('city'); buildLootForWorld('city'); ensureBotPool(); initBots();
@@ -2931,6 +2934,7 @@ function applyShot(name) {
   if (name === 'tps' || name === 'shoot' || name === 'bots' || name === 'walk') settings.view = 'tps';
   if (name === 'fps' || name === 'fps_shoot' || name === 'scope' || name === 'loot') settings.view = 'fps';
   G.view = settings.view;
+  { const bvx = $('bView'); if (bvx) bvx.textContent = settings.view === 'fps' ? 'منظور ٣' : 'منظور ١'; }
   const near = [[sx + 10, sz - 1.2], [sx + 19, sz + 1.6], [sx + 27, sz - 0.8]];
   for (let i = 0; i < near.length && i < BOTS.length; i++) { const b = BOTS[near.length + i]; if (!b) continue; b.state = 'ground'; b.alive = true; b.x = near[i][0]; b.z = near[i][1]; b.y = 0; b.t = 99; b.tx = b.x; b.tz = b.z; b.bt = 99; b.st = 99; b.moving = false; }
   if (name === 'bots') { const b = BOTS[0]; if (b) { b.state = 'ground'; b.alive = true; b.x = sx + 6; b.z = sz - 0.4; b.y = 0; b.yaw = Math.PI; b.t = 99; b.tx = b.x; b.tz = b.z; b.bt = 99; b.st = 99; } }
