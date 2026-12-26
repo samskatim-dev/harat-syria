@@ -1,0 +1,83 @@
+{
+ "when": "2026-12-26T10:13:51.231Z",
+ "checks": {
+  "each_model_under_2mb": true,
+  "total_under_7mb": true,
+  "draw_calls_under_40": true,
+  "all_loaded": true,
+  "no_console_errors": true,
+  "rig_ok": false,
+  "gun_parts_ok": true
+ },
+ "rig": {
+  "idle": {
+   "palmL": 0.019,
+   "palmR": 0.025,
+   "drift": 0,
+   "rot": 0
+  },
+  "walk": {
+   "palmL": 0.021,
+   "palmR": 0.025,
+   "drift": 0,
+   "rot": 0
+  },
+  "run": {
+   "palmL": 0.026,
+   "palmR": 0.027,
+   "drift": 0,
+   "rot": 0
+  }
+ },
+ "rig_fails": [
+  "idle:gunRot=0",
+  "walk:gunRot=0",
+  "run:gunRot=0"
+ ],
+ "calls": 24,
+ "tris": 64433,
+ "fps": {
+  "low": 10,
+  "medium": 3,
+  "high": 2
+ },
+ "manifest": {
+  "total_mb": 1.53,
+  "ok": true,
+  "assets": [
+   [
+    "soldier",
+    0.53
+   ],
+   [
+    "ak47",
+    0.14
+   ],
+   [
+    "car",
+    0.25
+   ],
+   [
+    "building",
+    0.21
+   ],
+   [
+    "palm",
+    0.4
+   ]
+  ]
+ },
+ "shots": [
+  "overview",
+  "char_ak",
+  "char_walk",
+  "char_run",
+  "gun",
+  "char_close_idle",
+  "char_close_walk",
+  "char_close_run",
+  "car",
+  "building",
+  "palm"
+ ]
+}
