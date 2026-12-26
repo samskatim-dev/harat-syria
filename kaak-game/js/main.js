@@ -102,7 +102,7 @@ const awningTex = mkTex(256, 128, (g) => {
 
 const hotTex = new THREE.CanvasTexture(mkCanvas(128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64);
-  gr.addColorStop(0, 'rgba(255,175,75,1)'); gr.addColorStop(0.45, 'rgba(215,85,18,0.7)'); gr.addColorStop(1, 'rgba(60,20,0,0)');
+  gr.addColorStop(0, 'rgba(255,140,45,0.95)'); gr.addColorStop(0.45, 'rgba(200,70,12,0.55)'); gr.addColorStop(1, 'rgba(60,20,0,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
 }));
 hotTex.colorSpace = THREE.SRGBColorSpace;
@@ -439,8 +439,8 @@ function buildCart() {
 
   // neon sign (hidden until upgrade)
   signGroup = new THREE.Group();
-  const neon = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.52), new THREE.MeshBasicMaterial({ map: neonTex, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
-  neon.position.set(0, 2.74, 0.02); signGroup.add(neon);
+  const neon = new THREE.Mesh(new THREE.PlaneGeometry(1.95, 0.48), new THREE.MeshBasicMaterial({ map: neonTex, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+  neon.position.set(0, 2.64, 0.02); signGroup.add(neon);
   const bulbParts2 = [];
   for (let i = 0; i < 11; i++) { const b = new THREE.SphereGeometry(0.028, 8, 6); b.translate(-1.25 + i * 0.25, 2.42, 0.36); bulbParts2.push(b); }
   const bulbs2 = new THREE.Mesh(mergeGeometries(bulbParts2, false), new THREE.MeshStandardMaterial({ color: 0xffe2a8, emissive: 0xffb050, emissiveIntensity: 3.2 }));
@@ -477,8 +477,8 @@ function buildSaj() {
   plate.castShadow = true; plate.receiveShadow = true; sajGroup.add(plate);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.024, 8, 40), new THREE.MeshStandardMaterial({ color: 0x9a7642, roughness: 0.4, metalness: 0.7 }));
   rim.rotation.x = Math.PI / 2; rim.position.y = 0.026; sajGroup.add(rim);
-  hotMat = new THREE.MeshBasicMaterial({ map: hotTex, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending });
-  hotMesh = new THREE.Mesh(new THREE.CircleGeometry(0.525, 32), hotMat);
+  hotMat = new THREE.MeshBasicMaterial({ map: hotTex, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending });
+  hotMesh = new THREE.Mesh(new THREE.CircleGeometry(0.5, 32), hotMat);
   hotMesh.rotation.x = -Math.PI / 2; hotMesh.position.y = 0.041; sajGroup.add(hotMesh);
 
   for (let i = 0; i < SLOTS; i++) {
@@ -524,7 +524,7 @@ function buildKaakGroups(glb) {
     model.material.emissiveIntensity = 0;
     g.add(model);
     const top = new THREE.Mesh(toppingGeo, TOP_MATS.zaatar);
-    top.visible = false; top.scale.set(1, 0.5, 1.35); top.position.y = 0.017; g.add(top);
+    top.visible = false; top.scale.set(1.08, 0.55, 1.42); top.position.y = 0.02; g.add(top);
     const paper = new THREE.Mesh(paperGeo, paperMat);
     paper.visible = false; g.add(paper);
     g.visible = false; g.scale.setScalar(KAAK_SCALE);
@@ -623,7 +623,7 @@ function applyUpgradeVisual(id, fx) {
   if (id === 'sign' && signGroup) signGroup.visible = true;
   if (id === 'sesame' && sesameProps) sesameProps.visible = true;
   if (id === 'helper' && helperGroup) { helperGroup.visible = true; helperVisible = true; }
-  if (id === 'oven') { if (hotMat) hotMat.opacity = 0.95; if (emberLight) emberLight.intensity = 7; }
+  if (id === 'oven') { if (hotMat) hotMat.opacity = 0.62; if (emberLight) emberLight.intensity = 7; }
 }
 
 // ------------------------------------------------------------------ audio
