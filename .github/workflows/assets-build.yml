@@ -1,0 +1,33 @@
+name: build-game-assets
+
+on:
+  push:
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/assets-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: fetch GLB assets
+        run: python3 scripts/fetch_assets.py
+      - name: fetch GLTFLoader r128
+        run: curl -fsSL https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js -o /tmp/GLTFLoader.js && wc -c /tmp/GLTFLoader.js
+      - name: build game.js + chunks + index.html
+        run: python3 scripts/build_game.py /tmp/GLTFLoader.js
+      - name: commit
+        run: |
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "assets: GLB models build [skip ci]"
+          git push
