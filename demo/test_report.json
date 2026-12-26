@@ -1,171 +1,124 @@
 {
-  "when": "2026-12-26T08:18:52.453Z",
+  "when": "2026-12-26T08:19:57.597Z",
   "viewport": "390x844 @2x (mobile)",
   "browser": "Chrome/159.0.8154.58",
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "settings": {
     "low": {
-      "fpsAvg": 42,
-      "frames": 214,
-      "elapsed": 5.016400000000001,
-      "loaded": [],
-      "placeholder": [
+      "fpsAvg": 18,
+      "frames": 110,
+      "elapsed": 5.066400000000001,
+      "loaded": [
         "soldier",
         "ak47",
         "car",
         "building",
         "palm"
       ],
-      "errors": [
-        "soldier: fetch for \"http://127.0.0.1:8123/demo/assets/soldier_desert.glb\" responded with 404: File not found",
-        "ak47: fetch for \"http://127.0.0.1:8123/demo/assets/ak47.glb\" responded with 404: File not found",
-        "car: fetch for \"http://127.0.0.1:8123/demo/assets/car_black.glb\" responded with 404: File not found",
-        "building: fetch for \"http://127.0.0.1:8123/demo/assets/building_arabic_house.glb\" responded with 404: File not found",
-        "palm: fetch for \"http://127.0.0.1:8123/demo/assets/palm_date.glb\" responded with 404: File not found"
-      ],
-      "tris": {},
-      "rendererTris": 60,
-      "calls": 10,
+      "placeholder": [],
+      "errors": [],
+      "tris": {
+        "soldier": 15992,
+        "ak47": 17392,
+        "car": 19940,
+        "building": 19524,
+        "palm": 19602
+      },
+      "rendererTris": 92454,
+      "calls": 83,
       "viewport": [
         390,
         844
       ],
       "dpr": 2,
       "consoleErrors": [
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
         "console: Failed to load resource: the server responded with a status of 404 (File not found)"
       ]
     },
     "medium": {
-      "fpsAvg": 10,
-      "frames": 56,
-      "elapsed": 5.0164,
-      "loaded": [],
-      "placeholder": [
+      "fpsAvg": 4,
+      "frames": 26,
+      "elapsed": 5.1998,
+      "loaded": [
         "soldier",
         "ak47",
         "car",
         "building",
         "palm"
       ],
-      "errors": [
-        "soldier: fetch for \"http://127.0.0.1:8123/demo/assets/soldier_desert.glb\" responded with 404: File not found",
-        "ak47: fetch for \"http://127.0.0.1:8123/demo/assets/ak47.glb\" responded with 404: File not found",
-        "car: fetch for \"http://127.0.0.1:8123/demo/assets/car_black.glb\" responded with 404: File not found",
-        "building: fetch for \"http://127.0.0.1:8123/demo/assets/building_arabic_house.glb\" responded with 404: File not found",
-        "palm: fetch for \"http://127.0.0.1:8123/demo/assets/palm_date.glb\" responded with 404: File not found"
-      ],
-      "tris": {},
-      "rendererTris": 60,
-      "calls": 10,
+      "placeholder": [],
+      "errors": [],
+      "tris": {
+        "soldier": 15992,
+        "ak47": 17392,
+        "car": 19940,
+        "building": 19524,
+        "palm": 19602
+      },
+      "rendererTris": 92454,
+      "calls": 83,
       "viewport": [
         390,
         844
       ],
       "dpr": 2,
-      "consoleErrors": [
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)"
-      ]
+      "consoleErrors": []
     },
     "high": {
-      "fpsAvg": 5,
-      "frames": 32,
-      "elapsed": 5.0163,
-      "loaded": [],
-      "placeholder": [
+      "fpsAvg": 3,
+      "frames": 23,
+      "elapsed": 5.033200000000001,
+      "loaded": [
         "soldier",
         "ak47",
         "car",
         "building",
         "palm"
       ],
-      "errors": [
-        "soldier: fetch for \"http://127.0.0.1:8123/demo/assets/soldier_desert.glb\" responded with 404: File not found",
-        "ak47: fetch for \"http://127.0.0.1:8123/demo/assets/ak47.glb\" responded with 404: File not found",
-        "car: fetch for \"http://127.0.0.1:8123/demo/assets/car_black.glb\" responded with 404: File not found",
-        "building: fetch for \"http://127.0.0.1:8123/demo/assets/building_arabic_house.glb\" responded with 404: File not found",
-        "palm: fetch for \"http://127.0.0.1:8123/demo/assets/palm_date.glb\" responded with 404: File not found"
-      ],
-      "tris": {},
-      "rendererTris": 60,
-      "calls": 10,
+      "placeholder": [],
+      "errors": [],
+      "tris": {
+        "soldier": 15992,
+        "ak47": 17392,
+        "car": 19940,
+        "building": 19524,
+        "palm": 19602
+      },
+      "rendererTris": 92454,
+      "calls": 83,
       "viewport": [
         390,
         844
       ],
       "dpr": 2,
-      "consoleErrors": [
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)"
-      ]
+      "consoleErrors": []
     }
   },
   "shots": [
     {
       "name": "overview",
       "file": "demo/shots/overview.jpg",
-      "errors": [
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)"
-      ]
+      "errors": []
     },
     {
       "name": "char_ak",
       "file": "demo/shots/char_ak.jpg",
-      "errors": [
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)"
-      ]
+      "errors": []
     },
     {
       "name": "car",
       "file": "demo/shots/car.jpg",
-      "errors": [
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)"
-      ]
+      "errors": []
     },
     {
       "name": "building",
       "file": "demo/shots/building.jpg",
-      "errors": [
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)"
-      ]
+      "errors": []
     },
     {
       "name": "palm",
       "file": "demo/shots/palm.jpg",
-      "errors": [
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)"
-      ]
+      "errors": []
     }
   ],
   "notes": []
