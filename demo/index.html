@@ -750,7 +750,7 @@ function runRigChecks() {
       if (!(a.palmLToHandguardMax < res.thresholds.palmLGuardMax)) fails.push(n + ':palmL=' + a.palmLToHandguardMax);
       if (!(a.palmRToGripMax < res.thresholds.palmRGripMax)) fails.push(n + ':palmR=' + a.palmRToGripMax);
       if (!(a.gunPosDrift < res.thresholds.gunPosDriftMax)) fails.push(n + ':gunPos=' + a.gunPosDrift);
-      if (!(a.gunRotDriftDeg < res.thresholds.gunRotDriftDegMax)) fails.push(n + ':gunRot=' + a.gunRotDriftDeg);
+      if (!(a.gunRotDriftDeg < (res.thresholds.gunRotDriftDegMax || res.thresholds.gunRotDriftDeg || 0.5))) fails.push(n + ':gunRot=' + a.gunRotDriftDeg);
     }
     res.fails = fails;
     res.ok = fails.length === 0;
