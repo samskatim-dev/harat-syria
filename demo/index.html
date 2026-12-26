@@ -61,18 +61,22 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const params = new URLSearchParams(location.search);
 const setting = (['low','medium','high'].includes(params.get('g')) ? params.get('g') : 'medium');
 const shot = params.get('shot') || '';
+const animParam = (params.get('anim') || '').toLowerCase();
+const shotTime = parseFloat(params.get('t') || '0.35') || 0;
 let bench = params.has('bench');
 const showUI = !shot && !bench && params.get('ui') !== '0';
 
 const DEMO = window.__demo = {
-  ready:false, benchDone:false, setting, shot,
+  ready:false, benchDone:false, setting, shot, anim: animParam || 'idle',
   fps:0, fpsAvg:0, frames:0, elapsed:0,
   errors:[], loaded:[], placeholder:[], tris:{}, sizes:{}, rendererTris:0, calls:0,
-  viewport:[innerWidth, innerHeight]
+  viewport:[innerWidth, innerHeight],
+  gun:null, rigChecks:null
 };
 
 const Q = {
@@ -127,40 +131,104 @@ road.receiveShadow = Q.shadows;
 scene.add(road);
 
 const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
 const actor = new THREE.Group();
 scene.add(actor);
 
-let soldierRoot = null, mixer = null, handBone = null, gunPivot = null;
-const poseWorld = {
-  UpperArm_R: new THREE.Euler(-1.12, 0.0, 0.12),
-  LowerArm_R: new THREE.Euler(-0.72, 0.0, 0.0),
-  UpperArm_L: new THREE.Euler(-0.82, 0.0, -0.28),
-  LowerArm_L: new THREE.Euler(-0.95, 0.0, 0.0)
-};
-const poseDeltas = [];
-function computePoseDeltas() {
-  poseDeltas.length = 0;
-  for (const [name, eul] of Object.entries(poseWorld)) {
-    const bone = soldierRoot && soldierRoot.getObjectByName(name);
-    if (!bone || !bone.parent) continue;
-    const pq = new THREE.Quaternion(); bone.parent.getWorldQuaternion(pq);
-    const rw = new THREE.Quaternion().setFromEuler(eul);
-    const delta = pq.clone().invert().multiply(rw).multiply(pq);
-    poseDeltas.push([bone, delta]);
+// ====== الجندي + السلاح (ربط عظام + IK) ======
+let soldierRoot = null, mixer = null;
+let upR = null, loR = null, handR = null, upL = null, loL = null, handL = null;
+let gunPivot = null, gunHeld = false;
+const actions = {};
+let currentAnimName = '';
+const GUN_LEN = 0.9;
+const poseRUpper = new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.12, 0.0, 0.12));
+const poseRLower = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.72, 0.0, 0.0));
+const GUN_ORIENT = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.03, 0.12, 0.0, 'YXZ'));
+const gripPoint = new THREE.Vector3(0, -0.07, -0.14);      // قبضة المسدس (محلياً بالسلاح)
+const foregripPoint = new THREE.Vector3(0, -0.02, 0.13);   // المقدمة (handguard)
+const foregripTarget = new THREE.Vector3(0, -0.025, 0.06); // مكان معصم اليد اليسرى
+const _aq = new THREE.Quaternion();
+const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+
+function findBone(root, name) {
+  let b = root.getObjectByName(name);
+  if (b) return b;
+  const low = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+  let found = null;
+  root.traverse(o => {
+    if (found || !o.isBone && !o.name) return;
+    const n = (o.name || '').toLowerCase();
+    if (n === name.toLowerCase() || n.replace(/[^a-z0-9]/g, '') === low) found = o;
+  });
+  return found;
+}
+
+function setBoneWorldQuat(bone, q) {
+  const pq = new THREE.Quaternion();
+  bone.parent.getWorldQuaternion(pq);
+  bone.quaternion.copy(pq.invert().multiply(q));
+}
+function applyWorldDelta(bone, qDelta) {
+  const wq = new THREE.Quaternion();
+  bone.getWorldQuaternion(wq);
+  setBoneWorldQuat(bone, qDelta.clone().multiply(wq));
+}
+
+// IK لعظمتين: الإيد اليسرى تمسك مقدمة السلاح
+function solveArmIK(upper, lower, hand, target, aq) {
+  if (!upper || !lower || !hand) return;
+  const S = _v1.setFromMatrixPosition(upper.matrixWorld);
+  const E = new THREE.Vector3().setFromMatrixPosition(lower.matrixWorld);
+  const W = new THREE.Vector3().setFromMatrixPosition(hand.matrixWorld);
+  const L1 = S.distanceTo(E), L2 = E.distanceTo(W);
+  if (L1 < 1e-4 || L2 < 1e-4) return;
+  const T = target.clone();
+  const dir = T.clone().sub(S);
+  let d = dir.length();
+  if (d < 1e-4) return;
+  dir.multiplyScalar(1 / d);
+  const dMin = Math.abs(L1 - L2) + 0.015, dMax = (L1 + L2) * 0.985;
+  d = THREE.MathUtils.clamp(d, dMin, dMax);
+  const T2 = S.clone().addScaledVector(dir, d);
+  const cosA = THREE.MathUtils.clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1);
+  const angA = Math.acos(cosA);
+  // اتجاه الكوع: لتحت وبرّا (يسار الشخصية) وورا شوي
+  const pole = new THREE.Vector3(0.45, -1.0, -0.25).applyQuaternion(aq);
+  const perp = pole.clone().addScaledVector(dir, -pole.dot(dir));
+  if (perp.lengthSq() < 1e-6) perp.set(0, -1, 0);
+  perp.normalize();
+  const Et = S.clone().addScaledVector(dir, L1 * Math.cos(angA)).addScaledVector(perp, L1 * Math.sin(angA));
+  const cur1 = E.clone().sub(S).normalize();
+  const des1 = Et.clone().sub(S).normalize();
+  applyWorldDelta(upper, new THREE.Quaternion().setFromUnitVectors(cur1, des1));
+  soldierRoot.updateMatrixWorld(true);
+  const E2 = new THREE.Vector3().setFromMatrixPosition(lower.matrixWorld);
+  const W2 = new THREE.Vector3().setFromMatrixPosition(hand.matrixWorld);
+  const cur2 = W2.clone().sub(E2).normalize();
+  const des2 = T2.clone().sub(E2).normalize();
+  applyWorldDelta(lower, new THREE.Quaternion().setFromUnitVectors(cur2, des2));
+  soldierRoot.updateMatrixWorld(true);
+}
+
+function applyHold() {
+  if (!soldierRoot) return;
+  soldierRoot.updateMatrixWorld(true);
+  actor.getWorldQuaternion(_aq);
+  if (upR) {
+    setBoneWorldQuat(upR, _aq.clone().multiply(poseRUpper));
+    soldierRoot.updateMatrixWorld(true);
+  }
+  if (loR) {
+    setBoneWorldQuat(loR, _aq.clone().multiply(poseRLower));
+    soldierRoot.updateMatrixWorld(true);
+  }
+  if (gunPivot && upL && loL && handL) {
+    gunPivot.updateMatrixWorld(true);
+    const target = foregripTarget.clone().applyMatrix4(gunPivot.matrixWorld);
+    solveArmIK(upL, loL, handL, target, _aq);
   }
 }
-function applyPose() {
-  for (const [bone, delta] of poseDeltas) bone.quaternion.premultiply(delta);
-}
-let carPos = new THREE.Vector3(3.6, 0, 2.6), bldPos = new THREE.Vector3(-5.2, 0, -3.2), palmPos = new THREE.Vector3(2.6, 0, -3.4);
-
-function setLoad(pct, txt) {
-  const p = Math.max(0, Math.min(100, Math.round(pct)));
-  document.getElementById('pct').textContent = p + '%';
-  document.querySelector('#bar i').style.width = p + '%';
-  if (txt !== undefined) document.getElementById('loadtxt').textContent = txt;
-}
-function logLoad(t) { document.getElementById('log').textContent = t; }
 
 function bboxOf(obj) { return new THREE.Box3().setFromObject(obj); }
 function countTris(obj) {
@@ -217,44 +285,148 @@ function setupSoldier(root, gltf) {
   root.position.x -= c.x; root.position.z -= c.z; root.position.y -= b.min.y;
   root.updateMatrixWorld(true);
   soldierRoot = root;
-  if (gltf.animations && gltf.animations.length) {
-    mixer = new THREE.AnimationMixer(root);
-    const clip = gltf.animations.find(c2 => /idle/i.test(c2.name)) || gltf.animations[0];
-    mixer.clipAction(clip).play();
-    mixer.update(0);
-  }
-  root.updateMatrixWorld(true);
-  computePoseDeltas();
-  applyPose();
-  root.updateMatrixWorld(true);
   root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; o.frustumCulled = false; } });
   root.traverse(o => { if (o.isMesh && o.material && /map/i.test(o.material.name || '')) o.visible = false; });
-  handBone = root.getObjectByName('Hand_R') || root.getObjectByName('HandR') || null;
-  DEMO.soldier = { bones: 0, anims: (gltf.animations || []).map(a => a.name) };
+  upR = findBone(root, 'UpperArm_R'); loR = findBone(root, 'LowerArm_R'); handR = findBone(root, 'Hand_R');
+  upL = findBone(root, 'UpperArm_L'); loL = findBone(root, 'LowerArm_L'); handL = findBone(root, 'Hand_L');
+  if (gltf.animations && gltf.animations.length) {
+    mixer = new THREE.AnimationMixer(root);
+    for (const clip of gltf.animations) actions[String(clip.name || '').toLowerCase()] = mixer.clipAction(clip);
+    const keys = Object.keys(actions);
+    let key = animParam && actions[animParam] ? animParam : (animParam ? keys.find(k => k.indexOf(animParam) !== -1) : '') || 'idle';
+    if (!actions[key]) key = keys[0];
+    currentAnimName = key;
+    DEMO.anim = key;
+    actions[key].play();
+    mixer.update(0);
+  }
+  applyHold();
+  DEMO.soldier = {
+    bones: 0, anims: (gltf.animations || []).map(a => a.name), playing: currentAnimName,
+    foundBones: { UpperArm_R: !!upR, LowerArm_R: !!loR, Hand_R: !!handR, UpperArm_L: !!upL, LowerArm_L: !!loL, Hand_L: !!handL }
+  };
   root.traverse(o => { if (o.isBone) DEMO.soldier.bones++; });
 }
 
-function attachGun(gltf) {
-  const root = gltf.scene;
-  const b = bboxOf(root); const s = b.getSize(new THREE.Vector3());
-  if (s.x >= s.y && s.x >= s.z) root.rotation.y = -Math.PI / 2;
-  else if (s.y >= s.x && s.y >= s.z) root.rotation.x = Math.PI / 2;
-  root.updateMatrixWorld(true);
-  fitAxis(root, 0.9, 'max', false);
-  root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } });
-  gunPivot = new THREE.Group();
-  gunPivot.add(root);
-  scene.add(gunPivot);
-  gunPivot.updateMatrixWorld(true);
-  if (handBone) {
-    const hp = new THREE.Vector3(); handBone.getWorldPosition(hp);
-    const sq = new THREE.Quaternion(); actor.getWorldQuaternion(sq);
-    gunPivot.quaternion.copy(sq);
-    gunPivot.position.copy(hp).add(new THREE.Vector3(0.0, 0.02, 0.20));
-    handBone.attach(gunPivot);
-  } else {
-    gunPivot.position.set(0.35, 1.1, 0.5);
+// ---- أدوات قياس السلاح ----
+function collectVerts(obj, maxVerts) {
+  let total = 0;
+  obj.updateMatrixWorld(true);
+  obj.traverse(o => { if (o.isMesh && o.geometry && o.geometry.attributes.position) total += o.geometry.attributes.position.count; });
+  const step = Math.max(1, Math.ceil(total / (maxVerts || 40000)));
+  const out = [];
+  obj.traverse(o => {
+    if (o.isMesh && o.geometry && o.geometry.attributes.position) {
+      const pos = o.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i += step) {
+        out.push(new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld));
+      }
+    }
+  });
+  return out;
+}
+function endArea(verts, zLim, positive) {
+  let minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity, n = 0;
+  for (const v of verts) {
+    if (positive ? v.z >= zLim : v.z <= zLim) {
+      n++;
+      if (v.x < minx) minx = v.x; if (v.x > maxx) maxx = v.x;
+      if (v.y < miny) miny = v.y; if (v.y > maxy) maxy = v.y;
+    }
   }
+  return n > 2 ? (maxx - minx) * (maxy - miny) : 0;
+}
+function sliceCenter(verts, z0, z1, filter) {
+  let minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity, minz = Infinity, maxz = -Infinity, n = 0;
+  for (const v of verts) {
+    if (v.z < z0 || v.z > z1) continue;
+    if (filter && !filter(v)) continue;
+    n++;
+    if (v.x < minx) minx = v.x; if (v.x > maxx) maxx = v.x;
+    if (v.y < miny) miny = v.y; if (v.y > maxy) maxy = v.y;
+    if (v.z < minz) minz = v.z; if (v.z > maxz) maxz = v.z;
+  }
+  if (!n) return null;
+  return new THREE.Vector3((minx + maxx) / 2, (miny + maxy) / 2, (minz + maxz) / 2);
+}
+
+function attachGun(gltf) {
+  const gunRoot = gltf.scene;
+  gunRoot.updateMatrixWorld(true);
+  gunPivot = new THREE.Group();
+  gunPivot.add(gunRoot);
+  gunPivot.updateMatrixWorld(true);
+
+  // 1) أطول محور -> Z
+  let bb = bboxOf(gunPivot);
+  let sz = bb.getSize(new THREE.Vector3());
+  if (sz.x >= sz.y && sz.x >= sz.z) gunRoot.rotation.y = -Math.PI / 2;
+  else if (sz.y >= sz.x && sz.y >= sz.z) gunRoot.rotation.x = Math.PI / 2;
+  gunPivot.updateMatrixWorld(true);
+
+  // 2) الفوهة +Z: جهة أرفع مقطعاً من جهة المخزن
+  let verts = collectVerts(gunPivot, 40000);
+  bb = bboxOf(gunPivot);
+  const L0 = Math.max(0.001, bb.max.z - bb.min.z);
+  const aPos = endArea(verts, bb.max.z - 0.12 * L0, true);
+  const aNeg = endArea(verts, bb.min.z + 0.12 * L0, false);
+  const core = new THREE.Group();
+  gunPivot.remove(gunRoot);
+  core.add(gunRoot);
+  gunPivot.add(core);
+  if (aPos > aNeg * 1.05) core.rotation.y = Math.PI;
+  gunPivot.updateMatrixWorld(true);
+
+  // 3) الحجم 0.9م + توسيط
+  bb = bboxOf(gunPivot);
+  sz = bb.getSize(new THREE.Vector3());
+  core.scale.multiplyScalar(GUN_LEN / Math.max(0.001, sz.z));
+  gunPivot.updateMatrixWorld(true);
+  bb = bboxOf(gunPivot);
+  const ctr = bb.getCenter(new THREE.Vector3());
+  core.position.sub(ctr);
+  gunPivot.updateMatrixWorld(true);
+
+  // 4) حساب القبضة والمقدمة من الشكل
+  verts = collectVerts(gunPivot, 40000);
+  let fg = sliceCenter(verts, 0.07, 0.19, null);
+  if (!fg) fg = new THREE.Vector3(0, -0.02, 0.13);
+  const gripSlice = sliceCenter(verts, -0.20, -0.085, null);
+  let gp = gripSlice ? sliceCenter(verts, -0.20, -0.085, v => v.y <= gripSlice.y) : null;
+  if (!gp) gp = new THREE.Vector3(0, -0.07, -0.14);
+  gripPoint.copy(gp);
+  foregripPoint.copy(fg);
+  foregripTarget.copy(fg).add(new THREE.Vector3(0, -0.005, -0.07));
+
+  gunPivot.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } });
+
+  // 5) التثبيت بيد اليمين: القبضة عند معصم Hand_R
+  gunPivot.updateMatrixWorld(true);
+  const aq = new THREE.Quaternion(); actor.getWorldQuaternion(aq);
+  const qGun = aq.clone().multiply(GUN_ORIENT);
+  const handPos = new THREE.Vector3();
+  if (handR) handR.getWorldPosition(handPos); else handPos.set(0, 1.05, 0.15);
+  const palmOff = new THREE.Vector3(0.0, -0.015, 0.03).applyQuaternion(aq);
+  const worldPos = handPos.clone().add(palmOff).sub(gripPoint.clone().applyQuaternion(qGun));
+  gunPivot.position.copy(worldPos);
+  gunPivot.quaternion.copy(qGun);
+  scene.add(gunPivot);
+  scene.updateMatrixWorld(true);
+  if (handR) { handR.attach(gunPivot); gunHeld = true; } else { gunHeld = false; }
+  scene.updateMatrixWorld(true);
+  applyHold();
+  DEMO.gun = {
+    heldBy: gunHeld ? (handR.name || 'Hand_R') : null,
+    length: GUN_LEN,
+    gripPoint: gripPoint.toArray().map(v => Math.round(v * 1000) / 1000),
+    foregripPoint: foregripPoint.toArray().map(v => Math.round(v * 1000) / 1000),
+    foregripTarget: foregripTarget.toArray().map(v => Math.round(v * 1000) / 1000),
+    muzzleEndArea: Math.round(aPos * 10000) / 10000,
+    stockEndArea: Math.round(aNeg * 10000) / 10000,
+    flipped: aPos > aNeg * 1.05,
+    meshes: 0
+  };
+  gunPivot.traverse(o => { if (o.isMesh) DEMO.gun.meshes++; });
 }
 
 function tuneMaterials(root, withEnv) {
@@ -267,6 +439,8 @@ function tuneMaterials(root, withEnv) {
     }
   });
 }
+let carPos = new THREE.Vector3(3.6, 0, 2.6), bldPos = new THREE.Vector3(-5.2, 0, -3.2), palmPos = new THREE.Vector3(2.6, 0, -3.4);
+
 function place(a, gltf) {
   const root = gltf.scene;
   tuneMaterials(root, a.id === 'ak47' || a.id === 'car');
@@ -298,9 +472,10 @@ function applyOrbit() {
 function setShot(name) {
   const v = new THREE.Vector3();
   if (name === 'char') {
-    if (handBone) handBone.getWorldPosition(v); else v.set(0, 1.2, 0);
-    camera.position.set(v.x - 1.85, v.y + 0.72, v.z + 1.95);
-    camera.lookAt(v.x + 0.02, v.y + 0.28, v.z + 0.0);
+    if (gunPivot) gunPivot.getWorldPosition(v);
+    else if (handR) handR.getWorldPosition(v); else v.set(0, 1.2, 0.1);
+    camera.position.set(v.x - 1.72, v.y + 0.62, v.z + 1.82);
+    camera.lookAt(v.x + 0.04, v.y + 0.2, v.z + 0.02);
   } else if (name === 'car') {
     camera.position.set(carPos.x + 4.4, 2.25, carPos.z + 5.4);
     camera.lookAt(carPos.x, 0.85, carPos.z);
@@ -326,6 +501,70 @@ addEventListener('pointermove', e => {
   cam.el = Math.min(1.42, Math.max(0.55, cam.el));
   lastX = e.clientX;
 });
+
+// ---- فحوصات آلية: ثبات السلاح ومسك اليدين خلال Idle/Walk/Run ----
+function runRigChecks() {
+  if (!mixer || !gunPivot || !handL || !handR) return null;
+  const res = { anims: {}, thresholds: { handLForegripMax: 0.07, gunRotDriftDeg: 0.5, handRGripMax: 0.02 } };
+  const keepKey = currentAnimName || 'idle';
+  const keys = Object.keys(actions);
+  const r3 = v => Math.round(v * 1000) / 1000;
+  for (const name of ['idle', 'walk', 'run']) {
+    const act = actions[name];
+    if (!act) continue;
+    for (const k of keys) actions[k].stop();
+    act.reset(); act.play();
+    const dur = act.getClip().duration || 1;
+    let dLmax = 0, dLmin = 9, dRmax = 0, rotDrift = 0, posDrift = 0;
+    const gRelQ0 = new THREE.Quaternion(), gRelP0 = new THREE.Vector3();
+    const N = 24;
+    for (let i = 0; i < N; i++) {
+      mixer.setTime(dur * i / N);
+      applyHold();
+      soldierRoot.updateMatrixWorld(true);
+      const hpL = new THREE.Vector3(), hpR = new THREE.Vector3();
+      handL.getWorldPosition(hpL); handR.getWorldPosition(hpR);
+      const fgW = foregripTarget.clone().applyMatrix4(gunPivot.matrixWorld);
+      const grW = gripPoint.clone().applyMatrix4(gunPivot.matrixWorld);
+      const dL = hpL.distanceTo(fgW);
+      dLmax = Math.max(dLmax, dL); dLmin = Math.min(dLmin, dL);
+      dRmax = Math.max(dRmax, hpR.distanceTo(grW));
+      actor.getWorldQuaternion(_aq);
+      const wq = new THREE.Quaternion(); gunPivot.getWorldQuaternion(wq);
+      const relQ = _aq.clone().invert().multiply(wq);
+      actor.getWorldPosition(_v1); gunPivot.getWorldPosition(_v2);
+      const relP = _v2.clone().sub(_v1).applyQuaternion(_aq.clone().invert());
+      if (i === 0) { gRelQ0.copy(relQ); gRelP0.copy(relP); }
+      else {
+        rotDrift = Math.max(rotDrift, THREE.MathUtils.radToDeg(relQ.angleTo(gRelQ0)));
+        posDrift = Math.max(posDrift, relP.distanceTo(gRelP0));
+      }
+    }
+    res.anims[name] = {
+      handLForegripMaxDist: r3(dLmax), handLForegripMinDist: r3(dLmin),
+      handRGripMaxDist: r3(dRmax), gunRotDriftDeg: Math.round(rotDrift * 100) / 100,
+      gunPosDrift: r3(posDrift)
+    };
+  }
+  res.ok = Object.keys(res.anims).length > 0 && Object.values(res.anims).every(a =>
+    a.handLForegripMaxDist < res.thresholds.handLForegripMax &&
+    a.gunRotDriftDeg < res.thresholds.gunRotDriftDeg &&
+    a.handRGripMaxDist < res.thresholds.handRGripMax);
+  for (const k of keys) actions[k].stop();
+  const back = actions[keepKey] || actions.idle || actions[keys[0]];
+  if (back) { back.reset(); back.play(); }
+  currentAnimName = actions[keepKey] ? keepKey : (actions.idle ? 'idle' : (keys[0] || ''));
+  mixer.setTime(0);
+  applyHold();
+  return res;
+}
+
+function setLoad(pct, txt) {
+  const p = Math.max(0, Math.min(100, Math.round(pct)));
+  document.getElementById('pct').textContent = p + '%';
+  document.querySelector('#bar i').style.width = p + '%';
+  if (txt !== undefined) document.getElementById('loadtxt').textContent = txt;
+}
 
 // ---- تحميل المجسمات ----
 async function boot() {
@@ -366,7 +605,14 @@ async function boot() {
   if (showUI) document.getElementById('hud').classList.remove('hidden');
   document.getElementById('loading').classList.add('hide');
   scene.updateMatrixWorld(true);
-  if (shot) setShot(shot); else applyOrbit();
+  if (shot) {
+    if (mixer) { mixer.setTime(shotTime); applyHold(); }
+    setShot(shot);
+  } else {
+    applyHold();
+    DEMO.rigChecks = runRigChecks();
+    applyOrbit();
+  }
   DEMO.ready = true;
 }
 
@@ -375,14 +621,15 @@ let fpsAcc = 0, fpsN = 0, last = performance.now(), benchStart = 0, benchFrames 
 function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (mixer) { mixer.update(dt); applyPose(); }
+  if (mixer) { if (!shot) mixer.update(dt); applyHold(); }
   if (!shot) { if (!dragging) cam.az += dt * 0.1; applyOrbit(); }
   renderer.render(scene, camera);
+  DEMO.rendererTris = renderer.info.render.triangles;
+  DEMO.calls = renderer.info.render.calls;
   DEMO.frames++; fpsAcc += dt; fpsN++;
   if (fpsAcc >= 0.5) {
     DEMO.fps = Math.round(fpsN / fpsAcc);
     document.getElementById('fps').textContent = DEMO.fps + ' FPS · ' + ({ low: 'منخفض', medium: 'متوسط', high: 'عالي' }[setting]);
-    DEMO.rendererTris = renderer.info.render.triangles; DEMO.calls = renderer.info.render.calls;
     fpsAcc = 0; fpsN = 0;
   }
   if (bench && DEMO.ready) {

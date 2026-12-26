@@ -29,6 +29,11 @@ async function openPage(browser, url) {
   return { page, errors };
 }
 
+let manifest = null;
+try {
+  manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'demo', 'assets_manifest.json'), 'utf8'));
+} catch (e) { /* ما في manifest */ }
+
 const browser = await puppeteer.launch({
   executablePath: chromePath(),
   headless: 'new',
@@ -66,7 +71,8 @@ for (const g of ['low', 'medium', 'high']) {
       fpsAvg: window.__demo.fpsAvg, frames: window.__demo.frames, elapsed: window.__demo.elapsed,
       loaded: window.__demo.loaded, placeholder: window.__demo.placeholder, errors: window.__demo.errors,
       tris: window.__demo.tris, sizes: window.__demo.sizes, rendererTris: window.__demo.rendererTris, calls: window.__demo.calls,
-      viewport: window.__demo.viewport, dpr: window.devicePixelRatio
+      viewport: window.__demo.viewport, dpr: window.devicePixelRatio,
+      gun: window.__demo.gun, rigChecks: window.__demo.rigChecks, soldier: window.__demo.soldier
     }));
     report.settings[g] = { ...d, consoleErrors: errors };
     console.log('BENCH', g, 'fpsAvg=', d.fpsAvg, 'tris=', d.rendererTris, 'calls=', d.calls, 'loaded=', d.loaded.join(','), 'placeholder=', d.placeholder.join(','), 'sizes=', JSON.stringify(d.sizes));
@@ -78,7 +84,16 @@ for (const g of ['low', 'medium', 'high']) {
 }
 
 fs.mkdirSync(SHOTS, { recursive: true });
-for (const [name, q] of [['overview', 'shot=wide'], ['char_ak', 'shot=char'], ['car', 'shot=car'], ['building', 'shot=building'], ['palm', 'shot=palm']]) {
+const shotList = [
+  ['overview', 'shot=wide'],
+  ['char_ak', 'shot=char&anim=idle&t=0.5'],
+  ['char_walk', 'shot=char&anim=walk&t=0.35'],
+  ['char_run', 'shot=char&anim=run&t=0.2'],
+  ['car', 'shot=car'],
+  ['building', 'shot=building'],
+  ['palm', 'shot=palm']
+];
+for (const [name, q] of shotList) {
   try {
     const { page, errors } = await openPage(browser, `${BASE}?g=medium&${q}`);
     await sleep(1500);
@@ -93,6 +108,32 @@ for (const [name, q] of [['overview', 'shot=wide'], ['char_ak', 'shot=char'], ['
   }
 }
 
+if (manifest) {
+  report.manifest = {
+    generated_at: manifest.generated_at,
+    total_mb: manifest.total_mb,
+    total_raw_mb: manifest.total_raw_mb,
+    ok: manifest.ok,
+    checks: manifest.checks,
+    draw_calls_estimate: manifest.draw_calls_estimate,
+    assets: (manifest.assets || []).map(a => ({
+      id: a.id, file: a.file, mb: a.mb, raw_mb: a.raw && a.raw.mb, triangles: a.triangles, primitives: a.primitives,
+      materials: a.materials, textures: a.textures, optimized: a.optimized, status: a.status,
+      extensionsUsed: a.extensionsUsed, errors: a.errors || a.optimize_error || null
+    }))
+  };
+}
+const m = report.settings.medium || {};
+const rc = m.rigChecks || {};
+report.checks = {
+  each_model_under_2mb: manifest ? !!manifest.checks['each_under_2.0_mb'] : null,
+  total_under_7mb: manifest ? !!manifest.checks['total_under_7.0_mb'] : null,
+  draw_calls_under_40: m.calls ? m.calls < 40 : null,
+  all_loaded: m.loaded ? (m.loaded.length === 5 && m.placeholder.length === 0 && m.errors.length === 0) : null,
+  no_console_errors: m.consoleErrors ? m.consoleErrors.length === 0 : null,
+  rig_ok: rc.anims ? !!rc.ok : null
+};
+
 fs.writeFileSync(REPORT, JSON.stringify(report, null, 2));
 await browser.close();
-console.log('REPORT', REPORT);
+console.log('REPORT', REPORT, 'CHECKS', JSON.stringify(report.checks));
