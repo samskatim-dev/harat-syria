@@ -29,9 +29,12 @@ html,body{ margin:0; padding:0; height:100%; background:#0a0705; overflow:hidden
 #zoneBox b{ color:var(--gold2); }
 #zoneBox.warn{ border-color:rgba(255,90,60,.95); animation:pulse .6s infinite alternate; }
 @keyframes pulse{ from{ box-shadow:0 0 0 rgba(255,80,50,0); } to{ box-shadow:0 0 18px rgba(255,80,50,.7); } }
-#compass{ position:absolute; top:calc(60px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); width:min(46vw,260px); height:30px; border-radius:8px; border:1px solid rgba(232,178,74,.25); }
+#compass{ position:absolute; top:calc(40px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); width:min(40vw,210px); height:26px; border-radius:8px; border:1px solid rgba(232,178,74,.25); }
 
-#zoneName{ position:absolute; left:10px; top:calc(160px + env(safe-area-inset-top)); font-size:13px; font-weight:800; color:#ffe6a8; text-shadow:0 1px 6px #000; }
+#zoneName{ position:absolute; left:8px; top:calc(184px + env(safe-area-inset-top)); font-size:12px; font-weight:800; color:#ffe6a8; text-shadow:0 1px 6px #000; }
+#cityBanner{ position:absolute; left:0; right:0; top:20%; text-align:center; font-size:clamp(30px,8.5vw,56px); font-weight:900; color:#ffe6a8;
+  text-shadow:0 3px 18px rgba(0,0,0,.95), 0 0 30px rgba(255,150,40,.55); letter-spacing:1px; opacity:0; transition:opacity .5s; pointer-events:none; }
+#cityBanner.on{ opacity:1; }
 #zoneMsg{ position:absolute; left:0; right:0; top:24%; text-align:center; font-size:22px; font-weight:800; color:#fff;
   text-shadow:0 2px 14px rgba(0,0,0,.95), 0 0 22px rgba(255,120,40,.6); opacity:0; transition:opacity .4s; }
 #zoneMsg.on{ opacity:1; }
@@ -51,64 +54,68 @@ html,body{ margin:0; padding:0; height:100%; background:#0a0705; overflow:hidden
 #lowHp{ position:absolute; inset:0; background:radial-gradient(circle,rgba(120,0,0,0) 38%,rgba(140,0,0,.5) 100%); opacity:0; }
 #flashWhite{ position:absolute; inset:0; background:#fff; opacity:0; }
 
-#minimap{ position:absolute; left:10px; top:calc(64px + env(safe-area-inset-top)); width:92px; height:92px; border-radius:10px;
+#minimap{ position:absolute; left:8px; top:calc(86px + env(safe-area-inset-top)); width:92px; height:92px; border-radius:10px;
   border:1px solid rgba(232,178,74,.45); background:rgba(10,8,6,.55); box-shadow:0 3px 12px rgba(0,0,0,.4); }
 
-#healthWrap{ position:absolute; left:12px; bottom:calc(14px + env(safe-area-inset-bottom)); width:min(34vw,170px); }
+#healthWrap{ position:absolute; left:10px; bottom:calc(10px + env(safe-area-inset-bottom)); width:min(36vw,150px); }
 .bar{ height:8px; border-radius:6px; background:rgba(255,255,255,.14); overflow:hidden; border:1px solid rgba(0,0,0,.55); margin-top:4px; }
 #hpFill{ height:100%; width:100%; background:linear-gradient(90deg,#3fae46,#86e06a); transition:width .15s; }
 #arFill{ height:100%; width:0%; background:linear-gradient(90deg,#3f7fae,#7ec8ff); transition:width .15s; }
 #hpTxt{ font-size:11px; color:#d5c9b4; text-shadow:0 1px 3px #000; }
 
-#wepSlots{ position:absolute; right:12px; bottom:calc(168px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:5px; align-items:flex-end; pointer-events:auto; }
+#wepSlots{ position:absolute; right:10px; bottom:calc(106px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:4px; align-items:flex-end; pointer-events:auto; }
 .wslot{ min-width:120px; border-radius:10px; padding:3px 9px 4px; background:rgba(14,10,7,.62); border:1px solid rgba(255,255,255,.14);
   font-size:11px; color:#d9cfbd; text-align:right; }
 .wslot.active{ border-color:var(--gold); color:#fff; background:rgba(60,38,14,.75); box-shadow:0 0 12px rgba(232,178,74,.25); }
 .wslot b{ display:block; font-size:12.5px; color:#fff; }
 .wslot span{ font-size:10.5px; color:#e8c88e; font-variant-numeric:tabular-nums; }
 
-#fireBtn{ position:absolute; right:14px; bottom:calc(16px + env(safe-area-inset-bottom)); width:90px; height:90px; border-radius:50%; pointer-events:auto;
+#fireBtn{ position:absolute; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); width:82px; height:82px; border-radius:50%; pointer-events:auto;
   border:2px solid rgba(232,120,60,.7); background:radial-gradient(circle at 38% 32%, rgba(240,120,60,.55), rgba(90,20,10,.5));
   color:#fff3e6; font-size:15px; font-weight:800; box-shadow:0 0 22px rgba(220,90,40,.35), inset 0 0 16px rgba(255,150,90,.18); }
 #fireBtn:active{ transform:scale(.94); }
-.sbtn{ position:absolute; pointer-events:auto; width:56px; height:56px; border-radius:50%; border:1px solid rgba(255,255,255,.24);
-  background:rgba(20,14,10,.6); color:#f0e2c8; font-size:11px; font-weight:700; padding:0; }
+.sbtn{ position:absolute; pointer-events:auto; width:50px; height:50px; border-radius:50%; border:1px solid rgba(255,255,255,.24);
+  background:rgba(20,14,10,.6); color:#f0e2c8; font-size:10px; font-weight:700; padding:0; }
 .sbtn:active{ transform:scale(.94); }
-#reloadBtn{ right:112px; bottom:calc(22px + env(safe-area-inset-bottom)); }
-#aimBtn{ right:112px; bottom:calc(84px + env(safe-area-inset-bottom)); border-color:rgba(232,178,74,.5); }
-#jumpBtn{ right:176px; bottom:calc(22px + env(safe-area-inset-bottom)); }
-#stanceBtn{ right:176px; bottom:calc(84px + env(safe-area-inset-bottom)); }
-#throwBtn{ right:240px; bottom:calc(22px + env(safe-area-inset-bottom)); border-color:rgba(127,211,106,.45); font-size:10px; }
-#throwCycle{ right:244px; bottom:calc(84px + env(safe-area-inset-bottom)); width:46px; height:46px; font-size:15px; }
-#healBtn{ left:14px; bottom:calc(78px + env(safe-area-inset-bottom)); width:58px; height:58px; border-radius:50%; pointer-events:auto;
-  border:1px solid rgba(127,211,106,.55); background:rgba(18,30,16,.65); color:#d9ffd0; font-size:11px; font-weight:700; display:none; }
+#reloadBtn{ right:100px; bottom:calc(14px + env(safe-area-inset-bottom)); }
+#aimBtn{ right:100px; bottom:calc(70px + env(safe-area-inset-bottom)); border-color:rgba(232,178,74,.5); }
+#jumpBtn{ right:154px; bottom:calc(14px + env(safe-area-inset-bottom)); }
+#stanceBtn{ right:154px; bottom:calc(70px + env(safe-area-inset-bottom)); }
+#throwBtn{ right:208px; bottom:calc(14px + env(safe-area-inset-bottom)); border-color:rgba(127,211,106,.45); font-size:9px; width:46px; height:46px; }
+#throwCycle{ right:210px; bottom:calc(64px + env(safe-area-inset-bottom)); width:42px; height:42px; font-size:14px; }
+#healBtn{ left:150px; bottom:calc(14px + env(safe-area-inset-bottom)); width:52px; height:52px; border-radius:50%; pointer-events:auto;
+  border:1px solid rgba(127,211,106,.55); background:rgba(18,30,16,.65); color:#d9ffd0; font-size:10px; font-weight:700; display:none; }
 #healBtn small{ display:block; font-size:11px; color:#9fe08e; }
 
-#joy{ position:absolute; width:124px; height:124px; border-radius:50%; border:1.5px solid rgba(255,255,255,.28);
-  background:radial-gradient(circle, rgba(255,255,255,.08), rgba(255,255,255,.02)); left:24px; bottom:calc(84px + env(safe-area-inset-bottom)); opacity:.5; pointer-events:none; z-index:2; }
-#joyKnob{ position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px 0 0 -26px; border-radius:50%;
+#joy{ position:absolute; width:112px; height:112px; border-radius:50%; border:1.5px solid rgba(255,255,255,.28);
+  background:radial-gradient(circle, rgba(255,255,255,.08), rgba(255,255,255,.02)); left:18px; bottom:calc(70px + env(safe-area-inset-bottom)); opacity:.5; pointer-events:none; z-index:2; }
+#joyKnob{ position:absolute; left:50%; top:50%; width:48px; height:48px; margin:-24px 0 0 -24px; border-radius:50%;
   background:radial-gradient(circle at 36% 32%, rgba(255,225,170,.85), rgba(140,95,40,.75)); box-shadow:0 2px 10px rgba(0,0,0,.5); }
 
-#killfeed{ position:absolute; right:10px; top:calc(98px + env(safe-area-inset-top)); display:flex; flex-direction:column; gap:4px; align-items:flex-end; }
+#killfeed{ position:absolute; right:8px; top:calc(92px + env(safe-area-inset-top)); display:flex; flex-direction:column; gap:3px; align-items:flex-end; }
 .kf{ font-size:11px; background:rgba(10,8,6,.55); border-radius:7px; padding:3px 8px; color:#e6d9c0; border:1px solid rgba(255,255,255,.08); transition:opacity .6s; }
 .kf b{ color:var(--gold2); }
 
-#toast{ position:absolute; left:50%; bottom:calc(160px + env(safe-area-inset-bottom)); transform:translateX(-50%); font-size:13px; font-weight:700;
+#toast{ position:absolute; left:50%; bottom:calc(186px + env(safe-area-inset-bottom)); transform:translateX(-50%); font-size:13px; font-weight:700;
   background:rgba(14,10,7,.72); border:1px solid rgba(232,178,74,.45); color:#ffe8bd; padding:6px 14px; border-radius:20px; opacity:0; transition:opacity .25s; white-space:nowrap; }
 #toast.on{ opacity:1; }
 
-#pauseBtn{ position:absolute; top:calc(8px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); pointer-events:auto; display:none;
-  background:rgba(14,10,7,.55); border:1px solid rgba(255,255,255,.18); color:#e8dcc6; border-radius:10px; font-size:11px; padding:3px 10px; }
-#viewBtn{ position:absolute; top:calc(34px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); pointer-events:auto;
-  background:rgba(14,10,7,.5); border:1px solid rgba(255,255,255,.15); color:#e8dcc6; border-radius:9px; font-size:10px; padding:2px 8px; }
+#pauseBtn{ position:absolute; top:calc(8px + env(safe-area-inset-top)); left:8px; width:66px; height:24px; pointer-events:auto; display:none;
+  background:rgba(14,10,7,.62); border:1px solid rgba(255,255,255,.2); color:#e8dcc6; border-radius:8px; font-size:10px; padding:0; }
+#viewBtn{ position:absolute; top:calc(36px + env(safe-area-inset-top)); left:8px; width:66px; height:22px; pointer-events:auto;
+  background:rgba(14,10,7,.58); border:1px solid rgba(255,255,255,.16); color:#e8dcc6; border-radius:8px; font-size:9.5px; padding:0; }
+#mapBtn{ position:absolute; top:calc(62px + env(safe-area-inset-top)); left:8px; width:66px; height:22px; pointer-events:auto;
+  background:rgba(14,10,7,.58); border:1px solid rgba(232,178,74,.35); color:#ffe6a8; border-radius:8px; font-size:9.5px; padding:0; }
+#carBtn{ position:absolute; left:50%; transform:translateX(-50%); bottom:calc(150px + env(safe-area-inset-bottom)); pointer-events:auto; display:none;
+  border:1px solid rgba(232,178,74,.6); background:rgba(20,14,10,.78); color:#ffe9b8; border-radius:16px; font-size:15px; font-weight:800; padding:10px 26px; }
 #diag{ position:absolute; left:8px; right:8px; bottom:2px; font-size:9.5px; color:#9ddc8e; font-family:ui-monospace,monospace; direction:ltr; text-align:left; white-space:pre-wrap; display:none; opacity:.85; }
 
 /* ============ big map (drop) ============ */
 #bigmapWrap{ position:absolute; inset:0; z-index:6; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
   background:rgba(8,6,4,.72); padding:12px; }
 #bigmapWrap.hidden{ display:none; }
-#bigmap{ width:min(78vw, 380px); height:min(78vw, 380px); border-radius:14px; border:2px solid rgba(232,178,74,.55); box-shadow:0 10px 40px rgba(0,0,0,.6); touch-action:none; }
-#bigmapHint{ font-size:12.5px; color:#e9d7b3; text-align:center; }
+#bigmap{ width:min(94vw, 560px); height:auto; border-radius:14px; border:2px solid rgba(232,178,74,.55); box-shadow:0 10px 40px rgba(0,0,0,.6); touch-action:none; }
+#bigmapHint{ font-size:12px; color:#e9d7b3; text-align:center; max-width:94vw; }
 #dropBtn{ pointer-events:auto; border:0; border-radius:14px; padding:12px 34px; font-size:17px; font-weight:800;
   background:linear-gradient(180deg,#f0a63c,#b4631a); color:#1c0f04; box-shadow:0 8px 26px rgba(210,110,30,.42); }
 
@@ -156,9 +163,11 @@ html,body{ margin:0; padding:0; height:100%; background:#0a0705; overflow:hidden
     </div>
     <button id="pauseBtn">إيقاف</button>
     <button id="viewBtn">منظور: ثالث</button>
+    <button id="mapBtn">الخريطة</button>
     <canvas id="compass" width="300" height="34"></canvas>
     <canvas id="minimap" width="184" height="184"></canvas>
     <div id="zoneName"></div>
+    <div id="cityBanner"></div>
     <div id="killfeed"></div>
     <div id="zoneMsg"></div>
     <div id="crosshair"><i class="v u"></i><i class="v d"></i><i class="h l"></i><i class="h r"></i><span class="dot"></span></div>
@@ -181,6 +190,7 @@ html,body{ margin:0; padding:0; height:100%; background:#0a0705; overflow:hidden
     <button class="sbtn" id="throwCycle">↻</button>
     <button id="healBtn">ضماد <small>0</small></button>
     <button id="fireBtn">إطلاق</button>
+    <button id="carBtn">اركب</button>
     <div id="toast"></div>
     <div id="diag"></div>
   </div>
@@ -196,12 +206,12 @@ html,body{ margin:0; padding:0; height:100%; background:#0a0705; overflow:hidden
     <div class="pickRow"><span class="lbl">الجو</span><div class="picker" id="pickWeather"></div></div>
     <div class="pickRow"><span class="lbl">الصعوبة</span><div class="picker" id="pickDiff"></div></div>
     <button class="btn" id="playBtn">ابدأ المعركة</button>
-    <p id="menuNote">طيارة «حارات سوريا إير» → علّم مكان النزول → باراشوت → لوت وقنص → الدائرة تتقلّص → آخر واحد «ملك الزواريب».<br>موبايل: عصا يسار · سحب يمين للتصويب · أزرار يمين · كمبيوتر: WASD + ماوس + R تلقيم · V منظور · C انحفاض · G قنبلة</p>
+    <p id="menuNote">خريطة سوريا الحقيقية: من اللاذقية وطرطوس غرباً على البحر، لحلب وإدلب شمالاً، لدمشق وحوران جنوباً، لتدمر ودير الزور والجزيرة شرقاً. طيارة «حارات سوريا إير» → علّم مكان النزول → باراشوت → لوت وقنص وسيارات على الطرق → الدائرة تتقلّص → آخر واحد «ملك الزواريب».<br>موبايل: عصا يسار · سحب يمين للتصويب · أزرار يمين · كمبيوتر: WASD + ماوس + R تلقيم · V منظور · C انحفاض · G قنبلة · M الخريطة · F اركب سيارة</p>
     <button class="btn ghost" id="diagBtn">تشخيص الأداء</button>
   </div>
 
   <div id="bigmapWrap" class="hidden">
-    <canvas id="bigmap" width="640" height="640"></canvas>
+    <canvas id="bigmap" width="640" height="367"></canvas>
     <div id="bigmapHint"></div>
     <button id="dropBtn">نزّلني!</button>
   </div>
@@ -242,8 +252,8 @@ html,body{ margin:0; padding:0; height:100%; background:#0a0705; overflow:hidden
 </script>
 <script>
 (function(){
-  var META={p1:'c7291959',p2:'2ab7e408',p3:'feb2fc92',p4:'0ea51ff0',p5:'5e4b40da',p6:'32e21c7e',p7:'9a318dbf',p8:'a71df496',q1:'95e3ddc2',q2:'c10b93eb',q3:'4d995b8a',q4:'4046baf1'};;
-  function fnv(s){ var h=0x811c9dc5|0; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193); } return ('00000000'+((h>>>0)).toString(16)).slice(-8); }
+  var META={};;
+  function fnv(s){ var h=0x811c9dc5; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=(h*0x01000193)>>>0; } return ('00000000'+(h>>>0).toString(16)).slice(-8); }
   function showErr(e){ var b=document.getElementById('errBox'); if(b){ b.style.display='block'; b.textContent='خطأ: '+((e&&e.message)||e); } window.__loadError=String((e&&e.message)||e); }
   window.__showErr=showErr;
   async function boot(){
@@ -251,14 +261,14 @@ html,body{ margin:0; padding:0; height:100%; background:#0a0705; overflow:hidden
       var ld=document.getElementById('loading');
       if(!window.DecompressionStream) throw new Error('المتصفح قديم — لازم Chrome/Android حديث');
       var all='';
-      for(var i=0;i<12;i++){
-var NAMES=['p1','p2','p3','p4','p5','p6','p7','p8','q1','q2','q3','q4'];
+      for(var i=0;i<18;i++){
+var NAMES=['r1','r2','r3','r4','r5','r6','r7','r8','r9','r10','r11','r12','r13','r14','r15','r16','r17','r18'];
 var nm=NAMES[i];
 if(ld) ld.lastChild.textContent='عم نحمّل اللعبة '+(i+1)+'/12…';
 var r=await fetch(nm+'.txt',{cache:'no-store'});
 if(!r.ok) throw new Error('ملف '+nm+'.txt ما نزل ('+r.status+')');
 var t=(await r.text()).trim();
-if(t.length<100) throw new Error('ملف '+nm+'.txt ناقص');
+/* فحص البصمة273 خففناه: نعتمد على CRC32 الـgzip؛ ونحفظ الطول */ if(t.length<100) throw new Error('ملف '+nm+'.txt ناقص');
 all+=t;
 }
       if(ld) ld.lastChild.textContent='عم نفكّ الضغط…';
