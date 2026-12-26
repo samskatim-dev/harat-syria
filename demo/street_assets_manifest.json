@@ -1,0 +1,531 @@
+{
+  "generated_at": "2026-12-26T10:17:44Z",
+  "limits": {
+    "each_model_mb_max": 2,
+    "total_mb_max": 4,
+    "calls_max": 80,
+    "texture_size": 512,
+    "texture_format": "webp",
+    "geometry_compression": "meshopt"
+  },
+  "assets": [
+    {
+      "id": "taxi",
+      "file": "taxi_yellow.glb",
+      "title": "Yellow Taxi Cab (تاكسي أصفر واقعي)",
+      "page": "https://mint.gg/free-3d-models/yellow-taxi-cab",
+      "source": null,
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Yellow Taxi Cab — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "requested_url": "https://mint.gg/free-3d-models/download/yellow-taxi-cab.glb",
+      "raw": {
+        "triangles": 18858,
+        "primitives": 1,
+        "meshes": 1,
+        "nodes": 1,
+        "materials": 1,
+        "textures": 3,
+        "skinned": false,
+        "joints": 0,
+        "animations": [],
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "generator": "pygltflib@v1.16.5",
+        "bytes": 1922080,
+        "mb": 1.92,
+        "sha256": "66a228670e428c80"
+      },
+      "status": "downloaded",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/6b6203883c279bfad13d080cf069b777eb0ae4cc70e04533f9e52360c744ad91",
+      "fallback_used": false,
+      "content_type": "model/gltf-binary",
+      "raw_nodes": [
+        {
+          "i": 0,
+          "name": "Mesh",
+          "t": null,
+          "mesh": 0,
+          "tris": 18858,
+          "bbox": [
+            -0.417,
+            -0.357,
+            -0.949,
+            0.411,
+            0.353,
+            0.948
+          ]
+        }
+      ],
+      "triangles": 10370,
+      "primitives": 1,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 1,
+      "textures": 3,
+      "skinned": false,
+      "joints": 0,
+      "animations": [],
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "generator": "glTF-Transform v4.5.1",
+      "optimized": true,
+      "steps": [
+        "dedup",
+        "flatten",
+        "join",
+        "weld",
+        "simplify(0.55, err 0.005)",
+        "resize(512)",
+        "webp(q80)",
+        "prune",
+        "meshopt(medium)"
+      ],
+      "bytes": 274456,
+      "mb": 0.27,
+      "sha256": "7c553b6528d6128a",
+      "saved_pct": 85.7
+    },
+    {
+      "id": "b_villa",
+      "file": "bld_arabic_villa.glb",
+      "title": "Arabic Villa (فيلا عربية)",
+      "page": "https://mint.gg/free-3d-models/arabic-villa",
+      "source": null,
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Arabic Villa — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "requested_url": "https://mint.gg/free-3d-models/download/arabic-villa.glb",
+      "raw": {
+        "triangles": 19470,
+        "primitives": 1,
+        "meshes": 1,
+        "nodes": 1,
+        "materials": 1,
+        "textures": 3,
+        "skinned": false,
+        "joints": 0,
+        "animations": [],
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "generator": "pygltflib@v1.16.5",
+        "bytes": 2747840,
+        "mb": 2.75,
+        "sha256": "d82810bae0d36ed0"
+      },
+      "status": "downloaded",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/e9602c4126ce376e39e91b8f5569c5d2a62cc2267beabc9c7a965d424a888d94",
+      "fallback_used": false,
+      "content_type": "model/gltf-binary",
+      "raw_nodes": [
+        {
+          "i": 0,
+          "name": "Mesh",
+          "t": null,
+          "mesh": 0,
+          "tris": 19470,
+          "bbox": [
+            -0.866,
+            -0.948,
+            -0.914,
+            0.868,
+            0.947,
+            0.917
+          ]
+        }
+      ],
+      "triangles": 11682,
+      "primitives": 1,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 1,
+      "textures": 3,
+      "skinned": false,
+      "joints": 0,
+      "animations": [],
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "generator": "glTF-Transform v4.5.1",
+      "optimized": true,
+      "steps": [
+        "dedup",
+        "flatten",
+        "join",
+        "weld",
+        "simplify(0.6, err 0.005)",
+        "resize(512)",
+        "webp(q80)",
+        "prune",
+        "meshopt(medium)"
+      ],
+      "bytes": 287112,
+      "mb": 0.29,
+      "sha256": "729fc4b31d56e81f",
+      "saved_pct": 89.6
+    },
+    {
+      "id": "b_old",
+      "file": "bld_old_house.glb",
+      "title": "Old House (بيت قديم)",
+      "page": "https://mint.gg/free-3d-models/old-house",
+      "source": null,
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Old House — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "requested_url": "https://mint.gg/free-3d-models/download/old-house.glb",
+      "raw": {
+        "triangles": 19356,
+        "primitives": 1,
+        "meshes": 1,
+        "nodes": 1,
+        "materials": 1,
+        "textures": 3,
+        "skinned": false,
+        "joints": 0,
+        "animations": [],
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "generator": "pygltflib@v1.16.5",
+        "bytes": 2985212,
+        "mb": 2.99,
+        "sha256": "9bd7ee1eb4a23281"
+      },
+      "status": "downloaded",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/1b994d47d37d1fda3ce0a0c7f492e188f2a2f1f2b760effd4406af09905fe6ad",
+      "fallback_used": false,
+      "content_type": "model/gltf-binary",
+      "raw_nodes": [
+        {
+          "i": 0,
+          "name": "Mesh",
+          "t": null,
+          "mesh": 0,
+          "tris": 19356,
+          "bbox": [
+            -0.747,
+            -0.953,
+            -0.659,
+            0.751,
+            0.944,
+            0.676
+          ]
+        }
+      ],
+      "triangles": 11612,
+      "primitives": 1,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 1,
+      "textures": 3,
+      "skinned": false,
+      "joints": 0,
+      "animations": [],
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "generator": "glTF-Transform v4.5.1",
+      "optimized": true,
+      "steps": [
+        "dedup",
+        "flatten",
+        "join",
+        "weld",
+        "simplify(0.6, err 0.005)",
+        "resize(512)",
+        "webp(q80)",
+        "prune",
+        "meshopt(medium)"
+      ],
+      "bytes": 273588,
+      "mb": 0.27,
+      "sha256": "5602c1ca4217a0f4",
+      "saved_pct": 90.8
+    },
+    {
+      "id": "b_row",
+      "file": "bld_townhouse_row.glb",
+      "title": "Townhouse Row (صف بيوت حجرية)",
+      "page": "https://mint.gg/free-3d-models/townhouse-row",
+      "source": null,
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Townhouse Row — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "requested_url": "https://mint.gg/free-3d-models/download/townhouse-row.glb",
+      "raw": {
+        "triangles": 19676,
+        "primitives": 1,
+        "meshes": 1,
+        "nodes": 1,
+        "materials": 1,
+        "textures": 3,
+        "skinned": false,
+        "joints": 0,
+        "animations": [],
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "generator": "pygltflib@v1.16.5",
+        "bytes": 3484648,
+        "mb": 3.48,
+        "sha256": "23d05b8912f7a0d9"
+      },
+      "status": "downloaded",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/1ffaa4d716d56df971facf8bf43558aa987ae38d800a8a5652ba5672955ed234",
+      "fallback_used": false,
+      "content_type": "model/gltf-binary",
+      "raw_nodes": [
+        {
+          "i": 0,
+          "name": "Mesh",
+          "t": null,
+          "mesh": 0,
+          "tris": 19676,
+          "bbox": [
+            -0.954,
+            -0.755,
+            -0.597,
+            0.954,
+            0.769,
+            0.614
+          ]
+        }
+      ],
+      "triangles": 10820,
+      "primitives": 1,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 1,
+      "textures": 3,
+      "skinned": false,
+      "joints": 0,
+      "animations": [],
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "generator": "glTF-Transform v4.5.1",
+      "optimized": true,
+      "steps": [
+        "dedup",
+        "flatten",
+        "join",
+        "weld",
+        "simplify(0.55, err 0.005)",
+        "resize(512)",
+        "webp(q80)",
+        "prune",
+        "meshopt(medium)"
+      ],
+      "bytes": 317184,
+      "mb": 0.32,
+      "sha256": "fc267a162697d992",
+      "saved_pct": 90.9
+    },
+    {
+      "id": "b_tower",
+      "file": "bld_apartment_block.glb",
+      "title": "Apartment Block (بناية سكنية)",
+      "page": "https://mint.gg/free-3d-models/apartment-tower-block",
+      "source": null,
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Apartment Block — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "requested_url": "https://mint.gg/free-3d-models/download/apartment-tower-block.glb",
+      "raw": {
+        "triangles": 19944,
+        "primitives": 1,
+        "meshes": 1,
+        "nodes": 1,
+        "materials": 1,
+        "textures": 3,
+        "skinned": false,
+        "joints": 0,
+        "animations": [],
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "generator": "pygltflib@v1.16.5",
+        "bytes": 3795088,
+        "mb": 3.8,
+        "sha256": "72159039f100c6f9"
+      },
+      "status": "downloaded",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/7fb990653cda8d88b941cb30e03141b28e8fd1c90cceb10ab01399bfac90972a",
+      "fallback_used": false,
+      "content_type": "model/gltf-binary",
+      "raw_nodes": [
+        {
+          "i": 0,
+          "name": "Mesh",
+          "t": null,
+          "mesh": 0,
+          "tris": 19944,
+          "bbox": [
+            -0.414,
+            -0.95,
+            -0.328,
+            0.414,
+            0.951,
+            0.331
+          ]
+        }
+      ],
+      "triangles": 11982,
+      "primitives": 1,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 1,
+      "textures": 3,
+      "skinned": false,
+      "joints": 0,
+      "animations": [],
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "generator": "glTF-Transform v4.5.1",
+      "optimized": true,
+      "steps": [
+        "dedup",
+        "flatten",
+        "join",
+        "weld",
+        "simplify(0.55, err 0.005)",
+        "resize(512)",
+        "webp(q80)",
+        "prune",
+        "meshopt(medium)"
+      ],
+      "bytes": 420404,
+      "mb": 0.42,
+      "sha256": "870d0e9f09550cc3",
+      "saved_pct": 88.9
+    },
+    {
+      "id": "b_riad",
+      "file": "bld_riad_house.glb",
+      "title": "Moroccan Riad House (دار دمشقي)",
+      "page": "https://mint.gg/free-3d-models/moroccan-riad-house",
+      "source": null,
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Moroccan Riad House — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "requested_url": "https://mint.gg/free-3d-models/download/moroccan-riad-house.glb",
+      "raw": {
+        "triangles": 18668,
+        "primitives": 1,
+        "meshes": 1,
+        "nodes": 1,
+        "materials": 1,
+        "textures": 3,
+        "skinned": false,
+        "joints": 0,
+        "animations": [],
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "generator": "pygltflib@v1.16.5",
+        "bytes": 2362056,
+        "mb": 2.36,
+        "sha256": "c5d6260c3f889ef4"
+      },
+      "status": "downloaded",
+      "source_url": "https://cdn.mint.gg/owned-artifacts/5ccb540f4e8bc53580785f9b5cb347a69e05de56c83a36123bc953efa2f52a81",
+      "fallback_used": false,
+      "content_type": "model/gltf-binary",
+      "raw_nodes": [
+        {
+          "i": 0,
+          "name": "Mesh",
+          "t": null,
+          "mesh": 0,
+          "tris": 18668,
+          "bbox": [
+            -0.847,
+            -0.939,
+            -0.817,
+            0.848,
+            0.892,
+            0.816
+          ]
+        }
+      ],
+      "triangles": 11200,
+      "primitives": 1,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 1,
+      "textures": 3,
+      "skinned": false,
+      "joints": 0,
+      "animations": [],
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "generator": "glTF-Transform v4.5.1",
+      "optimized": true,
+      "steps": [
+        "dedup",
+        "flatten",
+        "join",
+        "weld",
+        "simplify(0.6, err 0.005)",
+        "resize(512)",
+        "webp(q80)",
+        "prune",
+        "meshopt(medium)"
+      ],
+      "bytes": 230476,
+      "mb": 0.23,
+      "sha256": "edef423b891b38e7",
+      "saved_pct": 90.2
+    }
+  ],
+  "total_mb": 1.8,
+  "total_raw_mb": 17.3,
+  "draw_calls_estimate": 6,
+  "ok": true,
+  "checks": {
+    "each_under_2.0_mb": true,
+    "total_under_4.0_mb": true
+  }
+}
