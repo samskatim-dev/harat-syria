@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: demo-test
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   test:

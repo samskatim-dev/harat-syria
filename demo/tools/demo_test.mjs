@@ -125,9 +125,14 @@ if (manifest) {
 }
 const m = report.settings.medium || {};
 const rc = m.rigChecks || {};
+const mc = (manifest && manifest.checks) || {};
 report.checks = {
-  each_model_under_2mb: manifest ? !!manifest.checks['each_under_2.0_mb'] : null,
-  total_under_7mb: manifest ? !!manifest.checks['total_under_7.0_mb'] : null,
+  each_model_under_2mb: manifest
+    ? (mc['each_under_2.0_mb'] != null ? !!mc['each_under_2.0_mb'] : (manifest.assets || []).every(a => (a.mb || 99) < 2))
+    : null,
+  total_under_7mb: manifest
+    ? (mc['total_under_7.0_mb'] != null ? !!mc['total_under_7.0_mb'] : (manifest.total_mb < 7))
+    : null,
   draw_calls_under_40: m.calls ? m.calls < 40 : null,
   all_loaded: m.loaded ? (m.loaded.length === 5 && m.placeholder.length === 0 && m.errors.length === 0) : null,
   no_console_errors: m.consoleErrors ? m.consoleErrors.length === 0 : null,
