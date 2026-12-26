@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15110d">
 <title>حارات سوريا — مشهد تجريبي</title>
+<link rel="icon" href="data:,">
 <style>
   html,body{margin:0;height:100%;background:#15110d;color:#f1e6d6;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none}
   canvas{display:block;width:100vw;height:100vh}
@@ -59,6 +60,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const params = new URLSearchParams(location.search);
 const setting = (['low','medium','high'].includes(params.get('g')) ? params.get('g') : 'medium');
@@ -86,12 +88,14 @@ renderer.setPixelRatio(Math.min(devicePixelRatio || 1, Q.dpr));
 renderer.setSize(innerWidth, innerHeight, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.12;
 renderer.shadowMap.enabled = Q.shadows;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xd8c19b);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.fog = new THREE.Fog(0xd8c19b, Q.fogNear, Q.fogFar);
 
 const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.05, 400);
@@ -127,6 +131,19 @@ const actor = new THREE.Group();
 scene.add(actor);
 
 let soldierRoot = null, mixer = null, handBone = null, gunPivot = null;
+let armR = null, foreR = null, armL = null, foreL = null;
+const poseQ = {
+  armR: new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.15, 0, 0.22)),
+  foreR: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.85, 0, 0)),
+  armL: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.75, 0, -0.35)),
+  foreL: new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.05, 0, 0))
+};
+function applyPose() {
+  if (armR) armR.quaternion.multiply(poseQ.armR);
+  if (foreR) foreR.quaternion.multiply(poseQ.foreR);
+  if (armL) armL.quaternion.multiply(poseQ.armL);
+  if (foreL) foreL.quaternion.multiply(poseQ.foreL);
+}
 let carPos = new THREE.Vector3(3.6, 0, 2.6), bldPos = new THREE.Vector3(-5.2, 0, -3.2), palmPos = new THREE.Vector3(2.6, 0, -3.4);
 
 function setLoad(pct, txt) {
@@ -195,6 +212,10 @@ function setupSoldier(root, gltf) {
     mixer.clipAction(clip).play();
     mixer.update(0);
   }
+  armR = root.getObjectByName('UpperArm_R'); foreR = root.getObjectByName('LowerArm_R');
+  armL = root.getObjectByName('UpperArm_L'); foreL = root.getObjectByName('LowerArm_L');
+  applyPose();
+  root.updateMatrixWorld(true);
   root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; o.frustumCulled = false; } });
   root.updateMatrixWorld(true);
   handBone = root.getObjectByName('Hand_R') || root.getObjectByName('HandR') || null;
@@ -204,7 +225,6 @@ function setupSoldier(root, gltf) {
 
 function attachGun(gltf) {
   const root = gltf.scene;
-  // وجّه أطول محور للسلاح على +Z (أمام الشخصية) ثم اضبط الطول على 0.9م
   const b = bboxOf(root); const s = b.getSize(new THREE.Vector3());
   if (s.x >= s.y && s.x >= s.z) root.rotation.y = -Math.PI / 2;
   else if (s.y >= s.x && s.y >= s.z) root.rotation.x = Math.PI / 2;
@@ -219,15 +239,24 @@ function attachGun(gltf) {
     const hp = new THREE.Vector3(); handBone.getWorldPosition(hp);
     const sq = new THREE.Quaternion(); actor.getWorldQuaternion(sq);
     gunPivot.quaternion.copy(sq);
-    gunPivot.position.copy(hp).add(new THREE.Vector3(0, -0.02, 0.16));
+    gunPivot.position.copy(hp).add(new THREE.Vector3(0.0, 0.02, 0.20));
     handBone.attach(gunPivot);
   } else {
     gunPivot.position.set(0.35, 1.1, 0.5);
   }
 }
 
+function tuneMaterials(root) {
+  root.traverse(o => {
+    if (o.isMesh && o.material) {
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of mats) { if ('envMapIntensity' in m) m.envMapIntensity = 0.75; }
+    }
+  });
+}
 function place(a, gltf) {
   const root = gltf.scene;
+  tuneMaterials(root);
   if (a.id === 'soldier') { setupSoldier(root, gltf); }
   else if (a.id === 'ak47') { attachGun(gltf); }
   else if (a.id === 'car') { fitAxis(root, 4.3, 'max', true); root.position.copy(carPos); root.rotation.y = -0.55; root.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } }); scene.add(root); }
@@ -237,11 +266,14 @@ function place(a, gltf) {
 }
 
 // ---- الكاميرا ----
-const cam = { az: 0.55, el: 1.16, dist: 7.4, tx: 0.4, ty: 1.15, tz: 0.2 };
+function aspectMul() { return innerWidth / innerHeight < 0.8 ? 1.55 : 1.0; }
+const cam = { az: 0.55, el: 1.16, dist: 8.4, tx: 0.2, ty: 1.25, tz: -0.4 };
+function orbitDist() { return cam.dist * aspectMul(); }
 function applyOrbit() {
-  const x = cam.tx + cam.dist * Math.sin(cam.el) * Math.sin(cam.az);
-  const y = cam.ty + cam.dist * Math.cos(cam.el);
-  const z = cam.tz + cam.dist * Math.sin(cam.el) * Math.cos(cam.az);
+  const d = orbitDist();
+  const x = cam.tx + d * Math.sin(cam.el) * Math.sin(cam.az);
+  const y = cam.ty + d * Math.cos(cam.el);
+  const z = cam.tz + d * Math.sin(cam.el) * Math.cos(cam.az);
   camera.position.set(x, y, z);
   camera.lookAt(cam.tx, cam.ty, cam.tz);
 }
@@ -249,20 +281,20 @@ function setShot(name) {
   const v = new THREE.Vector3();
   if (name === 'char') {
     if (handBone) handBone.getWorldPosition(v); else v.set(0, 1.2, 0);
-    camera.position.set(v.x - 0.5, v.y + 0.28, v.z + 1.05);
-    camera.lookAt(v.x + 0.06, v.y + 0.12, v.z + 0.12);
+    camera.position.set(v.x - 1.05, v.y + 0.62, v.z + 2.35);
+    camera.lookAt(v.x + 0.08, v.y + 0.18, v.z + 0.05);
   } else if (name === 'car') {
-    camera.position.set(carPos.x + 3.0, 1.75, carPos.z + 3.6);
-    camera.lookAt(carPos.x, 0.75, carPos.z);
+    camera.position.set(carPos.x + 4.4, 2.25, carPos.z + 5.4);
+    camera.lookAt(carPos.x, 0.85, carPos.z);
   } else if (name === 'building') {
-    camera.position.set(bldPos.x + 7.6, 3.9, bldPos.z + 8.6);
-    camera.lookAt(bldPos.x, 3.0, bldPos.z);
+    camera.position.set(bldPos.x + 10.5, 5.2, bldPos.z + 13.5);
+    camera.lookAt(bldPos.x, 3.2, bldPos.z);
   } else if (name === 'palm') {
-    camera.position.set(palmPos.x + 4.2, 3.2, palmPos.z + 5.6);
-    camera.lookAt(palmPos.x, 3.2, palmPos.z);
+    camera.position.set(palmPos.x + 5.2, 4.3, palmPos.z + 8.4);
+    camera.lookAt(palmPos.x, 3.3, palmPos.z);
   } else if (name === 'wide') {
-    camera.position.set(8.5, 4.6, 11.5);
-    camera.lookAt(-0.6, 1.6, -0.6);
+    camera.position.set(11.5, 5.6, 15.5);
+    camera.lookAt(-0.6, 1.7, -0.8);
   }
 }
 
@@ -325,7 +357,7 @@ let fpsAcc = 0, fpsN = 0, last = performance.now(), benchStart = 0, benchFrames 
 function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (mixer) mixer.update(dt);
+  if (mixer) { mixer.update(dt); applyPose(); }
   if (!shot) { if (!dragging) cam.az += dt * 0.1; applyOrbit(); }
   renderer.render(scene, camera);
   DEMO.frames++; fpsAcc += dt; fpsN++;
