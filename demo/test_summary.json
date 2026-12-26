@@ -1,5 +1,5 @@
 {
- "when": "2026-12-26T13:18:01.896Z",
+ "when": "2026-12-26T13:48:38.935Z",
  "checks": {
   "each_model_under_2mb": true,
   "total_under_7mb": true,
@@ -12,7 +12,7 @@
  },
  "rig": {
   "idle": {
-   "palmL": 0.019,
+   "palmL": 0.018,
    "palmR": 0.025,
    "drift": 0,
    "rot": 0
@@ -34,9 +34,9 @@
  "calls": 24,
  "tris": 64433,
  "fps": {
-  "low": 10,
-  "medium": 2,
-  "high": 2
+  "low": 15,
+  "medium": 4,
+  "high": 3
  },
  "manifest": {
   "total_mb": 1.53,
@@ -79,12 +79,12 @@
  ],
  "street": {
   "bench": {
-   "fps": 6,
-   "calls": 68,
-   "tris": 161457,
+   "fps": 9,
+   "calls": 66,
+   "tris": 161435,
    "loaded": 11,
    "errors": [],
-   "shotsFired": 4,
+   "shotsFired": 6,
    "signs": 6,
    "buildings": 6,
    "palms": 6,

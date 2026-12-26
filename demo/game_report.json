@@ -1,10 +1,10 @@
 {
-  "when": "2026-12-26T13:21:04.857Z",
+  "when": "2026-12-26T13:51:06.865Z",
   "viewport": "844x390 @2x (landscape)",
   "bench": {
     "fpsAvg": 1,
     "calls": 134,
-    "rendererTris": 2080865,
+    "rendererTris": 2017533,
     "loaded": [
       "soldier",
       "ak47",
@@ -22,16 +22,170 @@
     "phase": "plane",
     "alive": 100,
     "cities": 55,
-    "buildings": 743,
-    "palms": 69,
+    "buildings": 663,
+    "palms": 66,
     "signs": 69,
     "botPool": 3,
     "rigOk": true,
     "zoneOn": true,
-    "loot": 107,
+    "loot": 103,
     "borderPts": 40,
     "roads": 132,
     "landmarks": 2,
+    "prefabTris": 257376,
+    "prefabInfo": {
+      "apt6": {
+        "n": 26,
+        "tris": 22776,
+        "parts": [
+          208,
+          22568
+        ]
+      },
+      "cafe": {
+        "n": 23,
+        "tris": 16836,
+        "parts": [
+          184,
+          16652
+        ]
+      },
+      "dar_shami": {
+        "n": 101,
+        "tris": 36360,
+        "parts": [
+          808,
+          35552
+        ]
+      },
+      "barber": {
+        "n": 19,
+        "tris": 5928,
+        "parts": [
+          152,
+          5776
+        ]
+      },
+      "apt8": {
+        "n": 18,
+        "tris": 20304,
+        "parts": [
+          144,
+          20160
+        ]
+      },
+      "grocery": {
+        "n": 18,
+        "tris": 6912,
+        "parts": [
+          144,
+          6768
+        ]
+      },
+      "pharmacy": {
+        "n": 23,
+        "tris": 7452,
+        "parts": [
+          184,
+          7268
+        ]
+      },
+      "container2": {
+        "n": 25,
+        "tris": 800,
+        "parts": [
+          200,
+          600
+        ]
+      },
+      "apt4": {
+        "n": 83,
+        "tris": 50796,
+        "parts": [
+          664,
+          50132
+        ]
+      },
+      "mobiles": {
+        "n": 27,
+        "tris": 8100,
+        "parts": [
+          216,
+          7884
+        ]
+      },
+      "shop_mix": {
+        "n": 28,
+        "tris": 9744,
+        "parts": [
+          224,
+          9520
+        ]
+      },
+      "dar_small": {
+        "n": 81,
+        "tris": 24300,
+        "parts": [
+          648,
+          23652
+        ]
+      },
+      "container": {
+        "n": 20,
+        "tris": 640,
+        "parts": [
+          160,
+          480
+        ]
+      },
+      "bakery": {
+        "n": 24,
+        "tris": 9120,
+        "parts": [
+          192,
+          8928
+        ]
+      },
+      "mosque": {
+        "n": 18,
+        "tris": 8244,
+        "parts": [
+          144,
+          8100
+        ]
+      },
+      "barrel": {
+        "n": 88,
+        "tris": 16896,
+        "parts": [
+          16896
+        ]
+      },
+      "school": {
+        "n": 4,
+        "tris": 1776,
+        "parts": [
+          32,
+          1744
+        ]
+      },
+      "basalt": {
+        "n": 27,
+        "tris": 7452,
+        "parts": [
+          216,
+          7236
+        ]
+      },
+      "gas": {
+        "n": 10,
+        "tris": 2940,
+        "parts": [
+          2880,
+          60
+        ]
+      }
+    },
     "roadSegs": 132,
     "roadKm": 5254.1,
     "roadClasses": [
@@ -49,9 +203,9 @@
       }
     ],
     "gasStations": 10,
-    "prefabs": 743,
+    "prefabs": 663,
     "prefabTypes": 19,
-    "fields": 206,
+    "fields": 228,
     "signsAtlas": 69,
     "ridges": 6,
     "gun": {
@@ -65,7 +219,7 @@
       "district_built": true,
       "district_loot": true,
       "city_built": true,
-      "syria_cities": false,
+      "syria_cities": true,
       "syria_border": true,
       "syria_loot": true,
       "syria_roads": true,
@@ -122,7 +276,7 @@
       },
       "syria_cities": {
         "cities": 55,
-        "inside": 20
+        "inside": 55
       },
       "syria_border": {
         "border": 40,
@@ -182,33 +336,33 @@
         "sandL": true
       },
       "syria_prefabs": {
-        "n": 743,
+        "n": 663,
         "types": 19,
         "used": {
-          "apt6": 49,
-          "cafe": 24,
-          "dar_shami": 103,
-          "barber": 21,
-          "apt8": 20,
-          "grocery": 27,
-          "pharmacy": 28,
-          "container2": 20,
-          "apt4": 68,
-          "mobiles": 17,
-          "shop_mix": 31,
-          "dar_small": 96,
-          "bakery": 30,
-          "barrel": 119,
-          "container": 21,
-          "school": 7,
-          "mosque": 14,
-          "basalt": 38,
+          "apt6": 26,
+          "cafe": 23,
+          "dar_shami": 101,
+          "barber": 19,
+          "apt8": 18,
+          "grocery": 18,
+          "pharmacy": 23,
+          "container2": 25,
+          "apt4": 83,
+          "mobiles": 27,
+          "shop_mix": 28,
+          "dar_small": 81,
+          "container": 20,
+          "bakery": 24,
+          "mosque": 18,
+          "barrel": 88,
+          "school": 4,
+          "basalt": 27,
           "gas": 10
         }
       },
       "door_scale": 2.1,
-      "prefab_colliders": 1052,
-      "syria_fields": 206,
+      "prefab_colliders": 966,
+      "syria_fields": 228,
       "syria_ridges": {
         "r": 6,
         "l": 2
@@ -284,7 +438,7 @@
         "live": 1
       },
       "nade_boom": {
-        "hp": 0,
+        "hp": -18,
         "ex": 1
       },
       "gfx": {
@@ -317,98 +471,98 @@
       "settings_saved": 1.7,
       "hud_ok": "18 / 150"
     },
-    "ok": false,
+    "ok": true,
     "consoleErrors": []
   },
   "shots": [
     {
       "name": "game_menu",
-      "size": 88452,
+      "size": 90734,
       "errors": []
     },
     {
       "name": "game_settings",
-      "size": 77164,
+      "size": 76971,
       "errors": []
     },
     {
       "name": "game_plane",
-      "size": 182072,
+      "size": 177716,
       "errors": []
     },
     {
       "name": "game_chute",
-      "size": 135447,
+      "size": 125161,
       "errors": []
     },
     {
       "name": "game_tps",
-      "size": 207452,
+      "size": 198495,
       "errors": []
     },
     {
       "name": "game_fps",
-      "size": 204848,
+      "size": 193221,
       "errors": []
     },
     {
       "name": "game_shoot",
-      "size": 205793,
+      "size": 194474,
       "errors": []
     },
     {
       "name": "game_scope",
-      "size": 136554,
+      "size": 133507,
       "errors": []
     },
     {
       "name": "game_loot",
-      "size": 208473,
+      "size": 198966,
       "errors": []
     },
     {
       "name": "game_city",
-      "size": 151840,
+      "size": 154653,
       "errors": []
     },
     {
       "name": "game_district",
-      "size": 184329,
+      "size": 184393,
       "errors": []
     },
     {
       "name": "game_map",
-      "size": 136350,
+      "size": 146876,
       "errors": []
     },
     {
       "name": "game_roads",
-      "size": 176992,
+      "size": 155134,
       "errors": []
     },
     {
       "name": "game_gas",
-      "size": 130150,
+      "size": 128214,
       "errors": []
     },
     {
       "name": "game_coast",
-      "size": 216792,
+      "size": 209437,
       "errors": []
     },
     {
       "name": "game_ghab",
-      "size": 225006,
+      "size": 220502,
       "errors": []
     },
     {
       "name": "game_hauran",
-      "size": 154780,
+      "size": 149804,
       "errors": []
     },
     {
       "name": "game_biomes",
-      "size": 163961,
+      "size": 163937,
       "errors": []
     }
   ],
@@ -419,23 +573,22 @@
     "rig_ok": true,
     "cities": 55,
     "border_pts": 40,
-    "loot_total": 107,
+    "loot_total": 103,
     "road_segs": 132,
     "road_km": 5254.1,
     "gas_stations": 10,
-    "prefab_buildings": 743,
+    "prefab_buildings": 663,
     "prefab_types": 19,
-    "fields": 206,
+    "fields": 228,
     "signs_atlas": 69,
     "ridges": 6,
+    "prefab_tris": 257376,
     "calls": 134,
-    "tris": 2080865,
-    "sys_ok": false,
-    "sys_checks_pass": 44,
+    "tris": 2017533,
+    "sys_ok": true,
+    "sys_checks_pass": 45,
     "sys_checks_total": 45,
-    "sys_fails": [
-      "syria_cities"
-    ],
+    "sys_fails": [],
     "sys_error": null,
     "shots_ok": 18,
     "shots_total": 18
