@@ -102,6 +102,9 @@ try {
   check('hero_upright', !!hd && hd.size[1] > hd.size[2] * 1.5 && hd.size[1] >= hd.size[0], hd);
   check('hero_screen_big', !!hd && hd.screenH >= 0.3 && hd.screenW >= 0.15, hd);
   check('camera_close', !!hd && hd.cameraZ <= 5.2, hd && hd.cameraZ);
+  check('hero_face_camera', !!hd && hd.faceDotCam >= 0.98, hd && hd.faceDotCam);
+  check('hero_uniform_scale', !!hd && hd.uniformScale === true, hd && hd.scale);
+  check('hero_original_ratio', !!hd && hd.aspectW >= 0.66 && hd.aspectW <= 0.80, hd && hd.aspectW);
 
   // ===================================================== 2) ابدأ بلمسة حقيقية
   await page.click('#bStart');

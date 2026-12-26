@@ -515,7 +515,8 @@ function updateLongScenery(ds) {
 
 // ------------------------------------------------------------------ hero
 let heroRoot = null, heroSpin = null, heroModel = null;
-const HERO = { baseY: 1.02, scale: 11.5, radius: 0.9 };
+// faceTilt: زاوية نظر الكاميرا للبطل (~١٥°) — بتميل الكعكة لورا قد ما لازم حتى يكون وجهها عمودي تماماً على نظر الكاميرا
+const HERO = { baseY: 1.04, scale: 11.5, radius: 0.9, faceTilt: Math.atan2(2.35 - 1.04, 4.9) };
 let heroAirSpin = 0;
 let heroBobT = 0;
 
@@ -526,18 +527,26 @@ function buildHero() {
   let model;
   if (TPL.kaak) {
     model = TPL.kaak.clone(true);
+    // تكبير موحّد (uniform) على المحاور الثلاثة — نفس نسبة المجسم الأصلي بلا أي تشويه
     model.scale.setScalar(HERO.scale);
-    // وقوف عمودي: الكعكة واقفة على حرفها ووجهها للكاميرا (المستوى XY) بدل ما تكون ممدودة عالأرض
-    model.rotation.x = Math.PI / 2;
     const s = TPL.kaak.userData.size;
-    model.position.set(0, 0, -(s.y * HERO.scale) / 2);
+    // توسيط سماكة الرغيف على المحور (المجسم الأصلي قاعدته بـy=0) حتى يدور على مركزه
+    model.position.set(0, -(s.y * HERO.scale) / 2, 0);
+    model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
+    // وقوف صحيح: دوران 90° حول X يخلّي وجه الكعكة (الوجه اللي بصورة الكعك) للكاميرا،
+    // وناقص زاوية نظر الكاميرا يخلّي الوجه عمودي تماماً على نظر الكاميرا متل المجسم الأصلي
+    const stand = new THREE.Group();
+    stand.add(model);
+    stand.rotation.x = Math.PI / 2 - HERO.faceTilt;
+    heroSpin.add(stand);
+    heroModel = model;
   } else {
     model = buildFallbackKaak();
     model.scale.setScalar(12.0);
+    model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
+    heroSpin.add(model);
+    heroModel = model;
   }
-  model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
-  heroSpin.add(model);
-  heroModel = model;
   heroRoot.position.set(0, HERO.baseY, 0);
   scene.add(heroRoot);
 
@@ -847,7 +856,7 @@ function buildPools() {
   for (let i = 0; i < POOL_COUNT.kaak; i++) {
     const g = new THREE.Group();
     let k;
-    if (TPL.kaak) { k = TPL.kaak.clone(true); k.scale.setScalar(4.8); k.rotation.x = Math.PI / 2; const s = TPL.kaak.userData.size; k.position.z = -(s.y * 4.8) / 2; }
+    if (TPL.kaak) { k = TPL.kaak.clone(true); k.scale.setScalar(4.6); const s = TPL.kaak.userData.size; k.position.y = -(s.y * 4.6) / 2; } // الكعكة الجامَعة بنفس اتجاه المجسم الأصلي: رغيف مسطّح يدور مثل العملة
     else { k = buildFallbackKaak(); k.scale.setScalar(5.4); }
     k.traverse(o => { if (o.isMesh) o.castShadow = false; });
     g.add(k);
@@ -1370,7 +1379,7 @@ function syncHero(dt) {
   const airTilt = core.onGround ? 0 : clamp(-core.vy * 0.05, -0.4, 0.4);
   heroRoot.rotation.x = -(heroAirSpin % (Math.PI * 2)) + airTilt;
   heroRoot.rotation.z = lerp(heroRoot.rotation.z, -(LANES[core.lane] - core.x) * 0.3, k);
-  heroRoot.rotation.y = Math.sin(simTime * 2.1) * 0.1;
+  heroRoot.rotation.y = Math.sin(simTime * 2.1) * 0.035; // لفة خفيفة جداً — الوجه يضل للكاميرا
   // spin glow for invulnerability flicker
   if (core.invuln > 0 && core.mode === 'running') {
     heroModel.visible = Math.floor(simTime * 18) % 2 === 0 || core.slideT > 0 || !core.onGround;
@@ -1378,7 +1387,7 @@ function syncHero(dt) {
   // menu mode: hero idles in the middle lane
   if (core.mode === 'menu') {
     heroRoot.position.x = lerp(heroRoot.position.x, 0, k);
-    heroRoot.rotation.y = Math.sin(simTime * 0.9) * 0.4;
+    heroRoot.rotation.y = Math.sin(simTime * 0.9) * 0.12;
   }
 }
 
@@ -1617,7 +1626,13 @@ const api = {
       minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y);
       minX = Math.min(minX, v.x); maxX = Math.max(maxX, v.x);
     }
-    return { size: [+sz.x.toFixed(2), +sz.y.toFixed(2), +sz.z.toFixed(2)], screenH: +((maxY - minY) / 2).toFixed(3), screenW: +((maxX - minX) / 2).toFixed(3), cameraZ: +camera.position.z.toFixed(2), cameraY: +camera.position.y.toFixed(2), boxMinY: +b.min.y.toFixed(2), boxMaxY: +b.max.y.toFixed(2) };
+    const q = new THREE.Quaternion(); heroModel.getWorldQuaternion(q);
+    const faceN = new THREE.Vector3(0, 1, 0).applyQuaternion(q).normalize(); // وجه الكعكة = +Y بالمجسم الأصلي
+    const ctr = b.getCenter(new THREE.Vector3());
+    const toCam = camera.position.clone().sub(ctr).normalize();
+    const sc = heroModel.scale;
+    return { size: [+sz.x.toFixed(2), +sz.y.toFixed(2), +sz.z.toFixed(2)], screenH: +((maxY - minY) / 2).toFixed(3), screenW: +((maxX - minX) / 2).toFixed(3), cameraZ: +camera.position.z.toFixed(2), cameraY: +camera.position.y.toFixed(2), boxMinY: +b.min.y.toFixed(2), boxMaxY: +b.max.y.toFixed(2),
+      faceDotCam: +faceN.dot(toCam).toFixed(3), uniformScale: Math.abs(sc.x - sc.y) < 1e-6 && Math.abs(sc.y - sc.z) < 1e-6, scale: +sc.x.toFixed(2), aspectW: +(sz.x / sz.y).toFixed(3) };
   },
   pickupStats() {
     const out = {};
