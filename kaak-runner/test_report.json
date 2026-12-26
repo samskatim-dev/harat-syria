@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-26T17:34:00.815Z",
+  "when": "2026-12-26T17:44:14.028Z",
   "url": "http://127.0.0.1:8123/kaak-runner/",
   "viewport": "844x390 @1x (landscape, isMobile/hasTouch)",
   "checks": {
@@ -11,6 +11,9 @@
     "loader_hidden": true,
     "menu_shown": true,
     "render_calls": true,
+    "hero_upright": true,
+    "hero_screen_big": true,
+    "camera_close": true,
     "start_click_runs": true,
     "key_left": true,
     "key_right": true,
@@ -25,6 +28,8 @@
     "touch_swipe_down_slide": true,
     "collect_sesame": true,
     "collect_kaak": true,
+    "collect_cheese_four_kinds": true,
+    "cheese_visible_in_street": true,
     "cart_collision_loses_heart": true,
     "collision_invuln": true,
     "jump_clears_barrier": true,
@@ -45,6 +50,7 @@
     "run60_speed_up": true,
     "run60_score": true,
     "run60_collected": true,
+    "run60_cheese_collected": true,
     "run60_entities_ok": true,
     "persist_best_after_reload": true,
     "persist_upgrades_after_reload": true,
@@ -77,9 +83,49 @@
       "car": "gltf"
     },
     "render_calls": {
-      "calls": 71,
-      "triangles": 201272
+      "calls": 69,
+      "triangles": 188742
     },
+    "heroDebug": {
+      "size": [
+        1.54,
+        1.96,
+        0.78
+      ],
+      "screenH": 0.419,
+      "screenW": 0.153,
+      "cameraZ": 4.9,
+      "cameraY": 2.57,
+      "boxMinY": 0.1,
+      "boxMaxY": 2.06
+    },
+    "hero_upright": {
+      "size": [
+        1.54,
+        1.96,
+        0.78
+      ],
+      "screenH": 0.419,
+      "screenW": 0.153,
+      "cameraZ": 4.9,
+      "cameraY": 2.57,
+      "boxMinY": 0.1,
+      "boxMaxY": 2.06
+    },
+    "hero_screen_big": {
+      "size": [
+        1.54,
+        1.96,
+        0.78
+      ],
+      "screenH": 0.419,
+      "screenW": 0.153,
+      "cameraZ": 4.9,
+      "cameraY": 2.57,
+      "boxMinY": 0.1,
+      "boxMaxY": 2.06
+    },
+    "camera_close": 4.9,
     "start_click_runs": {
       "mode": "running",
       "elapsed": 0.05,
@@ -89,6 +135,7 @@
       "sesame": 0,
       "runSesame": 0,
       "runKaak": 0,
+      "runCheese": 0,
       "hearts": 3,
       "shield": 0,
       "speed": 13.02,
@@ -123,7 +170,7 @@
       "shopOpen": false,
       "botAuto": false,
       "manual": false,
-      "fps": 0,
+      "fps": 23,
       "menuVisible": false,
       "gameoverVisible": false,
       "shopVisible": false,
@@ -131,8 +178,8 @@
       "loaderHidden": true,
       "audioOn": true,
       "renderInfo": {
-        "calls": 70,
-        "triangles": 188744
+        "calls": 69,
+        "triangles": 188742
       },
       "errors": []
     },
@@ -160,6 +207,26 @@
     "collect_kaak": {
       "kaak": 1,
       "sesame": 11
+    },
+    "collect_cheese_four_kinds": {
+      "cheese": 4,
+      "sesame": 8
+    },
+    "pickups": {
+      "sesame": 6,
+      "cheeseCube": 5,
+      "cheeseSlice": 0,
+      "akkawi": 10,
+      "cheeseTri": 1,
+      "kaak": 0
+    },
+    "cheese_visible_in_street": {
+      "sesame": 6,
+      "cheeseCube": 5,
+      "cheeseSlice": 0,
+      "akkawi": 10,
+      "cheeseTri": 1,
+      "kaak": 0
     },
     "cart_collision_loses_heart": {
       "hearts": 2,
@@ -217,6 +284,7 @@
       "sesame": 420,
       "runSesame": 0,
       "runKaak": 0,
+      "runCheese": 0,
       "hearts": 3,
       "shield": 1,
       "speed": 13,
@@ -251,7 +319,7 @@
       "shopOpen": false,
       "botAuto": false,
       "manual": true,
-      "fps": 20,
+      "fps": 21,
       "menuVisible": false,
       "gameoverVisible": false,
       "shopVisible": false,
@@ -259,8 +327,8 @@
       "loaderHidden": true,
       "audioOn": true,
       "renderInfo": {
-        "calls": 105,
-        "triangles": 207766
+        "calls": 69,
+        "triangles": 188742
       },
       "errors": []
     },
@@ -268,22 +336,23 @@
       "mode": "running",
       "elapsed": 60,
       "distance": 1320.1,
-      "score": 2720,
+      "score": 4122,
       "best": 131,
-      "sesame": 686,
-      "runSesame": 266,
-      "runKaak": 7,
+      "sesame": 888,
+      "runSesame": 468,
+      "runKaak": 8,
+      "runCheese": 191,
       "hearts": 3,
-      "shield": 0,
+      "shield": 1,
       "speed": 31,
       "maxSpeed": 31,
-      "lane": 2,
-      "x": 2.2,
+      "lane": 0,
+      "x": -2.2,
       "y": 0,
       "slideT": 0,
       "onGround": true,
       "invuln": 0,
-      "entities": 13,
+      "entities": 18,
       "rows": 55,
       "hits": 0,
       "newBest": false,
@@ -306,9 +375,10 @@
       "speed": 31,
       "max": 31
     },
-    "run60_score": 2720,
-    "run60_collected": 266,
-    "run60_entities_ok": 13,
+    "run60_score": 4122,
+    "run60_collected": 468,
+    "run60_cheese_collected": 191,
+    "run60_entities_ok": 18,
     "persist_best_after_reload": {
       "best": 131,
       "saved": 131
@@ -319,22 +389,22 @@
       "shield": 1
     },
     "persist_sesame_after_reload": {
-      "s2": 686,
-      "ls": 686
+      "s2": 888,
+      "ls": 888
     },
     "live_loop_runs": {
       "mode": "running",
-      "elapsed": 0.78,
-      "fps": 24
+      "elapsed": 0.92,
+      "fps": 20
     },
-    "live_fps_reported": 24,
+    "live_fps_reported": 20,
     "live": {
-      "fps": 24,
-      "elapsed": 0.78,
-      "score": 10,
+      "fps": 20,
+      "elapsed": 0.92,
+      "score": 12,
       "renderInfo": {
-        "calls": 67,
-        "triangles": 188578
+        "calls": 72,
+        "triangles": 188858
       }
     },
     "fallback_ready": {
@@ -361,8 +431,8 @@
     "kaak-runner/shots/10_fallback.jpg"
   ],
   "errors": [],
-  "pass": 52,
+  "pass": 58,
   "fail": 0,
-  "total": 52,
+  "total": 58,
   "ok": true
 }
