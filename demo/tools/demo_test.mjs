@@ -72,7 +72,7 @@ for (const g of ['low', 'medium', 'high']) {
       loaded: window.__demo.loaded, placeholder: window.__demo.placeholder, errors: window.__demo.errors,
       tris: window.__demo.tris, sizes: window.__demo.sizes, rendererTris: window.__demo.rendererTris, calls: window.__demo.calls,
       viewport: window.__demo.viewport, dpr: window.devicePixelRatio,
-      gun: window.__demo.gun, rigChecks: window.__demo.rigChecks, soldier: window.__demo.soldier
+      gun: window.__demo.gun, gunParts: window.__demo.gunParts, rigChecks: window.__demo.rigChecks, soldier: window.__demo.soldier, soldierMeshes: window.__demo.soldierMeshes
     }));
     report.settings[g] = { ...d, consoleErrors: errors };
     console.log('BENCH', g, 'fpsAvg=', d.fpsAvg, 'tris=', d.rendererTris, 'calls=', d.calls, 'loaded=', d.loaded.join(','), 'placeholder=', d.placeholder.join(','), 'sizes=', JSON.stringify(d.sizes));
@@ -89,6 +89,10 @@ const shotList = [
   ['char_ak', 'shot=char&anim=idle&t=0.5'],
   ['char_walk', 'shot=char&anim=walk&t=0.35'],
   ['char_run', 'shot=char&anim=run&t=0.2'],
+  ['gun', 'shot=gun'],
+  ['char_close_idle', 'shot=close&anim=idle&t=0.5'],
+  ['char_close_walk', 'shot=close&anim=walk&t=0.35'],
+  ['char_close_run', 'shot=close&anim=run&t=0.2'],
   ['car', 'shot=car'],
   ['building', 'shot=building'],
   ['palm', 'shot=palm']
@@ -136,7 +140,8 @@ report.checks = {
   draw_calls_under_40: m.calls ? m.calls < 40 : null,
   all_loaded: m.loaded ? (m.loaded.length === 5 && m.placeholder.length === 0 && m.errors.length === 0) : null,
   no_console_errors: m.consoleErrors ? m.consoleErrors.length === 0 : null,
-  rig_ok: rc.anims ? !!rc.ok : null
+  rig_ok: rc.anims ? !!rc.ok : null,
+  gun_parts_ok: (m.gunParts && m.gunParts.length) ? m.gunParts.every(p => p.size[0] < 0.16 && p.size[1] < 0.34 && p.size[2] < 0.98) : null
 };
 
 fs.writeFileSync(REPORT, JSON.stringify(report, null, 2));
