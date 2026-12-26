@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6a8"/><stop offset=".5" stop-color="#e8b24a"/><stop offset="1" stop-color="#9a6a1e"/></linearGradient></defs>
+<rect width="512" height="512" rx="96" fill="#1a120c"/>
+<circle cx="256" cy="120" r="66" fill="#e8894a" opacity=".85"/>
+<path d="M70 420V300h70v-60h60v40h112v-40h60v60h70v120z" fill="url(#g)"/>
+<path d="M96 300h320v34H96z" fill="#7a4a12"/>
+<circle cx="256" cy="300" r="44" fill="#1a120c"/>
+<path d="M256 268v64M224 300h64" stroke="#e8b24a" stroke-width="8"/>
+<text x="256" y="470" font-size="60" font-weight="900" text-anchor="middle" fill="#ffd98a" font-family="Tahoma,Arial">حارات سوريا</text>
+</svg>
