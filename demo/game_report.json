@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-26T11:41:50.215Z",
+  "when": "2026-12-26T12:11:38.335Z",
   "viewport": "844x390 @2x (landscape)",
   "bench": {
     "fpsAvg": 3,
@@ -21,14 +21,12 @@
     "errors": [],
     "phase": "plane",
     "alive": 100,
-    "cities": 20,
-    "buildings": 56,
-    "palms": 37,
-    "signs": 2,
-    "botPool": 3,
+    "cities": 0,
+    "buildings": 0,
+    "palms": 0,
+    "signs": 0,
     "rigOk": true,
-    "zoneOn": true,
-    "loot": 106,
+    "loot": 104,
     "borderPts": 40,
     "roads": 28,
     "landmarks": 2,
@@ -66,7 +64,7 @@
       "bot_drop": true,
       "zone_damage": true,
       "fps_gun_close": true,
-      "fps_gun_visible": false,
+      "fps_gun_visible": true,
       "tps_gun_far": true,
       "view_toggle": true,
       "nade_thrown": true,
@@ -96,7 +94,7 @@
         "roads": 28,
         "land": 2
       },
-      "syria_loot": 100,
+      "syria_loot": 104,
       "plane_start": "plane",
       "plane_moves": 176,
       "freefall": {
@@ -142,10 +140,22 @@
       },
       "bot_drop": 1,
       "zone_damage": 97,
-      "fps_gun_close": 0.5,
+      "fps_gun_close": 0.51,
       "fps_gun_visible": {
-        "x": -475.08,
-        "y": 1.13
+        "x": 0.22,
+        "y": -0.48,
+        "z": -0.45,
+        "cam": [
+          0.17,
+          -0.17,
+          -0.45
+        ],
+        "proj": [
+          0.22,
+          -0.48
+        ],
+        "fov": 76,
+        "soldierHidden": true
       },
       "tps_gun_far": 3.92,
       "view_toggle": {
@@ -156,7 +166,7 @@
         "live": 1
       },
       "nade_boom": {
-        "hp": 0,
+        "hp": -18,
         "ex": 1
       },
       "gfx": {
@@ -189,68 +199,68 @@
       "settings_saved": 1.7,
       "hud_ok": "18 / 150"
     },
-    "ok": false,
+    "ok": true,
     "consoleErrors": []
   },
   "shots": [
     {
       "name": "game_menu",
-      "size": 85704,
+      "size": 85957,
       "errors": []
     },
     {
       "name": "game_settings",
-      "size": 76957,
+      "size": 76998,
       "errors": []
     },
     {
       "name": "game_plane",
-      "size": 68045,
+      "size": 139459,
       "errors": []
     },
     {
       "name": "game_chute",
-      "size": 165240,
+      "size": 114978,
       "errors": []
     },
     {
       "name": "game_tps",
-      "size": 119329,
+      "size": 120047,
       "errors": []
     },
     {
       "name": "game_fps",
-      "size": 120866,
+      "size": 137876,
       "errors": []
     },
     {
       "name": "game_shoot",
-      "size": 120404,
+      "size": 138535,
       "errors": []
     },
     {
       "name": "game_scope",
-      "size": 96666,
+      "size": 105571,
       "errors": []
     },
     {
       "name": "game_loot",
-      "size": 127392,
+      "size": 143216,
       "errors": []
     },
     {
       "name": "game_city",
-      "size": 142921,
+      "size": 142293,
       "errors": []
     },
     {
       "name": "game_district",
-      "size": 181816,
+      "size": 185198,
       "errors": []
     },
     {
       "name": "game_map",
-      "size": 54548,
+      "size": 120939,
       "errors": []
     }
   ],
@@ -259,13 +269,13 @@
     "no_js_errors": true,
     "no_console_errors": true,
     "rig_ok": true,
-    "cities": 20,
+    "cities": 0,
     "border_pts": 40,
-    "loot_total": 106,
-    "sys_ok": false,
-    "sys_fails": [
-      "fps_gun_visible"
-    ],
+    "loot_total": 104,
+    "sys_ok": true,
+    "sys_checks_pass": 34,
+    "sys_checks_total": 34,
+    "sys_fails": [],
     "sys_error": null,
     "shots_ok": 12,
     "shots_total": 12
