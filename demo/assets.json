@@ -48,7 +48,7 @@
       "author": "taradavies (OpenGameArt) — world adaptation by AetherRadar/operation-steel-tide",
       "license": "CC0 1.0 (geometry; source model by taradavies) + MIT (generated texture pixels & build script, AetherRadar/operation-steel-tide)",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "credit": "AK-47 by taradavies (https://opengameart.org/content/ak-47-1, CC0 1.0); world-detail adaptation from AetherRadar/operation-steel-tide (assets/models/steel_tide_ak74, geometry CC0 1.0, generated textures MIT) — modified: meshes joined, geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "credit": "AK-47 by taradavies (https://opengameart.org/content/ak-47-1, CC0 1.0); world-detail adaptation from AetherRadar/operation-steel-tide (assets/models/steel_tide_ak74, geometry CC0 1.0, generated textures MIT) — modified: spare-magazine mesh removed, meshes joined, geometry simplified, textures resized to 512 + WebP, Meshopt.",
       "fallbacks": [],
       "optimize": {
         "flatten": true,
@@ -58,7 +58,8 @@
         "simplifyError": 0.005,
         "textureSize": 512,
         "webpQuality": 80,
-        "compress": "meshopt"
+        "compress": "meshopt",
+        "dropNodes": ["SpareMagazine"]
       }
     },
     {

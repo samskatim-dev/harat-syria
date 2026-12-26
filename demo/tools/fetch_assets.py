@@ -8,6 +8,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -77,6 +78,81 @@ def glb_info(data):
         'extensionsRequired': j.get('extensionsRequired', []),
         'generator': j.get('asset', {}).get('generator', ''),
     }
+
+
+def _glb_chunks(data):
+    if len(data) < 20 or data[:4] != b'glTF':
+        raise ValueError('not glb')
+    off = 12
+    chunks = []
+    while off + 8 <= len(data):
+        clen, ctype = struct.unpack('<II', data[off:off + 8])
+        chunks.append((ctype, data[off + 8:off + 8 + clen]))
+        off += 8 + clen
+    return chunks
+
+
+def _glb_rebuild(chunks):
+    body = b''
+    for ctype, cdata in chunks:
+        pad = (4 - (len(cdata) % 4)) % 4
+        cdata = cdata + (b'\x20' if ctype == 0x4E4F534A else b'\x00') * pad
+        body += struct.pack('<II', len(cdata), ctype) + cdata
+    return b'glTF' + struct.pack('<II', 2, 12 + len(body)) + body
+
+
+def glb_nodes(data):
+    """قائمة العقد مع mesh/bbox محلي (من accessor min/max) لمعرفة الأجزاء الزائدة."""
+    chunks = _glb_chunks(data)
+    j = json.loads(chunks[0][1].decode('utf-8'))
+    out = []
+    for i, n in enumerate(j.get('nodes', [])):
+        e = {'i': i, 'name': n.get('name', ''), 't': n.get('translation')}
+        if 'mesh' in n:
+            m = j['meshes'][n['mesh']]
+            tri = 0
+            bb = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]
+            for p in m.get('primitives', []):
+                a = j['accessors'][p['attributes']['POSITION']]
+                if 'indices' in p:
+                    tri += j['accessors'][p['indices']]['count'] // 3
+                if 'min' in a and 'max' in a:
+                    for k in range(3):
+                        bb[k] = min(bb[k], a['min'][k]); bb[k + 3] = max(bb[k + 3], a['max'][k])
+            e['mesh'] = m.get('name', n['mesh']); e['tris'] = tri
+            e['bbox'] = [round(v, 3) for v in bb]
+        out.append(e)
+    return out
+
+
+def drop_nodes(data, names):
+    """يحذف عقداً بأسمائها (مثل SpareMagazine) قبل التحسين."""
+    if not names:
+        return data, []
+    pats = [re.compile(p, re.I) for p in names]
+    chunks = _glb_chunks(data)
+    j = json.loads(chunks[0][1].decode('utf-8'))
+    rm = []
+    for i, n in enumerate(j.get('nodes', [])):
+        nm = n.get('name', '')
+        if nm and any(p.search(nm) for p in pats):
+            rm.append(i)
+    if not rm:
+        return data, []
+    dropped = [j['nodes'][i].get('name', str(i)) for i in rm]
+    for s in j.get('scenes', []):
+        s['nodes'] = [i for i in s.get('nodes', []) if i not in rm]
+    for n in j.get('nodes', []):
+        if 'children' in n:
+            n['children'] = [i for i in n['children'] if i not in rm]
+    for i in rm:
+        n = j['nodes'][i]
+        for k in ('mesh', 'skin', 'children', 'translation', 'rotation', 'scale', 'matrix'):
+            n.pop(k, None)
+        n['name'] = '_dropped'
+    newjson = json.dumps(j, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    chunks[0] = (0x4E4F534A, newjson)
+    return _glb_rebuild(chunks), dropped
 
 
 def gt(args, timeout=600):
@@ -185,6 +261,15 @@ def main():
 
         opt = a.get('optimize') or {}
         try:
+            rawb = open(raw_path, 'rb').read()
+            entry['raw_nodes'] = glb_nodes(rawb)
+            if opt.get('dropNodes'):
+                rawb2, dropped = drop_nodes(rawb, opt.get('dropNodes'))
+                if dropped:
+                    with open(raw_path, 'wb') as f:
+                        f.write(rawb2)
+                    entry['dropped_nodes'] = dropped
+                    print('DROP', a['file'], dropped, flush=True)
             steps = optimize_file(raw_path, dst, opt, tmpdir, a.get('id') or 'asset')
             out = open(dst, 'rb').read()
             info_out = glb_info(out)
