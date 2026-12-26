@@ -1,0 +1,109 @@
+{
+  "when": "2026-12-26T15:36:20.978Z",
+  "ok": false,
+  "checks": 45,
+  "failed": [
+    "no_console_errors",
+    "fallback_no_errors"
+  ],
+  "version": null,
+  "cycle": {
+    "served": 1,
+    "money": 110000,
+    "usd": 1.23,
+    "satisfaction": 68,
+    "paid": 110000
+  },
+  "soak": {
+    "dTime": 180.06,
+    "dServed": 34,
+    "dEarned": 5122000,
+    "dSpawned": 35,
+    "dBurnt": 0,
+    "missed": 0,
+    "wrong": 0,
+    "satisfaction": 100,
+    "money": 5832000,
+    "usd": 65.16,
+    "level": 4,
+    "stats": {
+      "spawned": 36,
+      "served": 35,
+      "earned": 5232000,
+      "burnt": 1,
+      "missed": 0,
+      "wrong": 0,
+      "upgraded": 4,
+      "maxWaiting": 2
+    }
+  },
+  "perf": {
+    "framesIn3s": 22,
+    "fps": 12,
+    "calls": 77,
+    "tris": 27978
+  },
+  "buttons": {
+    "bake": {
+      "x": 746,
+      "y": 304,
+      "w": 88,
+      "h": 78,
+      "bottom": 382,
+      "right": 834
+    },
+    "wrap": {
+      "x": 10,
+      "y": 304,
+      "w": 116,
+      "h": 78,
+      "bottom": 382,
+      "right": 126
+    },
+    "z": {
+      "x": 472,
+      "y": 312,
+      "w": 60,
+      "h": 70,
+      "bottom": 382,
+      "right": 532
+    },
+    "l": {
+      "x": 406,
+      "y": 312,
+      "w": 60,
+      "h": 70,
+      "bottom": 382,
+      "right": 466
+    },
+    "c": {
+      "x": 340,
+      "y": 312,
+      "w": 60,
+      "h": 70,
+      "bottom": 382,
+      "right": 400
+    },
+    "vw": 844,
+    "vh": 390
+  },
+  "shots": [
+    "kaak-game/shots/00_menu.jpg",
+    "kaak-game/shots/01_korniche.jpg",
+    "kaak-game/shots/02_customer_walk.jpg",
+    "kaak-game/shots/03_baking.jpg",
+    "kaak-game/shots/04_topped.jpg",
+    "kaak-game/shots/05_wrapping.jpg",
+    "kaak-game/shots/06_served.jpg",
+    "kaak-game/shots/07_upgrades.jpg",
+    "kaak-game/shots/08_after_upgrades.jpg",
+    "kaak-game/shots/09_after3min.jpg",
+    "kaak-game/shots/10_fallback.jpg"
+  ],
+  "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+    "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+    "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "fatal": null
+}
