@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-26T17:45:57.269Z",
+  "when": "2026-12-26T17:57:43.019Z",
   "ok": true,
   "pass": 58,
   "fail": 0,
@@ -38,12 +38,12 @@
     "runs": 1
   },
   "live": {
-    "fps": 23,
-    "elapsed": 0.98,
-    "score": 12,
+    "fps": 24,
+    "elapsed": 1.02,
+    "score": 13,
     "renderInfo": {
-      "calls": 74,
-      "triangles": 188982
+      "calls": 117,
+      "triangles": 192678
     }
   },
   "failed": [],
