@@ -1,17 +1,18 @@
 {
- "when": "2026-12-26T10:13:51.231Z",
+ "when": "2026-12-26T10:39:23.331Z",
  "checks": {
   "each_model_under_2mb": true,
   "total_under_7mb": true,
   "draw_calls_under_40": true,
   "all_loaded": true,
   "no_console_errors": true,
-  "rig_ok": false,
-  "gun_parts_ok": true
+  "rig_ok": true,
+  "gun_parts_ok": true,
+  "street_ok": null
  },
  "rig": {
   "idle": {
-   "palmL": 0.019,
+   "palmL": 0.018,
    "palmR": 0.025,
    "drift": 0,
    "rot": 0
@@ -29,15 +30,11 @@
    "rot": 0
   }
  },
- "rig_fails": [
-  "idle:gunRot=0",
-  "walk:gunRot=0",
-  "run:gunRot=0"
- ],
+ "rig_fails": [],
  "calls": 24,
  "tris": 64433,
  "fps": {
-  "low": 10,
+  "low": 14,
   "medium": 3,
   "high": 2
  },
@@ -79,5 +76,30 @@
   "car",
   "building",
   "palm"
- ]
+ ],
+ "street": {
+  "bench": {
+   "fps": 9,
+   "calls": 65,
+   "tris": 161415,
+   "loaded": 11,
+   "errors": [],
+   "shotsFired": 6,
+   "signs": 6,
+   "buildings": 6,
+   "palms": 6,
+   "rigOk": true,
+   "rigFails": null
+  },
+  "shots": [
+   "street_wide:ok",
+   "street_street:ok",
+   "street_signs:ok",
+   "street_taxi:ok",
+   "street_char:ok",
+   "street_shoot:ok",
+   "street_walk:ok",
+   "street_run:ok"
+  ]
+ }
 }
