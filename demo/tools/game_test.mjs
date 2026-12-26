@@ -63,22 +63,22 @@ try {
 } catch (e) { report.sys = { error: String(e && e.message || e), ok: false }; console.log('GAME SYS FAIL', e.message); }
 
 const shots = [
-  ['game_menu', ''],
-  ['game_settings', 'shot=settings'],
-  ['game_plane', 'shot=plane'],
-  ['game_chute', 'shot=chute'],
-  ['game_tps', 'shot=tps'],
-  ['game_fps', 'shot=fps'],
-  ['game_shoot', 'shot=fps_shoot'],
-  ['game_scope', 'shot=scope'],
-  ['game_loot', 'shot=loot'],
-  ['game_city', 'shot=city'],
-  ['game_district', 'shot=district'],
-  ['game_map', 'shot=syria']
+  ['game_menu', '', 'district'],
+  ['game_settings', 'shot=settings', 'district'],
+  ['game_plane', 'shot=plane', 'syria'],
+  ['game_chute', 'shot=chute', 'syria'],
+  ['game_tps', 'shot=tps', 'syria'],
+  ['game_fps', 'shot=fps', 'syria'],
+  ['game_shoot', 'shot=fps_shoot', 'syria'],
+  ['game_scope', 'shot=scope', 'syria'],
+  ['game_loot', 'shot=loot', 'syria'],
+  ['game_city', 'shot=city', 'city'],
+  ['game_district', 'shot=district', 'district'],
+  ['game_map', 'shot=syria', 'syria']
 ];
-for (const [name, q] of shots) {
+for (const [name, q, tier] of shots) {
   try {
-    const url = q ? (BASE + 'game.html?g=medium&' + q) : (BASE + 'game.html?g=medium');
+    const url = BASE + 'game.html?g=medium&tier=' + tier + (q ? '&' + q : '');
     const { page, errors } = await openPage(browser, url, '__game');
     await sleep(1100);
     const file = path.join(GSHOTS, name + '.jpg');
@@ -99,6 +99,8 @@ report.checks = {
   border_pts: b.borderPts,
   loot_total: b.loot,
   sys_ok: !!(report.sys && report.sys.ok === true),
+  sys_checks_pass: Object.keys(sc).filter(k => sc[k]).length,
+  sys_checks_total: Object.keys(sc).length,
   sys_fails: Object.keys(sc).filter(k => !sc[k]),
   sys_error: (report.sys && report.sys.error) || null,
   shots_ok: report.shots.filter(s => !s.error).length,

@@ -1158,38 +1158,45 @@ function solveHandIK(upper, lower, hand, palmLocal, targetGunLocal, poleLocal) {
     wristTarget.add(err);
   }
 }
+// سلاح المنظور الأول: يتثبّت نسبةً للكاميرا بعد ما تثبّت الكاميرا — تُنادى من updateCamera
+const FPS_GUN = { fwd: 0.45, right: 0.17, up: -0.17 };
+const _fpsCQ = new THREE.Quaternion(), _fpsCF = new THREE.Vector3(), _fpsCR = new THREE.Vector3(), _fpsCU = new THREE.Vector3(), _fpsCP = new THREE.Vector3();
+function placeFpsGun() {
+  if (!gunPivot || !gunAnchorReady) return;
+  camera.updateMatrixWorld(true);
+  _fpsCQ.copy(camera.quaternion);
+  _fpsCF.set(0, 0, -1).applyQuaternion(_fpsCQ);
+  _fpsCR.set(1, 0, 0).applyQuaternion(_fpsCQ);
+  _fpsCU.set(0, 1, 0).applyQuaternion(_fpsCQ);
+  _fpsCP.copy(camera.position).addScaledVector(_fpsCF, FPS_GUN.fwd).addScaledVector(_fpsCR, FPS_GUN.right).addScaledVector(_fpsCU, FPS_GUN.up);
+  _fpsGQ.copy(_fpsCQ).multiply(_fpsOff.setFromEuler(_fpsE2.set(-0.02, Math.PI + 0.16, 0.06, 'YXZ')));
+  if (recoil > 0.00005) {
+    _fpsCP.addScaledVector(_fpsCF, -recoil);
+    _rq.setFromEuler(_re.set(-recoil * 2.6, 0, 0));
+    _fpsGQ.multiply(_rq);
+  }
+  actor.updateMatrixWorld(true);
+  gunPivot.position.copy(actor.worldToLocal(_fpsCP));
+  actor.getWorldQuaternion(_fpsAQ);
+  gunPivot.quaternion.copy(_fpsAQ.invert().multiply(_fpsGQ));
+  gunPivot.updateMatrixWorld(true);
+}
 function applyHold() {
   if (!soldierRoot) return;
+  // المنظور الأول: نخفي جسم الجندي — السلاح يتوضّع بـplaceFpsGun() من updateCamera بعد تثبيت الكاميرا
+  if (G.view === 'fps') { if (soldierRoot.visible) soldierRoot.visible = false; return; }
+  if (!soldierRoot.visible) soldierRoot.visible = true;
   actor.updateMatrixWorld(true);
   actor.getWorldQuaternion(_aq);
   // 1) السلاح مثبّت على الشخصية بثبات تام (لا يزحف مع الأنيميشن)
   if (gunPivot && gunAnchorReady) {
-    if (G.view === 'fps') {
-      // المنظور الأول: السلاح مثبّت بالنسبة للكاميرا (قدام وتحت وعاليمين)
-      const eyeY = PL.y + (PL.crouch ? 1.12 : 1.62);
-      _fpsQ.setFromEuler(_fpsE.set(PL.pitch, PL.yaw + Math.PI, 0, 'YXZ'));
-      _fpsF.set(0, 0, -1).applyQuaternion(_fpsQ);
-      _fpsR.set(1, 0, 0).applyQuaternion(_fpsQ);
-      _fpsU.set(0, 1, 0).applyQuaternion(_fpsQ);
-      _fpsP.set(PL.x, eyeY, PL.z).addScaledVector(_fpsF, 0.17 + 0.45).addScaledVector(_fpsR, 0.16).addScaledVector(_fpsU, -0.15);
-      _fpsGQ.copy(_fpsQ).multiply(_fpsOff.setFromEuler(_fpsE2.set(-0.02, Math.PI + 0.16, 0.06, 'YXZ')));
-      if (recoil > 0.00005) {
-        _fpsP.addScaledVector(_fpsF, -recoil);
-        _rq.setFromEuler(_re.set(-recoil * 2.6, 0, 0));
-        _fpsGQ.multiply(_rq);
-      }
-      gunPivot.position.copy(actor.worldToLocal(_fpsP));
-      actor.getWorldQuaternion(_fpsAQ);
-      gunPivot.quaternion.copy(_fpsAQ.invert().multiply(_fpsGQ));
-    } else {
-      gunPivot.position.copy(gunAnchor);
-      gunPivot.quaternion.copy(gunAnchorQ);
-      if (recoil > 0.00005) {
-        _backV.set(0, 0, -1).applyQuaternion(gunAnchorQ);
-        gunPivot.position.addScaledVector(_backV, recoil);
-        _re.set(-recoil * 2.6, 0, 0); _rq.setFromEuler(_re);
-        gunPivot.quaternion.multiply(_rq);
-      }
+    gunPivot.position.copy(gunAnchor);
+    gunPivot.quaternion.copy(gunAnchorQ);
+    if (recoil > 0.00005) {
+      _backV.set(0, 0, -1).applyQuaternion(gunAnchorQ);
+      gunPivot.position.addScaledVector(_backV, recoil);
+      _re.set(-recoil * 2.6, 0, 0); _rq.setFromEuler(_re);
+      gunPivot.quaternion.multiply(_rq);
     }
     gunPivot.updateMatrixWorld(true);
   }
@@ -1431,8 +1438,9 @@ function runRigChecks() {
   if (back) { back.reset(); back.play(); }
   currentAnimName = actions[keepKey] ? keepKey : (actions.idle ? 'idle' : (keys[0] || ''));
   mixer.setTime(0);
-  applyHold();
   G.view = svView;
+  applyHold();
+  try { updateCamera(0.016, true); } catch (e) {}
   return res;
 }
 
@@ -1831,6 +1839,8 @@ function updateCamera(dt, snap) {
   if (settings.view === 'fps') {
     camera.position.set(_ce.x + _cf.x * 0.17, _ce.y + _cf.y * 0.17, _ce.z + _cf.z * 0.17);
     camera.rotation.set(PL.pitch, PL.yaw + Math.PI, 0, 'YXZ');
+    camera.updateMatrixWorld(true);
+    placeFpsGun();
     return;
   }
   const rx = -Math.cos(PL.yaw), rz = Math.sin(PL.yaw);
@@ -2028,13 +2038,14 @@ function killBot(b, killer) {
 }
 
 function botVsBot(b) {
-  let best = null, bd = 34 * 34;
+  if ((G.groundT || 0) < 30) return;
+  let best = null, bd = 24 * 24;
   for (const o of BOTS) {
     if (o === b || !o.alive || o.state !== 'ground') continue;
     const d = dist2(b.x, b.z, o.x, o.z);
     if (d < bd) { bd = d; best = o; }
   }
-  if (best && Math.random() < 0.30) killBot(best, b.name);
+  if (best && Math.random() < 0.06) killBot(best, b.name);
 }
 
 function updateBots(dt) {
@@ -2075,14 +2086,15 @@ function updateBots(dt) {
       b.yaw = Math.atan2(dx, dz);
       b.moving = true;
     } else b.moving = false;
-    if (b.bt <= 0) { b.bt = 3.5 + Math.random() * 5; botVsBot(b); }
-    // يطلق على اللاعب
+    if (b.bt <= 0) { b.bt = 4.5 + Math.random() * 6.5; botVsBot(b); }
+    // يطلق على اللاعب — بعد فترة سماح ٣٠ ثانية من الهبوط
+    const gT = G.groundT || 0;
     if (PL.alive && PL.state === 'ground' && b.st <= 0) {
       const d = Math.sqrt(dist2(b.x, b.z, PL.x, PL.z));
-      if (d < 46) {
+      if (d < 55 && gT >= 30) {
         b.st = 0.45 + Math.random() * 0.8;
-        const p = 0.42 * (1 - d / 60);
-        if (Math.random() < p) damagePlayer(4 + Math.random() * 6, b.name);
+        const p = 0.28 * (1 - d / 55);
+        if (Math.random() < p) damagePlayer(3 + Math.random() * 5, b.name);
       } else b.st = 0.5;
     }
     // الدائرة تقتله ببطء
@@ -2628,11 +2640,19 @@ function sysTest() {
     settings.view = 'fps'; G.view = 'fps'; step(0.15);
     const dF = camera.position.distanceTo(gunPivot.getWorldPosition(W1));
     camera.updateMatrixWorld(true);
-    const ndcFps = gunPivot.getWorldPosition(W1).project(camera);
+    const _ci = new THREE.Matrix4().copy(camera.matrixWorld).invert();
+    const _gw = gunPivot.getWorldPosition(new THREE.Vector3());
+    const _gc = _gw.clone().applyMatrix4(_ci);
+    const _tv = Math.tan(camera.fov * Math.PI / 360);
+    const _nx = _gc.z < -1e-4 ? (_gc.x / -_gc.z) / (_tv * camera.aspect) : 99;
+    const _ny = _gc.z < -1e-4 ? (_gc.y / -_gc.z) / _tv : 99;
+    const _pr = _gw.clone().project(camera);
+    const _hid = !soldierRoot || soldierRoot.visible === false;
+    const ndcFps = { x: Math.round(_nx * 100) / 100, y: Math.round(_ny * 100) / 100, z: Math.round(_gc.z * 100) / 100, cam: [Math.round(_gc.x * 100) / 100, Math.round(_gc.y * 100) / 100, Math.round(_gc.z * 100) / 100], proj: [Math.round(_pr.x * 100) / 100, Math.round(_pr.y * 100) / 100], fov: Math.round(camera.fov * 10) / 10, soldierHidden: _hid };
     settings.view = 'tps'; G.view = 'tps'; step(0.2);
     const dT = camera.position.distanceTo(gunPivot.getWorldPosition(W1));
     ok('fps_gun_close', dF < 0.85, Math.round(dF * 100) / 100);
-    ok('fps_gun_visible', Math.abs(ndcFps.x) < 0.95 && ndcFps.y > -0.95 && ndcFps.y < 0.9 && ndcFps.z < 1, { x: Math.round(ndcFps.x * 100) / 100, y: Math.round(ndcFps.y * 100) / 100 });
+    ok('fps_gun_visible', _gc.z < -0.05 && Math.abs(_nx) < 0.95 && _ny > -0.95 && _ny < 0.9 && _hid, ndcFps);
     ok('tps_gun_far', dT > 1.2, Math.round(dT * 100) / 100);
     const v0 = settings.view; toggleView(); const v1 = settings.view; toggleView();
     ok('view_toggle', v0 === 'tps' && v1 === 'fps' && settings.view === 'tps', { v0, v1 });
@@ -2825,6 +2845,7 @@ function setAnim(name) {
 function stepSim(dt) {
   if (G.phase === 'menu') return;
   updatePlane(dt);
+  if (G.phase === 'ground') G.groundT = (G.groundT || 0) + dt;
   if (G.phase === 'plane') {
     // اللاعب داخل الطيارة
   } else {
@@ -2871,7 +2892,7 @@ function startGame(tier) {
   PL.x = W.spawn.x; PL.z = W.spawn.z; PL.y = 0; PL.vy = 0; PL.hp = 100; PL.alive = true; PL.ammo = 30; PL.reserve = 150;
   PL.reload = 0; PL.crouch = false; PL.pitch = 0; PL.yaw = 0; PL.state = 'ground'; PL.onGround = true; PL.kills = 0; PL.fireCd = 0;
   PL.weapon = 'ak47'; PL.armor = 0; PL.meds = 0; PL.nades = 0; PL.firePrev = false; PL.grenadeCd = 0;
-  G.shotsFired = 0; G.kills = 0; G.camLock = false;
+  G.shotsFired = 0; G.kills = 0; G.camLock = false; G.groundT = 0;
   ensureBotPool();
   applyWeaponVisual();
   if (tier === 'syria') { initBots(); startPlanePhase(); }
@@ -2900,13 +2921,15 @@ function applyShot(name) {
   if (name === 'settings') { openSettings(); return; }
   if (name === 'menu') { return; }
   if (name === 'plane') {
+    if (G.tier !== 'syria' || !W.cities.length) startGame('syria');
     simulate(11); updateCamera(0.016, true);
     camera.position.set(PLANE.x - PLANE.dx * 21 + PLANE.dz * 14, PLANE.y + 5.5, PLANE.z - PLANE.dz * 21 - PLANE.dx * 14);
     camera.lookAt(PLANE.x + PLANE.dx * 3, PLANE.y - 0.6, PLANE.z + PLANE.dz * 3);
     G.camLock = true; return;
   }
   if (name === 'chute') {
-    simulate(10); jumpFromPlane(); PL.pitch = 0.14; simulate(6.2); updateCamera(0.016, true); G.camLock = true; return;
+    if (G.tier !== 'syria' || !W.cities.length) startGame('syria');
+    simulate(20); jumpFromPlane(); PL.pitch = 0.14; simulate(5.6); updateCamera(0.016, true); G.camLock = true; return;
   }
   if (name === 'city') {
     buildWorld('city'); setupZone('city'); buildLootForWorld('city'); ensureBotPool(); initBots();
@@ -2919,7 +2942,9 @@ function applyShot(name) {
     placeAt(-6, 0, Math.PI / 2, -0.03); simulate(1.2); updateCamera(0.016, true); G.camLock = true; return;
   }
   if (name === 'syria') {
+    if (G.tier !== 'syria' || !W.cities.length) startGame('syria');
     G.camLock = true; G.phase = 'ground'; PL.state = 'ground'; G.tier = 'syria';
+    hideCentre(); closeChute(); { const bj = document.getElementById('bJumpPlane'); if (bj) bj.style.display = 'none'; }
     camera.position.set(-160, 1250, 1950); camera.lookAt(210, 0, -80);
     camera.fov = 62; camera.far = 9000; camera.updateProjectionMatrix();
     scene.fog.near = 3200; scene.fog.far = 7500;
@@ -2946,7 +2971,7 @@ function applyShot(name) {
   }
   PL.hp = 100; updateHpUI();
   if (name === 'shoot') { INPUT.fire = true; simulate(0.35); INPUT.fire = false; }
-  else if (name === 'fps_shoot') { INPUT.fire = true; simulate(0.3); INPUT.fire = false; }
+  else if (name === 'fps_shoot') { PL.fireCd = 0; INPUT.fire = true; simulate(0.05); INPUT.fire = false; }
   else if (name === 'scope') { PL.weapon = 'akc'; PL.ammo = 12; PL.reserve = 60; applyWeaponVisual(); INPUT.aim = true; simulate(0.7); }
   else if (name === 'walk') { KEYS['KeyW'] = true; simulate(0.6); KEYS['KeyW'] = false; }
   else simulate(1.4);
@@ -3038,8 +3063,8 @@ async function boot() {
     $('menu').classList.add('hidden');
     $('hud').classList.remove('hidden');
     startGame(settings.tier);
-    if (shotName) applyShot(shotName);
     G.rigChecks = (typeof runRigChecks === 'function' && handL && handR && !params.has('systest')) ? runRigChecks() : null;
+    if (shotName) applyShot(shotName);
     if (params.has('systest')) setTimeout(() => { try { sysTest(); } catch (e) { G.sys = { error: String(e && e.stack ? e.stack : e), ok: false }; G.sysDone = true; } }, 80);
   } else {
     // خلفية القائمة: الحي
