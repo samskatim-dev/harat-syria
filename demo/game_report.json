@@ -1,0 +1,98 @@
+{
+  "when": "2026-12-26T11:03:37.367Z",
+  "viewport": "844x390 @2x (landscape)",
+  "bench": {
+    "fpsAvg": 3,
+    "calls": 90,
+    "rendererTris": 1226545,
+    "loaded": [
+      "soldier",
+      "ak47",
+      "palm",
+      "car",
+      "taxi",
+      "b_a",
+      "b_b",
+      "b_c",
+      "b_d",
+      "b_e",
+      "b_f"
+    ],
+    "errors": [],
+    "phase": "plane",
+    "alive": 100,
+    "cities": 14,
+    "buildings": 46,
+    "palms": 28,
+    "signs": 0,
+    "botPool": 3,
+    "rigOk": true,
+    "zoneOn": true,
+    "gun": {
+      "length": 0.9,
+      "meshes": 7
+    },
+    "consoleErrors": []
+  },
+  "shots": [
+    {
+      "name": "game_menu",
+      "size": 68535,
+      "errors": []
+    },
+    {
+      "name": "game_settings",
+      "size": 75887,
+      "errors": []
+    },
+    {
+      "name": "game_plane",
+      "size": 103640,
+      "errors": []
+    },
+    {
+      "name": "game_chute",
+      "size": 96842,
+      "errors": []
+    },
+    {
+      "name": "game_tps",
+      "size": 120174,
+      "errors": []
+    },
+    {
+      "name": "game_fps",
+      "size": 125441,
+      "errors": []
+    },
+    {
+      "name": "game_shoot",
+      "size": 108266,
+      "errors": []
+    },
+    {
+      "name": "game_city",
+      "size": 133609,
+      "errors": []
+    },
+    {
+      "name": "game_district",
+      "size": 168134,
+      "errors": []
+    },
+    {
+      "name": "game_map",
+      "size": 114634,
+      "errors": []
+    }
+  ],
+  "checks": {
+    "all_loaded": true,
+    "no_js_errors": true,
+    "no_console_errors": true,
+    "rig_ok": true,
+    "cities": 14,
+    "buildings": 46,
+    "shots_ok": 10
+  }
+}

@@ -1,13 +1,13 @@
 {
-  "when": "2026-12-26T10:39:23.331Z",
+  "when": "2026-12-26T11:00:37.264Z",
   "viewport": "390x844 @2x (demo) / 844x390 @2x (street, landscape)",
   "browser": "Chrome/159.0.8154.58",
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "settings": {
     "low": {
-      "fpsAvg": 14,
-      "frames": 80,
-      "elapsed": 5.0164,
+      "fpsAvg": 10,
+      "frames": 63,
+      "elapsed": 5.099799999999999,
       "loaded": [
         "soldier",
         "ak47",
@@ -77,7 +77,7 @@
           0.15
         ],
         "anchor": [
-          -0.077,
+          -0.078,
           1.128,
           0.269
         ],
@@ -469,9 +469,9 @@
       "consoleErrors": []
     },
     "medium": {
-      "fpsAvg": 3,
-      "frames": 23,
-      "elapsed": 5.0331,
+      "fpsAvg": 2,
+      "frames": 21,
+      "elapsed": 5.249700000000001,
       "loaded": [
         "soldier",
         "ak47",
@@ -934,8 +934,8 @@
     },
     "high": {
       "fpsAvg": 2,
-      "frames": 22,
-      "elapsed": 5.3331,
+      "frames": 18,
+      "elapsed": 5.2665,
       "loaded": [
         "soldier",
         "ak47",
@@ -1005,9 +1005,9 @@
           0.15
         ],
         "anchor": [
-          -0.077,
+          -0.076,
           1.127,
-          0.268
+          0.267
         ],
         "guardPts": 93,
         "gripPts": 33,
@@ -1175,8 +1175,8 @@
       "rigChecks": {
         "anims": {
           "idle": {
-            "palmLToHandguardMin": 0.017,
-            "palmLToHandguardMax": 0.018,
+            "palmLToHandguardMin": 0.018,
+            "palmLToHandguardMax": 0.019,
             "palmRToGripMin": 0.025,
             "palmRToGripMax": 0.025,
             "wristLToHandguardMax": 0.108,
@@ -1456,7 +1456,7 @@
   ],
   "notes": [],
   "manifest": {
-    "generated_at": "2026-12-26T10:27:20Z",
+    "generated_at": "2026-12-26T10:38:31Z",
     "total_mb": 1.53,
     "total_raw_mb": 10.6,
     "ok": true,
@@ -1613,9 +1613,9 @@
       }
     ],
     "bench": {
-      "fpsAvg": 9,
-      "calls": 65,
-      "rendererTris": 161415,
+      "fpsAvg": 6,
+      "calls": 68,
+      "rendererTris": 161457,
       "loaded": [
         "soldier",
         "ak47",
@@ -1630,7 +1630,7 @@
         "b_f"
       ],
       "errors": [],
-      "shotsFired": 6,
+      "shotsFired": 4,
       "signs": 6,
       "buildings": 6,
       "palms": 6,
@@ -1731,7 +1731,7 @@
         "flipped": true,
         "meshes": 7
       },
-      "x0": -5.977015384615384,
+      "x0": -6,
       "tris": {
         "soldier": 15968,
         "ak47": 12255,

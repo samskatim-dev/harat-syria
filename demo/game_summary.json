@@ -1,0 +1,57 @@
+{
+ "when": "2026-12-26T11:03:37.367Z",
+ "checks": {
+  "all_loaded": true,
+  "no_js_errors": true,
+  "no_console_errors": true,
+  "rig_ok": true,
+  "cities": 14,
+  "buildings": 46,
+  "shots_ok": 10
+ },
+ "bench": {
+  "fpsAvg": 3,
+  "calls": 90,
+  "rendererTris": 1226545,
+  "loaded": [
+   "soldier",
+   "ak47",
+   "palm",
+   "car",
+   "taxi",
+   "b_a",
+   "b_b",
+   "b_c",
+   "b_d",
+   "b_e",
+   "b_f"
+  ],
+  "errors": [],
+  "phase": "plane",
+  "alive": 100,
+  "cities": 14,
+  "buildings": 46,
+  "palms": 28,
+  "signs": 0,
+  "botPool": 3,
+  "rigOk": true,
+  "zoneOn": true,
+  "gun": {
+   "length": 0.9,
+   "meshes": 7
+  },
+  "consoleErrors": []
+ },
+ "shots": [
+  "game_menu:ok",
+  "game_settings:ok",
+  "game_plane:ok",
+  "game_chute:ok",
+  "game_tps:ok",
+  "game_fps:ok",
+  "game_shoot:ok",
+  "game_city:ok",
+  "game_district:ok",
+  "game_map:ok"
+ ]
+}
