@@ -106,32 +106,35 @@ ground.position.y = -0.0238;
 ground.receiveShadow = true;
 scene.add(ground);
 
-let model = null;
-new GLTFLoader().load(
-  './kaak.glb',
-  (gltf) => {
-    model = gltf.scene;
-    model.traverse((o) => {
-      if (o.isMesh) {
-        o.castShadow = true;
-        o.receiveShadow = true;
-        if (o.material && o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace;
-      }
-    });
-    const box = new THREE.Box3().setFromObject(model);
-    const c = box.getCenter(new THREE.Vector3());
-    model.position.x -= c.x;
-    model.position.z -= c.z;
-    model.position.y -= box.min.y;
-    scene.add(model);
-    statusEl.remove();
-  },
-  undefined,
-  (err) => {
+const LOCAL_GLB = './kaak.glb';
+const RELEASE_GLB = 'https://github.com/samskatim-dev/harat-syria/releases/download/kaak-model-v1/kaak.glb';
+
+function onLoaded(gltf) {
+  const model = gltf.scene;
+  model.traverse((o) => {
+    if (o.isMesh) {
+      o.castShadow = true;
+      o.receiveShadow = true;
+      if (o.material && o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace;
+    }
+  });
+  const box = new THREE.Box3().setFromObject(model);
+  const c = box.getCenter(new THREE.Vector3());
+  model.position.x -= c.x;
+  model.position.z -= c.z;
+  model.position.y -= box.min.y;
+  scene.add(model);
+  statusEl.remove();
+}
+
+function loadModel(url, isFallback) {
+  new GLTFLoader().load(url, onLoaded, undefined, (err) => {
+    if (!isFallback) { loadModel(RELEASE_GLB, true); return; }
     statusEl.textContent = 'ما قدر تحميل المجسم (kaak.glb).';
     console.error(err);
-  }
-);
+  });
+}
+loadModel(LOCAL_GLB, false);
 
 spinBtn.addEventListener('click', () => {
   controls.autoRotate = !controls.autoRotate;
