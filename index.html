@@ -81,7 +81,29 @@
 </div>
 <script>
 (function(){
-var META={p1:'c7291959',p2:'2ab7e408',p3:'feb2fc92',p4:'0ea51ff0',p5:'5e4b40da',p6:'32e21c7e',p7:'9a318dbf',p8:'a71df496',p9:'450a11d3'};
+var started=false;
+function start(){ if(started) return; started=true; if(window.initGame){ try{ window.initGame(); }catch(e){ showErr(e); } } }
+function showErr(e){ var b=document.getElementById('errBox'); if(b){ b.style.display='block'; b.textContent='خطأ: '+((e&&e.message)||e); } }
+window.__showErr = showErr;
+var urls=[
+'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+'https://unpkg.com/three@0.128.0/build/three.min.js',
+'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
+];
+function next(i){
+if(window.THREE){ start(); return; }
+if(i>=urls.length){ document.getElementById('loading').innerHTML='<div style="color:#ffb0a0;text-align:center;padding:20px">ما قدرنا نحمّل محرّك العرض ثلاثي الأبعاد.<br>تأكد من الاتصال بالإنترنت وحاول مرة تانية.</div>'; return; }
+var s=document.createElement('script'); s.src=urls[i]; s.async=true;
+s.onload=function(){ if(window.THREE) start(); else next(i+1); };
+s.onerror=function(){ next(i+1); };
+document.head.appendChild(s);
+}
+window.addEventListener('load', function(){ next(0); });
+})();
+</script>
+<script>
+(function(){
+var META={p1:'c7291959',p2:'2ab7e408',p3:'feb2fc92',p4:'0ea51ff0',p5:'5e4b40da',p6:'32e21c7e',p7:'9a318dbf',p8:'a71df496',q1:'95e3ddc2',q2:'c10b93eb',q3:'4d995b8a',q4:'4046baf1'};;
 function fnv(s){ var h=0x811c9dc5; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=(h*0x01000193)>>>0; } return ('00000000'+(h>>>0).toString(16)).slice(-8); }
 function showErr(e){ var b=document.getElementById('errBox'); if(b){ b.style.display='block'; b.textContent='خطأ: '+((e&&e.message)||e); } window.__loadError=String((e&&e.message)||e); }
 window.__showErr=showErr;
@@ -90,12 +112,14 @@ try{
 var ld=document.getElementById('loading');
 if(!window.DecompressionStream) throw new Error('المتصفح قديم — لازم Chrome/Android حديث');
 var all='';
-for(var i=1;i<=9;i++){
-if(ld) ld.lastChild.textContent='عم نحمّل اللعبة '+i+'/9…';
-var r=await fetch('p'+i+'.txt',{cache:'no-store'});
-if(!r.ok) throw new Error('ملف p'+i+'.txt ما نزل ('+r.status+')');
+for(var i=0;i<12;i++){
+var NAMES=['p1','p2','p3','p4','p5','p6','p7','p8','q1','q2','q3','q4'];
+var nm=NAMES[i];
+if(ld) ld.lastChild.textContent='عم نحمّل اللعبة '+(i+1)+'/12…';
+var r=await fetch(nm+'.txt',{cache:'no-store'});
+if(!r.ok) throw new Error('ملف '+nm+'.txt ما نزل ('+r.status+')');
 var t=(await r.text()).trim();
-if(fnv(t)!==META['p'+i]) throw new Error('ملف p'+i+'.txt مخربوط ('+fnv(t)+')');
+if(fnv(t)!==META[nm]) throw new Error('ملف '+nm+'.txt مخربوط ('+fnv(t)+')');
 all+=t;
 }
 if(ld) ld.lastChild.textContent='عم نفكّ الضغط…';
