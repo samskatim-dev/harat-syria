@@ -313,6 +313,16 @@ const STREET_JSON = [
   { id: 'b_f', file: './street_assets/bld_riad_house.glb', b: { x: 24, side: -1, h: 9.0 } }
 ];
 
+function tuneMaterials(root, withEnv) {
+  root.traverse(o => {
+    if (o.isMesh && o.material) {
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of mats) {
+        if (withEnv && 'envMap' in m) { m.envMap = envTex; m.envMapIntensity = 1.0; m.needsUpdate = true; }
+      }
+    }
+  });
+}
 function setupSoldier(root, gltf) {
   actor.add(root);
   root.updateMatrixWorld(true);
@@ -1192,7 +1202,6 @@ function runRigChecks() {
 }
 
 
-boot();
 </script>
 </body>
 </html>
