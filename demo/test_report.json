@@ -1,13 +1,13 @@
 {
-  "when": "2026-12-26T08:35:22.754Z",
+  "when": "2026-12-26T09:31:13.588Z",
   "viewport": "390x844 @2x (mobile)",
   "browser": "Chrome/159.0.8154.58",
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "settings": {
     "low": {
-      "fpsAvg": 7,
-      "frames": 45,
-      "elapsed": 5.0998,
+      "fpsAvg": 10,
+      "frames": 62,
+      "elapsed": 5.1166,
       "loaded": [
         "soldier",
         "ak47",
@@ -19,10 +19,10 @@
       "errors": [],
       "tris": {
         "soldier": 15992,
-        "ak47": 17392,
-        "car": 19940,
-        "building": 19524,
-        "palm": 19602
+        "ak47": 14447,
+        "car": 11964,
+        "building": 11714,
+        "palm": 12528
       },
       "sizes": {
         "soldier": [
@@ -41,24 +41,95 @@
           13.61
         ],
         "palm": [
-          10.31,
+          10.33,
           12,
-          10.15
+          10.17
         ]
       },
-      "rendererTris": 92442,
-      "calls": 82,
+      "rendererTris": 66637,
+      "calls": 24,
       "viewport": [
         390,
         844
       ],
       "dpr": 2,
+      "gun": {
+        "heldBy": "Hand_R",
+        "length": 0.9,
+        "gripPoint": [
+          0.1,
+          -0.207,
+          -0.143
+        ],
+        "foregripPoint": [
+          -0.071,
+          0.192,
+          0.129
+        ],
+        "foregripTarget": [
+          -0.071,
+          0.187,
+          0.059
+        ],
+        "muzzleEndArea": 0.0055,
+        "stockEndArea": 0.0033,
+        "flipped": true,
+        "meshes": 7
+      },
+      "rigChecks": {
+        "anims": {
+          "idle": {
+            "handLForegripMaxDist": 0.492,
+            "handLForegripMinDist": 0.483,
+            "handRGripMaxDist": 0.034,
+            "gunRotDriftDeg": 0,
+            "gunPosDrift": 0.01
+          },
+          "walk": {
+            "handLForegripMaxDist": 0.495,
+            "handLForegripMinDist": 0.481,
+            "handRGripMaxDist": 0.034,
+            "gunRotDriftDeg": 0,
+            "gunPosDrift": 0.038
+          },
+          "run": {
+            "handLForegripMaxDist": 0.497,
+            "handLForegripMinDist": 0.478,
+            "handRGripMaxDist": 0.034,
+            "gunRotDriftDeg": 0,
+            "gunPosDrift": 0.076
+          }
+        },
+        "thresholds": {
+          "handLForegripMax": 0.07,
+          "gunRotDriftDeg": 0.5,
+          "handRGripMax": 0.02
+        },
+        "ok": false
+      },
+      "soldier": {
+        "bones": 17,
+        "anims": [
+          "Idle",
+          "Walk",
+          "Run"
+        ],
+        "playing": "idle",
+        "foundBones": {
+          "UpperArm_R": true,
+          "LowerArm_R": true,
+          "Hand_R": true,
+          "UpperArm_L": true,
+          "LowerArm_L": true,
+          "Hand_L": true
+        }
+      },
       "consoleErrors": []
     },
     "medium": {
-      "fpsAvg": 1,
-      "frames": 16,
-      "elapsed": 5.4498,
+      "fpsAvg": 3,
+      "frames": 25,
+      "elapsed": 5.4331000000000005,
       "loaded": [
         "soldier",
         "ak47",
@@ -70,10 +141,10 @@
       "errors": [],
       "tris": {
         "soldier": 15992,
-        "ak47": 17392,
-        "car": 19940,
-        "building": 19524,
-        "palm": 19602
+        "ak47": 14447,
+        "car": 11964,
+        "building": 11714,
+        "palm": 12528
       },
       "sizes": {
         "soldier": [
@@ -92,24 +163,95 @@
           13.61
         ],
         "palm": [
-          10.31,
+          10.33,
           12,
-          10.15
+          10.17
         ]
       },
-      "rendererTris": 0,
-      "calls": 0,
+      "rendererTris": 66637,
+      "calls": 24,
       "viewport": [
         390,
         844
       ],
       "dpr": 2,
+      "gun": {
+        "heldBy": "Hand_R",
+        "length": 0.9,
+        "gripPoint": [
+          0.1,
+          -0.207,
+          -0.143
+        ],
+        "foregripPoint": [
+          -0.071,
+          0.192,
+          0.129
+        ],
+        "foregripTarget": [
+          -0.071,
+          0.187,
+          0.059
+        ],
+        "muzzleEndArea": 0.0055,
+        "stockEndArea": 0.0033,
+        "flipped": true,
+        "meshes": 7
+      },
+      "rigChecks": {
+        "anims": {
+          "idle": {
+            "handLForegripMaxDist": 0.492,
+            "handLForegripMinDist": 0.483,
+            "handRGripMaxDist": 0.034,
+            "gunRotDriftDeg": 0,
+            "gunPosDrift": 0.01
+          },
+          "walk": {
+            "handLForegripMaxDist": 0.495,
+            "handLForegripMinDist": 0.481,
+            "handRGripMaxDist": 0.034,
+            "gunRotDriftDeg": 0,
+            "gunPosDrift": 0.038
+          },
+          "run": {
+            "handLForegripMaxDist": 0.497,
+            "handLForegripMinDist": 0.478,
+            "handRGripMaxDist": 0.034,
+            "gunRotDriftDeg": 0,
+            "gunPosDrift": 0.076
+          }
+        },
+        "thresholds": {
+          "handLForegripMax": 0.07,
+          "gunRotDriftDeg": 0.5,
+          "handRGripMax": 0.02
+        },
+        "ok": false
+      },
+      "soldier": {
+        "bones": 17,
+        "anims": [
+          "Idle",
+          "Walk",
+          "Run"
+        ],
+        "playing": "idle",
+        "foundBones": {
+          "UpperArm_R": true,
+          "LowerArm_R": true,
+          "Hand_R": true,
+          "UpperArm_L": true,
+          "LowerArm_L": true,
+          "Hand_L": true
+        }
+      },
       "consoleErrors": []
     },
     "high": {
       "fpsAvg": 2,
       "frames": 20,
-      "elapsed": 5.1998999999999995,
+      "elapsed": 5.3498,
       "loaded": [
         "soldier",
         "ak47",
@@ -121,10 +263,10 @@
       "errors": [],
       "tris": {
         "soldier": 15992,
-        "ak47": 17392,
-        "car": 19940,
-        "building": 19524,
-        "palm": 19602
+        "ak47": 14447,
+        "car": 11964,
+        "building": 11714,
+        "palm": 12528
       },
       "sizes": {
         "soldier": [
@@ -143,18 +285,89 @@
           13.61
         ],
         "palm": [
-          10.31,
+          10.33,
           12,
-          10.15
+          10.17
         ]
       },
-      "rendererTris": 92442,
-      "calls": 82,
+      "rendererTris": 66637,
+      "calls": 24,
       "viewport": [
         390,
         844
       ],
       "dpr": 2,
+      "gun": {
+        "heldBy": "Hand_R",
+        "length": 0.9,
+        "gripPoint": [
+          0.1,
+          -0.207,
+          -0.143
+        ],
+        "foregripPoint": [
+          -0.071,
+          0.192,
+          0.129
+        ],
+        "foregripTarget": [
+          -0.071,
+          0.187,
+          0.059
+        ],
+        "muzzleEndArea": 0.0055,
+        "stockEndArea": 0.0033,
+        "flipped": true,
+        "meshes": 7
+      },
+      "rigChecks": {
+        "anims": {
+          "idle": {
+            "handLForegripMaxDist": 0.492,
+            "handLForegripMinDist": 0.483,
+            "handRGripMaxDist": 0.034,
+            "gunRotDriftDeg": 0,
+            "gunPosDrift": 0.01
+          },
+          "walk": {
+            "handLForegripMaxDist": 0.495,
+            "handLForegripMinDist": 0.481,
+            "handRGripMaxDist": 0.034,
+            "gunRotDriftDeg": 0,
+            "gunPosDrift": 0.038
+          },
+          "run": {
+            "handLForegripMaxDist": 0.497,
+            "handLForegripMinDist": 0.478,
+            "handRGripMaxDist": 0.034,
+            "gunRotDriftDeg": 0,
+            "gunPosDrift": 0.076
+          }
+        },
+        "thresholds": {
+          "handLForegripMax": 0.07,
+          "gunRotDriftDeg": 0.5,
+          "handRGripMax": 0.02
+        },
+        "ok": false
+      },
+      "soldier": {
+        "bones": 17,
+        "anims": [
+          "Idle",
+          "Walk",
+          "Run"
+        ],
+        "playing": "idle",
+        "foundBones": {
+          "UpperArm_R": true,
+          "LowerArm_R": true,
+          "Hand_R": true,
+          "UpperArm_L": true,
+          "LowerArm_L": true,
+          "Hand_L": true
+        }
+      },
       "consoleErrors": []
     }
   },
@@ -167,6 +380,16 @@
     {
       "name": "char_ak",
       "file": "demo/shots/char_ak.jpg",
+      "errors": []
+    },
+    {
+      "name": "char_walk",
+      "file": "demo/shots/char_walk.jpg",
+      "errors": []
+    },
+    {
+      "name": "char_run",
+      "file": "demo/shots/char_run.jpg",
       "errors": []
     },
     {
@@ -185,5 +408,117 @@
       "errors": []
     }
   ],
-  "notes": []
+  "notes": [],
+  "manifest": {
+    "generated_at": "2026-12-26T09:28:01Z",
+    "total_mb": 1.54,
+    "total_raw_mb": 10.6,
+    "ok": true,
+    "checks": {
+      "each_under_2.0_mb": true,
+      "total_under_7.0_mb": true
+    },
+    "draw_calls_estimate": 23,
+    "assets": [
+      {
+        "id": "soldier",
+        "file": "soldier_desert.glb",
+        "mb": 0.53,
+        "raw_mb": 1.26,
+        "triangles": 15992,
+        "primitives": 13,
+        "materials": 13,
+        "textures": 10,
+        "optimized": true,
+        "status": "downloaded",
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "errors": null
+      },
+      {
+        "id": "ak47",
+        "file": "ak47.glb",
+        "mb": 0.15,
+        "raw_mb": 2.05,
+        "triangles": 14447,
+        "primitives": 7,
+        "materials": 6,
+        "textures": 6,
+        "optimized": true,
+        "status": "downloaded",
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_materials_clearcoat",
+          "KHR_mesh_quantization"
+        ],
+        "errors": null
+      },
+      {
+        "id": "car",
+        "file": "car_black.glb",
+        "mb": 0.25,
+        "raw_mb": 1.67,
+        "triangles": 11964,
+        "primitives": 1,
+        "materials": 1,
+        "textures": 3,
+        "optimized": true,
+        "status": "downloaded",
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "errors": null
+      },
+      {
+        "id": "building",
+        "file": "building_arabic_house.glb",
+        "mb": 0.21,
+        "raw_mb": 1.96,
+        "triangles": 11714,
+        "primitives": 1,
+        "materials": 1,
+        "textures": 3,
+        "optimized": true,
+        "status": "downloaded",
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "errors": null
+      },
+      {
+        "id": "palm",
+        "file": "palm_date.glb",
+        "mb": 0.4,
+        "raw_mb": 3.66,
+        "triangles": 12528,
+        "primitives": 1,
+        "materials": 1,
+        "textures": 3,
+        "optimized": true,
+        "status": "downloaded",
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "errors": null
+      }
+    ]
+  },
+  "checks": {
+    "each_model_under_2mb": true,
+    "total_under_7mb": true,
+    "draw_calls_under_40": true,
+    "all_loaded": true,
+    "no_console_errors": true,
+    "rig_ok": false
+  }
 }
