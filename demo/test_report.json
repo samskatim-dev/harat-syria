@@ -1,13 +1,13 @@
 {
-  "when": "2026-12-26T08:24:36.921Z",
+  "when": "2026-12-26T08:29:36.745Z",
   "viewport": "390x844 @2x (mobile)",
   "browser": "Chrome/159.0.8154.58",
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "settings": {
     "low": {
-      "fpsAvg": 6,
-      "frames": 38,
-      "elapsed": 5.0664,
+      "fpsAvg": 12,
+      "frames": 73,
+      "elapsed": 5.0665,
       "loaded": [
         "soldier",
         "ak47",
@@ -34,9 +34,9 @@
       "consoleErrors": []
     },
     "medium": {
-      "fpsAvg": 2,
-      "frames": 18,
-      "elapsed": 5.6331999999999995,
+      "fpsAvg": 3,
+      "frames": 23,
+      "elapsed": 5.0331,
       "loaded": [
         "soldier",
         "ak47",
@@ -63,9 +63,9 @@
       "consoleErrors": []
     },
     "high": {
-      "fpsAvg": 2,
-      "frames": 17,
-      "elapsed": 5.216499999999999,
+      "fpsAvg": 3,
+      "frames": 23,
+      "elapsed": 5.333199999999999,
       "loaded": [
         "soldier",
         "ak47",
@@ -82,8 +82,8 @@
         "building": 19524,
         "palm": 19602
       },
-      "rendererTris": 0,
-      "calls": 0,
+      "rendererTris": 92454,
+      "calls": 83,
       "viewport": [
         390,
         844
