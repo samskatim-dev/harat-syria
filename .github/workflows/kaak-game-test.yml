@@ -1,0 +1,49 @@
+name: kaak-game-test
+
+on:
+  push:
+    paths:
+      - 'kaak-game/**'
+      - '.github/workflows/kaak-game-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kaak-game-test
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: install puppeteer-core
+        run: |
+          mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null 2>&1 && npm i puppeteer-core@23 >/dev/null 2>&1
+          cp "$GITHUB_WORKSPACE/kaak-game/tools/test.mjs" /tmp/pt/test.mjs
+      - name: serve repo on 8123
+        run: |
+          (cd "$GITHUB_WORKSPACE" && nohup python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/http.log 2>&1 &)
+          for i in 1 2 3 4 5 6 7 8 9 10; do curl -fsS http://127.0.0.1:8123/kaak/README.md >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8123/kaak-game/index.html >/dev/null && echo served
+      - name: run kaak-game test (844x390 landscape)
+        env:
+          KAAK_ROOT: ${{ github.workspace }}
+          KAAK_URL: http://127.0.0.1:8123/kaak-game/
+        run: node /tmp/pt/test.mjs
+      - name: commit shots + report
+        if: always()
+        run: |
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add kaak-game/shots kaak-game/test_report.json kaak-game/test_summary.json || true
+          git diff --cached --quiet || git commit -m "kaak-game: test report + screenshots [skip ci]"
+          git pull --rebase origin main || true
+          git push origin main
