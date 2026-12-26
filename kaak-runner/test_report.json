@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-26T17:29:10.320Z",
+  "when": "2026-12-26T17:34:00.815Z",
   "url": "http://127.0.0.1:8123/kaak-runner/",
   "viewport": "844x390 @1x (landscape, isMobile/hasTouch)",
   "checks": {
@@ -82,8 +82,8 @@
     },
     "start_click_runs": {
       "mode": "running",
-      "elapsed": 0,
-      "distance": 0,
+      "elapsed": 0.05,
+      "distance": 0.7,
       "score": 0,
       "best": 0,
       "sesame": 0,
@@ -91,8 +91,8 @@
       "runKaak": 0,
       "hearts": 3,
       "shield": 0,
-      "speed": 13,
-      "maxSpeed": 13,
+      "speed": 13.02,
+      "maxSpeed": 13.02,
       "lane": 1,
       "x": 0,
       "y": 0,
@@ -259,8 +259,8 @@
       "loaderHidden": true,
       "audioOn": true,
       "renderInfo": {
-        "calls": 70,
-        "triangles": 188744
+        "calls": 105,
+        "triangles": 207766
       },
       "errors": []
     },
@@ -324,14 +324,14 @@
     },
     "live_loop_runs": {
       "mode": "running",
-      "elapsed": 0.74,
+      "elapsed": 0.78,
       "fps": 24
     },
     "live_fps_reported": 24,
     "live": {
       "fps": 24,
-      "elapsed": 0.74,
-      "score": 9,
+      "elapsed": 0.78,
+      "score": 10,
       "renderInfo": {
         "calls": 67,
         "triangles": 188578
