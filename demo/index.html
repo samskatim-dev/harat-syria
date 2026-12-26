@@ -145,9 +145,9 @@ const GUN_LEN = 0.9;
 const poseRUpper = new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.12, 0.0, 0.12));
 const poseRLower = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.72, 0.0, 0.0));
 const GUN_ORIENT = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.03, 0.12, 0.0, 'YXZ'));
-const gripPoint = new THREE.Vector3(0, -0.07, -0.14);      // قبضة المسدس (محلياً بالسلاح)
-const foregripPoint = new THREE.Vector3(0, -0.02, 0.13);   // المقدمة (handguard)
-const foregripTarget = new THREE.Vector3(0, -0.025, 0.06); // مكان معصم اليد اليسرى
+const gripPoint = new THREE.Vector3(0, -0.06, -0.11);      // قبضة المسدس (محلياً بالسلاح)
+const foregripPoint = new THREE.Vector3(0, 0.05, 0.16);    // المقدمة (handguard)
+const foregripTarget = new THREE.Vector3(0, 0.04, 0.10);   // مكان معصم اليد اليسرى
 const _aq = new THREE.Quaternion();
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
 
@@ -389,14 +389,14 @@ function attachGun(gltf) {
 
   // 4) حساب القبضة والمقدمة من الشكل
   verts = collectVerts(gunPivot, 40000);
-  let fg = sliceCenter(verts, 0.07, 0.19, null);
-  if (!fg) fg = new THREE.Vector3(0, -0.02, 0.13);
-  const gripSlice = sliceCenter(verts, -0.20, -0.085, null);
-  let gp = gripSlice ? sliceCenter(verts, -0.20, -0.085, v => v.y <= gripSlice.y) : null;
-  if (!gp) gp = new THREE.Vector3(0, -0.07, -0.14);
+  let fg = sliceCenter(verts, 0.09, 0.21, null);
+  if (!fg) fg = new THREE.Vector3(0, 0.05, 0.16);
+  const gripSlice = sliceCenter(verts, -0.17, -0.055, null);
+  let gp = gripSlice ? sliceCenter(verts, -0.17, -0.055, v => v.y <= gripSlice.y) : null;
+  if (!gp) gp = new THREE.Vector3(0, -0.06, -0.11);
   gripPoint.copy(gp);
   foregripPoint.copy(fg);
-  foregripTarget.copy(fg).add(new THREE.Vector3(0, -0.005, -0.07));
+  foregripTarget.copy(fg).add(new THREE.Vector3(0, -0.01, -0.06));
 
   gunPivot.traverse(o => { if (o.isMesh) { o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; } });
 
@@ -406,7 +406,7 @@ function attachGun(gltf) {
   const qGun = aq.clone().multiply(GUN_ORIENT);
   const handPos = new THREE.Vector3();
   if (handR) handR.getWorldPosition(handPos); else handPos.set(0, 1.05, 0.15);
-  const palmOff = new THREE.Vector3(0.0, -0.015, 0.03).applyQuaternion(aq);
+  const palmOff = new THREE.Vector3(0.0, -0.008, 0.012).applyQuaternion(aq);
   const worldPos = handPos.clone().add(palmOff).sub(gripPoint.clone().applyQuaternion(qGun));
   gunPivot.position.copy(worldPos);
   gunPivot.quaternion.copy(qGun);
@@ -415,9 +415,11 @@ function attachGun(gltf) {
   if (handR) { handR.attach(gunPivot); gunHeld = true; } else { gunHeld = false; }
   scene.updateMatrixWorld(true);
   applyHold();
+  const fbb = bboxOf(gunPivot); const fsz = fbb.getSize(new THREE.Vector3());
   DEMO.gun = {
     heldBy: gunHeld ? (handR.name || 'Hand_R') : null,
     length: GUN_LEN,
+    bbox: [Math.round(fsz.x * 1000) / 1000, Math.round(fsz.y * 1000) / 1000, Math.round(fsz.z * 1000) / 1000],
     gripPoint: gripPoint.toArray().map(v => Math.round(v * 1000) / 1000),
     foregripPoint: foregripPoint.toArray().map(v => Math.round(v * 1000) / 1000),
     foregripTarget: foregripTarget.toArray().map(v => Math.round(v * 1000) / 1000),
