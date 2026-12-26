@@ -1,0 +1,38 @@
+name: demo-patch
+
+on:
+  push:
+    paths:
+      - 'demo/patch.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: demo-patch
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: apply patch
+        run: python3 demo/patch.py
+      - name: commit changes
+        run: |
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git rm -f demo/patch.py || true
+          git diff --cached --quiet || git commit -m "demo: apply patch [skip ci]"
+          git pull --rebase origin main || true
+          git push origin main
+      - name: trigger demo test
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run demo-test.yml --repo "$GITHUB_REPOSITORY" --ref main
