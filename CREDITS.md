@@ -20,3 +20,16 @@
 - **هاد المجسمات low-poly من Quaternius (CC0) — مش semi-realistic PBR اللي طلبها محمد أخيراً.** البدائل الـ semi-realistic موجودة بالروابط بـ`ASSETS_TO_DOWNLOAD.md`.
 - AK-47 الـ PBR اللي بعتو محمد (`assets/guns/ak-47-real.glb` 45.7ميغا) انخفّض محلياً لـ1.6ميغا (`tmp/harat-syria/assets/game/gun_ak47.glb`) بس ما قدرنا نرفعه للريبو لعدم وجود طريق رفع ملفات binary — ضيفه يدوياً على `assets/gun_ak47.glb` وبيربطه الكود تلقائياً (الـ`akm` بياخد `gun_ak47` أولاً).
 - **three.js r128** (MIT) + **GLTFLoader** (MIT) مدمجين بالـbundle.
+
+## المشهد التجريبي (demo/) — منفصل عن اللعبة الكبيرة
+كل مجسمات المشهد التجريبي `demo/assets/` مصادرها ورخصها موثقة بالتفصيل في **`demo/CREDITS.md`**:
+
+| ملف في `demo/assets/` | المجسم | المصدر | الرخصة |
+|---|---|---|---|
+| `soldier_desert.glb` | Desert Soldier (Skinned + Idle/Walk/Run) | vinish.dev — https://vinish.dev/free-3d-models/soldiers | **CC BY 4.0** (نسبة إلزامية) |
+| `ak47.glb` | AK-47 (Steel Tide world) | taradavies/OpenGameArt — https://opengameart.org/content/ak-47-1 · تكييف: AetherRadar/operation-steel-tide | **CC0 1.0** (هندسة) + MIT (خامات مولّدة) |
+| `car_black.glb` | Realistic Car | mint.gg — https://mint.gg/free-3d-models/black-car | CC0 1.0 |
+| `building_arabic_house.glb` | Traditional Arabic House | mint.gg — https://mint.gg/free-3d-models/traditional-arabic-house | CC0 1.0 |
+| `palm_date.glb` | Date Palm Tree | mint.gg — https://mint.gg/free-3d-models/date-palm-tree | CC0 1.0 |
+
+- الـAK القديم اللي كان مستعمل بالمشهد التجريبي (رخصة غير محددة) انستبدل بالـAK الـCC0 أعلاه.
