@@ -1,25 +1,37 @@
 {
- "when": "2026-12-26T12:11:38.335Z",
+ "when": "2026-12-26T13:21:04.857Z",
  "checks": {
   "all_loaded": true,
   "no_js_errors": true,
   "no_console_errors": true,
   "rig_ok": true,
-  "cities": 0,
+  "cities": 55,
   "border_pts": 40,
-  "loot_total": 104,
-  "sys_ok": true,
-  "sys_checks_pass": 34,
-  "sys_checks_total": 34,
-  "sys_fails": [],
+  "loot_total": 107,
+  "road_segs": 132,
+  "road_km": 5254.1,
+  "gas_stations": 10,
+  "prefab_buildings": 743,
+  "prefab_types": 19,
+  "fields": 206,
+  "signs_atlas": 69,
+  "ridges": 6,
+  "calls": 134,
+  "tris": 2080865,
+  "sys_ok": false,
+  "sys_checks_pass": 44,
+  "sys_checks_total": 45,
+  "sys_fails": [
+   "syria_cities"
+  ],
   "sys_error": null,
-  "shots_ok": 12,
-  "shots_total": 12
+  "shots_ok": 18,
+  "shots_total": 18
  },
  "bench": {
-  "fpsAvg": 3,
-  "calls": 115,
-  "rendererTris": 1572069,
+  "fpsAvg": 1,
+  "calls": 134,
+  "rendererTris": 2080865,
   "loaded": [
    "soldier",
    "ak47",
@@ -36,15 +48,39 @@
   "errors": [],
   "phase": "plane",
   "alive": 100,
-  "cities": 0,
-  "buildings": 0,
-  "palms": 0,
-  "signs": 0,
+  "cities": 55,
+  "buildings": 743,
+  "palms": 69,
+  "signs": 69,
+  "botPool": 3,
   "rigOk": true,
-  "loot": 104,
+  "zoneOn": true,
+  "loot": 107,
   "borderPts": 40,
-  "roads": 28,
+  "roads": 132,
   "landmarks": 2,
+  "roadSegs": 132,
+  "roadKm": 5254.1,
+  "roadClasses": [
+   {
+    "cls": 1,
+    "w": 21,
+    "segs": 40,
+    "km": 1701
+   },
+   {
+    "cls": 2,
+    "w": 11.5,
+    "segs": 92,
+    "km": 3553
+   }
+  ],
+  "gasStations": 10,
+  "prefabs": 743,
+  "prefabTypes": 19,
+  "fields": 206,
+  "signsAtlas": 69,
+  "ridges": 6,
   "gun": {
    "length": 0.9,
    "meshes": 16
@@ -52,14 +88,25 @@
   "consoleErrors": []
  },
  "sys": {
-  "ok": true,
+  "ok": false,
   "checks": {
    "district_built": true,
    "district_loot": true,
    "city_built": true,
-   "syria_cities": true,
+   "syria_cities": false,
    "syria_border": true,
    "syria_loot": true,
+   "syria_roads": true,
+   "syria_road_widths": true,
+   "syria_signs": true,
+   "syria_gas": true,
+   "syria_biomes": true,
+   "syria_biome_colors": true,
+   "syria_prefabs": true,
+   "door_scale": true,
+   "prefab_colliders": true,
+   "syria_fields": true,
+   "syria_ridges": true,
    "plane_start": true,
    "plane_moves": true,
    "freefall": true,
@@ -102,15 +149,98 @@
     "zone": 235
    },
    "syria_cities": {
-    "cities": 20,
+    "cities": 55,
     "inside": 20
    },
    "syria_border": {
     "border": 40,
-    "roads": 28,
+    "roads": 132,
     "land": 2
    },
-   "syria_loot": 104,
+   "syria_loot": 109,
+   "syria_roads": {
+    "segs": 132,
+    "km": 5254.1
+   },
+   "syria_road_widths": [
+    {
+     "cls": 1,
+     "w": 21,
+     "segs": 40,
+     "km": 1701
+    },
+    {
+     "cls": 2,
+     "w": 11.5,
+     "segs": 92,
+     "km": 3553
+    }
+   ],
+   "syria_signs": 69,
+   "syria_gas": 10,
+   "biomes": {
+    "coast": "coast",
+    "mount": "mount",
+    "ghab": "ghab",
+    "ghouta": "ghouta",
+    "hauran": "hauran",
+    "jazira": "jazira",
+    "aleppo": "aleppo",
+    "euph": "euph",
+    "sand": "sand",
+    "oasis": "oasis",
+    "homs": "homs"
+   },
+   "syria_biomes": {
+    "coast": "coast",
+    "mount": "mount",
+    "ghab": "ghab",
+    "ghouta": "ghouta",
+    "hauran": "hauran",
+    "jazira": "jazira",
+    "aleppo": "aleppo",
+    "euph": "euph",
+    "sand": "sand",
+    "oasis": "oasis",
+    "homs": "homs"
+   },
+   "syria_biome_colors": {
+    "coastG": true,
+    "haurD": true,
+    "sandL": true
+   },
+   "syria_prefabs": {
+    "n": 743,
+    "types": 19,
+    "used": {
+     "apt6": 49,
+     "cafe": 24,
+     "dar_shami": 103,
+     "barber": 21,
+     "apt8": 20,
+     "grocery": 27,
+     "pharmacy": 28,
+     "container2": 20,
+     "apt4": 68,
+     "mobiles": 17,
+     "shop_mix": 31,
+     "dar_small": 96,
+     "bakery": 30,
+     "barrel": 119,
+     "container": 21,
+     "school": 7,
+     "mosque": 14,
+     "basalt": 38,
+     "gas": 10
+    }
+   },
+   "door_scale": 2.1,
+   "prefab_colliders": 1052,
+   "syria_fields": 206,
+   "syria_ridges": {
+    "r": 6,
+    "l": 2
+   },
    "plane_start": "plane",
    "plane_moves": 176,
    "freefall": {
@@ -182,7 +312,7 @@
     "live": 1
    },
    "nade_boom": {
-    "hp": -18,
+    "hp": 0,
     "ex": 1
    },
    "gfx": {
@@ -229,6 +359,12 @@
   "game_loot:ok",
   "game_city:ok",
   "game_district:ok",
-  "game_map:ok"
+  "game_map:ok",
+  "game_roads:ok",
+  "game_gas:ok",
+  "game_coast:ok",
+  "game_ghab:ok",
+  "game_hauran:ok",
+  "game_biomes:ok"
  ]
 }
