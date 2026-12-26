@@ -145,5 +145,17 @@ report.checks = {
 };
 
 fs.writeFileSync(REPORT, JSON.stringify(report, null, 2));
+try {
+  const summ = {
+    when: report.when, checks: report.checks,
+    rig: rc.anims ? Object.fromEntries(Object.entries(rc.anims).map(([k, v]) => [k, { palmL: v.palmLToHandguardMax, palmR: v.palmRToGripMax, drift: v.gunPosDrift, rot: v.gunRotDriftDeg }])) : null,
+    rig_fails: rc.fails || null,
+    calls: m.calls, tris: m.rendererTris,
+    fps: { low: (report.settings.low || {}).fpsAvg, medium: (report.settings.medium || {}).fpsAvg, high: (report.settings.high || {}).fpsAvg },
+    manifest: report.manifest ? { total_mb: report.manifest.total_mb, ok: report.manifest.ok, assets: (report.manifest.assets || []).map(a => [a.id, a.mb]) } : null,
+    shots: report.shots.map(x => x.name)
+  };
+  fs.writeFileSync(path.join(ROOT, 'demo', 'test_summary.json'), JSON.stringify(summ, null, 1));
+} catch (e) { console.log('summary fail', e.message); }
 await browser.close();
 console.log('REPORT', REPORT, 'CHECKS', JSON.stringify(report.checks));

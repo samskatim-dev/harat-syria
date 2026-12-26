@@ -741,11 +741,20 @@ function runRigChecks() {
       gunPosDrift: r3(driftP), gunRotDriftDeg: Math.round(driftR * 100) / 100
     };
   }
-  res.ok = Object.keys(res.anims).length === 3 && Object.values(res.anims).every(a =>
-    a.palmLToHandguardMax < res.thresholds.palmLGuardMax &&
-    a.palmRToGripMax < res.thresholds.palmRGripMax &&
-    a.gunPosDrift < res.thresholds.gunPosDriftMax &&
-    a.gunRotDriftDeg < res.thresholds.gunRotDriftDegMax);
+  {
+    const fails = [];
+    const an = Object.keys(res.anims);
+    if (an.length !== 3) fails.push('anims=' + an.join(','));
+    for (const n of an) {
+      const a = res.anims[n];
+      if (!(a.palmLToHandguardMax < res.thresholds.palmLGuardMax)) fails.push(n + ':palmL=' + a.palmLToHandguardMax);
+      if (!(a.palmRToGripMax < res.thresholds.palmRGripMax)) fails.push(n + ':palmR=' + a.palmRToGripMax);
+      if (!(a.gunPosDrift < res.thresholds.gunPosDriftMax)) fails.push(n + ':gunPos=' + a.gunPosDrift);
+      if (!(a.gunRotDriftDeg < res.thresholds.gunRotDriftDegMax)) fails.push(n + ':gunRot=' + a.gunRotDriftDeg);
+    }
+    res.fails = fails;
+    res.ok = fails.length === 0;
+  }
   for (const k of keys) actions[k].stop();
   const back = actions[keepKey] || actions.idle || actions[keys[0]];
   if (back) { back.reset(); back.play(); }
