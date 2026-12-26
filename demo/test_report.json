@@ -1,13 +1,13 @@
 {
-  "when": "2026-12-26T09:31:13.588Z",
+  "when": "2026-12-26T09:36:31.043Z",
   "viewport": "390x844 @2x (mobile)",
   "browser": "Chrome/159.0.8154.58",
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "settings": {
     "low": {
-      "fpsAvg": 10,
-      "frames": 62,
-      "elapsed": 5.1166,
+      "fpsAvg": 11,
+      "frames": 67,
+      "elapsed": 5.0665,
       "loaded": [
         "soldier",
         "ak47",
@@ -19,7 +19,7 @@
       "errors": [],
       "tris": {
         "soldier": 15992,
-        "ak47": 14447,
+        "ak47": 12255,
         "car": 11964,
         "building": 11714,
         "palm": 12528
@@ -46,7 +46,7 @@
           10.17
         ]
       },
-      "rendererTris": 66637,
+      "rendererTris": 64445,
       "calls": 24,
       "viewport": [
         390,
@@ -56,20 +56,25 @@
       "gun": {
         "heldBy": "Hand_R",
         "length": 0.9,
+        "bbox": [
+          0.145,
+          0.285,
+          0.899
+        ],
         "gripPoint": [
-          0.1,
-          -0.207,
-          -0.143
+          0.009,
+          -0.012,
+          -0.113
         ],
         "foregripPoint": [
-          -0.071,
-          0.192,
-          0.129
+          0.009,
+          0.09,
+          0.148
         ],
         "foregripTarget": [
-          -0.071,
-          0.187,
-          0.059
+          0.009,
+          0.08,
+          0.088
         ],
         "muzzleEndArea": 0.0055,
         "stockEndArea": 0.0033,
@@ -79,23 +84,23 @@
       "rigChecks": {
         "anims": {
           "idle": {
-            "handLForegripMaxDist": 0.492,
-            "handLForegripMinDist": 0.483,
-            "handRGripMaxDist": 0.034,
+            "handLForegripMaxDist": 0.35,
+            "handLForegripMinDist": 0.335,
+            "handRGripMaxDist": 0.014,
             "gunRotDriftDeg": 0,
             "gunPosDrift": 0.01
           },
           "walk": {
-            "handLForegripMaxDist": 0.495,
-            "handLForegripMinDist": 0.481,
-            "handRGripMaxDist": 0.034,
+            "handLForegripMaxDist": 0.351,
+            "handLForegripMinDist": 0.334,
+            "handRGripMaxDist": 0.014,
             "gunRotDriftDeg": 0,
             "gunPosDrift": 0.038
           },
           "run": {
-            "handLForegripMaxDist": 0.497,
-            "handLForegripMinDist": 0.478,
-            "handRGripMaxDist": 0.034,
+            "handLForegripMaxDist": 0.356,
+            "handLForegripMinDist": 0.329,
+            "handRGripMaxDist": 0.014,
             "gunRotDriftDeg": 0,
             "gunPosDrift": 0.076
           }
@@ -128,8 +133,8 @@
     },
     "medium": {
       "fpsAvg": 3,
-      "frames": 25,
-      "elapsed": 5.4331000000000005,
+      "frames": 21,
+      "elapsed": 5.1997,
       "loaded": [
         "soldier",
         "ak47",
@@ -141,7 +146,7 @@
       "errors": [],
       "tris": {
         "soldier": 15992,
-        "ak47": 14447,
+        "ak47": 12255,
         "car": 11964,
         "building": 11714,
         "palm": 12528
@@ -168,7 +173,7 @@
           10.17
         ]
       },
-      "rendererTris": 66637,
+      "rendererTris": 64445,
       "calls": 24,
       "viewport": [
         390,
@@ -178,20 +183,25 @@
       "gun": {
         "heldBy": "Hand_R",
         "length": 0.9,
+        "bbox": [
+          0.145,
+          0.285,
+          0.899
+        ],
         "gripPoint": [
-          0.1,
-          -0.207,
-          -0.143
+          0.009,
+          -0.012,
+          -0.113
         ],
         "foregripPoint": [
-          -0.071,
-          0.192,
-          0.129
+          0.009,
+          0.09,
+          0.148
         ],
         "foregripTarget": [
-          -0.071,
-          0.187,
-          0.059
+          0.009,
+          0.08,
+          0.088
         ],
         "muzzleEndArea": 0.0055,
         "stockEndArea": 0.0033,
@@ -201,23 +211,23 @@
       "rigChecks": {
         "anims": {
           "idle": {
-            "handLForegripMaxDist": 0.492,
-            "handLForegripMinDist": 0.483,
-            "handRGripMaxDist": 0.034,
+            "handLForegripMaxDist": 0.35,
+            "handLForegripMinDist": 0.335,
+            "handRGripMaxDist": 0.014,
             "gunRotDriftDeg": 0,
             "gunPosDrift": 0.01
           },
           "walk": {
-            "handLForegripMaxDist": 0.495,
-            "handLForegripMinDist": 0.481,
-            "handRGripMaxDist": 0.034,
+            "handLForegripMaxDist": 0.351,
+            "handLForegripMinDist": 0.334,
+            "handRGripMaxDist": 0.014,
             "gunRotDriftDeg": 0,
             "gunPosDrift": 0.038
           },
           "run": {
-            "handLForegripMaxDist": 0.497,
-            "handLForegripMinDist": 0.478,
-            "handRGripMaxDist": 0.034,
+            "handLForegripMaxDist": 0.356,
+            "handLForegripMinDist": 0.329,
+            "handRGripMaxDist": 0.014,
             "gunRotDriftDeg": 0,
             "gunPosDrift": 0.076
           }
@@ -250,8 +260,8 @@
     },
     "high": {
       "fpsAvg": 2,
-      "frames": 20,
-      "elapsed": 5.3498,
+      "frames": 18,
+      "elapsed": 5.2498000000000005,
       "loaded": [
         "soldier",
         "ak47",
@@ -263,7 +273,7 @@
       "errors": [],
       "tris": {
         "soldier": 15992,
-        "ak47": 14447,
+        "ak47": 12255,
         "car": 11964,
         "building": 11714,
         "palm": 12528
@@ -290,7 +300,7 @@
           10.17
         ]
       },
-      "rendererTris": 66637,
+      "rendererTris": 64445,
       "calls": 24,
       "viewport": [
         390,
@@ -300,20 +310,25 @@
       "gun": {
         "heldBy": "Hand_R",
         "length": 0.9,
+        "bbox": [
+          0.145,
+          0.285,
+          0.899
+        ],
         "gripPoint": [
-          0.1,
-          -0.207,
-          -0.143
+          0.009,
+          -0.012,
+          -0.113
         ],
         "foregripPoint": [
-          -0.071,
-          0.192,
-          0.129
+          0.009,
+          0.09,
+          0.148
         ],
         "foregripTarget": [
-          -0.071,
-          0.187,
-          0.059
+          0.009,
+          0.08,
+          0.088
         ],
         "muzzleEndArea": 0.0055,
         "stockEndArea": 0.0033,
@@ -323,23 +338,23 @@
       "rigChecks": {
         "anims": {
           "idle": {
-            "handLForegripMaxDist": 0.492,
-            "handLForegripMinDist": 0.483,
-            "handRGripMaxDist": 0.034,
+            "handLForegripMaxDist": 0.35,
+            "handLForegripMinDist": 0.335,
+            "handRGripMaxDist": 0.014,
             "gunRotDriftDeg": 0,
             "gunPosDrift": 0.01
           },
           "walk": {
-            "handLForegripMaxDist": 0.495,
-            "handLForegripMinDist": 0.481,
-            "handRGripMaxDist": 0.034,
+            "handLForegripMaxDist": 0.351,
+            "handLForegripMinDist": 0.334,
+            "handRGripMaxDist": 0.014,
             "gunRotDriftDeg": 0,
             "gunPosDrift": 0.038
           },
           "run": {
-            "handLForegripMaxDist": 0.497,
-            "handLForegripMinDist": 0.478,
-            "handRGripMaxDist": 0.034,
+            "handLForegripMaxDist": 0.356,
+            "handLForegripMinDist": 0.329,
+            "handRGripMaxDist": 0.014,
             "gunRotDriftDeg": 0,
             "gunPosDrift": 0.076
           }
@@ -410,8 +425,8 @@
   ],
   "notes": [],
   "manifest": {
-    "generated_at": "2026-12-26T09:28:01Z",
-    "total_mb": 1.54,
+    "generated_at": "2026-12-26T09:34:26Z",
+    "total_mb": 1.53,
     "total_raw_mb": 10.6,
     "ok": true,
     "checks": {
@@ -441,9 +456,9 @@
       {
         "id": "ak47",
         "file": "ak47.glb",
-        "mb": 0.15,
+        "mb": 0.14,
         "raw_mb": 2.05,
-        "triangles": 14447,
+        "triangles": 12255,
         "primitives": 7,
         "materials": 6,
         "textures": 6,
