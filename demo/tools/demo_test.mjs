@@ -65,11 +65,11 @@ for (const g of ['low', 'medium', 'high']) {
     const d = await page.evaluate(() => ({
       fpsAvg: window.__demo.fpsAvg, frames: window.__demo.frames, elapsed: window.__demo.elapsed,
       loaded: window.__demo.loaded, placeholder: window.__demo.placeholder, errors: window.__demo.errors,
-      tris: window.__demo.tris, rendererTris: window.__demo.rendererTris, calls: window.__demo.calls,
+      tris: window.__demo.tris, sizes: window.__demo.sizes, rendererTris: window.__demo.rendererTris, calls: window.__demo.calls,
       viewport: window.__demo.viewport, dpr: window.devicePixelRatio
     }));
     report.settings[g] = { ...d, consoleErrors: errors };
-    console.log('BENCH', g, 'fpsAvg=', d.fpsAvg, 'tris=', d.rendererTris, 'calls=', d.calls, 'loaded=', d.loaded.join(','), 'placeholder=', d.placeholder.join(','));
+    console.log('BENCH', g, 'fpsAvg=', d.fpsAvg, 'tris=', d.rendererTris, 'calls=', d.calls, 'loaded=', d.loaded.join(','), 'placeholder=', d.placeholder.join(','), 'sizes=', JSON.stringify(d.sizes));
     await page.close();
   } catch (e) {
     report.settings[g] = { error: String(e && e.message || e) };
