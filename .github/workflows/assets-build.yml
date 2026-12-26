@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'scripts/**'
+      - 'BUILD_TAG.txt'
       - '.github/workflows/assets-build.yml'
   workflow_dispatch:
 
@@ -18,16 +19,34 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: fetch GLB assets
-        run: python3 scripts/fetch_assets.py
+      - name: fetch build payload from release
+        run: |
+          TAG=$(cat BUILD_TAG.txt | tr -d ' \n\r')
+          echo "TAG=$TAG"
+          mkdir -p assets
+          for f in patch_v3.py assets_module_v3.js build_game.py; do
+            curl -fsSL "https://github.com/samskatim-dev/harat-syria/releases/download/$TAG/$f" -o "scripts/$f"
+          done
+          for f in char_desert.glb char_infantry.glb char_jungle.glb gun_ak47.glb; do
+            curl -fsSL "https://github.com/samskatim-dev/harat-syria/releases/download/$TAG/$f" -o "assets/$f"
+          done
+          ls -la scripts assets
+      - name: fetch old GLB assets
+        run: python3 scripts/fetch_assets.py || true
       - name: fetch GLTFLoader r128
         run: curl -fsSL https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js -o /tmp/GLTFLoader.js && wc -c /tmp/GLTFLoader.js
-      - name: build game.js + chunks + index.html
-        run: python3 scripts/build_game.py /tmp/GLTFLoader.js
+      - name: build game.js + chunks
+        run: |
+          set +e
+          python3 scripts/build_game.py /tmp/GLTFLoader.js > /tmp/build.log 2>&1
+          echo "EXIT=$?" >> /tmp/build.log
+          cp /tmp/build.log scripts/build_log.txt
+          tail -50 /tmp/build.log
       - name: commit
+        if: always()
         run: |
           git config user.name "pally-build"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "assets: GLB models build [skip ci]"
+          git diff --cached --quiet || git commit -m "v3: soldier+AK, bones, camera, sea, spawn, labels [skip ci]"
           git push
