@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T09:28:01Z",
+  "generated_at": "2026-12-26T09:34:26Z",
   "limits": {
     "each_model_mb_max": 2,
     "total_mb_max": 7,
@@ -44,6 +44,181 @@
       "source_url": "https://vinish-models.pages.dev/soldiers/desert-soldier.glb",
       "fallback_used": false,
       "content_type": "model/gltf-binary",
+      "raw_nodes": [
+        {
+          "i": 0,
+          "name": "Hips",
+          "t": [
+            0,
+            0.9717142857142858,
+            0
+          ]
+        },
+        {
+          "i": 1,
+          "name": "Spine",
+          "t": [
+            0,
+            0.10228571428571431,
+            -0.008182857142857143
+          ]
+        },
+        {
+          "i": 2,
+          "name": "Chest",
+          "t": [
+            0,
+            0.18411428571428567,
+            -0.00716
+          ]
+        },
+        {
+          "i": 3,
+          "name": "Neck",
+          "t": [
+            0,
+            0.23730285714285726,
+            -0.015342857142857142
+          ]
+        },
+        {
+          "i": 4,
+          "name": "Head",
+          "t": [
+            0,
+            0.09512571428571426,
+            0.020457142857142854
+          ]
+        },
+        {
+          "i": 5,
+          "name": "UpperArm_L",
+          "t": [
+            0.18206857142857144,
+            0.1585428571428571,
+            -0.015342857142857142
+          ]
+        },
+        {
+          "i": 6,
+          "name": "LowerArm_L",
+          "t": [
+            0.19395656988284407,
+            -0.23114843896512927,
+            0
+          ]
+        },
+        {
+          "i": 7,
+          "name": "Hand_L",
+          "t": [
+            0.16765737396652625,
+            -0.19980627774951865,
+            0
+          ]
+        },
+        {
+          "i": 8,
+          "name": "UpperArm_R",
+          "t": [
+            -0.18206857142857144,
+            0.1585428571428571,
+            -0.015342857142857142
+          ]
+        },
+        {
+          "i": 9,
+          "name": "LowerArm_R",
+          "t": [
+            -0.19395656988284407,
+            -0.23114843896512927,
+            0
+          ]
+        },
+        {
+          "i": 10,
+          "name": "Hand_R",
+          "t": [
+            -0.16765737396652625,
+            -0.19980627774951865,
+            0
+          ]
+        },
+        {
+          "i": 11,
+          "name": "UpperLeg_L",
+          "t": [
+            0.09512571428571429,
+            -0.025571428571428467,
+            0
+          ]
+        },
+        {
+          "i": 12,
+          "name": "LowerLeg_L",
+          "t": [
+            0.0030685714285714344,
+            -0.4296000000000001,
+            0.010228571428571429
+          ]
+        },
+        {
+          "i": 13,
+          "name": "Foot_L",
+          "t": [
+            0.004091428571428579,
+            -0.42960000000000004,
+            -0.035800000000000005
+          ]
+        },
+        {
+          "i": 14,
+          "name": "UpperLeg_R",
+          "t": [
+            -0.09512571428571429,
+            -0.025571428571428467,
+            0
+          ]
+        },
+        {
+          "i": 15,
+          "name": "LowerLeg_R",
+          "t": [
+            -0.0030685714285714344,
+            -0.4296000000000001,
+            0.010228571428571429
+          ]
+        },
+        {
+          "i": 16,
+          "name": "Foot_R",
+          "t": [
+            -0.004091428571428579,
+            -0.42960000000000004,
+            -0.035800000000000005
+          ]
+        },
+        {
+          "i": 17,
+          "name": "Desert_Soldier_Body",
+          "t": null,
+          "mesh": "Desert_Soldier",
+          "tris": 15992,
+          "bbox": [
+            -0.655,
+            0,
+            -0.17,
+            0.737,
+            1.792,
+            0.189
+          ]
+        },
+        {
+          "i": 18,
+          "name": "Armature",
+          "t": null
+        }
+      ],
       "triangles": 15992,
       "primitives": 13,
       "meshes": 1,
@@ -89,7 +264,7 @@
       "source": "https://opengameart.org/content/ak-47-1",
       "license": "CC0 1.0 (geometry; source model by taradavies) + MIT (generated texture pixels & build script, AetherRadar/operation-steel-tide)",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "credit": "AK-47 by taradavies (https://opengameart.org/content/ak-47-1, CC0 1.0); world-detail adaptation from AetherRadar/operation-steel-tide (assets/models/steel_tide_ak74, geometry CC0 1.0, generated textures MIT) — modified: meshes joined, geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "credit": "AK-47 by taradavies (https://opengameart.org/content/ak-47-1, CC0 1.0); world-detail adaptation from AetherRadar/operation-steel-tide (assets/models/steel_tide_ak74, geometry CC0 1.0, generated textures MIT) — modified: spare-magazine mesh removed, meshes joined, geometry simplified, textures resized to 512 + WebP, Meshopt.",
       "requested_url": "https://raw.githubusercontent.com/AetherRadar/operation-steel-tide/main/assets/models/steel_tide_ak74/ak47_reloadable_world.glb",
       "raw": {
         "triangles": 24488,
@@ -114,7 +289,324 @@
       "source_url": "https://raw.githubusercontent.com/AetherRadar/operation-steel-tide/main/assets/models/steel_tide_ak74/ak47_reloadable_world.glb",
       "fallback_used": false,
       "content_type": "application/octet-stream",
-      "triangles": 14447,
+      "raw_nodes": [
+        {
+          "i": 0,
+          "name": "BoltHardwareGeometry",
+          "t": null,
+          "mesh": "BoltHardwareGeometryMesh",
+          "tris": 2388,
+          "bbox": [
+            0.016,
+            -0.027,
+            -0.597,
+            0.027,
+            0.079,
+            -0.192
+          ]
+        },
+        {
+          "i": 1,
+          "name": "ChargingHandleGeometry",
+          "t": null,
+          "mesh": "ChargingHandleGeometryMesh",
+          "tris": 912,
+          "bbox": [
+            -0.031,
+            -0.02,
+            -0.013,
+            0.025,
+            0.027,
+            0.249
+          ]
+        },
+        {
+          "i": 2,
+          "name": "ChargingHandle",
+          "t": [
+            0.032930001616477966,
+            0.03085198998451233,
+            -0.4857166111469269
+          ]
+        },
+        {
+          "i": 3,
+          "name": "EjectionPort",
+          "t": [
+            0.04628000035881996,
+            0.03200899809598923,
+            -0.4450436234474182
+          ]
+        },
+        {
+          "i": 4,
+          "name": "Foregrip",
+          "t": null
+        },
+        {
+          "i": 5,
+          "name": "FrontIronGeometry",
+          "t": null,
+          "mesh": "FrontIronMesh",
+          "tris": 996,
+          "bbox": [
+            -0.013,
+            0.022,
+            -1.103,
+            0.013,
+            0.085,
+            -1.057
+          ]
+        },
+        {
+          "i": 6,
+          "name": "FrontIronSight",
+          "t": null
+        },
+        {
+          "i": 7,
+          "name": "FurnitureGeometry",
+          "t": null,
+          "mesh": "FurnitureGeometryMesh",
+          "tris": 3760,
+          "bbox": [
+            -0.029,
+            -0.225,
+            -0.775,
+            0.028,
+            0.074,
+            -0.103
+          ]
+        },
+        {
+          "i": 8,
+          "name": "MagazineGeometry",
+          "t": null,
+          "mesh": "MagazineMesh",
+          "tris": 4382,
+          "bbox": [
+            -0.013,
+            -0.333,
+            -0.176,
+            0.013,
+            0.001,
+            0.056
+          ]
+        },
+        {
+          "i": 9,
+          "name": "MagazineGrip",
+          "t": [
+            -0.004894999787211418,
+            -0.11071599274873734,
+            -0.013172000646591187
+          ]
+        },
+        {
+          "i": 10,
+          "name": "Magazine",
+          "t": [
+            0,
+            -0.0019889995455741882,
+            -0.39707261323928833
+          ]
+        },
+        {
+          "i": 11,
+          "name": "MuzzleDeviceTip",
+          "t": [
+            0,
+            0.005309000611305237,
+            -1.1347935199737549
+          ]
+        },
+        {
+          "i": 12,
+          "name": "MuzzleDevice",
+          "t": null
+        },
+        {
+          "i": 13,
+          "name": "OpticReticleAnchor",
+          "t": [
+            0,
+            0.14902305603027344,
+            -0.3481653928756714
+          ]
+        },
+        {
+          "i": 14,
+          "name": "OpticMount",
+          "t": null
+        },
+        {
+          "i": 15,
+          "name": "OpticRailAdapterGeometry",
+          "t": null,
+          "mesh": "OpticRailAdapterMesh",
+          "tris": 844,
+          "bbox": [
+            -0.021,
+            0.069,
+            -0.371,
+            0.02,
+            0.079,
+            -0.241
+          ]
+        },
+        {
+          "i": 16,
+          "name": "OpticRailContact",
+          "t": [
+            0,
+            0.07902306318283081,
+            -0.3481653928756714
+          ]
+        },
+        {
+          "i": 17,
+          "name": "RearIronGeometry",
+          "t": null,
+          "mesh": "RearIronGeometryMesh",
+          "tris": 1112,
+          "bbox": [
+            -0.013,
+            0.066,
+            -0.58,
+            0.012,
+            0.083,
+            -0.485
+          ]
+        },
+        {
+          "i": 18,
+          "name": "RearIronSight",
+          "t": null
+        },
+        {
+          "i": 19,
+          "name": "ReceiverGeometry",
+          "t": null,
+          "mesh": "ReceiverGeometryMesh",
+          "tris": 3096,
+          "bbox": [
+            -0.02,
+            -0.061,
+            -0.527,
+            0.019,
+            0.065,
+            -0.103
+          ]
+        },
+        {
+          "i": 20,
+          "name": "SpareMagazineGeometry",
+          "t": null,
+          "mesh": "MagazineMesh",
+          "tris": 4382,
+          "bbox": [
+            -0.013,
+            -0.333,
+            -0.176,
+            0.013,
+            0.001,
+            0.056
+          ]
+        },
+        {
+          "i": 21,
+          "name": "SpareMagazineGrip",
+          "t": [
+            -0.004895001649856567,
+            -0.11071598529815674,
+            -0.013172000646591187
+          ]
+        },
+        {
+          "i": 22,
+          "name": "SpareMagazine",
+          "t": [
+            -0.2670000195503235,
+            -0.5598410367965698,
+            -0.17359361052513123
+          ]
+        },
+        {
+          "i": 23,
+          "name": "StockButtpadGeometry",
+          "t": null,
+          "mesh": "StockButtpadMesh",
+          "tris": 84,
+          "bbox": [
+            -0.02,
+            -0.174,
+            0.233,
+            0.019,
+            -0.03,
+            0.265
+          ]
+        },
+        {
+          "i": 24,
+          "name": "StockWoodGeometry",
+          "t": null,
+          "mesh": "StockWoodMesh",
+          "tris": 360,
+          "bbox": [
+            -0.02,
+            -0.17,
+            -0.115,
+            0.019,
+            0.008,
+            0.259
+          ]
+        },
+        {
+          "i": 25,
+          "name": "Stock",
+          "t": null
+        },
+        {
+          "i": 26,
+          "name": "SuppressorTip",
+          "t": [
+            0,
+            0.005309000611305237,
+            -1.254943609237671
+          ]
+        },
+        {
+          "i": 27,
+          "name": "Suppressor",
+          "t": null
+        },
+        {
+          "i": 28,
+          "name": "WeaponBodyGeometry",
+          "t": null,
+          "mesh": "WeaponBodyGeometryMesh",
+          "tris": 6554,
+          "bbox": [
+            -0.03,
+            -0.117,
+            -1.135,
+            0.03,
+            0.085,
+            -0.118
+          ]
+        },
+        {
+          "i": 29,
+          "name": "SteelTideAK47",
+          "t": null
+        }
+      ],
+      "dropped_nodes": [
+        "SpareMagazineGeometry",
+        "SpareMagazineGrip",
+        "SpareMagazine"
+      ],
+      "triangles": 12255,
       "primitives": 7,
       "meshes": 7,
       "nodes": 7,
@@ -147,10 +639,10 @@
         "prune",
         "meshopt(medium)"
       ],
-      "bytes": 153584,
-      "mb": 0.15,
-      "sha256": "bac2405cc7ac7ff7",
-      "saved_pct": 92.5
+      "bytes": 141912,
+      "mb": 0.14,
+      "sha256": "a7b8528ae42a9947",
+      "saved_pct": 93.1
     },
     {
       "id": "car",
@@ -183,6 +675,23 @@
       "source_url": "https://cdn.mint.gg/owned-artifacts/723016dd11a9ba492b61a2213a996daa49085b0bf4bca2f6f97a44284a8b83c8",
       "fallback_used": false,
       "content_type": "model/gltf-binary",
+      "raw_nodes": [
+        {
+          "i": 0,
+          "name": "Mesh",
+          "t": null,
+          "mesh": 0,
+          "tris": 19940,
+          "bbox": [
+            -0.427,
+            -0.298,
+            -0.948,
+            0.423,
+            0.298,
+            0.948
+          ]
+        }
+      ],
       "triangles": 11964,
       "primitives": 1,
       "meshes": 1,
@@ -251,6 +760,23 @@
       "source_url": "https://cdn.mint.gg/owned-artifacts/62bbe6a717078828db6a7c60e64049194add31790e788b49a1791a0ab6eee84e",
       "fallback_used": false,
       "content_type": "model/gltf-binary",
+      "raw_nodes": [
+        {
+          "i": 0,
+          "name": "Mesh",
+          "t": null,
+          "mesh": 0,
+          "tris": 19524,
+          "bbox": [
+            -0.954,
+            -0.631,
+            -0.935,
+            0.953,
+            0.656,
+            0.925
+          ]
+        }
+      ],
       "triangles": 11714,
       "primitives": 1,
       "meshes": 1,
@@ -319,6 +845,23 @@
       "source_url": "https://cdn.mint.gg/owned-artifacts/8e1a5dc9fb724340b2c743a7c6e1948060a0244a32d13aa3021a7acf5ddd5f77",
       "fallback_used": false,
       "content_type": "model/gltf-binary",
+      "raw_nodes": [
+        {
+          "i": 0,
+          "name": "Mesh",
+          "t": null,
+          "mesh": 0,
+          "tris": 19602,
+          "bbox": [
+            -0.624,
+            -0.948,
+            -0.598,
+            0.624,
+            0.933,
+            0.602
+          ]
+        }
+      ],
       "triangles": 12528,
       "primitives": 1,
       "meshes": 1,
@@ -357,7 +900,7 @@
       "saved_pct": 89.1
     }
   ],
-  "total_mb": 1.54,
+  "total_mb": 1.53,
   "total_raw_mb": 10.6,
   "draw_calls_estimate": 23,
   "ok": true,
