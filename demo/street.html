@@ -1191,7 +1191,7 @@ function runRigChecks() {
     a.palmLToHandguardMax < res.thresholds.palmLGuardMax &&
     a.palmRToGripMax < res.thresholds.palmRGripMax &&
     a.gunPosDrift < res.thresholds.gunPosDriftMax &&
-    a.gunRotDriftDeg < res.thresholds.gunRotDriftDegMax);
+    a.gunRotDriftDeg < res.thresholds.gunRotDriftDeg);
   for (const k of keys) actions[k].stop();
   const back = actions[keepKey] || actions.idle || actions[keys[0]];
   if (back) { back.reset(); back.play(); }

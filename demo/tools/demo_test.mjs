@@ -17,15 +17,15 @@ function chromePath() {
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-async function openPage(browser, url) {
+async function openPage(browser, url, globalName = '__demo', vw = 390, vh = 844) {
   const page = await browser.newPage();
-  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await page.setViewport({ width: vw, height: vh, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const errors = [];
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('requestfailed', r => errors.push('requestfailed: ' + r.url() + ' ' + (r.failure() && r.failure().errorText)));
   await page.goto(url, { waitUntil: 'load', timeout: 180000 });
-  await page.waitForFunction('window.__demo && window.__demo.ready === true', { timeout: 240000 });
+  await page.waitForFunction('window.' + globalName + ' && window.' + globalName + '.ready === true', { timeout: 120000 });
   return { page, errors };
 }
 
@@ -43,7 +43,7 @@ const browser = await puppeteer.launch({
 
 const report = {
   when: new Date().toISOString(),
-  viewport: '390x844 @2x (mobile)',
+  viewport: '390x844 @2x (demo) / 844x390 @2x (street, landscape)',
   browser: await browser.version(),
   renderer: null,
   settings: {},
@@ -155,7 +155,7 @@ if (fs.existsSync(path.join(ROOT, 'demo', 'street.html'))) {
   fs.mkdirSync(SSHOTS, { recursive: true });
   report.street = { shots: [] };
   try {
-    const { page, errors } = await openPage(browser, `${BASE}street.html?g=low&bench=1`);
+    const { page, errors } = await openPage(browser, `${BASE}street.html?g=low&bench=1`, '__street', 844, 390);
     await page.waitForFunction('window.__street && window.__street.benchDone === true', { timeout: 180000 });
     const d = await page.evaluate(() => ({
       fpsAvg: window.__street.fpsAvg, calls: window.__street.calls, rendererTris: window.__street.rendererTris,
@@ -179,7 +179,7 @@ if (fs.existsSync(path.join(ROOT, 'demo', 'street.html'))) {
   ];
   for (const [name, q] of sshots) {
     try {
-      const { page, errors } = await openPage(browser, `${BASE}street.html?g=medium&${q}`);
+      const { page, errors } = await openPage(browser, `${BASE}street.html?g=medium&${q}`, '__street', 844, 390);
       await sleep(1500);
       const file = path.join(SSHOTS, name + '.jpg');
       await page.screenshot({ path: file, type: 'jpeg', quality: 88 });
