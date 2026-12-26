@@ -25,13 +25,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: fetch GLB assets from demo/assets.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: install gltf-transform CLI (meshopt + sharp)
+        run: |
+          npm i -g @gltf-transform/cli@4
+          gltf-transform --version
+      - name: fetch + optimize GLB assets
         run: python3 demo/tools/fetch_assets.py
       - name: commit assets + manifest
         run: |
           git config user.name "pally-build"
           git config user.email "actions@users.noreply.github.com"
           git add demo/assets demo/assets_manifest.json
-          git diff --cached --quiet || git commit -m "demo: fetch assets + manifest [skip ci]"
+          git diff --cached --quiet || git commit -m "demo: fetch + optimize assets + manifest [skip ci]"
           git pull --rebase origin main || true
           git push origin main

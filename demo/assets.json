@@ -1,14 +1,18 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-26",
-  "note": "روابط مباشرة للمجسمات المستخدمة بالمشهد التجريبي demo/index.html — الـGitHub Action (download-demo-assets) بينزّلها لـdemo/assets/ ويكتب demo/assets_manifest.json بالأحجام وعدد المثلثات.",
+  "note": "روابط مباشرة للمجسمات المستخدمة بالمشهد التجريبي demo/index.html — الـGitHub Action (download-demo-assets) بينزّلها، بيحسّنها بـgltf-transform (خامات 512 + WebP + Meshopt + join/simplify)، بيكتب demo/assets_manifest.json ويـcommit الناتج لـdemo/assets/.",
   "limits": {
-    "each_model_mb_max": 3,
-    "total_mb_max": 25,
-    "character_tris_max": 12000,
-    "weapon_tris_max": 8000,
-    "car_tris_max": 15000,
-    "textures": "512-1024"
+    "each_model_mb_max": 2,
+    "total_mb_max": 7,
+    "calls_max": 40,
+    "texture_size": 512,
+    "texture_format": "webp",
+    "geometry_compression": "meshopt"
+  },
+  "pipeline": {
+    "tool": "gltf-transform@4",
+    "order": ["dedup", "flatten?", "join?", "weld?", "simplify?", "resize 512", "webp q80", "prune", "meshopt medium"]
   },
   "assets": [
     {
@@ -20,20 +24,42 @@
       "page": "https://vinish.dev/free-3d-models/soldiers",
       "author": "vinish.dev",
       "license": "CC BY 4.0",
-      "credit": "\"Desert Soldier\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
-      "fallbacks": []
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "\"Desert Soldier\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0 — modified: textures resized to 512 and re-encoded WebP, geometry/animation compressed with Meshopt.",
+      "fallbacks": [],
+      "optimize": {
+        "flatten": false,
+        "join": false,
+        "weld": false,
+        "simplifyRatio": 0,
+        "textureSize": 512,
+        "webpQuality": 80,
+        "compress": "meshopt"
+      }
     },
     {
       "id": "ak47",
-      "title": "AK-47 PBR — النسخة المخففة (1.6MB، خامات 1024)",
+      "title": "AK-47 (CC0) — نسخة world 24k مثلث من Steel Tide (taradavies / OpenGameArt)",
       "file": "ak47.glb",
       "type": "weapon",
-      "url": "https://raw.githubusercontent.com/samskatim-dev/harat-syria/main/assets/gun_ak47.glb",
-      "page": "https://github.com/samskatim-dev/harat-syria/blob/main/CREDITS.md",
-      "author": "المالك (محمد) — مخفّف بالكود",
-      "license": "غير محددة بعد (من محمد)",
-      "credit": "AK-47 model supplied by the owner (CREDITS.md: 45.7MB original → 1.6MB, textures 4096→1024)",
-      "fallbacks": []
+      "url": "https://raw.githubusercontent.com/AetherRadar/operation-steel-tide/main/assets/models/steel_tide_ak74/ak47_reloadable_world.glb",
+      "page": "https://github.com/AetherRadar/operation-steel-tide/tree/main/assets/models/steel_tide_ak74",
+      "source": "https://opengameart.org/content/ak-47-1",
+      "author": "taradavies (OpenGameArt) — world adaptation by AetherRadar/operation-steel-tide",
+      "license": "CC0 1.0 (geometry; source model by taradavies) + MIT (generated texture pixels & build script, AetherRadar/operation-steel-tide)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "AK-47 by taradavies (https://opengameart.org/content/ak-47-1, CC0 1.0); world-detail adaptation from AetherRadar/operation-steel-tide (assets/models/steel_tide_ak74, geometry CC0 1.0, generated textures MIT) — modified: meshes joined, geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "fallbacks": [],
+      "optimize": {
+        "flatten": true,
+        "join": true,
+        "weld": true,
+        "simplifyRatio": 0.5,
+        "simplifyError": 0.005,
+        "textureSize": 512,
+        "webpQuality": 80,
+        "compress": "meshopt"
+      }
     },
     {
       "id": "car",
@@ -44,10 +70,21 @@
       "page": "https://mint.gg/free-3d-models/black-car",
       "author": "Mint",
       "license": "CC0 1.0",
-      "credit": "Realistic Car — mint.gg (CC0 1.0)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Realistic Car — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
       "fallbacks": [
         "https://raw.githubusercontent.com/samskatim-dev/harat-syria/main/assets/car_sedan.glb"
-      ]
+      ],
+      "optimize": {
+        "flatten": true,
+        "join": true,
+        "weld": true,
+        "simplifyRatio": 0.6,
+        "simplifyError": 0.005,
+        "textureSize": 512,
+        "webpQuality": 80,
+        "compress": "meshopt"
+      }
     },
     {
       "id": "building",
@@ -58,8 +95,19 @@
       "page": "https://mint.gg/free-3d-models/traditional-arabic-house",
       "author": "Mint",
       "license": "CC0 1.0",
-      "credit": "Traditional Arabic House — mint.gg (CC0 1.0)",
-      "fallbacks": []
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Traditional Arabic House — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
+      "fallbacks": [],
+      "optimize": {
+        "flatten": true,
+        "join": true,
+        "weld": true,
+        "simplifyRatio": 0.6,
+        "simplifyError": 0.005,
+        "textureSize": 512,
+        "webpQuality": 80,
+        "compress": "meshopt"
+      }
     },
     {
       "id": "palm",
@@ -70,10 +118,21 @@
       "page": "https://mint.gg/free-3d-models/date-palm-tree",
       "author": "Mint",
       "license": "CC0 1.0",
-      "credit": "Date Palm Tree — mint.gg (CC0 1.0)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Date Palm Tree — mint.gg (CC0 1.0) — modified: geometry simplified, textures resized to 512 + WebP, Meshopt.",
       "fallbacks": [
         "https://raw.githubusercontent.com/samskatim-dev/harat-syria/main/assets/tree_palm.glb"
-      ]
+      ],
+      "optimize": {
+        "flatten": true,
+        "join": true,
+        "weld": true,
+        "simplifyRatio": 0.45,
+        "simplifyError": 0.004,
+        "textureSize": 512,
+        "webpQuality": 80,
+        "compress": "meshopt"
+      }
     }
   ]
 }

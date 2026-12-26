@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""ينزّل مجسمات المشهد التجريبي من demo/assets.json إلى demo/assets/ ويكتب demo/assets_manifest.json
-(الحجم، عدد المثلثات، العظام، الأنيميشن، المصدر المستخدم، والأخطاء). ما بيوقف عند رابط فاشل: يجرّب fallbacks وبعدها يكمّل."""
+"""ينزّل مجسمات المشهد التجريبي من demo/assets.json، يحسّنها بـgltf-transform
+(join/flatten للثابتة، weld+simplify، خامات 512 + WebP، prune، Meshopt) ويكتب
+demo/assets/*.glb + demo/assets_manifest.json (قبل/بعد، مثلثات، primitives، مواد، خامات، أخطاء).
+ما بيوقف عند مجسم فاشل: يسجّل الخطأ ويكمّل الباقي، وإذا فشل التحسين يحط النسخة الخام."""
 import hashlib
 import io
 import json
 import os
+import shutil
 import struct
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 
@@ -16,11 +21,13 @@ ASSETS_JSON = os.path.join(ROOT, 'demo', 'assets.json')
 OUT_DIR = os.path.join(ROOT, 'demo', 'assets')
 MANIFEST = os.path.join(ROOT, 'demo', 'assets_manifest.json')
 
+GT = os.environ.get('GLTF_TRANSFORM', 'gltf-transform')
+
 UA = ('Mozilla/5.0 (Linux; Android 14; Infinix GT 30 Pro) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36')
 
 
-def http_get(url, timeout=90):
+def http_get(url, timeout=120):
     req = urllib.request.Request(url, headers={
         'User-Agent': UA,
         'Accept': 'model/gltf-binary,*/*;q=0.8',
@@ -60,77 +67,169 @@ def glb_info(data):
         'triangles': tris,
         'primitives': prims,
         'meshes': len(j.get('meshes', [])),
+        'nodes': len(j.get('nodes', [])),
         'materials': len(j.get('materials', [])),
         'textures': len(j.get('images', [])),
         'skinned': len(skins) > 0,
         'joints': len(skins[0].get('joints', [])) if skins else 0,
         'animations': anims,
+        'extensionsUsed': j.get('extensionsUsed', []),
+        'extensionsRequired': j.get('extensionsRequired', []),
         'generator': j.get('asset', {}).get('generator', ''),
     }
+
+
+def gt(args, timeout=600):
+    cmd = [GT] + args
+    print('GT', ' '.join(os.path.basename(str(a)) if os.path.exists(str(a)) else str(a) for a in args), flush=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    if r.returncode != 0:
+        tail = (r.stdout or '')[-1500:] + '\n' + (r.stderr or '')[-2500:]
+        raise RuntimeError('gltf-transform failed (%s): %s' % (' '.join(args[:1]), tail.strip()))
+    return r.stdout
+
+
+def optimize_file(src, dst, opt, tmpdir, tag):
+    """خط الأنابيب: dedup → flatten/join (اختياري) → weld/simplify (اختياري) → resize → webp → prune → meshopt."""
+    steps = []
+    cur = src
+    n = 0
+
+    def nx():
+        nonlocal n
+        n += 1
+        return os.path.join(tmpdir, '%s_%02d.glb' % (tag, n))
+
+    def run(label, argv, out=None):
+        nonlocal cur
+        o = out or nx()
+        gt(argv + [cur, o])
+        cur = o
+        steps.append(label)
+
+    run('dedup', ['dedup'])
+    if opt.get('flatten', False):
+        run('flatten', ['flatten'])
+    if opt.get('join', False):
+        run('join', ['join'])
+    if opt.get('weld', True):
+        run('weld', ['weld'])
+    ratio = float(opt.get('simplifyRatio') or 0)
+    if ratio > 0:
+        err = str(opt.get('simplifyError', 0.005))
+        run('simplify(%s, err %s)' % (ratio, err), ['simplify', '--ratio', str(ratio), '--error', err])
+    ts = int(opt.get('textureSize') or 512)
+    run('resize(%d)' % ts, ['resize', '--width', str(ts), '--height', str(ts)])
+    q = int(opt.get('webpQuality') or 80)
+    run('webp(q%d)' % q, ['webp', '--quality', str(q)])
+    run('prune', ['prune'])
+    comp = opt.get('compress', 'meshopt')
+    if comp == 'meshopt':
+        run('meshopt(medium)', ['meshopt', '--level', 'medium'])
+    elif comp == 'draco':
+        run('draco', ['draco'])
+    shutil.copyfile(cur, dst)
+    return steps
 
 
 def main():
     with io.open(ASSETS_JSON, encoding='utf-8') as f:
         conf = json.load(f)
     assets = conf.get('assets', conf)
+    limits = conf.get('limits', {})
     os.makedirs(OUT_DIR, exist_ok=True)
-    manifest = {'generated_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'assets': []}
+    manifest = {
+        'generated_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+        'limits': limits,
+        'assets': [],
+    }
     total_bytes = 0
+    total_raw_bytes = 0
+    tmpdir = tempfile.mkdtemp(prefix='demoopt_')
     for a in assets:
         dst = os.path.join(OUT_DIR, a['file'])
         entry = {'id': a.get('id'), 'file': a['file'], 'title': a.get('title'), 'page': a.get('page'),
-                 'license': a.get('license'), 'credit': a.get('credit'), 'requested_url': a.get('url')}
-        if os.path.exists(dst) and os.path.getsize(dst) > 100:
-            data = open(dst, 'rb').read()
-            if data[:4] == b'glTF':
-                info = glb_info(data)
-                entry.update(info)
-                entry.update({'status': 'cached', 'source_url': a.get('url'), 'fallback_used': False,
-                              'bytes': len(data), 'mb': round(len(data) / 1e6, 2),
-                              'sha256': hashlib.sha256(data).hexdigest()[:16]})
-                total_bytes += len(data)
-                manifest['assets'].append(entry)
-                print('CACHED', a['file'], entry['mb'], 'MB', info['triangles'], 'tris')
-                continue
+                 'source': a.get('source'), 'license': a.get('license'), 'licenseUrl': a.get('licenseUrl'),
+                 'credit': a.get('credit'), 'requested_url': a.get('url')}
         urls = [a.get('url')] + list(a.get('fallbacks') or [])
-        got = False
+        raw_path = None
+        raw_bytes = None
         errors = []
         for i, url in enumerate(urls):
             try:
-                print('GET', a['file'], '<-', url)
+                print('GET', a['file'], '<-', url, flush=True)
                 data, ctype, final = http_get(url)
-                info = glb_info(data)
-                with open(dst, 'wb') as f:
+                info_raw = glb_info(data)  # يرفع إذا طلعت HTML
+                raw_path = os.path.join(tmpdir, 'raw_' + a['file'])
+                with open(raw_path, 'wb') as f:
                     f.write(data)
-                entry.update(info)
-                entry.update({
-                    'status': 'downloaded' if i == 0 else 'fallback',
-                    'source_url': final,
-                    'fallback_used': i != 0,
-                    'content_type': ctype,
-                    'bytes': len(data), 'mb': round(len(data) / 1e6, 2),
-                    'sha256': hashlib.sha256(data).hexdigest()[:16],
-                })
-                total_bytes += len(data)
-                print('OK  ', a['file'], entry['mb'], 'MB', info['triangles'], 'tris', 'fallback' if i else '')
-                got = True
+                raw_bytes = len(data)
+                entry['raw'] = dict(info_raw, bytes=raw_bytes, mb=round(raw_bytes / 1e6, 2),
+                                    sha256=hashlib.sha256(data).hexdigest()[:16])
+                entry.update({'status': 'downloaded' if i == 0 else 'fallback',
+                              'source_url': final, 'fallback_used': i != 0,
+                              'content_type': ctype})
                 break
             except Exception as e:  # noqa
                 errors.append('%s -> %s' % (url, e))
-                print('FAIL', a['file'], url, e)
-        if not got:
+                print('FAIL', a['file'], url, e, flush=True)
+        if raw_path is None:
             entry.update({'status': 'failed', 'errors': errors})
             if os.path.exists(dst):
                 try:
                     os.remove(dst)
                 except OSError:
                     pass
+            manifest['assets'].append(entry)
+            continue
+
+        opt = a.get('optimize') or {}
+        try:
+            steps = optimize_file(raw_path, dst, opt, tmpdir, a.get('id') or 'asset')
+            out = open(dst, 'rb').read()
+            info_out = glb_info(out)
+            entry.update(info_out)
+            entry.update({
+                'optimized': True,
+                'steps': steps,
+                'bytes': len(out), 'mb': round(len(out) / 1e6, 2),
+                'sha256': hashlib.sha256(out).hexdigest()[:16],
+                'saved_pct': round(100.0 * (1 - len(out) / max(1, raw_bytes)), 1),
+            })
+            total_bytes += len(out)
+            total_raw_bytes += raw_bytes
+            print('OK  ', a['file'], entry['raw']['mb'], 'MB ->', entry['mb'], 'MB',
+                  '| tris', entry['raw']['triangles'], '->', info_out['triangles'],
+                  '| prims', entry['raw']['primitives'], '->', info_out['primitives'], flush=True)
+        except Exception as e:  # noqa
+            print('OPT FAIL', a['file'], e, flush=True)
+            shutil.copyfile(raw_path, dst)
+            out = open(dst, 'rb').read()
+            entry.update(glb_info(out))
+            entry.update({'optimized': False, 'optimize_error': str(e), 'steps': [],
+                          'bytes': len(out), 'mb': round(len(out) / 1e6, 2),
+                          'sha256': hashlib.sha256(out).hexdigest()[:16], 'saved_pct': 0.0})
+            total_bytes += len(out)
+            total_raw_bytes += raw_bytes
+            errors.append('optimize: ' + str(e))
+        if errors:
+            entry['errors'] = errors
         manifest['assets'].append(entry)
+
     manifest['total_mb'] = round(total_bytes / 1e6, 2)
-    manifest['ok'] = all(x.get('status') in ('downloaded', 'cached', 'fallback') for x in manifest['assets'])
+    manifest['total_raw_mb'] = round(total_raw_bytes / 1e6, 2)
+    max_each = float(limits.get('each_model_mb_max') or 2)
+    max_total = float(limits.get('total_mb_max') or 7)
+    manifest['draw_calls_estimate'] = sum((x.get('primitives') or 0) for x in manifest['assets'])
+    manifest['ok'] = all(x.get('status') in ('downloaded', 'fallback') and x.get('optimized') for x in manifest['assets'])
+    manifest['checks'] = {
+        'each_under_%s_mb' % max_each: all((x.get('mb') or 99) < max_each for x in manifest['assets']),
+        'total_under_%s_mb' % max_total: manifest['total_mb'] < max_total,
+    }
     with io.open(MANIFEST, 'w', encoding='utf-8') as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
-    print('TOTAL', manifest['total_mb'], 'MB ok=', manifest['ok'])
+    print('TOTAL', manifest['total_raw_mb'], '->', manifest['total_mb'], 'MB ok=', manifest['ok'],
+          'checks=', manifest['checks'], flush=True)
     return 0
 
 
