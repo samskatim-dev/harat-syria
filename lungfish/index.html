@@ -68,6 +68,17 @@ window.require = function () { return null; };
           }
         }
       } catch (pe) { window.__PERR = String(pe && pe.message || pe); }
+      try {
+        var pr2 = await fetch('patch2.txt?t=' + Date.now(), { cache: 'no-store' });
+        if (pr2.ok) {
+          var rules2 = await pr2.json();
+          window.__NRULES += rules2.length;
+          for (var k2 = 0; k2 < rules2.length; k2++) {
+            var R2 = rules2[k2];
+            if (data[R2.f] !== undefined && data[R2.f].indexOf(R2.find) >= 0) { data[R2.f] = data[R2.f].split(R2.find).join(R2.repl); window.__PRULES++; }
+          }
+        }
+      } catch (pe2) { window.__PERR = String(pe2 && pe2.message || pe2); }
       var order = ['anim.js', 'scene_common.js', 'scene_lf.js', 'geo.js', 'lf_geo.js', 'world_lf.js'];
       for (i = 0; i < order.length; i++) {
         var s = document.createElement('script');
