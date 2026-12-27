@@ -149,40 +149,40 @@ async function loadFish() {
         {
           vec3 P = vRest;
           float ang = atan(P.y, P.z);
-          float top = smoothstep(-0.006, 0.020, P.y);
-          vec3 cream = s2l(vec3(0.94, 0.89, 0.78));
-          vec3 belly = s2l(vec3(0.92, 0.84, 0.70));
-          vec3 red   = s2l(vec3(0.80, 0.13, 0.11));
-          vec3 redD  = s2l(vec3(0.62, 0.08, 0.08));
-          vec3 white = s2l(vec3(0.97, 0.95, 0.90));
+          float top = smoothstep(-0.024, 0.010, P.y);
+          vec3 cream = s2l(vec3(0.95, 0.90, 0.78));
+          vec3 belly = s2l(vec3(0.93, 0.86, 0.72));
+          vec3 red   = s2l(vec3(0.86, 0.11, 0.09));
+          vec3 redD  = s2l(vec3(0.66, 0.06, 0.06));
+          vec3 white = s2l(vec3(0.98, 0.96, 0.92));
           // body: belly -> red back
           vec3 col = mix(belly, red, top);
-          col = mix(col, redD, smoothstep(0.028, 0.055, P.y) * 0.35);
+          col = mix(col, redD, smoothstep(0.030, 0.058, P.y) * 0.45);
           // white dots on the back
           if (top > 0.25) {
-            vec2 q = vec2(P.x * 42.0, ang * 1.45);
+            vec2 q = vec2(P.x * 52.0, ang * 1.85);
             vec2 cell = floor(q); vec2 f = fract(q) - 0.5;
             float h0 = h21(cell);
             if (h0 > 0.38) {
               vec2 off = (vec2(h21(cell + 7.3), h21(cell + 13.7)) - 0.5) * 0.42;
-              float r = 0.13 + 0.17 * h21(cell + 3.1);
+              float r = 0.11 + 0.15 * h21(cell + 3.1);
               float m = 1.0 - smoothstep(r * 0.72, r, length(f - off));
-              m *= smoothstep(0.25, 0.55, top) * smoothstep(-0.17, -0.08, P.x);
+              m *= smoothstep(0.25, 0.55, top) * smoothstep(-0.16, -0.08, P.x);
               col = mix(col, white, m * 0.92);
             }
           }
           // striped tail region (body) + fin cards
-          float tailStripes = clamp(smoothstep(-0.10, -0.20, P.x), 0.0, 1.0);
+          float tailStripes = clamp(smoothstep(-0.17, -0.245, P.x), 0.0, 1.0);
           float sStripes = 0.0;
           if (vFin > 0.5 && vFin < 5.5) {
             sStripes = step(0.5, fract(P.x * 30.0 + P.y * 56.0));
             col = mix(red, white, sStripes);
           } else if (tailStripes > 0.0) {
-            float s = step(0.5, fract(P.x * 34.0));
+            float s = step(0.5, fract(P.x * 40.0));
             col = mix(col, mix(red, white, s), tailStripes * 0.95);
           }
           // head: cream
-          float headM = smoothstep(0.115, 0.165, P.x + 0.02 * sin(ang * 2.0));
+          float headM = smoothstep(0.135, 0.180, P.x + 0.02 * sin(ang * 2.0));
           col = mix(col, cream, headM);
           // soft shading: slightly darker low belly
           col *= mix(0.82, 1.0, smoothstep(-0.07, -0.01, P.y));
@@ -200,14 +200,15 @@ async function loadFish() {
   fishMesh = smesh;
 
   // cartoon eyes attached to the head bone
-  const eyeMat = new THREE.MeshStandardMaterial({ color: 0xf2c23c, roughness: 0.35, metalness: 0 });
-  const pupMat = new THREE.MeshStandardMaterial({ color: 0x0b0b0c, roughness: 0.25, metalness: 0 });
-  const eGeo = new THREE.SphereGeometry(0.0105, 20, 14), pGeo = new THREE.SphereGeometry(0.0068, 16, 12);
+  const eyeMat = new THREE.MeshStandardMaterial({ color: 0xefb32a, roughness: 0.45, metalness: 0 });
+  const pupMat = new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.6, metalness: 0 });
+  eyeMat.envMapIntensity = 0.25; pupMat.envMapIntensity = 0.04;
+  const eGeo = new THREE.SphereGeometry(0.0138, 22, 16), pGeo = new THREE.SphereGeometry(0.0102, 18, 14);
   function mkEye(sgn) {
     const g = new THREE.Group();
     const s = new THREE.Mesh(eGeo, eyeMat); s.castShadow = false; g.add(s);
-    const p = new THREE.Mesh(pGeo, pupMat); p.position.set(0.0022, 0.0008, sgn * 0.0060); g.add(p);
-    g.position.set(-0.0245, 0.0095, sgn * 0.0082);
+    const p = new THREE.Mesh(pGeo, pupMat); p.position.set(0.0018, 0.0006, sgn * 0.0062); g.add(p);
+    g.position.set(-0.0250, 0.0108, sgn * 0.0092);
     bones[0].add(g);
     return g;
   }
@@ -240,11 +241,11 @@ function fishState(t) {
 }
 const CAMK = [
   { t: 0.0, off: [0.85, 0.36, 4.9], tgt: [0.05, 0.00, -0.05], fov: 37, roll: -1.5 },
-  { t: 3.0, off: [0.55, 0.24, 2.7], tgt: [0.05, 0.01, -0.02], fov: 36, roll: -1.0 },
-  { t: 4.4, off: [0.10, 0.17, 1.45], tgt: [0.12, 0.02, 0.00], fov: 35, roll: 0.0 },
-  { t: 6.4, off: [0.05, 0.11, 1.18], tgt: [0.16, 0.02, 0.00], fov: 34, roll: 0.5 },
-  { t: 7.7, off: [0.85, 0.09, 0.80], tgt: [0.36, 0.02, 0.02], fov: 32, roll: 1.0 },
-  { t: 10.0, off: [0.70, 0.06, 0.56], tgt: [0.40, 0.02, 0.03], fov: 30, roll: 1.5 },
+  { t: 3.0, off: [0.55, 0.30, 3.6], tgt: [0.05, 0.01, -0.02], fov: 36, roll: -1.0 },
+  { t: 4.4, off: [0.10, 0.22, 2.95], tgt: [0.10, 0.02, 0.00], fov: 35, roll: 0.0 },
+  { t: 6.4, off: [0.05, 0.16, 2.45], tgt: [0.14, 0.02, 0.00], fov: 34, roll: 0.5 },
+  { t: 7.7, off: [1.35, 0.12, 1.55], tgt: [0.30, 0.02, 0.02], fov: 31, roll: 1.0 },
+  { t: 10.0, off: [1.05, 0.08, 1.15], tgt: [0.34, 0.02, 0.03], fov: 29, roll: 1.5 },
 ];
 function catmull(p0, p1, p2, p3, u) { const u2 = u * u, u3 = u2 * u; return 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u2 + (-p0 + 3 * p1 - 3 * p2 + p3) * u3); }
 function camAt(t) {
@@ -338,3 +339,17 @@ loadFish().then(() => {
   if (statusEl) statusEl.style.display = 'none';
   requestAnimationFrame((n) => { lastNow = n; loop(n); });
 }).catch(e => { errors.push('load: ' + (e && e.message ? e.message : e)); showErr('فشل التحميل: ' + (e && e.message ? e.message : e)); });
+
+// ---- v2 look tune (exposure, sky, water, fog, grade) ----
+sun.intensity = 2.2 * 0.8 * Math.PI * 0.72;
+hemi.intensity = 1.0 * Math.PI * 0.72;
+skyU.uZen.value.setRGB(0.055, 0.25, 0.66, THREE.LinearSRGBColorSpace);
+skyU.uHor.value.setRGB(0.56, 0.67, 0.82, THREE.LinearSRGBColorSpace);
+skyU.uExp.value = 0.72;
+waterU.uZen.value.copy(skyU.uZen.value); waterU.uHor.value.copy(skyU.uHor.value);
+waterU.uDeep.value.setRGB(0.045, 0.055, 0.045, THREE.LinearSRGBColorSpace);
+waterU.uAmp.value = 0.008; waterU.uLen.value = 0.55; waterU.uExp.value = 0.72;
+waterU.uFogCol.value.setRGB(0.62, 0.62, 0.55, THREE.LinearSRGBColorSpace);
+scene.fog.color.setRGB(0.62, 0.62, 0.55, THREE.LinearSRGBColorSpace); scene.fog.density = 0.0038;
+waterU.uFogDen.value = 0.0038;
+gradePass.uniforms.uContrast.value = 1.12; gradePass.uniforms.uSat.value = 1.30;
