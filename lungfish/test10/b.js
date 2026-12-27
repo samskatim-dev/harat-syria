@@ -84,38 +84,63 @@ function buildSkeleton() {
     mesh.castShadow = true; mesh.receiveShadow = true;
     bones[i].add(mesh); skelArr.push(mesh);
   }
-  // skull + jaw + eye sockets
+  // skull: cranium + snout + jaw + eye sockets + teeth
   const skull = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), boneMat);
-  skull.scale.set(0.060, 0.033, 0.026); skull.position.set(0.236 - 0.26, 0.006, 0);
+  skull.scale.set(0.058, 0.032, 0.025); skull.position.set(0.232 - 0.26, 0.006, 0);
   skull.castShadow = true; bones[0].add(skull); skelArr.push(skull);
+  const snout = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), boneMat);
+  snout.scale.set(0.022, 0.017, 0.016); snout.position.set(0.281 - 0.26, 0.001, 0);
+  snout.castShadow = true; bones[0].add(snout); skelArr.push(snout);
   const jaw = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), boneMat);
-  jaw.scale.set(0.038, 0.013, 0.019); jaw.position.set(0.214 - 0.26, -0.015, 0);
+  jaw.scale.set(0.042, 0.010, 0.019); jaw.position.set(0.230 - 0.26, -0.020, 0);
   jaw.castShadow = true; bones[0].add(jaw); skelArr.push(jaw);
   for (const sg of [1, -1]) {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.0105, 14, 10), darkMat);
-    s.position.set(0.271 - 0.26, 0.011, sg * 0.0165); bones[0].add(s); skelArr.push(s);
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.0112, 14, 10), darkMat);
+    s.position.set(0.268 - 0.26, 0.012, sg * 0.0158); bones[0].add(s); skelArr.push(s);
   }
-  // vertebrae
+  for (let k = 0; k < 5; k++) {
+    const t = new THREE.Mesh(new THREE.ConeGeometry(0.0030, 0.0075, 6), boneMat);
+    t.rotation.x = Math.PI; t.position.set(0.266 - 0.26 - k * 0.0095, -0.0105, 0);
+    bones[0].add(t); skelArr.push(t);
+  }
+  // spine: tapered segments along the bone chain + vertebral discs
+  const segLen = BLEN / (NB - 1);
+  for (let i = 1; i < NB; i++) {
+    const r0 = 0.0078 + (0.0022 - 0.0078) * ((i - 1) / (NB - 2));
+    const r1 = 0.0078 + (0.0022 - 0.0078) * (i / (NB - 2));
+    const cg = new THREE.CylinderGeometry(r0, r1, segLen, 7, 1, false);
+    cg.rotateZ(-Math.PI / 2);
+    const cm = new THREE.Mesh(cg, boneMat);
+    cm.position.set(-segLen * 0.5, spineY(0.26 - 0.07 * i) - spineY(0.26 - 0.07 * (i - 1)) + 0, 0);
+    cm.castShadow = true; bones[i].add(cm); skelArr.push(cm);
+  }
   for (let k = 0; k < 12; k++) {
-    const xv = 0.17 - k * (0.46 / 11), sz = 0.0125 - 0.004 * (k / 11);
+    const xv = 0.17 - k * (0.46 / 11), sz = 0.0112 - 0.0045 * (k / 11);
     const v = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), boneMat);
-    v.scale.set(sz * 1.3, sz, sz); attach(v, xv, spineY(xv));
+    v.scale.set(sz * 0.62, sz * 1.12, sz * 1.12); attach(v, xv, spineY(xv));
   }
-  // ribs (pairs, curving around the body, drop shrinks toward head and tail)
-  for (let k = 0; k < 9; k++) {
-    const xr = 0.135 - k * 0.05;
-    const s = 0.45 + 0.55 * Math.sin(Math.PI * (k + 0.35) / 9.3);
-    const y0 = spineY(xr) + 0.005, drop = 0.050 * s;
+  // ribs: 8 pairs sweeping down and back, following the belly curve
+  for (let k = 0; k < 8; k++) {
+    const xr = 0.135 - k * 0.048;
+    const s = 0.50 + 0.50 * Math.sin(Math.PI * (k + 0.45) / 8.7);
+    const y0 = spineY(xr) + 0.004, drop = 0.079 * s;
     for (const sg of [1, -1]) {
       const pts = [
         new THREE.Vector3(0, 0, 0),
-        new THREE.Vector3(-0.005, -0.28 * drop, sg * 0.013 * s),
-        new THREE.Vector3(-0.014, -0.66 * drop, sg * 0.019 * s),
-        new THREE.Vector3(-0.026, -1.00 * drop, sg * 0.009 * s),
+        new THREE.Vector3(-0.009, -0.30 * drop, sg * 0.0045 * s),
+        new THREE.Vector3(-0.021, -0.66 * drop, sg * 0.0060 * s),
+        new THREE.Vector3(-0.040, -0.95 * drop, sg * 0.0030 * s),
+        new THREE.Vector3(-0.052, -1.00 * drop, 0),
       ];
-      const rb = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 8, 0.0027, 5, false), boneMat);
+      const rb = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 10, 0.0044, 6, false), boneMat);
       attach(rb, xr, y0);
     }
+  }
+  // gill arch hint behind the head
+  for (const sg of [1, -1]) {
+    const pts = [new THREE.Vector3(0, 0.010, 0), new THREE.Vector3(-0.012, -0.006, sg * 0.006), new THREE.Vector3(-0.018, -0.026, sg * 0.004)];
+    const ga = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 8, 0.0038, 6, false), boneMat);
+    attach(ga, 0.190, 0.0);
   }
 }
 
@@ -242,8 +267,8 @@ async function loadFish() {
           // skeleton phase: no flesh, only a faint dithered ghost outline
           if (uSkel > 0.5) {
             float dth = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
-            if (dth > 0.085) discard;
-            diffuseColor.rgb = s2l(vec3(0.70, 0.84, 0.95));
+            if (dth > 0.24) discard;
+            diffuseColor.rgb = s2l(vec3(0.72, 0.86, 0.98));
           }
         }`);
   };
@@ -261,12 +286,12 @@ async function loadFish() {
   const eyeMat = new THREE.MeshStandardMaterial({ color: 0xefb32a, roughness: 0.45, metalness: 0 });
   const pupMat = new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.6, metalness: 0 });
   eyeMat.envMapIntensity = 0.25; pupMat.envMapIntensity = 0.04;
-  const eGeo = new THREE.SphereGeometry(0.0138, 22, 16), pGeo = new THREE.SphereGeometry(0.0102, 18, 14);
+  const eGeo = new THREE.SphereGeometry(0.0160, 22, 16), pGeo = new THREE.SphereGeometry(0.0118, 18, 14);
   function mkEye(sgn) {
     const g = new THREE.Group();
     const s = new THREE.Mesh(eGeo, eyeMat); s.castShadow = false; g.add(s);
     const p = new THREE.Mesh(pGeo, pupMat); p.position.set(0.0018, 0.0006, sgn * 0.0062); g.add(p);
-    g.position.set(-0.0250, 0.0108, sgn * 0.0092);
+    g.position.set(-0.0250, 0.0112, sgn * 0.0106);
     bones[0].add(g);
     return g;
   }
