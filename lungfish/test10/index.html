@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang='ar' dir='ltr'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>
+<title>Lungfish GLB — اختبار ١٠ ثواني</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+  #wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+  #holder{width:min(100vw, calc((100vh - 58px) * 9 / 16));width:min(100vw, calc((100dvh - 58px) * 9 / 16));aspect-ratio:9/16}
+  #c{width:100%;height:100%;display:block;background:#000}
+  #bar{width:min(100vw, 520px);display:flex;align-items:center;gap:10px;padding:6px 12px calc(6px + env(safe-area-inset-bottom));box-sizing:border-box;background:#000;flex:0 0 auto}
+  #pp{width:42px;height:42px;border-radius:50%;border:0;background:#1e1e22;color:#fff;font-size:15px;line-height:1;flex:0 0 auto;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  #pp:active{background:#333}
+  #t{flex:1;height:30px;accent-color:#e8c36a;background:transparent;margin:0}
+  #tm{color:#b9b9b9;font-size:13px;font-variant-numeric:tabular-nums;min-width:36px;text-align:right}
+  #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#ddd;background:#000;font-size:15px;z-index:5;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<div id='wrap'>
+  <div id='stage'><div id='holder'><canvas id='c' width='1080' height='1920'></canvas></div></div>
+  <div id='bar'>
+    <button id='pp' aria-label='تشغيل / إيقاف'>❚❚</button>
+    <input id='t' type='range' min='0' max='10' step='0.001' value='0' aria-label='الوقت'>
+    <span id='tm'>0:00</span>
+  </div>
+</div>
+<div id='load'>جاري التحميل…</div>
+<script type='importmap'>
+{"imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type='module'>
+const statusEl = document.getElementById('load');
+try {
+  const rs = await Promise.all([fetch('a.js?v=1', { cache: 'no-store' }), fetch('b.js?v=1', { cache: 'no-store' })]);
+  if (!rs[0].ok) throw new Error('a.js HTTP ' + rs[0].status);
+  if (!rs[1].ok) throw new Error('b.js HTTP ' + rs[1].status);
+  const js = (await rs[0].text()) + '\n' + (await rs[1].text());
+  await import(URL.createObjectURL(new Blob([js], { type: 'text/javascript' })));
+} catch (e) {
+  if (statusEl) { statusEl.style.display = 'flex'; statusEl.textContent = 'فشل التحميل: ' + (e && e.message ? e.message : e); }
+}
+</script>
+</body>
+</html>
