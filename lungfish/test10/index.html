@@ -37,7 +37,7 @@
 <script type='module'>
 const statusEl = document.getElementById('load');
 try {
-  const rs = await Promise.all([fetch('a.js?v=3', { cache: 'no-store' }), fetch('b.js?v=3', { cache: 'no-store' })]);
+  const rs = await Promise.all([fetch('a.js?v=4', { cache: 'no-store' }), fetch('b.js?v=4', { cache: 'no-store' })]);
   if (!rs[0].ok) throw new Error('a.js HTTP ' + rs[0].status);
   if (!rs[1].ok) throw new Error('b.js HTTP ' + rs[1].status);
   const js = (await rs[0].text()) + '\n' + (await rs[1].text());
