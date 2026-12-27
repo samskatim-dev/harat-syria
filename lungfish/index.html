@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lungfish — معاينة</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  #wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+  #holder{width:min(100vw, calc((100vh - 58px) * 9 / 16));width:min(100vw, calc((100dvh - 58px) * 9 / 16));aspect-ratio:9/16}
+  #c{width:100%;height:100%;display:block;background:#000}
+  #bar{width:min(100vw, 520px);display:flex;align-items:center;gap:10px;padding:6px 12px calc(6px + env(safe-area-inset-bottom));box-sizing:border-box;background:#000;flex:0 0 auto}
+  #pp{width:42px;height:42px;border-radius:50%;border:0;background:#1e1e22;color:#fff;font-size:15px;line-height:1;flex:0 0 auto;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  #pp:active{background:#333}
+  #t{flex:1;height:30px;accent-color:#e8c36a;background:transparent;margin:0}
+  #tm{color:#b9b9b9;font-size:13px;font-variant-numeric:tabular-nums;min-width:36px;text-align:right}
+  #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#ddd;background:#000;font-size:15px;z-index:5;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage"><div id="holder"><canvas id="c" width="1080" height="1920"></canvas></div></div>
+  <div id="bar">
+    <button id="pp" aria-label="تشغيل / إيقاف">❚❚</button>
+    <input id="t" type="range" min="0" max="68.6" step="0.001" value="0" aria-label="الوقت">
+    <span id="tm">0:00</span>
+  </div>
+</div>
+<div id="load">جاري التحميل…</div>
+<script>window.__NPARTS = 22;</script>
+<script type="importmap">
+{"imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script>
+window.require = function () { return null; };
+(function () {
+  var loadEl = document.getElementById('load');
+  function fail(msg) { if (loadEl) { loadEl.style.display = 'flex'; loadEl.textContent = msg; } }
+  window.addEventListener('error', function (e) { if (!window.__ready) fail('خطأ: ' + (e.message || e)); });
+  (async function () {
+    try {
+      var N = window.__NPARTS, chunks = [], i;
+      if (!N) throw new Error('no parts');
+      for (i = 1; i <= N; i++) {
+        var r = await fetch('p' + ('0' + i).slice(-2) + '.txt', { cache: 'no-store' });
+        if (!r.ok) throw new Error('part ' + i + ' HTTP ' + r.status);
+        chunks.push((await r.text()).trim());
+      }
+      var b64 = chunks.join('');
+      var s64 = atob(b64);
+      var bin = new Uint8Array(s64.length);
+      for (i = 0; i < s64.length; i++) bin[i] = s64.charCodeAt(i);
+      var stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
+      var data = JSON.parse(await new Response(stream).text());
+      var order = ['anim.js', 'scene_common.js', 'scene_lf.js', 'geo.js', 'lf_geo.js', 'world_lf.js'];
+      for (i = 0; i < order.length; i++) {
+        var s = document.createElement('script');
+        s.textContent = data[order[i]];
+        document.head.appendChild(s);
+      }
+      if (loadEl) loadEl.textContent = 'جاري تجهيز المشهد…';
+      var m = document.createElement('script');
+      m.type = 'module';
+      m.textContent = data['app.js'];
+      document.head.appendChild(m);
+    } catch (err) { fail('فشل التحميل: ' + (err && err.message ? err.message : err)); }
+  })();
+  setTimeout(function () {
+    if (!window.__ready && loadEl && loadEl.style.display !== 'flex') loadEl.textContent = 'ما عم يوصل التحميل — تأكد من الإنترنت وأعد فتح الصفحة';
+  }, 20000);
+})();
+</script>
+</body>
+</html>
