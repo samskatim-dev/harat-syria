@@ -56,6 +56,18 @@ window.require = function () { return null; };
       for (i = 0; i < s64.length; i++) bin[i] = s64.charCodeAt(i);
       var stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
       var data = JSON.parse(await new Response(stream).text());
+      window.__PRULES = 0; window.__NRULES = 0;
+      try {
+        var pr = await fetch('patch.txt?t=' + Date.now(), { cache: 'no-store' });
+        if (pr.ok) {
+          var rules = await pr.json();
+          window.__NRULES = rules.length;
+          for (var k = 0; k < rules.length; k++) {
+            var R = rules[k];
+            if (data[R.f] !== undefined && data[R.f].indexOf(R.find) >= 0) { data[R.f] = data[R.f].split(R.find).join(R.repl); window.__PRULES++; }
+          }
+        }
+      } catch (pe) { window.__PERR = String(pe && pe.message || pe); }
       var order = ['anim.js', 'scene_common.js', 'scene_lf.js', 'geo.js', 'lf_geo.js', 'world_lf.js'];
       for (i = 0; i < order.length; i++) {
         var s = document.createElement('script');
@@ -67,19 +79,6 @@ window.require = function () { return null; };
       m.type = 'module';
       m.textContent = data['app.js'];
       document.head.appendChild(m);
-      // draw both faces of every mesh (inside of rooms, cut-aways, water seen from below)
-      var fixTries = 0;
-      var fixIv = setInterval(function () {
-        if (window.__dbg && window.__dbg.scene) {
-          clearInterval(fixIv);
-          var mats = [];
-          window.__dbg.scene.traverse(function (o) { if (o.isMesh && o.material) mats.push(o.material); });
-          for (var mi = 0; mi < mats.length; mi++) {
-            var mm = mats[mi];
-            if (mm.side === 0) { mm.side = 2; mm.needsUpdate = true; }
-          }
-        } else if (++fixTries > 400) clearInterval(fixIv);
-      }, 120);
     } catch (err) { fail('فشل التحميل: ' + (err && err.message ? err.message : err)); }
   })();
   setTimeout(function () {
