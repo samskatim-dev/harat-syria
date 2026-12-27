@@ -26,10 +26,10 @@ composer.addPass(new RenderPass(scene, camera));
 const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.2, 0.6, 1.05);
 composer.addPass(bloomPass);
 const gradePass = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uFade: { value: 1 }, uTime: { value: 0 }, uVig: { value: 0.22 }, uContrast: { value: 1.08 }, uSat: { value: 1.16 } },
+  uniforms: { tDiffuse: { value: null }, uFade: { value: 1 }, uFlash: { value: 0 }, uTime: { value: 0 }, uVig: { value: 0.22 }, uContrast: { value: 1.08 }, uSat: { value: 1.16 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform float uFade, uTime, uVig, uContrast, uSat;
+    uniform sampler2D tDiffuse; uniform float uFade, uFlash, uTime, uVig, uContrast, uSat;
     varying vec2 vUv;
     float hash12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
     void main(){
@@ -43,6 +43,7 @@ const gradePass = new ShaderPass({
       c = clamp((c - 0.5) * uContrast + 0.5, 0.0, 1.0);
       float g = dot(c, vec3(0.2126, 0.7152, 0.0722));
       c = clamp(mix(vec3(g), c, uSat), 0.0, 1.0);
+      c = mix(c, vec3(1.0), clamp(uFlash, 0.0, 1.0));
       vec2 q = (vUv - 0.5) * 2.0;
       float r2 = clamp((q.x * q.x + q.y * q.y) * 0.5, 0.0, 1.5);
       c *= 1.0 - uVig * r2;
@@ -66,8 +67,57 @@ for (let i = 0; i < NB; i++) {
 }
 rig.add(bones[0]);
 let fishMesh = null, eyeL = null, eyeR = null;
+let uSkel = null;
+const skelArr = [];
+const SWAP_T = 3.3;
 
 function lin(hex) { const c = new THREE.Color(hex); return c; }
+
+function buildSkeleton() {
+  const boneMat = new THREE.MeshStandardMaterial({ color: 0xf3ecd8, roughness: 0.5, metalness: 0 });
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x27231d, roughness: 0.8, metalness: 0 });
+  const spineY = (x) => 0.012 + (x - 0.15) * (0.023 / 0.45);
+  const boneX = (i) => 0.26 - 0.07 * i;
+  function attach(mesh, xa, ya) {
+    const i = clamp(Math.round((0.26 - xa) / 0.07), 0, NB - 1);
+    mesh.position.set(xa - boneX(i), ya, 0);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    bones[i].add(mesh); skelArr.push(mesh);
+  }
+  // skull + jaw + eye sockets
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), boneMat);
+  skull.scale.set(0.060, 0.033, 0.026); skull.position.set(0.236 - 0.26, 0.006, 0);
+  skull.castShadow = true; bones[0].add(skull); skelArr.push(skull);
+  const jaw = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), boneMat);
+  jaw.scale.set(0.038, 0.013, 0.019); jaw.position.set(0.214 - 0.26, -0.015, 0);
+  jaw.castShadow = true; bones[0].add(jaw); skelArr.push(jaw);
+  for (const sg of [1, -1]) {
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.0105, 14, 10), darkMat);
+    s.position.set(0.271 - 0.26, 0.011, sg * 0.0165); bones[0].add(s); skelArr.push(s);
+  }
+  // vertebrae
+  for (let k = 0; k < 12; k++) {
+    const xv = 0.17 - k * (0.46 / 11), sz = 0.0125 - 0.004 * (k / 11);
+    const v = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), boneMat);
+    v.scale.set(sz * 1.3, sz, sz); attach(v, xv, spineY(xv));
+  }
+  // ribs (pairs, curving around the body, drop shrinks toward head and tail)
+  for (let k = 0; k < 9; k++) {
+    const xr = 0.135 - k * 0.05;
+    const s = 0.45 + 0.55 * Math.sin(Math.PI * (k + 0.35) / 9.3);
+    const y0 = spineY(xr) + 0.005, drop = 0.050 * s;
+    for (const sg of [1, -1]) {
+      const pts = [
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3(-0.005, -0.28 * drop, sg * 0.013 * s),
+        new THREE.Vector3(-0.014, -0.66 * drop, sg * 0.019 * s),
+        new THREE.Vector3(-0.026, -1.00 * drop, sg * 0.009 * s),
+      ];
+      const rb = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 8, 0.0027, 5, false), boneMat);
+      attach(rb, xr, y0);
+    }
+  }
+}
 
 async function loadFish() {
   setLoad('جاري تحميل السمكة…');
@@ -126,8 +176,10 @@ async function loadFish() {
   const mat = new THREE.MeshStandardMaterial({ map: srcMat.map || null, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.50, metalness: 0.0 });
   mat.envMapIntensity = 0.35;
   const uTime = { value: 0 };
+  uSkel = { value: 1 };
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = uTime;
+    shader.uniforms.uSkel = uSkel;
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>
         attribute float aFin; attribute float aFinLever; varying vec3 vRest; varying float vFin; uniform float uTime;`)
@@ -139,7 +191,7 @@ async function loadFish() {
         }`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
-        varying vec3 vRest; varying float vFin;
+        varying vec3 vRest; varying float vFin; uniform float uSkel;
         float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
         vec3 s2l(vec3 c){ return pow(c, vec3(2.2)); }`)
       .replace('#include <map_fragment>', `#ifdef USE_MAP
@@ -187,12 +239,18 @@ async function loadFish() {
           // soft shading: slightly darker low belly
           col *= mix(0.82, 1.0, smoothstep(-0.07, -0.01, P.y));
           diffuseColor.rgb = col;
+          // skeleton phase: no flesh, only a faint dithered ghost outline
+          if (uSkel > 0.5) {
+            float dth = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+            if (dth > 0.085) discard;
+            diffuseColor.rgb = s2l(vec3(0.70, 0.84, 0.95));
+          }
         }`);
   };
   mat.customProgramCacheKey = () => 'lf-glb-fish-v1';
 
   const smesh = new THREE.SkinnedMesh(geo, mat);
-  smesh.castShadow = true; smesh.receiveShadow = true; smesh.frustumCulled = false;
+  smesh.castShadow = false; smesh.receiveShadow = true; smesh.frustumCulled = false;
   rig.add(smesh);
   fishRoot.updateMatrixWorld(true);
   const skeleton = new THREE.Skeleton(bones);
@@ -213,6 +271,7 @@ async function loadFish() {
     return g;
   }
   eyeL = mkEye(1); eyeR = mkEye(-1);
+  buildSkeleton();
 
   window.__FISH_STATS = { verts: n, tris: geo.index ? geo.index.count / 3 : n / 3 };
   let allTris = 0; scene.traverse(o => { if (o.isMesh && o.geometry) { const g = o.geometry; allTris += g.index ? g.index.count / 3 : (g.attributes.position ? g.attributes.position.count / 3 : 0); } });
@@ -240,10 +299,11 @@ function fishState(t) {
   return { x, y, z, yaw };
 }
 const CAMK = [
-  { t: 0.0, off: [0.85, 0.36, 4.9], tgt: [0.05, 0.00, -0.05], fov: 37, roll: -1.5 },
-  { t: 3.0, off: [0.55, 0.30, 3.6], tgt: [0.05, 0.01, -0.02], fov: 36, roll: -1.0 },
-  { t: 4.4, off: [0.10, 0.22, 2.95], tgt: [0.10, 0.02, 0.00], fov: 35, roll: 0.0 },
-  { t: 6.4, off: [0.05, 0.16, 2.45], tgt: [0.14, 0.02, 0.00], fov: 34, roll: 0.5 },
+  { t: 0.0, off: [0.90, 0.42, 4.6], tgt: [0.05, 0.02, 0.00], fov: 37, roll: -1.2 },
+  { t: 1.8, off: [0.55, 0.30, 3.5], tgt: [0.05, 0.02, 0.00], fov: 36, roll: -0.8 },
+  { t: 3.1, off: [0.10, 0.24, 2.75], tgt: [0.08, 0.02, 0.00], fov: 35, roll: 0.0 },
+  { t: 4.3, off: [0.08, 0.22, 2.85], tgt: [0.10, 0.02, 0.00], fov: 35, roll: 0.0 },
+  { t: 6.2, off: [0.05, 0.16, 2.45], tgt: [0.16, 0.02, 0.00], fov: 34, roll: 0.5 },
   { t: 7.7, off: [1.35, 0.12, 1.55], tgt: [0.30, 0.02, 0.02], fov: 31, roll: 1.0 },
   { t: 10.0, off: [1.05, 0.08, 1.15], tgt: [0.34, 0.02, 0.03], fov: 29, roll: 1.5 },
 ];
@@ -259,6 +319,11 @@ function camAt(t) {
 function apply(t) {
   const fs = fishState(t);
   const look = smooth(t, 7.3, 8.5); // turn toward camera in the close-up
+  const skel = t < SWAP_T;
+  if (uSkel) uSkel.value = skel ? 1 : 0;
+  for (const m of skelArr) m.visible = skel;
+  if (fishMesh) fishMesh.castShadow = !skel;
+  gradePass.uniforms.uFlash.value = Math.max(0, 1 - Math.abs(t - (SWAP_T + 0.08)) / 0.15) * 0.85;
   fishRoot.position.set(fs.x, fs.y, fs.z);
   fishRoot.rotation.set(0.02 * Math.sin(1.25 * t + 0.6), fs.yaw - 0.42 * look, 0.035 * Math.sin(2 * Math.PI * 0.5 * t));
   // spine wave
