@@ -21,19 +21,8 @@ jobs:
       - name: decode bundle + commit site files
         run: |
           cd "$GITHUB_WORKSPACE"
-          python3 -c '
-import base64, io, zipfile, traceback
-s = open("whale-shark-3d/sync/bundle.b64").read()
-try:
-    raw = base64.b64decode(s, validate=False)
-    z = zipfile.ZipFile(io.BytesIO(raw))
-    print(z.namelist())
-    z.extractall("whale-shark-3d")
-    open("whale-shark-3d/sync/err.txt", "w").write("ok " + str(len(z.namelist())) + " b64len=" + str(len(s)))
-except Exception:
-    open("whale-shark-3d/sync/err.txt", "w").write("b64len=" + str(len(s)) + "\n" + traceback.format_exc())
-' || true
-          cat whale-shark-3d/sync/err.txt || true
+          python3 -c "import base64,io,zipfile; s=open('whale-shark-3d/sync/bundle.b64').read(); print('b64len', len(s)); z=zipfile.ZipFile(io.BytesIO(base64.b64decode(s))); print(z.namelist()); z.extractall('whale-shark-3d')" 2> whale-shark-3d/sync/err.txt || true
+          tail -c 600 whale-shark-3d/sync/err.txt || true
           git config user.name "pally-build"
           git config user.email "actions@users.noreply.github.com"
           git add whale-shark-3d/index.html whale-shark-3d/data.js whale-shark-3d/js whale-shark-3d/tools whale-shark-3d/sync/err.txt || true
