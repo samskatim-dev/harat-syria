@@ -38,9 +38,8 @@ export class Rig {
       const wp = (b) => b.getWorldPosition(new THREE.Vector3());
       const hi = wp(i1), hp = wp(p1), hm = wp(m1), hh = wp(hand);
       const fingerDir = hm.clone().sub(hh).normalize();               // hand -> knuckles
-      const knuckle = hi.clone().sub(hp).normalize();                 // pinky -> index line
-      // curl axis in world rest space, perpendicular to both
-      const axisW = new THREE.Vector3().crossVectors(knuckle, fingerDir).normalize();
+      const knuckle = hi.clone().sub(hp).normalize();                 // pinky -> index line (curl axis is parallel to this)
+      const axisW = knuckle.clone();
       // palm direction guess: toward the body midline (hands rest near the hips, palms facing in)
       const sign = hh.x > 0 ? -1 : 1;
       const palmDir = new THREE.Vector3(sign, -0.35, 0.15).normalize();

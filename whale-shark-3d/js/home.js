@@ -201,7 +201,7 @@ export function buildHome(scene) {
     transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT: { value: 0 } },
     vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
     fragmentShader: `varying vec2 vUv; uniform float uT;
-      void main(){ float f=0.5+0.5*sin(vUv.y*46.0-uT*17.0); float lane=0.72+0.28*sin(vUv.x*18.85); vec3 col=mix(vec3(0.52,0.80,0.93),vec3(0.95,0.99,1.0), f*0.65); gl_FragColor=vec4(col, 0.80*lane); }`
+      void main(){ float f=0.5+0.5*sin(vUv.y*46.0-uT*17.0); float lane=0.72+0.28*sin(vUv.x*18.85); vec3 col=mix(vec3(0.42,0.76,0.93),vec3(0.95,0.99,1.0), f*0.7); gl_FragColor=vec4(col, 0.92*lane); }`
   });
   const stream = new THREE.Mesh(new THREE.BufferGeometry(), streamMat); stream.renderOrder = 8; stream.visible = false; root.add(stream);
   const _p0 = new THREE.Vector3(), _p1 = new THREE.Vector3(), _p2 = new THREE.Vector3();
@@ -212,9 +212,9 @@ export function buildHome(scene) {
     _p2.copy(to);
     _p1.set((from.x + to.x) / 2 - 0.035, (from.y + to.y) / 2 + 0.01, (from.z + to.z) / 2);
     const curve = new THREE.QuadraticBezierCurve3(_p0, _p1, _p2);
-    const rad = 0.012 + 0.003 * Math.sin((tt || 0) * 13);
+    const rad = 0.019 + 0.005 * Math.sin((tt || 0) * 13);
     stream.geometry.dispose();
-    stream.geometry = new THREE.TubeGeometry(curve, 18, rad, 7, false);
+    stream.geometry = new THREE.TubeGeometry(curve, 24, rad, 9, false);
   };
   A.setTime = (tt) => { surfUniforms.uT.value = tt; streamMat.uniforms.uT.value = tt; };
 
