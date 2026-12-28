@@ -1,5 +1,5 @@
 {
- "when": "2026-12-28T10:28:12.210Z",
+ "when": "2026-12-28T10:31:19.548Z",
  "browser": "Chrome/159.0.8154.58",
  "v2": {
   "frames": [
@@ -78,37 +78,37 @@
    {
     "t": 35.6,
     "name": "d_green",
-    "error": "Cannot read properties of undefined (reading 'value')"
+    "error": "TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshUniformsCommon (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27629:22)\n    at Object.refreshMaterialUniforms (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27541:4)\n    at setProgram (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:30450:15)\n    at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29179:20)\n    at renderObject (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29967:11)\n    at renderObjects (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29946:6)\n    at renderScene (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29809:41)\n    at WebGLRenderer.render (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29625:5)\n    at seek (<anonymous>:1988:12)\n    at window.__seek (<anonymous>:2042:59)"
    },
    {
     "t": 41.2,
     "name": "d_acrylic",
-    "error": "Cannot read properties of undefined (reading 'value')"
+    "error": "TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshUniformsCommon (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27629:22)\n    at Object.refreshMaterialUniforms (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27541:4)\n    at setProgram (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:30450:15)\n    at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29179:20)\n    at renderObject (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29977:11)\n    at renderObjects (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29946:6)\n    at renderScene (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29809:41)\n    at WebGLRenderer.render (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29625:5)\n    at seek (<anonymous>:1988:12)\n    at window.__seek (<anonymous>:2042:59)"
    },
    {
     "t": 53.6,
     "name": "d_heat",
-    "error": "Cannot read properties of undefined (reading 'value')"
+    "error": "TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshUniformsCommon (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27629:22)\n    at Object.refreshMaterialUniforms (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27541:4)\n    at setProgram (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:30450:15)\n    at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29179:20)\n    at renderObject (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29977:11)\n    at renderObjects (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29946:6)\n    at renderScene (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29809:41)\n    at WebGLRenderer.render (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29625:5)\n    at seek (<anonymous>:1988:12)\n    at window.__seek (<anonymous>:2042:59)"
    },
    {
     "t": 63.2,
     "name": "d_lift",
-    "error": "Cannot read properties of undefined (reading 'value')"
+    "error": "TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshUniformsCommon (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27629:22)\n    at Object.refreshMaterialUniforms (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27541:4)\n    at setProgram (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:30450:15)\n    at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29179:20)\n    at renderObject (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29977:11)\n    at renderObjects (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29946:6)\n    at renderScene (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29809:41)\n    at WebGLRenderer.render (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29625:5)\n    at seek (<anonymous>:1988:12)\n    at window.__seek (<anonymous>:2042:59)"
    },
    {
     "t": 75.5,
     "name": "d_gasket",
-    "error": "Cannot read properties of undefined (reading 'value')"
+    "error": "TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshUniformsCommon (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27629:22)\n    at Object.refreshMaterialUniforms (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27541:4)\n    at setProgram (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:30450:15)\n    at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29179:20)\n    at renderObject (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29977:11)\n    at renderObjects (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29946:6)\n    at renderScene (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29809:41)\n    at WebGLRenderer.render (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29625:5)\n    at seek (<anonymous>:1988:12)\n    at window.__seek (<anonymous>:2042:59)"
    },
    {
     "t": 88.2,
     "name": "d_arch",
-    "error": "Cannot read properties of undefined (reading 'value')"
+    "error": "TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshUniformsCommon (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27629:22)\n    at Object.refreshMaterialUniforms (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27541:4)\n    at setProgram (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:30450:15)\n    at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29179:20)\n    at renderObject (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29977:11)\n    at renderObjects (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29946:6)\n    at renderScene (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29809:41)\n    at WebGLRenderer.render (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29625:5)\n    at seek (<anonymous>:1988:12)\n    at window.__seek (<anonymous>:2042:59)"
    },
    {
     "t": 94.5,
     "name": "d_tunnel",
-    "error": "Cannot read properties of undefined (reading 'value')"
+    "error": "TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshUniformsCommon (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27629:22)\n    at Object.refreshMaterialUniforms (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27541:4)\n    at setProgram (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:30450:15)\n    at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29179:20)\n    at renderObject (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29977:11)\n    at renderObjects (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29946:6)\n    at renderScene (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29809:41)\n    at WebGLRenderer.render (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29625:5)\n    at seek (<anonymous>:1988:12)\n    at window.__seek (<anonymous>:2042:59)"
    },
    {
     "t": 101.5,
@@ -122,32 +122,32 @@
    {
     "t": 113.5,
     "name": "d_pumps",
-    "error": "Cannot read properties of undefined (reading 'value')"
+    "error": "TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshUniformsCommon (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27629:22)\n    at Object.refreshMaterialUniforms (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27541:4)\n    at setProgram (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:30450:15)\n    at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29179:20)\n    at renderObject (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29977:11)\n    at renderObjects (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29946:6)\n    at renderScene (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29809:41)\n    at WebGLRenderer.render (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29625:5)\n    at seek (<anonymous>:1988:12)\n    at window.__seek (<anonymous>:2042:59)"
    },
    {
     "t": 119,
     "name": "d_bubbles",
-    "error": "Cannot read properties of undefined (reading 'value')"
+    "error": "TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshUniformsCommon (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27629:22)\n    at Object.refreshMaterialUniforms (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27541:4)\n    at setProgram (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:30450:15)\n    at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29179:20)\n    at renderObject (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29977:11)\n    at renderObjects (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29946:6)\n    at renderScene (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29809:41)\n    at WebGLRenderer.render (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29625:5)\n    at seek (<anonymous>:1988:12)\n    at window.__seek (<anonymous>:2042:59)"
    },
    {
     "t": 129.5,
     "name": "d_rise",
-    "error": "Cannot read properties of undefined (reading 'value')"
+    "error": "TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshUniformsCommon (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27629:22)\n    at Object.refreshMaterialUniforms (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27541:4)\n    at setProgram (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:30450:15)\n    at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29179:20)\n    at renderObject (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29977:11)\n    at renderObjects (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29946:6)\n    at renderScene (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29809:41)\n    at WebGLRenderer.render (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29625:5)\n    at seek (<anonymous>:1988:12)\n    at window.__seek (<anonymous>:2042:59)"
    },
    {
     "t": 140.5,
     "name": "d_shadow",
-    "error": "Cannot read properties of undefined (reading 'value')"
+    "error": "TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshUniformsCommon (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27629:22)\n    at Object.refreshMaterialUniforms (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27541:4)\n    at setProgram (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:30450:15)\n    at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29179:20)\n    at renderObject (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29977:11)\n    at renderObjects (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29946:6)\n    at renderScene (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29809:41)\n    at WebGLRenderer.render (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29625:5)\n    at seek (<anonymous>:1988:12)\n    at window.__seek (<anonymous>:2042:59)"
    },
    {
     "t": 144,
     "name": "d_whale",
-    "error": "Cannot read properties of undefined (reading 'value')"
+    "error": "TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshUniformsCommon (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27629:22)\n    at Object.refreshMaterialUniforms (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27541:4)\n    at setProgram (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:30450:15)\n    at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29179:20)\n    at renderObject (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29977:11)\n    at renderObjects (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29946:6)\n    at renderScene (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29809:41)\n    at WebGLRenderer.render (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29625:5)\n    at seek (<anonymous>:1988:12)\n    at window.__seek (<anonymous>:2042:59)"
    },
    {
     "t": 148.2,
     "name": "d_finale",
-    "error": "Cannot read properties of undefined (reading 'value')"
+    "error": "TypeError: Cannot read properties of undefined (reading 'value')\n    at refreshUniformsCommon (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27629:22)\n    at Object.refreshMaterialUniforms (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:27541:4)\n    at setProgram (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:30450:15)\n    at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29179:20)\n    at renderObject (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29977:11)\n    at renderObjects (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29946:6)\n    at renderScene (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29809:41)\n    at WebGLRenderer.render (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js:29625:5)\n    at seek (<anonymous>:1988:12)\n    at window.__seek (<anonymous>:2042:59)"
    }
   ],
   "errors": [
@@ -161,7 +161,7 @@
    "shots": 12,
    "style": "cartoon-3d-short-v2"
   },
-  "bootMs": 4381,
+  "bootMs": 3629,
   "consoleErrors": [
    "console: Failed to load resource: the server responded with a status of 404 (File not found)",
    "console: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. JSHandle@object"
