@@ -19,9 +19,31 @@ export class Actor {
     this.morphs = {};
     this.root.traverse(o => { if (o.isMesh && o.morphTargetDictionary) for (const k in o.morphTargetDictionary) (this.morphs[k] = this.morphs[k] || []).push([o, o.morphTargetDictionary[k]]); });
 
-    // style: hide hat + beard, turn the suit top into a warm shirt
-    const hide = ['Mesh', 'Wolf3D_Beard', 'Wolf3D_Headwear'];
+    // style: hide beard, keep hair but drop the hat (hat + hair share the Wolf3D_Headwear mesh)
+    const hide = ['Mesh', 'Wolf3D_Beard'];
     this.root.traverse(o => { if (o.isMesh && hide.includes(o.name)) o.visible = false; });
+    this.root.traverse(o => {
+      if (o.isMesh && o.name === 'Wolf3D_Headwear' && o.geometry && o.geometry.index && o.geometry.attributes.position) {
+        const g = o.geometry, pos = g.attributes.position, ix = g.index;
+        const n = pos.count, par = new Int32Array(n);
+        for (let i = 0; i < n; i++) par[i] = i;
+        const find = (x) => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+        for (let i = 0; i < ix.count; i += 3) {
+          const a = find(ix.getX(i)), b = find(ix.getX(i + 1));
+          if (b !== a) par[b] = a;
+          const c = find(ix.getX(i + 2)); if (c !== a) par[c] = a;
+        }
+        const rootOf = new Int32Array(n), minY = new Map();
+        for (let i = 0; i < n; i++) { const r = find(i); rootOf[i] = r; const y = pos.getY(i); const m = minY.get(r); if (m === undefined || y < m) minY.set(r, y); }
+        const keep = [];
+        for (let i = 0; i < ix.count; i += 3) {
+          const a0 = ix.getX(i), a1 = ix.getX(i + 1), a2 = ix.getX(i + 2);
+          if (minY.get(rootOf[a0]) < 1.70) keep.push(a0, a1, a2);
+        }
+        g.setIndex(keep);
+        g.computeBoundingSphere();
+      }
+    });
     this.root.traverse(o => {
       if (!o.isMesh) return;
       const mats = Array.isArray(o.material) ? o.material : [o.material];
