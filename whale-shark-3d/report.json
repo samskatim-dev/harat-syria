@@ -1,434 +1,605 @@
 {
- "when": "2026-12-28T12:07:35.007Z",
+ "when": "2026-12-28T12:21:17.245Z",
  "qp": "low",
  "frames": [
   {
-   "t": 0.6,
-   "name": "01_idle",
-   "bytes": 62879,
-   "probe": {
-    "mean": 165,
-    "nonblack": 100
-   },
-   "ms": 8887
-  },
-  {
-   "t": 1.5,
-   "name": "02_before",
-   "bytes": 64649,
-   "probe": {
-    "mean": 163,
-    "nonblack": 100
-   },
-   "ms": 3455
-  },
-  {
-   "t": 1.9,
-   "name": "03_raise",
-   "bytes": 63825,
-   "probe": {
-    "mean": 163,
-    "nonblack": 100
-   },
-   "ms": 3459
-  },
-  {
-   "t": 2.35,
-   "name": "04_up",
-   "bytes": 62983,
-   "probe": {
-    "mean": 163,
-    "nonblack": 100
-   },
-   "ms": 3478
-  },
-  {
-   "t": 2.62,
-   "name": "05_pour_start",
-   "bytes": 65728,
-   "probe": {
-    "mean": 165,
-    "nonblack": 100
-   },
-   "ms": 3446
-  },
-  {
-   "t": 2.9,
-   "name": "06_pour",
-   "bytes": 66736,
-   "probe": {
-    "mean": 164,
-    "nonblack": 100
-   },
-   "ms": 3511
-  },
-  {
-   "t": 3.15,
-   "name": "07_pour_end",
-   "bytes": 68215,
+   "i": 1,
+   "name": "home_tank",
+   "t": 3.5,
+   "bytes": 63402,
    "probe": {
     "mean": 162,
     "nonblack": 100
    },
-   "ms": 3543
+   "ms": 7297
   },
   {
-   "t": 3.7,
-   "name": "08_lower",
-   "bytes": 62559,
+   "i": 2,
+   "name": "ocean_whale",
+   "t": 8.6,
+   "bytes": 37312,
    "probe": {
-    "mean": 166,
+    "mean": 91,
+    "nonblack": 86
+   },
+   "ms": 1054
+  },
+  {
+   "i": 3,
+   "name": "street_tank",
+   "t": 11.95,
+   "bytes": 70249,
+   "probe": {
+    "mean": 162,
     "nonblack": 100
    },
-   "ms": 3586
+   "ms": 1120
   },
   {
-   "t": 4.5,
-   "name": "09_admire",
-   "bytes": 61216,
+   "i": 4,
+   "name": "crack_burst",
+   "t": 14.9,
+   "bytes": 74945,
+   "probe": {
+    "mean": 168,
+    "nonblack": 100
+   },
+   "ms": 839
+  },
+  {
+   "i": 5,
+   "name": "flood_street",
+   "t": 17.1,
+   "bytes": 72727,
+   "probe": {
+    "mean": 159,
+    "nonblack": 100
+   },
+   "ms": 644
+  },
+  {
+   "i": 6,
+   "name": "pressure_wall",
+   "t": 20.8,
+   "bytes": 34766,
+   "probe": {
+    "mean": 148,
+    "nonblack": 100
+   },
+   "ms": 533
+  },
+  {
+   "i": 7,
+   "name": "city_build",
+   "t": 25,
+   "bytes": 78726,
+   "probe": {
+    "mean": 178,
+    "nonblack": 100
+   },
+   "ms": 484
+  },
+  {
+   "i": 8,
+   "name": "concrete_look",
+   "t": 27.45,
+   "bytes": 21078,
+   "probe": {
+    "mean": 161,
+    "nonblack": 100
+   },
+   "ms": 477
+  },
+  {
+   "i": 9,
+   "name": "wall_opening",
+   "t": 30.25,
+   "bytes": 46504,
+   "probe": {
+    "mean": 171,
+    "nonblack": 100
+   },
+   "ms": 467
+  },
+  {
+   "i": 10,
+   "name": "green_glass",
+   "t": 34.35,
+   "bytes": 53763,
+   "probe": {
+    "mean": 144,
+    "nonblack": 100
+   },
+   "ms": 649
+  },
+  {
+   "i": 11,
+   "name": "acrylic_crane",
+   "t": 39.75,
+   "bytes": 73938,
+   "probe": {
+    "mean": 172,
+    "nonblack": 100
+   },
+   "ms": 488
+  },
+  {
+   "i": 12,
+   "name": "truck",
+   "t": 45.4,
+   "bytes": 62328,
+   "probe": {
+    "mean": 140,
+    "nonblack": 100
+   },
+   "ms": 566
+  },
+  {
+   "i": 13,
+   "name": "seam_pour",
+   "t": 52.2,
+   "bytes": 31400,
    "probe": {
     "mean": 167,
     "nonblack": 100
    },
-   "ms": 3608
+   "ms": 479
   },
   {
-   "t": 5.6,
-   "name": "10_think",
-   "bytes": 63031,
+   "i": 14,
+   "name": "panel_measure",
+   "t": 59,
+   "bytes": 64912,
    "probe": {
-    "mean": 170,
+    "mean": 184,
     "nonblack": 100
    },
-   "ms": 3733
+   "ms": 559
   },
   {
-   "t": 6.8,
-   "name": "11_end",
-   "bytes": 65177,
+   "i": 15,
+   "name": "bolts_crack",
+   "t": 64.3,
+   "bytes": 30955,
    "probe": {
-    "mean": 173,
+    "mean": 160,
     "nonblack": 100
    },
-   "ms": 4208
+   "ms": 476
+  },
+  {
+   "i": 16,
+   "name": "frame_gasket",
+   "t": 69.05,
+   "bytes": 45083,
+   "probe": {
+    "mean": 165,
+    "nonblack": 100
+   },
+   "ms": 482
+  },
+  {
+   "i": 17,
+   "name": "pressure_seal",
+   "t": 74.8,
+   "bytes": 32173,
+   "probe": {
+    "mean": 162,
+    "nonblack": 96
+   },
+   "ms": 448
+  },
+  {
+   "i": 18,
+   "name": "flash_burst",
+   "t": 80.1,
+   "bytes": 68337,
+   "probe": {
+    "mean": 152,
+    "nonblack": 100
+   },
+   "ms": 615
+  },
+  {
+   "i": 19,
+   "name": "flat_roof",
+   "t": 83.9,
+   "bytes": 24963,
+   "probe": {
+    "mean": 137,
+    "nonblack": 86
+   },
+   "ms": 608
+  },
+  {
+   "i": 20,
+   "name": "arch_bend",
+   "t": 88.75,
+   "bytes": 33943,
+   "probe": {
+    "mean": 142,
+    "nonblack": 91
+   },
+   "ms": 582
+  },
+  {
+   "i": 21,
+   "name": "tunnel48",
+   "t": 93.94999999999999,
+   "bytes": 29123,
+   "probe": {
+    "mean": 136,
+    "nonblack": 90
+   },
+   "ms": 563
+  },
+  {
+   "i": 22,
+   "name": "globe",
+   "t": 98.4,
+   "bytes": 18588,
+   "probe": {
+    "mean": 85,
+    "nonblack": 84
+   },
+   "ms": 541
+  },
+  {
+   "i": 23,
+   "name": "plane",
+   "t": 102.80000000000001,
+   "bytes": 13988,
+   "probe": {
+    "mean": 202,
+    "nonblack": 100
+   },
+   "ms": 288
+  },
+  {
+   "i": 24,
+   "name": "dirty_water",
+   "t": 108.6,
+   "error": "lt is not defined"
+  },
+  {
+   "i": 25,
+   "name": "pumps_sand",
+   "t": 114.4,
+   "bytes": 21047,
+   "probe": {
+    "mean": 130,
+    "nonblack": 99
+   },
+   "ms": 539
+  },
+  {
+   "i": 26,
+   "name": "bubbles",
+   "t": 119.6,
+   "bytes": 37469,
+   "probe": {
+    "mean": 136,
+    "nonblack": 96
+   },
+   "ms": 674
+  },
+  {
+   "i": 27,
+   "name": "pump_cycle",
+   "t": 123.9,
+   "bytes": 36790,
+   "probe": {
+    "mean": 165,
+    "nonblack": 100
+   },
+   "ms": 546
+  },
+  {
+   "i": 28,
+   "name": "water_rise",
+   "t": 129.5,
+   "bytes": 31316,
+   "probe": {
+    "mean": 157,
+    "nonblack": 100
+   },
+   "ms": 500
+  },
+  {
+   "i": 29,
+   "name": "tunnel_dark",
+   "t": 136.2,
+   "bytes": 24117,
+   "probe": {
+    "mean": 120,
+    "nonblack": 88
+   },
+   "ms": 575
+  },
+  {
+   "i": 30,
+   "name": "whale_pass",
+   "t": 141.2,
+   "bytes": 38089,
+   "probe": {
+    "mean": 93,
+    "nonblack": 76
+   },
+   "ms": 549
+  },
+  {
+   "i": 31,
+   "name": "building_cutaway",
+   "t": 144.9,
+   "bytes": 38689,
+   "probe": {
+    "mean": 164,
+    "nonblack": 100
+   },
+   "ms": 823
+  },
+  {
+   "i": 32,
+   "name": "outro_cta",
+   "t": 148.81,
+   "bytes": 24142,
+   "probe": {
+    "mean": 90,
+    "nonblack": 93
+   },
+   "ms": 362
   }
  ],
  "errors": [
   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
  ],
- "bootMs": 15185,
- "diag262": {
+ "bootMs": 12867,
+ "diag_h04_up": {
   "quality": "low",
+  "shot": "home_tank",
   "size": [
    540,
    960
   ],
-  "render": {
-   "calls": 1,
-   "tris": 1
-  },
   "errors": [],
   "bones": {
-   "Hips": [
-    0,
-    0.977,
-    -0.23
-   ],
-   "Spine2": [
-    0,
-    1.313,
-    -0.24
-   ],
    "Head": [
-    -0.005,
+    0.087,
+    1.561,
+    -0.169
+   ],
+   "RightArm": [
+    -0.069,
+    1.444,
+    -0.249
+   ],
+   "RightForeArm": [
+    -0.053,
+    1.345,
+    0.006
+   ],
+   "RightHand": [
+    -0.06,
+    1.481,
+    0.206
+   ],
+   "RightHandIndex1": [
+    -0.08,
+    1.552,
+    0.273
+   ],
+   "RightHandIndex2": [
+    -0.046,
+    1.579,
+    0.278
+   ],
+   "RightHandIndex3": [
+    -0.037,
+    1.579,
+    0.252
+   ],
+   "RightHandMiddle1": [
+    -0.073,
+    1.532,
+    0.287
+   ]
+  },
+  "palm": [
+   -0.068,
+   1.512,
+   0.256
+  ],
+  "bucket": [
+   -0.068,
+   1.494,
+   0.262
+  ]
+ },
+ "diag_h05_pour": {
+  "quality": "low",
+  "shot": "home_tank",
+  "size": [
+   540,
+   960
+  ],
+  "errors": [],
+  "bones": {
+   "Head": [
+    0.085,
     1.558,
     -0.158
    ],
-   "LeftArm": [
-    0.159,
-    1.444,
-    -0.222
-   ],
-   "LeftForeArm": [
-    0.309,
-    1.22,
-    -0.172
-   ],
-   "LeftHand": [
-    0.446,
-    1.276,
-    0.019
-   ],
    "RightArm": [
-    -0.159,
+    -0.069,
     1.444,
     -0.244
    ],
    "RightForeArm": [
-    -0.122,
-    1.337,
-    0.005
+    -0.069,
+    1.336,
+    0.007
    ],
    "RightHand": [
-    -0.11,
-    1.466,
-    0.209
+    -0.09,
+    1.465,
+    0.211
    ],
    "RightHandIndex1": [
-    -0.1,
-    1.531,
+    -0.112,
+    1.526,
+    0.287
+   ],
+   "RightHandIndex2": [
+    -0.079,
+    1.552,
+    0.296
+   ],
+   "RightHandIndex3": [
+    -0.07,
+    1.556,
+    0.271
+   ],
+   "RightHandMiddle1": [
+    -0.105,
+    1.504,
+    0.298
+   ]
+  },
+  "palm": [
+   -0.099,
+   1.489,
+   0.265
+  ],
+  "bucket": [
+   -0.099,
+   1.471,
+   0.271
+  ]
+ },
+ "diag_h06_pour": {
+  "quality": "low",
+  "shot": "home_tank",
+  "size": [
+   540,
+   960
+  ],
+  "errors": [],
+  "bones": {
+   "Head": [
+    0.085,
+    1.559,
+    -0.161
+   ],
+   "RightArm": [
+    -0.069,
+    1.444,
+    -0.246
+   ],
+   "RightForeArm": [
+    -0.07,
+    1.338,
+    0.006
+   ],
+   "RightHand": [
+    -0.093,
+    1.468,
+    0.208
+   ],
+   "RightHandIndex1": [
+    -0.116,
+    1.529,
     0.284
    ],
    "RightHandIndex2": [
-    -0.092,
-    1.573,
-    0.289
+    -0.084,
+    1.555,
+    0.294
    ],
-   "RightHandPinky1": [
-    -0.092,
-    1.459,
-    0.302
+   "RightHandIndex3": [
+    -0.074,
+    1.559,
+    0.268
    ],
-   "LeftFoot": [
-    0.146,
-    0.119,
-    -0.28
-   ],
-   "RightFoot": [
-    -0.146,
-    0.119,
-    -0.28
+   "RightHandMiddle1": [
+    -0.109,
+    1.507,
+    0.296
    ]
   },
-  "morphs": [
-   "mouthOpen",
-   "mouthSmile"
+  "palm": [
+   -0.103,
+   1.492,
+   0.262
   ],
-  "meshes": [
-   {
-    "n": "EyeLeft",
-    "v": true,
-    "mat": "Wolf3D_Eye",
-    "tris": 206
-   },
-   {
-    "n": "EyeRight",
-    "v": true,
-    "mat": "Wolf3D_Eye",
-    "tris": 206
-   },
-   {
-    "n": "Wolf3D_Head",
-    "v": true,
-    "mat": "Wolf3D_Skin",
-    "tris": 4094
-   },
-   {
-    "n": "Wolf3D_Teeth",
-    "v": true,
-    "mat": "Wolf3D_Teeth",
-    "tris": 100
-   },
-   {
-    "n": "Wolf3D_Beard",
-    "v": false,
-    "mat": "Wolf3D_Beard",
-    "tris": 236
-   },
-   {
-    "n": "Wolf3D_Headwear",
-    "v": true,
-    "mat": "Wolf3D_Headwear",
-    "tris": 836
-   },
-   {
-    "n": "Wolf3D_Body",
-    "v": true,
-    "mat": "Wolf3D_Body",
-    "tris": 1674
-   },
-   {
-    "n": "Wolf3D_Outfit_Bottom",
-    "v": true,
-    "mat": "Wolf3D_Outfit_Bottom",
-    "tris": 2236
-   },
-   {
-    "n": "Wolf3D_Outfit_Footwear",
-    "v": true,
-    "mat": "Wolf3D_Outfit_Footwear",
-    "tris": 1148
-   },
-   {
-    "n": "Wolf3D_Outfit_Top",
-    "v": true,
-    "mat": "Wolf3D_Outfit_Top",
-    "tris": 3419
-   }
+  "bucket": [
+   -0.103,
+   1.474,
+   0.268
+  ]
+ },
+ "diag_h09_admire": {
+  "quality": "low",
+  "shot": "home_tank",
+  "size": [
+   540,
+   960
   ],
-  "cam": [
-   0.014,
-   1.588,
-   1.977
+  "errors": [],
+  "bones": {
+   "Head": [
+    0.09,
+    1.57,
+    -0.203
+   ],
+   "RightArm": [
+    -0.069,
+    1.448,
+    -0.263
+   ],
+   "RightForeArm": [
+    -0.145,
+    1.185,
+    -0.254
+   ],
+   "RightHand": [
+    -0.23,
+    1.066,
+    -0.061
+   ],
+   "RightHandIndex1": [
+    -0.246,
+    1.037,
+    0.032
+   ],
+   "RightHandIndex2": [
+    -0.213,
+    1.036,
+    0.06
+   ],
+   "RightHandIndex3": [
+    -0.196,
+    1.057,
+    0.054
+   ],
+   "RightHandMiddle1": [
+    -0.242,
+    1.015,
+    0.02
+   ]
+  },
+  "palm": [
+   -0.237,
+   1.034,
+   -0.011
+  ],
+  "bucket": [
+   -0.237,
+   1.016,
+   -0.005
   ]
  },
  "bench": {
-  "ms": 5,
+  "ms": 11.60000000000582,
   "quality": "low"
- },
- "diagFinal": {
-  "quality": "low",
-  "size": [
-   540,
-   960
-  ],
-  "render": {
-   "calls": 1,
-   "tris": 1
-  },
-  "errors": [],
-  "bones": {
-   "Hips": [
-    0,
-    0.977,
-    -0.23
-   ],
-   "Spine2": [
-    0,
-    1.313,
-    -0.24
-   ],
-   "Head": [
-    -0.005,
-    1.558,
-    -0.158
-   ],
-   "LeftArm": [
-    0.159,
-    1.444,
-    -0.222
-   ],
-   "LeftForeArm": [
-    0.309,
-    1.22,
-    -0.172
-   ],
-   "LeftHand": [
-    0.446,
-    1.276,
-    0.019
-   ],
-   "RightArm": [
-    -0.159,
-    1.444,
-    -0.244
-   ],
-   "RightForeArm": [
-    -0.122,
-    1.337,
-    0.005
-   ],
-   "RightHand": [
-    -0.11,
-    1.466,
-    0.209
-   ],
-   "RightHandIndex1": [
-    -0.1,
-    1.531,
-    0.284
-   ],
-   "RightHandIndex2": [
-    -0.092,
-    1.573,
-    0.289
-   ],
-   "RightHandPinky1": [
-    -0.092,
-    1.459,
-    0.302
-   ],
-   "LeftFoot": [
-    0.146,
-    0.119,
-    -0.28
-   ],
-   "RightFoot": [
-    -0.146,
-    0.119,
-    -0.28
-   ]
-  },
-  "morphs": [
-   "mouthOpen",
-   "mouthSmile"
-  ],
-  "meshes": [
-   {
-    "n": "EyeLeft",
-    "v": true,
-    "mat": "Wolf3D_Eye",
-    "tris": 206
-   },
-   {
-    "n": "EyeRight",
-    "v": true,
-    "mat": "Wolf3D_Eye",
-    "tris": 206
-   },
-   {
-    "n": "Wolf3D_Head",
-    "v": true,
-    "mat": "Wolf3D_Skin",
-    "tris": 4094
-   },
-   {
-    "n": "Wolf3D_Teeth",
-    "v": true,
-    "mat": "Wolf3D_Teeth",
-    "tris": 100
-   },
-   {
-    "n": "Wolf3D_Beard",
-    "v": false,
-    "mat": "Wolf3D_Beard",
-    "tris": 236
-   },
-   {
-    "n": "Wolf3D_Headwear",
-    "v": true,
-    "mat": "Wolf3D_Headwear",
-    "tris": 836
-   },
-   {
-    "n": "Wolf3D_Body",
-    "v": true,
-    "mat": "Wolf3D_Body",
-    "tris": 1674
-   },
-   {
-    "n": "Wolf3D_Outfit_Bottom",
-    "v": true,
-    "mat": "Wolf3D_Outfit_Bottom",
-    "tris": 2236
-   },
-   {
-    "n": "Wolf3D_Outfit_Footwear",
-    "v": true,
-    "mat": "Wolf3D_Outfit_Footwear",
-    "tris": 1148
-   },
-   {
-    "n": "Wolf3D_Outfit_Top",
-    "v": true,
-    "mat": "Wolf3D_Outfit_Top",
-    "tris": 3419
-   }
-  ],
-  "cam": [
-   0.014,
-   1.588,
-   1.977
-  ]
  }
 }
