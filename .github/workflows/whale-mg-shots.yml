@@ -22,13 +22,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: fetch deploy bundle
+      - name: build voice (edge-tts, Levantine male)
         run: |
-          set -e
-          curl -fsSL "[[file-download-link-XAH5]]" -o /tmp/bundle.tgz
-          mkdir -p "$GITHUB_WORKSPACE/whale-shark-mg"
-          tar -xzf /tmp/bundle.tgz -C "$GITHUB_WORKSPACE/whale-shark-mg"
-          ls -la "$GITHUB_WORKSPACE/whale-shark-mg"
+          python3 -m pip install --quiet edge-tts
+          if [ ! -s whale-shark-mg/voice.mp3 ]; then python3 whale-shark-mg/tools/make_voice.py; fi
+          ls -la whale-shark-mg/voice.mp3 || true
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
