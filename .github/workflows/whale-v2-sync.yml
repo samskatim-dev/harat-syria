@@ -1,0 +1,40 @@
+name: whale-v2-sync
+
+on:
+  push:
+    paths:
+      - '.github/workflows/whale-v2-sync.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: fetch + verify + commit
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p whale-shark-v2/tools
+          curl -fsSL --retry 3 -o whale-shark-v2/p01.txt "[[file-download-link-TMGP]]"
+          curl -fsSL --retry 3 -o whale-shark-v2/p02.txt "[[file-download-link-YK8M]]"
+          curl -fsSL --retry 3 -o whale-shark-v2/index.html "[[file-download-link-S76U]]"
+          curl -fsSL --retry 3 -o whale-shark-v2/tools/shots.mjs "[[file-download-link-VT9Z]]"
+          check() { h=$(git hash-object "$1"); [ "$h" = "$2" ] || { echo "BAD $1 $h != $2"; exit 1; }; }
+          check whale-shark-v2/p01.txt b04beff9b7401764eeab14a8718d0917efc71ac1
+          check whale-shark-v2/p02.txt 71d3c172e6f2e9000b59b868f8f2280e6aa726d2
+          check whale-shark-v2/index.html 30fb169e0cc5e24a5d4d37686939837910110810
+          check whale-shark-v2/tools/shots.mjs 3b9032b65e02984b5f9560989c26bcd5318a315a
+          git rm -f whale-shark-v2/p03.txt whale-shark-v2/p04.txt whale-shark-v2/p05.txt whale-shark-v2/p06.txt whale-shark-v2/p07.txt whale-shark-v2/p08.txt whale-shark-v2/p09.txt || true
+          git rm -f .github/workflows/whale-v2-sync.yml
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add whale-shark-v2/p01.txt whale-shark-v2/p02.txt whale-shark-v2/index.html whale-shark-v2/tools/shots.mjs
+          git commit -m "whale-shark-v2: v2 canvas deploy (p01, p02, index, shots tool)"
+          git pull --rebase origin main || true
+          git push origin main
