@@ -1,0 +1,324 @@
+{
+ "when": "2026-12-28T14:23:15.714Z",
+ "browser": "Chrome/159.0.8154.58",
+ "frames": [
+  {
+   "t": 3.2,
+   "name": "home",
+   "bytes": 88950,
+   "probe": {
+    "mean": 57,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 5.6,
+   "name": "home2",
+   "bytes": 98547,
+   "probe": {
+    "mean": 58,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 8.8,
+   "name": "whale",
+   "bytes": 110555,
+   "probe": {
+    "mean": 59,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 12.4,
+   "name": "grow",
+   "bytes": 90483,
+   "probe": {
+    "mean": 69,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 15,
+   "name": "crack",
+   "bytes": 97549,
+   "probe": {
+    "mean": 67,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 17.2,
+   "name": "flood",
+   "bytes": 94244,
+   "probe": {
+    "mean": 75,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 21,
+   "name": "pressure",
+   "bytes": 100742,
+   "probe": {
+    "mean": 56,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 25,
+   "name": "wall",
+   "bytes": 102765,
+   "probe": {
+    "mean": 67,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 27.6,
+   "name": "concrete",
+   "bytes": 96305,
+   "probe": {
+    "mean": 66,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 30,
+   "name": "opening",
+   "bytes": 82784,
+   "probe": {
+    "mean": 85,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 35,
+   "name": "green",
+   "bytes": 104453,
+   "probe": {
+    "mean": 65,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 40.5,
+   "name": "acrylic",
+   "bytes": 124143,
+   "probe": {
+    "mean": 33,
+    "nonblack": 86
+   }
+  },
+  {
+   "t": 45,
+   "name": "truck",
+   "bytes": 96166,
+   "probe": {
+    "mean": 53,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 51,
+   "name": "seam",
+   "bytes": 82158,
+   "probe": {
+    "mean": 47,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 59,
+   "name": "panel",
+   "bytes": 116052,
+   "probe": {
+    "mean": 47,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 65,
+   "name": "bolts",
+   "bytes": 110230,
+   "probe": {
+    "mean": 52,
+    "nonblack": 96
+   }
+  },
+  {
+   "t": 70,
+   "name": "frame",
+   "bytes": 99431,
+   "probe": {
+    "mean": 59,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 76,
+   "name": "seal",
+   "bytes": 107467,
+   "probe": {
+    "mean": 57,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 80.5,
+   "name": "flash",
+   "bytes": 96982,
+   "probe": {
+    "mean": 48,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 84.5,
+   "name": "roof",
+   "bytes": 114646,
+   "probe": {
+    "mean": 52,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 89,
+   "name": "arch",
+   "bytes": 108212,
+   "probe": {
+    "mean": 53,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 94.5,
+   "name": "tunnel",
+   "bytes": 121542,
+   "probe": {
+    "mean": 50,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 99.2,
+   "name": "globe",
+   "bytes": 146708,
+   "probe": {
+    "mean": 69,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 103.5,
+   "name": "plane",
+   "bytes": 108678,
+   "probe": {
+    "mean": 54,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 109,
+   "name": "dirty",
+   "bytes": 104845,
+   "probe": {
+    "mean": 48,
+    "nonblack": 96
+   }
+  },
+  {
+   "t": 115.5,
+   "name": "pumps",
+   "bytes": 113406,
+   "probe": {
+    "mean": 66,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 120,
+   "name": "bubbles",
+   "bytes": 111933,
+   "probe": {
+    "mean": 70,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 124.5,
+   "name": "cycle",
+   "bytes": 116669,
+   "probe": {
+    "mean": 48,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 131,
+   "name": "rise",
+   "bytes": 106874,
+   "probe": {
+    "mean": 67,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 137,
+   "name": "dark",
+   "bytes": 111639,
+   "probe": {
+    "mean": 43,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 141.5,
+   "name": "pass",
+   "bytes": 113794,
+   "probe": {
+    "mean": 58,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 145.2,
+   "name": "cutaway",
+   "bytes": 109414,
+   "probe": {
+    "mean": 74,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 149,
+   "name": "outro",
+   "bytes": 129243,
+   "probe": {
+    "mean": 68,
+    "nonblack": 100
+   }
+  }
+ ],
+ "errors": [],
+ "diag": {
+  "t": 0,
+  "ready": true,
+  "errors": [],
+  "caps": 346,
+  "shots": 32,
+  "style": "whale-shark-MG-2d-infographic",
+  "dur": 151.22,
+  "voice": false,
+  "voiceSrc": true
+ },
+ "voice": {
+  "url": true,
+  "diagVoice": true,
+  "src": true
+ },
+ "bootMs": 488,
+ "consoleErrors": [
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ]
+}
