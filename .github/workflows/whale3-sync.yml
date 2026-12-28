@@ -26,19 +26,12 @@ jobs:
       - name: verify bundle parts
         run: |
           set -e
-          python3 - <<'PY'
-import base64, glob, hashlib
-parts = sorted(glob.glob('whale-shark-3d/sync/part*.b64'))
-print('parts:', [p.split('/')[-1] for p in parts])
-buf = ''
-for p in parts:
-    s = ''.join(open(p, 'r', encoding='utf-8').read().split())
-    print('PART', p.split('/')[-1], len(s), hashlib.sha256(s.encode()).hexdigest()[:16])
-    buf += s
-raw = base64.b64decode(buf + '=' * (-len(buf) % 4))
-print('ZIP', len(raw), hashlib.sha256(raw).hexdigest())
-open('/tmp/site-sync.zip', 'wb').write(raw)
-PY
+          cd whale-shark-3d/sync
+          for f in part*.b64; do echo "PART $f $(tr -d '\n\r ' < "$f" | wc -c) $(tr -d '\n\r ' < "$f" | sha256sum | cut -c1-16)"; done
+          cat part*.b64 | tr -d '\n\r ' > /tmp/bundle.b64
+          echo "B64 $(wc -c < /tmp/bundle.b64)"
+          base64 -d /tmp/bundle.b64 > /tmp/site-sync.zip
+          echo "ZIP $(wc -c < /tmp/site-sync.zip) $(sha256sum /tmp/site-sync.zip | cut -d' ' -f1)"
       - name: unpack into whale-shark-3d
         run: |
           set -e
