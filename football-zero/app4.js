@@ -1,3 +1,62 @@
+  function fireSfx(prev, t) { for (var i = 0; i < SFX.length; i++) { var e = SFX[i]; if (e.t > prev && e.t <= t) playSfx(e); } }
+
+  /* ---------------- drawing: background ---------------- */
+  var noiseCv = null;
+  function makeNoise() {
+    var c = document.createElement('canvas'); c.width = 160; c.height = 160; var g = c.getContext('2d');
+    var im = g.createImageData(160, 160);
+    for (var i = 0; i < im.data.length; i += 4) { var v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 26; }
+    g.putImageData(im, 0, 0); noiseCv = c;
+  }
+  function drawBg(g, t) {
+    var acc = accentAt(t);
+    var grd = g.createRadialGradient(W * 0.5, H * 0.30, 80, W * 0.5, H * 0.42, 1250);
+    grd.addColorStop(0, '#0c1220'); grd.addColorStop(0.55, '#070a12'); grd.addColorStop(1, '#03040a');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    /* moving colour glows */
+    var bx = W * 0.5 + Math.sin(t * 0.35) * 140, by = H * 0.24 + Math.cos(t * 0.27) * 60;
+    var g1 = g.createRadialGradient(bx, by, 20, bx, by, 760);
+    g1.addColorStop(0, withAlpha(acc.a, 0.30)); g1.addColorStop(0.5, withAlpha(acc.a, 0.09)); g1.addColorStop(1, withAlpha(acc.a, 0));
+    g.fillStyle = g1; g.fillRect(0, 0, W, H);
+    var bx2 = W * 0.18 + Math.cos(t * 0.22) * 100, by2 = H * 0.80 + Math.sin(t * 0.3) * 90;
+    var g2 = g.createRadialGradient(bx2, by2, 20, bx2, by2, 700);
+    g2.addColorStop(0, withAlpha(acc.b, 0.24)); g2.addColorStop(0.55, withAlpha(acc.b, 0.07)); g2.addColorStop(1, withAlpha(acc.b, 0));
+    g.fillStyle = g2; g.fillRect(0, 0, W, H);
+    /* diagonal light streaks */
+    g.save(); g.translate(W / 2, H / 2); g.rotate(-0.42);
+    for (var i = -3; i <= 3; i++) {
+      var off = ((t * 46 + i * 260) % 1700) - 850;
+      var lg = g.createLinearGradient(off, 0, off + 150, 0);
+      lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(0.5, 'rgba(255,255,255,0.035)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = lg; g.fillRect(off, -1500, 150, 3000);
+    }
+    g.restore();
+    /* fine grid lines */
+    g.strokeStyle = 'rgba(255,255,255,0.028)'; g.lineWidth = 2;
+    for (var y = 120; y < H; y += 120) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+    /* gold dust particles */
+    for (var p = 0; p < 64; p++) {
+      var h1 = hash(p * 3.1), h2 = hash(p * 7.7 + 2), h3 = hash(p * 1.3 + 9);
+      var px = ((h1 * W + t * (10 + h3 * 26)) % W + W) % W;
+      var py = ((h2 * H - t * (16 + h3 * 42)) % H + H) % H;
+      var pr = 1.2 + h3 * 3.4, pa = 0.10 + 0.35 * Math.abs(Math.sin(t * (0.4 + h3) + p));
+      g.fillStyle = 'rgba(245,196,81,' + pa.toFixed(3) + ')';
+      circle(g, px, py, pr); g.fill();
+    }
+    /* vignette */
+    var v = g.createRadialGradient(W / 2, H / 2, 480, W / 2, H / 2, 1280);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.72)');
+    g.fillStyle = v; g.fillRect(0, 0, W, H);
+    /* grain */
+    if (noiseCv) {
+      g.save(); g.globalAlpha = 0.55;
+      var ox = Math.floor(hash(Math.floor(t * 24)) * 160), oy = Math.floor(hash(Math.floor(t * 24) + 5) * 160);
+      g.translate(-ox, -oy);
+      g.fillStyle = g.createPattern(noiseCv, 'repeat'); g.fillRect(0, 0, W + 160, H + 160);
+      g.restore();
+    }
+  }
+
   /* ---------------- drawing: header ---------------- */
   function drawHeader(g, t) {
     g.save(); g.textBaseline = 'middle';
@@ -23,7 +82,7 @@
 
   /* ---------------- drawing: chips strip ---------------- */
   function drawChips(g, t) {
-    if (t < 8.45 || t > 49.2) return;
+    if (t < CLUBS[0].t0 || t > OUTRO_T) return;
     var cur = clubAt(t);
     for (var i = 0; i < CLUBS.length; i++) {
       var c = CLUBS[i]; if (t < c.t0) continue;
@@ -54,118 +113,3 @@
     var k = font + '|' + s; if (mcache[k] != null) return mcache[k];
     g.save(); g.font = font; var w = g.measureText(s).width; g.restore(); mcache[k] = w; return w;
   }
-  function drawCaption(g, t) {
-    var chunk = null;
-    for (var i = 0; i < CHUNKS.length; i++) { if (t >= CHUNKS[i].t0 - 0.04 && t < CHUNKS[i].t1) { chunk = CHUNKS[i]; break; } }
-    if (!chunk) return;
-    var ws = chunk.words, fs = 76, space = 20, font = '900 ' + fs + 'px ' + FONT;
-    var total = 0;
-    for (var k = 0; k < ws.length; k++) total += tw(g, ws[k].w, font);
-    total += space * (ws.length - 1);
-    if (total > 940) { var f2 = fs * 940 / total; font = '900 ' + f2 + 'px ' + FONT; fs = f2; space = fs * 0.26; total = 0; for (k = 0; k < ws.length; k++) total += tw(g, ws[k].w, font); total += space * (ws.length - 1); }
-    var cx = 540, cy = 1552, x = cx + total / 2;
-    g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    for (k = 0; k < ws.length; k++) {
-      var wd = ws[k], ww = tw(g, wd.w, font);
-      var appear = seg(t, wd.t - 0.06, wd.t + 0.10);
-      if (appear > 0) {
-        var active = t < wd.t + Math.max(wd.d, 0.26);
-        var pop = 1 + 0.16 * (1 - outCubic(appear));
-        var dy = (1 - outCubic(appear)) * 16;
-        g.save(); g.translate(x - ww / 2, cy + dy); g.scale(pop, pop);
-        g.font = font;
-        g.strokeStyle = 'rgba(0,0,0,0.94)'; g.lineWidth = fs * 0.17; g.strokeText(wd.w, 0, 0);
-        g.fillStyle = active ? GOLD2 : WHITE; g.fillText(wd.w, 0, 0);
-        g.restore();
-      }
-      x -= ww + space;
-    }
-    g.restore();
-  }
-
-  /* ---------------- drawing: hook ---------------- */
-  function drawHook(g, t) {
-    var pIn = seg(t, 0.04, 0.55);
-    var sc = lerp(2.6, 1, outQuint(pIn));
-    /* burst ring */
-    var rp = seg(t, 0.05, 0.75);
-    if (rp > 0 && rp < 1) {
-      g.save(); g.globalAlpha = (1 - rp) * 0.8; g.strokeStyle = GOLD; g.lineWidth = 10 * (1 - rp) + 2;
-      circle(g, 540, 500, 120 + rp * 520); g.stroke(); g.restore();
-    }
-    drawCrest(g, 'realmadrid', 540, 490, 340 * sc, 1, (1 - outCubic(pIn)) * -0.7, '#F5C451');
-    /* name */
-    var pn = seg(t, 0.35, 0.8);
-    if (pn > 0) {
-      g.save(); g.globalAlpha = pn; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.font = '900 100px ' + FONT; g.fillStyle = '#fff';
-      g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = 24;
-      g.fillText('ريال مدريد', 540, 780 + (1 - outCubic(pn)) * 40);
-      g.restore();
-    }
-    /* two zero-season chips */
-    var times = [2.08, 2.5];
-    for (var i = 0; i < 2; i++) {
-      var p = seg(t, times[i], times[i] + 0.34); if (p <= 0) continue;
-      var s = outBack(p, 2.2), cx = 540 + (i === 0 ? -135 : 135), cy = 1000;
-      g.save(); g.translate(cx, cy); g.scale(s, s); g.rotate((1 - p) * (i ? 0.4 : -0.4));
-      var grd = g.createLinearGradient(0, -95, 0, 95);
-      grd.addColorStop(0, '#ff4a55'); grd.addColorStop(1, '#8c0d1c');
-      g.fillStyle = grd; rr(g, -95, -95, 190, 190, 30); g.fill();
-      g.strokeStyle = GOLD; g.lineWidth = 6; rr(g, -95, -95, 190, 190, 30); g.stroke();
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillStyle = '#fff'; g.font = '900 82px ' + FONT; g.fillText('0', 0, -8);
-      g.fillStyle = 'rgba(255,255,255,0.85)'; g.font = '700 30px ' + FONT; g.fillText('موسم صفري', 0, 54);
-      g.restore();
-    }
-    var pl = seg(t, 3.62, 4.0);
-    if (pl > 0) {
-      g.save(); g.globalAlpha = pl; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.font = '900 62px ' + FONT; g.fillStyle = GOLD;
-      g.fillText('موسمين صفريين', 540, 1200 + (1 - outCubic(pl)) * 30);
-      g.restore();
-    }
-  }
-
-  /* ---------------- drawing: intro ---------------- */
-  function drawIntro(g, t) {
-    var lt = t - 5.25;
-    /* title */
-    var pt = seg(lt, 0.04, 0.4);
-    g.save(); g.globalAlpha = pt; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '900 78px ' + FONT; g.fillStyle = '#fff';
-    g.fillText('الأندية الكبيرة', 540, 300 - (1 - outCubic(pt)) * 30);
-    g.restore();
-    /* big 25 */
-    var p25 = seg(lt, 0.15, 1.15);
-    var val = Math.round(25 * outCubic(p25));
-    g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '900 300px ' + FONT;
-    g.fillStyle = GOLD; g.shadowColor = 'rgba(245,196,81,0.55)'; g.shadowBlur = 40;
-    g.fillText(String(val), 430, 520);
-    g.shadowBlur = 0; g.font = '900 86px ' + FONT; g.fillStyle = '#fff';
-    g.textAlign = 'left'; g.fillText('سنة', 590, 575);
-    g.restore();
-    /* six crests */
-    var pos = [[225, 830], [540, 800], [855, 830], [225, 1090], [540, 1120], [855, 1090]];
-    for (var i = 0; i < CLUBS.length && i < 6; i++) {
-      var p = seg(lt, 0.3 + i * 0.1, 0.72 + i * 0.1); if (p <= 0) continue;
-      var s = outBack(p, 1.9);
-      var fx = lerp((i % 3 - 1) * 900 + 540, pos[i][0], outCubic(p));
-      var fy = lerp(i < 3 ? -200 : H + 200, pos[i][1], outCubic(p));
-      drawCrest(g, CLUBS[i].id, fx, fy, 200 * s, clamp(p * 2, 0, 1), (1 - p) * 0.8, CLUBS[i].c1);
-    }
-    /* question banner */
-    var pq = seg(lt, 1.3, 1.7);
-    if (pq > 0) {
-      var s2 = outBack(pq, 1.6);
-      g.save(); g.translate(540, 1318); g.scale(s2, s2);
-      g.fillStyle = 'rgba(6,8,14,0.82)'; rr(g, -430, -62, 860, 124, 62); g.fill();
-      g.strokeStyle = GOLD; g.lineWidth = 4; rr(g, -430, -62, 860, 124, 62); g.stroke();
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.font = '900 56px ' + FONT; g.fillStyle = GOLD2;
-      g.fillText('بكم موسم صفري طلعوا؟', 0, 2);
-      g.restore();
-    }
-  }
-
