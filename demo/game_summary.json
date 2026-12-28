@@ -1,5 +1,5 @@
 {
- "when": "2026-12-26T14:57:52.459Z",
+ "when": "2026-12-28T05:20:44.538Z",
  "checks": {
   "all_loaded": true,
   "no_js_errors": true,
@@ -7,7 +7,7 @@
   "rig_ok": true,
   "cities": 55,
   "border_pts": 40,
-  "loot_total": 105,
+  "loot_total": 108,
   "road_segs": 132,
   "road_km": 5254.1,
   "gas_stations": 10,
@@ -68,7 +68,7 @@
   "botPool": 3,
   "rigOk": true,
   "zoneOn": true,
-  "loot": 105,
+  "loot": 108,
   "borderPts": 40,
   "roads": 132,
   "landmarks": 2,
@@ -424,8 +424,8 @@
   "flags": 65,
   "posters": 0,
   "planePath": {
-   "ang": 3.441,
-   "off": -194,
+   "ang": 6.128,
+   "off": 235,
    "inside": 7
   },
   "gun": {
@@ -522,7 +522,7 @@
     "roads": 132,
     "land": 2
    },
-   "syria_loot": 108,
+   "syria_loot": 107,
    "syria_roads": {
     "segs": 132,
     "km": 5254.1
@@ -681,7 +681,7 @@
     "live": 1
    },
    "nade_boom": {
-    "hp": 0,
+    "hp": -18,
     "ex": 1
    },
    "gfx": {
@@ -714,7 +714,7 @@
    "settings_saved": 1.7,
    "hud_ok": "18 / 150",
    "planePaths": {
-    "distinct": 4,
+    "distinct": 5,
     "crossOk": 5
    },
    "plane_dur": 26,
