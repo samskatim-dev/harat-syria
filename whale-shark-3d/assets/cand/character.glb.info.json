@@ -1,0 +1,551 @@
+{
+ "size": 1838884,
+ "binBytes": 1806760,
+ "generator": "Ready Player Me",
+ "version": "2.0",
+ "nodeCount": 78,
+ "nodes": [
+  "HeadTop_End",
+  "LeftEye",
+  "RightEye",
+  "Head",
+  "Neck",
+  "LeftHandThumb4",
+  "LeftHandThumb3",
+  "LeftHandThumb2",
+  "LeftHandThumb1",
+  "LeftHandIndex4",
+  "LeftHandIndex3",
+  "LeftHandIndex2",
+  "LeftHandIndex1",
+  "LeftHandMiddle4",
+  "LeftHandMiddle3",
+  "LeftHandMiddle2",
+  "LeftHandMiddle1",
+  "LeftHandRing4",
+  "LeftHandRing3",
+  "LeftHandRing2",
+  "LeftHandRing1",
+  "LeftHandPinky4",
+  "LeftHandPinky3",
+  "LeftHandPinky2",
+  "LeftHandPinky1",
+  "LeftHand",
+  "LeftForeArm",
+  "LeftArm",
+  "LeftShoulder",
+  "RightHandThumb4",
+  "RightHandThumb3",
+  "RightHandThumb2",
+  "RightHandThumb1",
+  "RightHandIndex4",
+  "RightHandIndex3",
+  "RightHandIndex2",
+  "RightHandIndex1",
+  "RightHandMiddle4",
+  "RightHandMiddle3",
+  "RightHandMiddle2",
+  "RightHandMiddle1",
+  "RightHandRing4",
+  "RightHandRing3",
+  "RightHandRing2",
+  "RightHandRing1",
+  "RightHandPinky4",
+  "RightHandPinky3",
+  "RightHandPinky2",
+  "RightHandPinky1",
+  "RightHand",
+  "RightForeArm",
+  "RightArm",
+  "RightShoulder",
+  "Spine2",
+  "Spine1",
+  "Spine",
+  "LeftToe_End",
+  "LeftToeBase",
+  "LeftFoot",
+  "LeftLeg",
+  "LeftUpLeg",
+  "RightToe_End",
+  "RightToeBase",
+  "RightFoot",
+  "RightLeg",
+  "RightUpLeg",
+  "Hips",
+  "EyeLeft",
+  "EyeRight",
+  "Wolf3D_Head",
+  "Wolf3D_Teeth",
+  "Armature",
+  "Wolf3D_Beard",
+  "Wolf3D_Headwear",
+  "Wolf3D_Body",
+  "Wolf3D_Outfit_Bottom",
+  "Wolf3D_Outfit_Footwear",
+  "Wolf3D_Outfit_Top"
+ ],
+ "skins": [
+  {
+   "name": "Armature",
+   "joints": 67,
+   "jointNames": [
+    "Hips",
+    "Spine",
+    "Spine1",
+    "Spine2",
+    "Neck",
+    "Head",
+    "HeadTop_End",
+    "LeftEye",
+    "RightEye",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "LeftHandThumb1",
+    "LeftHandThumb2",
+    "LeftHandThumb3",
+    "LeftHandThumb4",
+    "LeftHandIndex1",
+    "LeftHandIndex2",
+    "LeftHandIndex3",
+    "LeftHandIndex4",
+    "LeftHandMiddle1",
+    "LeftHandMiddle2",
+    "LeftHandMiddle3",
+    "LeftHandMiddle4",
+    "LeftHandRing1",
+    "LeftHandRing2",
+    "LeftHandRing3",
+    "LeftHandRing4",
+    "LeftHandPinky1",
+    "LeftHandPinky2",
+    "LeftHandPinky3",
+    "LeftHandPinky4",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "RightHandThumb1",
+    "RightHandThumb2",
+    "RightHandThumb3",
+    "RightHandThumb4",
+    "RightHandIndex1",
+    "RightHandIndex2",
+    "RightHandIndex3",
+    "RightHandIndex4",
+    "RightHandMiddle1",
+    "RightHandMiddle2",
+    "RightHandMiddle3",
+    "RightHandMiddle4",
+    "RightHandRing1",
+    "RightHandRing2",
+    "RightHandRing3",
+    "RightHandRing4",
+    "RightHandPinky1",
+    "RightHandPinky2",
+    "RightHandPinky3",
+    "RightHandPinky4",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "LeftToe_End",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase",
+    "RightToe_End"
+   ]
+  }
+ ],
+ "animations": [],
+ "meshes": [
+  {
+   "name": "EyeLeft",
+   "prims": 1,
+   "tris": 206,
+   "verts": 120,
+   "morphTargets": 2,
+   "targetNames": [
+    "mouthOpen",
+    "mouthSmile"
+   ],
+   "materials": [
+    0
+   ],
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ]
+  },
+  {
+   "name": "EyeRight",
+   "prims": 1,
+   "tris": 206,
+   "verts": 120,
+   "morphTargets": 2,
+   "targetNames": [
+    "mouthOpen",
+    "mouthSmile"
+   ],
+   "materials": [
+    0
+   ],
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ]
+  },
+  {
+   "name": "Wolf3D_Head",
+   "prims": 1,
+   "tris": 4094,
+   "verts": 2162,
+   "morphTargets": 2,
+   "targetNames": [
+    "mouthOpen",
+    "mouthSmile"
+   ],
+   "materials": [
+    1
+   ],
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ]
+  },
+  {
+   "name": "Wolf3D_Teeth",
+   "prims": 1,
+   "tris": 100,
+   "verts": 84,
+   "morphTargets": 2,
+   "targetNames": [
+    "mouthOpen",
+    "mouthSmile"
+   ],
+   "materials": [
+    2
+   ],
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ]
+  },
+  {
+   "name": "Wolf3D_Beard",
+   "prims": 1,
+   "tris": 236,
+   "verts": 143,
+   "morphTargets": 2,
+   "targetNames": [
+    "mouthOpen",
+    "mouthSmile"
+   ],
+   "materials": [
+    3
+   ],
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ]
+  },
+  {
+   "name": "Mesh",
+   "prims": 1,
+   "tris": 2498,
+   "verts": 1486,
+   "morphTargets": 0,
+   "targetNames": null,
+   "materials": [
+    4
+   ],
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ]
+  },
+  {
+   "name": "Wolf3D_Body",
+   "prims": 1,
+   "tris": 1674,
+   "verts": 1108,
+   "morphTargets": 0,
+   "targetNames": null,
+   "materials": [
+    5
+   ],
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TANGENT",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ]
+  },
+  {
+   "name": "Wolf3D_Outfit_Bottom",
+   "prims": 1,
+   "tris": 2236,
+   "verts": 1418,
+   "morphTargets": 0,
+   "targetNames": null,
+   "materials": [
+    6
+   ],
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TANGENT",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ]
+  },
+  {
+   "name": "Wolf3D_Outfit_Footwear",
+   "prims": 1,
+   "tris": 1148,
+   "verts": 704,
+   "morphTargets": 0,
+   "targetNames": null,
+   "materials": [
+    7
+   ],
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TANGENT",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ]
+  },
+  {
+   "name": "Wolf3D_Outfit_Top",
+   "prims": 1,
+   "tris": 3419,
+   "verts": 2251,
+   "morphTargets": 0,
+   "targetNames": null,
+   "materials": [
+    8
+   ],
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TANGENT",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ]
+  }
+ ],
+ "totalTris": 15817,
+ "materials": [
+  {
+   "name": "Wolf3D_Eye",
+   "alphaMode": null,
+   "doubleSided": null,
+   "hasTex": true
+  },
+  {
+   "name": "Wolf3D_Skin",
+   "alphaMode": null,
+   "doubleSided": null,
+   "hasTex": true
+  },
+  {
+   "name": "Wolf3D_Teeth",
+   "alphaMode": null,
+   "doubleSided": true,
+   "hasTex": true
+  },
+  {
+   "name": "Wolf3D_Beard",
+   "alphaMode": null,
+   "doubleSided": null,
+   "hasTex": true
+  },
+  {
+   "name": "Wolf3D_Headwear",
+   "alphaMode": null,
+   "doubleSided": true,
+   "hasTex": true
+  },
+  {
+   "name": "Wolf3D_Body",
+   "alphaMode": null,
+   "doubleSided": null,
+   "hasTex": true
+  },
+  {
+   "name": "Wolf3D_Outfit_Bottom",
+   "alphaMode": null,
+   "doubleSided": null,
+   "hasTex": true
+  },
+  {
+   "name": "Wolf3D_Outfit_Footwear",
+   "alphaMode": null,
+   "doubleSided": null,
+   "hasTex": true
+  },
+  {
+   "name": "Wolf3D_Outfit_Top",
+   "alphaMode": null,
+   "doubleSided": null,
+   "hasTex": true
+  }
+ ],
+ "images": [
+  {
+   "mime": "image/jpeg",
+   "name": "Wolf3D_Teeth",
+   "bv": 0,
+   "bytes": 1945
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "baseColor",
+   "bv": 1,
+   "bytes": 34003
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "baseColor",
+   "bv": 2,
+   "bytes": 7944
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "beard-26-N",
+   "bv": 3,
+   "bytes": 4362
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "baseColor",
+   "bv": 4,
+   "bytes": 267
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "headwear-cowboy-03-N",
+   "bv": 5,
+   "bytes": 402781
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "headwear-cowboy-05-D",
+   "bv": 6,
+   "bytes": 240153
+  },
+  {
+   "mime": "image/png",
+   "name": "headwear-cowboy-03-R",
+   "bv": 7,
+   "bytes": 114305
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "body-athletic-m-N",
+   "bv": 8,
+   "bytes": 12388
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "outfit-wedding-02-v2-m-bottom-N",
+   "bv": 9,
+   "bytes": 11860
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "outfit-wedding-01-v2-m-bottom-D",
+   "bv": 10,
+   "bytes": 83011
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "outfit-wedding-02-v2-m-bottom-M-outfit-wedding-02-v2-m-bottom-R",
+   "bv": 11,
+   "bytes": 3980
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "outfit-wedding-02-v2-m-footwear-N",
+   "bv": 12,
+   "bytes": 21839
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "outfit-wedding-01-v2-m-footwear-D",
+   "bv": 13,
+   "bytes": 14574
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "outfit-wedding-02-v2-m-footwear-R",
+   "bv": 14,
+   "bytes": 10169
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "outfit-wedding-02-v2-m-top-N",
+   "bv": 15,
+   "bytes": 14142
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "outfit-wedding-01-v2-m-top-D",
+   "bv": 16,
+   "bytes": 71134
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "outfit-wedding-02-v2-m-top-M-outfit-wedding-02-v2-m-top-R",
+   "bv": 17,
+   "bytes": 7067
+  },
+  {
+   "mime": "image/jpeg",
+   "name": "baseColor",
+   "bv": 18,
+   "bytes": 269
+  }
+ ],
+ "textures": 19,
+ "bounds": {
+  "min": [
+   -0.531,
+   -0.001,
+   -0.154
+  ],
+  "max": [
+   0.531,
+   1.873,
+   0.226
+  ]
+ },
+ "extensionsUsed": null
+}

@@ -1,0 +1,252 @@
+{
+ "size": 2930032,
+ "binBytes": 2601840,
+ "generator": "Khronos glTF Blender I/O v1.1.46",
+ "version": "2.0",
+ "nodeCount": 70,
+ "nodes": [
+  "mixamorig:HeadTop_End",
+  "mixamorig:LeftEye",
+  "mixamorig:RightEye",
+  "mixamorig:Head",
+  "mixamorig:Neck",
+  "mixamorig:LeftHandThumb4",
+  "mixamorig:LeftHandThumb3",
+  "mixamorig:LeftHandThumb2",
+  "mixamorig:LeftHandThumb1",
+  "mixamorig:LeftHandIndex4",
+  "mixamorig:LeftHandIndex3",
+  "mixamorig:LeftHandIndex2",
+  "mixamorig:LeftHandIndex1",
+  "mixamorig:LeftHandMiddle4",
+  "mixamorig:LeftHandMiddle3",
+  "mixamorig:LeftHandMiddle2",
+  "mixamorig:LeftHandMiddle1",
+  "mixamorig:LeftHandRing4",
+  "mixamorig:LeftHandRing3",
+  "mixamorig:LeftHandRing2",
+  "mixamorig:LeftHandRing1",
+  "mixamorig:LeftHandPinky4",
+  "mixamorig:LeftHandPinky3",
+  "mixamorig:LeftHandPinky2",
+  "mixamorig:LeftHandPinky1",
+  "mixamorig:LeftHand",
+  "mixamorig:LeftForeArm",
+  "mixamorig:LeftArm",
+  "mixamorig:LeftShoulder",
+  "mixamorig:RightHandPinky4",
+  "mixamorig:RightHandPinky3",
+  "mixamorig:RightHandPinky2",
+  "mixamorig:RightHandPinky1",
+  "mixamorig:RightHandRing4",
+  "mixamorig:RightHandRing3",
+  "mixamorig:RightHandRing2",
+  "mixamorig:RightHandRing1",
+  "mixamorig:RightHandMiddle4",
+  "mixamorig:RightHandMiddle3",
+  "mixamorig:RightHandMiddle2",
+  "mixamorig:RightHandMiddle1",
+  "mixamorig:RightHandIndex4",
+  "mixamorig:RightHandIndex3",
+  "mixamorig:RightHandIndex2",
+  "mixamorig:RightHandIndex1",
+  "mixamorig:RightHandThumb4",
+  "mixamorig:RightHandThumb3",
+  "mixamorig:RightHandThumb2",
+  "mixamorig:RightHandThumb1",
+  "mixamorig:RightHand",
+  "mixamorig:RightForeArm",
+  "mixamorig:RightArm",
+  "mixamorig:RightShoulder",
+  "mixamorig:Spine2",
+  "mixamorig:Spine1",
+  "mixamorig:Spine",
+  "mixamorig:LeftToe_End",
+  "mixamorig:LeftToeBase",
+  "mixamorig:LeftFoot",
+  "mixamorig:LeftLeg",
+  "mixamorig:LeftUpLeg",
+  "mixamorig:RightToe_End",
+  "mixamorig:RightToeBase",
+  "mixamorig:RightFoot",
+  "mixamorig:RightLeg",
+  "mixamorig:RightUpLeg",
+  "mixamorig:Hips",
+  "Beta_Joints",
+  "Beta_Surface",
+  "Armature"
+ ],
+ "skins": [
+  {
+   "name": "Armature",
+   "joints": 67,
+   "jointNames": [
+    "mixamorig:Hips",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2",
+    "mixamorig:Neck",
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "mixamorig:LeftEye",
+    "mixamorig:RightEye",
+    "mixamorig:LeftShoulder",
+    "mixamorig:LeftArm",
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand",
+    "mixamorig:LeftHandThumb1",
+    "mixamorig:LeftHandThumb2",
+    "mixamorig:LeftHandThumb3",
+    "mixamorig:LeftHandThumb4",
+    "mixamorig:LeftHandIndex1",
+    "mixamorig:LeftHandIndex2",
+    "mixamorig:LeftHandIndex3",
+    "mixamorig:LeftHandIndex4",
+    "mixamorig:LeftHandMiddle1",
+    "mixamorig:LeftHandMiddle2",
+    "mixamorig:LeftHandMiddle3",
+    "mixamorig:LeftHandMiddle4",
+    "mixamorig:LeftHandRing1",
+    "mixamorig:LeftHandRing2",
+    "mixamorig:LeftHandRing3",
+    "mixamorig:LeftHandRing4",
+    "mixamorig:LeftHandPinky1",
+    "mixamorig:LeftHandPinky2",
+    "mixamorig:LeftHandPinky3",
+    "mixamorig:LeftHandPinky4",
+    "mixamorig:RightShoulder",
+    "mixamorig:RightArm",
+    "mixamorig:RightForeArm",
+    "mixamorig:RightHand",
+    "mixamorig:RightHandPinky1",
+    "mixamorig:RightHandPinky2",
+    "mixamorig:RightHandPinky3",
+    "mixamorig:RightHandPinky4",
+    "mixamorig:RightHandRing1",
+    "mixamorig:RightHandRing2",
+    "mixamorig:RightHandRing3",
+    "mixamorig:RightHandRing4",
+    "mixamorig:RightHandMiddle1",
+    "mixamorig:RightHandMiddle2",
+    "mixamorig:RightHandMiddle3",
+    "mixamorig:RightHandMiddle4",
+    "mixamorig:RightHandIndex1",
+    "mixamorig:RightHandIndex2",
+    "mixamorig:RightHandIndex3",
+    "mixamorig:RightHandIndex4",
+    "mixamorig:RightHandThumb1",
+    "mixamorig:RightHandThumb2",
+    "mixamorig:RightHandThumb3",
+    "mixamorig:RightHandThumb4",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftFoot",
+    "mixamorig:LeftToeBase",
+    "mixamorig:LeftToe_End",
+    "mixamorig:RightUpLeg",
+    "mixamorig:RightLeg",
+    "mixamorig:RightFoot",
+    "mixamorig:RightToeBase",
+    "mixamorig:RightToe_End"
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "name": "agree",
+   "channels": 201
+  },
+  {
+   "name": "headShake",
+   "channels": 201
+  },
+  {
+   "name": "idle",
+   "channels": 201
+  },
+  {
+   "name": "run",
+   "channels": 201
+  },
+  {
+   "name": "sad_pose",
+   "channels": 201
+  },
+  {
+   "name": "sneak_pose",
+   "channels": 201
+  },
+  {
+   "name": "walk",
+   "channels": 201
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Mesh",
+   "prims": 1,
+   "tris": 20840,
+   "verts": 12473,
+   "morphTargets": 0,
+   "targetNames": null,
+   "materials": [
+    0
+   ],
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ]
+  },
+  {
+   "name": "Mesh.001",
+   "prims": 1,
+   "tris": 28272,
+   "verts": 15901,
+   "morphTargets": 0,
+   "targetNames": null,
+   "materials": [
+    1
+   ],
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ]
+  }
+ ],
+ "totalTris": 49112,
+ "materials": [
+  {
+   "name": "Beta_Joints_MAT",
+   "alphaMode": null,
+   "doubleSided": true,
+   "hasTex": false
+  },
+  {
+   "name": "asdf1:Beta_HighLimbsGeoSG2",
+   "alphaMode": null,
+   "doubleSided": true,
+   "hasTex": false
+  }
+ ],
+ "images": [],
+ "textures": 0,
+ "bounds": {
+  "min": [
+   -0.903,
+   -0.003,
+   -0.144
+  ],
+  "max": [
+   0.903,
+   1.806,
+   0.177
+  ]
+ },
+ "extensionsUsed": null
+}

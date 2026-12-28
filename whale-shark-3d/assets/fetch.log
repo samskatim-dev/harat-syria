@@ -1,7 +1,3 @@
-character.glb http=000ERR size=0 url=https://models.readyplayer.me/6185a4acfb622cf1cdc49348.glb
-
-character_m.glb http=000ERR size=0 url=https://models.readyplayer.me/6185a4acfb622cf1cdc49348.glb?morphTargets=ARKit&textureAtlas=1024&textureSizeLimit=1024&textureFormat=jpeg
-
-character_api.glb http=000ERR size=0 url=https://api.readyplayer.me/v1/avatars/6185a4acfb622cf1cdc49348.glb
-
---- nafis dirs ---
+character.glb http=200 size=1838884
+xbot.glb http=200 size=2930032
+michelle.glb http=200 size=3276888
