@@ -1,263 +1,317 @@
 {
- "when": "2026-12-28T14:33:46.024Z",
+ "when": "2026-12-28T14:49:45.843Z",
  "browser": "Chrome/159.0.8154.58",
  "frames": [
   {
    "t": 0.55,
    "name": "hook_slam",
-   "bytes": 316722,
+   "bytes": 315549,
    "probe": {
-    "mean": 36.5,
-    "nonblack": 0.82
+    "mean": 35.2,
+    "nonblack": 0.81
    }
   },
   {
    "t": 1.6,
    "name": "hook",
-   "bytes": 309975,
+   "bytes": 308232,
    "probe": {
-    "mean": 36.7,
-    "nonblack": 0.81
+    "mean": 36.6,
+    "nonblack": 0.83
    }
   },
   {
-   "t": 2.7,
+   "t": 2.79,
    "name": "hook_chips",
-   "bytes": 315582,
+   "bytes": 312592,
    "probe": {
-    "mean": 40.4,
-    "nonblack": 0.83
-   }
-  },
-  {
-   "t": 4.3,
-   "name": "hook_label",
-   "bytes": 324995,
-   "probe": {
-    "mean": 41.1,
-    "nonblack": 0.81
-   }
-  },
-  {
-   "t": 5.6,
-   "name": "intro_25",
-   "bytes": 304954,
-   "probe": {
-    "mean": 34.6,
-    "nonblack": 0.83
-   }
-  },
-  {
-   "t": 7.5,
-   "name": "intro_question",
-   "bytes": 346814,
-   "probe": {
-    "mean": 43.6,
-    "nonblack": 0.8
-   }
-  },
-  {
-   "t": 8.9,
-   "name": "bayern_crest",
-   "bytes": 338832,
-   "probe": {
-    "mean": 33.6,
-    "nonblack": 0.8
-   }
-  },
-  {
-   "t": 10.9,
-   "name": "bayern_count",
-   "bytes": 347422,
-   "probe": {
-    "mean": 37.3,
-    "nonblack": 0.79
-   }
-  },
-  {
-   "t": 12.3,
-   "name": "juve_crest",
-   "bytes": 316148,
-   "probe": {
-    "mean": 39.2,
-    "nonblack": 0.74
-   }
-  },
-  {
-   "t": 14.6,
-   "name": "juve_count",
-   "bytes": 262006,
-   "probe": {
-    "mean": 42,
-    "nonblack": 0.77
-   }
-  },
-  {
-   "t": 16.8,
-   "name": "juve_hais",
-   "bytes": 302573,
-   "probe": {
-    "mean": 43.3,
-    "nonblack": 0.65
-   }
-  },
-  {
-   "t": 19.3,
-   "name": "juve_beforeafter",
-   "bytes": 297100,
-   "probe": {
-    "mean": 42.2,
-    "nonblack": 0.64
-   }
-  },
-  {
-   "t": 21.6,
-   "name": "liv_crest",
-   "bytes": 318237,
-   "probe": {
-    "mean": 33.5,
-    "nonblack": 0.81
-   }
-  },
-  {
-   "t": 24.3,
-   "name": "liv_count",
-   "bytes": 333958,
-   "probe": {
-    "mean": 37.7,
+    "mean": 37.9,
     "nonblack": 0.82
    }
   },
   {
-   "t": 26.9,
-   "name": "liv_bad",
-   "bytes": 296370,
+   "t": 4.41,
+   "name": "hook_label",
+   "bytes": 323758,
    "probe": {
-    "mean": 35.4,
-    "nonblack": 0.69
+    "mean": 40.5,
+    "nonblack": 0.81
    }
   },
   {
-   "t": 29.3,
-   "name": "utd_crest",
-   "bytes": 328228,
+   "t": 5.87,
+   "name": "intro_25",
+   "bytes": 347489,
    "probe": {
-    "mean": 35.8,
+    "mean": 43.1,
     "nonblack": 0.84
    }
   },
   {
-   "t": 31.6,
-   "name": "utd_count",
-   "bytes": 299348,
+   "t": 8.68,
+   "name": "intro_question",
+   "bytes": 345319,
    "probe": {
-    "mean": 39.5,
-    "nonblack": 0.85
+    "mean": 44.5,
+    "nonblack": 0.83
    }
   },
   {
-   "t": 34.2,
-   "name": "utd_ferguson",
-   "bytes": 305803,
+   "t": 11.2,
+   "name": "bayern_crest",
+   "bytes": 337763,
    "probe": {
-    "mean": 34.9,
-    "nonblack": 0.68
+    "mean": 33.1,
+    "nonblack": 0.78
    }
   },
   {
-   "t": 37.4,
-   "name": "barca_crest",
-   "bytes": 322607,
+   "t": 15.88,
+   "name": "bayern_count",
+   "bytes": 229212,
    "probe": {
-    "mean": 30.8,
+    "mean": 30.2,
+    "nonblack": 0.82
+   }
+  },
+  {
+   "t": 15.93,
+   "name": "bayern_mid",
+   "bytes": 192115,
+   "probe": {
+    "mean": 73.5,
+    "nonblack": 1
+   }
+  },
+  {
+   "t": 16.42,
+   "name": "juve_crest",
+   "bytes": 315122,
+   "probe": {
+    "mean": 38.7,
     "nonblack": 0.77
    }
   },
   {
-   "t": 39.1,
-   "name": "barca_count",
-   "bytes": 254885,
+   "t": 19.12,
+   "name": "juve_count",
+   "bytes": 273155,
    "probe": {
-    "mean": 32.1,
-    "nonblack": 0.79
+    "mean": 41.7,
+    "nonblack": 0.75
    }
   },
   {
-   "t": 40.9,
-   "name": "barca_bad",
-   "bytes": 310468,
+   "t": 20.62,
+   "name": "juve_mid",
+   "bytes": 316692,
    "probe": {
-    "mean": 33,
-    "nonblack": 0.64
+    "mean": 42,
+    "nonblack": 0.76
    }
   },
   {
-   "t": 43.7,
-   "name": "rm_crest",
-   "bytes": 327111,
+   "t": 23.56,
+   "name": "juve_ex",
+   "bytes": 300455,
    "probe": {
-    "mean": 37.5,
-    "nonblack": 0.82
-   }
-  },
-  {
-   "t": 45.7,
-   "name": "rm_count",
-   "bytes": 335155,
-   "probe": {
-    "mean": 40.6,
-    "nonblack": 0.82
-   }
-  },
-  {
-   "t": 47.6,
-   "name": "rm_remove",
-   "bytes": 302004,
-   "probe": {
-    "mean": 39.1,
+    "mean": 42,
     "nonblack": 0.65
    }
   },
   {
-   "t": 48.2,
-   "name": "rm_tie",
-   "bytes": 268021,
+   "t": 27.21,
+   "name": "liv_crest",
+   "bytes": 322359,
    "probe": {
-    "mean": 39.2,
+    "mean": 34.3,
+    "nonblack": 0.82
+   }
+  },
+  {
+   "t": 30.16,
+   "name": "liv_count",
+   "bytes": 279471,
+   "probe": {
+    "mean": 35.8,
+    "nonblack": 0.82
+   }
+  },
+  {
+   "t": 31.66,
+   "name": "liv_mid",
+   "bytes": 301101,
+   "probe": {
+    "mean": 35.8,
+    "nonblack": 0.66
+   }
+  },
+  {
+   "t": 33.33,
+   "name": "liv_ex",
+   "bytes": 293644,
+   "probe": {
+    "mean": 34.1,
     "nonblack": 0.67
    }
   },
   {
-   "t": 48.85,
-   "name": "rm_back",
-   "bytes": 302972,
+   "t": 36.97,
+   "name": "utd_crest",
+   "bytes": 324507,
    "probe": {
-    "mean": 39.5,
-    "nonblack": 0.65
-   }
-  },
-  {
-   "t": 50.5,
-   "name": "outro",
-   "bytes": 346705,
-   "probe": {
-    "mean": 40.2,
+    "mean": 35.1,
     "nonblack": 0.82
    }
   },
   {
-   "t": 51.8,
-   "name": "outro_follow",
-   "bytes": 344815,
+   "t": 39.81,
+   "name": "utd_count",
+   "bytes": 278749,
    "probe": {
-    "mean": 40.3,
-    "nonblack": 0.81
+    "mean": 37.5,
+    "nonblack": 0.83
+   }
+  },
+  {
+   "t": 41.32,
+   "name": "utd_mid",
+   "bytes": 292667,
+   "probe": {
+    "mean": 33.6,
+    "nonblack": 0.65
+   }
+  },
+  {
+   "t": 42.79,
+   "name": "utd_ex",
+   "bytes": 307066,
+   "probe": {
+    "mean": 34.6,
+    "nonblack": 0.67
+   }
+  },
+  {
+   "t": 45.03,
+   "name": "barca_crest",
+   "bytes": 320087,
+   "probe": {
+    "mean": 29.9,
+    "nonblack": 0.77
+   }
+  },
+  {
+   "t": 47.4,
+   "name": "barca_count",
+   "bytes": 278412,
+   "probe": {
+    "mean": 32.8,
+    "nonblack": 0.79
+   }
+  },
+  {
+   "t": 48.9,
+   "name": "barca_mid",
+   "bytes": 310083,
+   "probe": {
+    "mean": 30.7,
+    "nonblack": 0.73
+   }
+  },
+  {
+   "t": 50.94,
+   "name": "barca_ex",
+   "bytes": 309888,
+   "probe": {
+    "mean": 33.7,
+    "nonblack": 0.65
+   }
+  },
+  {
+   "t": 53.63,
+   "name": "rm_crest",
+   "bytes": 330937,
+   "probe": {
+    "mean": 37.7,
+    "nonblack": 0.83
+   }
+  },
+  {
+   "t": 57.56,
+   "name": "rm_count",
+   "bytes": 294270,
+   "probe": {
+    "mean": 40.2,
+    "nonblack": 0.83
+   }
+  },
+  {
+   "t": 59.06,
+   "name": "rm_mid",
+   "bytes": 244486,
+   "probe": {
+    "mean": 38.5,
+    "nonblack": 0.66
+   }
+  },
+  {
+   "t": 59.2,
+   "name": "rm_ex",
+   "bytes": 301508,
+   "probe": {
+    "mean": 39,
+    "nonblack": 0.64
+   }
+  },
+  {
+   "t": 58.54,
+   "name": "rm_remove",
+   "bytes": 311150,
+   "probe": {
+    "mean": 40.7,
+    "nonblack": 0.65
+   }
+  },
+  {
+   "t": 59.01,
+   "name": "rm_tie",
+   "bytes": 262112,
+   "probe": {
+    "mean": 39,
+    "nonblack": 0.66
+   }
+  },
+  {
+   "t": 59.74,
+   "name": "rm_back",
+   "bytes": 299470,
+   "probe": {
+    "mean": 38.2,
+    "nonblack": 0.66
+   }
+  },
+  {
+   "t": 61.52,
+   "name": "outro",
+   "bytes": 331920,
+   "probe": {
+    "mean": 36.4,
+    "nonblack": 0.83
+   }
+  },
+  {
+   "t": 64.28,
+   "name": "outro_follow",
+   "bytes": 340117,
+   "probe": {
+    "mean": 39.9,
+    "nonblack": 0.82
    }
   }
  ],
  "errors": [],
  "diag": {
-  "duration": 52.23,
+  "duration": 64.73,
   "lines": 16,
   "words": 173,
   "wordsSource": "tts",
@@ -265,11 +319,166 @@
   "crests": 6,
   "audio": true,
   "audioReady": true,
-  "audioDuration": 52.229979,
+  "audioDuration": 64.730167,
   "font900": true,
   "err": []
  },
- "bootMs": 756,
+ "bootMs": 851,
+ "checks": {
+  "timingSource": "timing.js",
+  "duration": 64.73,
+  "lines": 16,
+  "timingLines": 16,
+  "wordsLines": 16,
+  "wordsTotal": 173,
+  "minGap": 0.11,
+  "overlaps": [],
+  "missingTiming": [],
+  "outOfSpan": [],
+  "wordCountMismatch": [],
+  "wordTimeOrder": [],
+  "audioDuration": 64.73,
+  "audioVsTiming": 0,
+  "audioSrc": "voice.mp3"
+ },
+ "plan": [
+  {
+   "t": 0.55,
+   "name": "hook_slam"
+  },
+  {
+   "t": 1.6,
+   "name": "hook"
+  },
+  {
+   "t": 2.79,
+   "name": "hook_chips"
+  },
+  {
+   "t": 4.41,
+   "name": "hook_label"
+  },
+  {
+   "t": 5.87,
+   "name": "intro_25"
+  },
+  {
+   "t": 8.68,
+   "name": "intro_question"
+  },
+  {
+   "t": 11.2,
+   "name": "bayern_crest"
+  },
+  {
+   "t": 15.88,
+   "name": "bayern_count"
+  },
+  {
+   "t": 15.93,
+   "name": "bayern_mid"
+  },
+  {
+   "t": 16.42,
+   "name": "juve_crest"
+  },
+  {
+   "t": 19.12,
+   "name": "juve_count"
+  },
+  {
+   "t": 20.62,
+   "name": "juve_mid"
+  },
+  {
+   "t": 23.56,
+   "name": "juve_ex"
+  },
+  {
+   "t": 27.21,
+   "name": "liv_crest"
+  },
+  {
+   "t": 30.16,
+   "name": "liv_count"
+  },
+  {
+   "t": 31.66,
+   "name": "liv_mid"
+  },
+  {
+   "t": 33.33,
+   "name": "liv_ex"
+  },
+  {
+   "t": 36.97,
+   "name": "utd_crest"
+  },
+  {
+   "t": 39.81,
+   "name": "utd_count"
+  },
+  {
+   "t": 41.32,
+   "name": "utd_mid"
+  },
+  {
+   "t": 42.79,
+   "name": "utd_ex"
+  },
+  {
+   "t": 45.03,
+   "name": "barca_crest"
+  },
+  {
+   "t": 47.4,
+   "name": "barca_count"
+  },
+  {
+   "t": 48.9,
+   "name": "barca_mid"
+  },
+  {
+   "t": 50.94,
+   "name": "barca_ex"
+  },
+  {
+   "t": 53.63,
+   "name": "rm_crest"
+  },
+  {
+   "t": 57.56,
+   "name": "rm_count"
+  },
+  {
+   "t": 59.06,
+   "name": "rm_mid"
+  },
+  {
+   "t": 59.2,
+   "name": "rm_ex"
+  },
+  {
+   "t": 58.54,
+   "name": "rm_remove"
+  },
+  {
+   "t": 59.01,
+   "name": "rm_tie"
+  },
+  {
+   "t": 59.74,
+   "name": "rm_back"
+  },
+  {
+   "t": 61.52,
+   "name": "outro"
+  },
+  {
+   "t": 64.28,
+   "name": "outro_follow"
+  }
+ ],
  "consoleErrors": [
   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
  ]
