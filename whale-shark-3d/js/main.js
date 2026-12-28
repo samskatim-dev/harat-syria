@@ -81,10 +81,10 @@ const REST_L = { armOutL: -15, armFwdL: 5, elbowL: 16, fingerL: 0.28, thumbL: 0.
 const KEYS_A = [
   { t: 0.0, p: { spinePitch: 2, neckPitch: 3, headPitch: 1, headRoll: -2, ...REST_R, ...REST_L } },
   { t: 0.9, p: { spinePitch: 3, neckPitch: 5, headPitch: 3, headRoll: -3, ...REST_R, ...REST_L } },
-  { t: 1.55, p: { spinePitch: 5, neckPitch: 8, headPitch: 6, headRoll: -2, ...REST_R, elbowR: 36, armFwdR: 20, ...REST_L } },
-  { t: 2.30, p: { spinePitch: 10, spineYaw: -4, neckPitch: 10, headPitch: 15, headRoll: -1, armOutR: -4, armFwdR: 60, elbowR: 82, armTwistR: 0, wristPitchR: 6, fingerR: 0.92, thumbR: 0.8, armOutL: 2, armFwdL: 26, elbowL: 62, fingerL: 0.5, thumbL: 0.3 } },
-  { t: 2.68, p: { spinePitch: 12, spineYaw: -6, neckPitch: 11, headPitch: 16, headRoll: 0, armOutR: -2, armFwdR: 62, elbowR: 86, armTwistR: 4, wristPitchR: 14, fingerR: 0.92, thumbR: 0.8, armOutL: 2, armFwdL: 26, elbowL: 62, fingerL: 0.5, thumbL: 0.3 } },
-  { t: 3.15, p: { spinePitch: 11, spineYaw: -6, neckPitch: 10, headPitch: 15, headRoll: 0, armOutR: -2, armFwdR: 62, elbowR: 86, armTwistR: 4, wristPitchR: 14, fingerR: 0.92, thumbR: 0.8, armOutL: 2, armFwdL: 26, elbowL: 62, fingerL: 0.5, thumbL: 0.3 } },
+  { t: 1.55, p: { spinePitch: 5, neckPitch: 8, headPitch: 6, headRoll: -2, ...REST_R, armOutR: -26, armFwdR: 26, elbowR: 38, ...REST_L } },
+  { t: 2.30, p: { spinePitch: 9, spineYaw: -3, neckPitch: 10, headPitch: 13, headRoll: -1, armOutR: -42, armFwdR: 82, elbowR: 30, armTwistR: 0, wristPitchR: 4, fingerR: 0.92, thumbR: 0.8, armOutL: 2, armFwdL: 26, elbowL: 62, fingerL: 0.5, thumbL: 0.3 } },
+  { t: 2.68, p: { spinePitch: 11, spineYaw: -4, neckPitch: 11, headPitch: 14, headRoll: 0, armOutR: -42, armFwdR: 82, elbowR: 30, armTwistR: 4, wristPitchR: 10, fingerR: 0.92, thumbR: 0.8, armOutL: 2, armFwdL: 26, elbowL: 62, fingerL: 0.5, thumbL: 0.3 } },
+  { t: 3.15, p: { spinePitch: 10, spineYaw: -4, neckPitch: 10, headPitch: 13, headRoll: 0, armOutR: -42, armFwdR: 82, elbowR: 30, armTwistR: 4, wristPitchR: 10, fingerR: 0.92, thumbR: 0.8, armOutL: 2, armFwdL: 26, elbowL: 62, fingerL: 0.5, thumbL: 0.3 } },
   { t: 3.95, p: { spinePitch: 4, spineYaw: -2, neckPitch: 7, headPitch: 9, headRoll: -2, ...REST_R, elbowR: 34, armFwdR: 16, ...REST_L, elbowL: 22, armFwdL: 10 } },
   { t: 4.75, p: { spinePitch: 3, spineYaw: 0, neckPitch: 8, headPitch: 10, headRoll: 4, ...REST_R, ...REST_L } },
   { t: 5.35, p: { spinePitch: 3, spineYaw: 2, neckPitch: 7, headPitch: 8, headRoll: 8, ...REST_R, ...REST_L } },
@@ -122,10 +122,12 @@ function poseA(t) {
   p.shUpL = br * 0.8; p.shUpR = br * 0.8;
   p.headYaw = (p.headYaw || 0) + Math.sin(t * 0.9 + 0.4) * 1.2;
   actor.rig.applyPose(p);
+  actor.update();
   actor.setExpression(TX.sm(t, 3.9, 4.9) * (1 - 0.35 * TX.sm(t, 5.0, 5.6)), 0.10 * TX.sm(t, 5.4, 6.0), 6 * TX.sm(t, 1.8, 2.4) - 2 * TX.sm(t, 4.2, 5.0), -2);
 }
 
 function updateHome(t) {
+  if (actor) poseA(t);
   home.setWaterLevel(waterLevelA(t));
   home.setTime(t);
   home.updateMotes(t);
