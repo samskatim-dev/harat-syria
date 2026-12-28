@@ -37,7 +37,7 @@ async function openPage(url) {
   await page.setViewport({ width: 540, height: 960, deviceScaleFactor: 1 });
   const errors = [];
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text().slice(0, 300)); });
-  page.on('pageerror', e => errors.push('pageerror: ' + String(e.message || e).slice(0, 400)));
+  page.on('pageerror', e => errors.push('pageerror: ' + String(e.message || e).slice(0, 400));
   const t0 = Date.now();
   await page.goto(url, { waitUntil: 'load', timeout: 240000 });
   await page.waitForFunction('window.__ready === true', { timeout: 300000 });
@@ -56,6 +56,8 @@ async function grabCanvas(page, t) {
   return Buffer.from(res.data.split(',')[1], 'base64');
 }
 
+function stdevGray(buf) { return null; }
+
 // ---------- v2
 try {
   const { page, errors, bootMs } = await openPage(BASE + '/whale-shark-v2/index.html');
@@ -69,8 +71,9 @@ try {
       try { probe = await page.evaluate((tt) => { const p = window.__probe(tt, 4, 7); return { mean: p.mean, nonblack: p.nonblack }; }, t); } catch (e) { }
       report.v2.frames.push({ t, name, bytes: buf.length, probe });
       console.log('V2', name, t, buf.length, probe && probe.mean);
-    } catch (e) { report.v2.frames.push({ t, name, error: String(e && e.message || e).slice(0, 1400) }); console.log('V2 FAIL', name, e.message); }
+    } catch (e) { report.v2.frames.push({ t, name, error: String(e && e.message || e) }); console.log('V2 FAIL', name, e.message); }
   }
+  // full-page screenshot with caption at 9.8
   try {
     await page.setViewport({ width: 405, height: 720, deviceScaleFactor: 1 });
     await page.evaluate(() => { window.__seek(9.8); });
@@ -83,19 +86,21 @@ try {
 } catch (e) { report.v2.fatal = String(e && e.stack || e); console.log('V2 FATAL', e.message); }
 
 // ---------- v1 (للقطة المقارنة فقط)
+const v1maps = {};
 try {
   const { page, errors } = await openPage(BASE + '/whale-shark/index.html');
   for (const [t, name] of CMP_TIMES) {
     try {
       const buf = await grabCanvas(page, t);
       fs.writeFileSync(path.join(OUT, 'v1_' + name + '.jpg'), buf);
+      v1maps[name] = buf;
       report.v1.frames.push({ t, name, bytes: buf.length });
     } catch (e) { report.v1.frames.push({ t, name, error: String(e && e.message || e) }); }
   }
   report.v1.errors = await page.evaluate(() => (window.__ERR || []).slice(0, 20));
   report.v1.consoleErrors = errors.slice(0, 20);
   await page.close();
-} catch (e) { report.v1.fatal = String(e && e.message || e); console.log('V1 FATAL', e.message); }
+} catch (e) { report.v1.fatal = String(e && e.stack || e); console.log('V1 FATAL', e.message); }
 
 // ---------- side-by-side comparison images (v1 | v2)
 try {
