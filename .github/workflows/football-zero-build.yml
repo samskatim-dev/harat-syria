@@ -31,6 +31,17 @@ jobs:
           curl -sL -o football-zero/fonts/Cairo-900.ttf "https://fonts.gstatic.com/s/cairo/v31/SLXgc1nY6HkvangtZmpQdkhzfH5lkSs2SgRjCAGMQ1z0hEk5W1Q.ttf" || true
           curl -sL -o football-zero/fonts/Cairo-700.ttf "https://fonts.gstatic.com/s/cairo/v31/SLXgc1nY6HkvangtZmpQdkhzfH5lkSs2SgRjCAGMQ1z0hAc5W1Q.ttf" || true
           ls -la football-zero/fonts || true
+      - name: fetch club logos
+        run: |
+          mkdir -p football-zero/logos
+          UA="Mozilla/5.0 (X11; Linux x86_64) football-zero-build/1.0"
+          curl -fsSL -A "$UA" -o football-zero/logos/bayern.png "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/FC_Bayern_M%C3%BCnchen_logo_%282024%29.svg/960px-FC_Bayern_M%C3%BCnchen_logo_%282024%29.svg.png" || true
+          curl -fsSL -A "$UA" -o football-zero/logos/juventus.png "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg/960px-Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg.png" || true
+          curl -fsSL -A "$UA" -o football-zero/logos/liverpool.png "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0c/Liverpool_FC.svg/960px-Liverpool_FC.svg.png" || true
+          curl -fsSL -A "$UA" -o football-zero/logos/manutd.png "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/960px-Manchester_United_FC_crest.svg.png" || true
+          curl -fsSL -A "$UA" -o football-zero/logos/barcelona.png "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/FC_Barcelona_%28crest%29.svg/960px-FC_Barcelona_%28crest%29.svg.png" || true
+          curl -fsSL -A "$UA" -o football-zero/logos/realmadrid.png "https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Real_Madrid_CF.svg/960px-Real_Madrid_CF.svg.png" || true
+          ls -la football-zero/logos
       - uses: actions/setup-node@v4
         with:
           node-version: '20'

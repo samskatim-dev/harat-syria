@@ -76,7 +76,7 @@
 
   function init() {
     cv = document.getElementById('c'); ctx = cv.getContext('2d');
-    makeNoise(); buildCrests();
+    makeNoise(); var crestsReady = buildCrests();
     audioEl = document.getElementById('au');
     if (audioEl) {
       audioEl.addEventListener('canplaythrough', function () { audioReady = true; });
@@ -103,8 +103,8 @@
       };
     };
     render(0); ui(); requestAnimationFrame(tick);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mcache = {}; render(tCur); window.__ready = true; });
-    else window.__ready = true;
-    setTimeout(function () { window.__ready = true; }, 2500);
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready.then(function () { mcache = {}; }) : Promise.resolve();
+    Promise.all([crestsReady, fontsReady]).then(function () { render(tCur); window.__ready = true; });
+    setTimeout(function () { if (!window.__ready) window.__ready = true; }, 8000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

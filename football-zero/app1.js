@@ -43,42 +43,45 @@
   function strip(w) { return String(w).replace(/[\u064B-\u0652\u0640\u0670]/g, ''); }
   function arDigits(s) { return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 
-  /* ---------------- crests ---------------- */
-  function crestBayern(g) {
-    g.fillStyle = '#fff'; circle(g, 0, 0, 250); g.fill();
-    g.fillStyle = '#DC052D'; circle(g, 0, 0, 236); g.fill();
-    g.save(); circle(g, 0, 0, 196); g.clip();
-    g.fillStyle = '#fff'; g.fillRect(-220, -220, 440, 440);
-    g.fillStyle = '#0066B2';
-    for (var j = -6; j <= 6; j++) for (var i = -6; i <= 6; i++) {
-      var x = i * 84 + (Math.abs(j % 2) ? 42 : 0), y = j * 48;
-      g.beginPath(); g.moveTo(x, y - 24); g.lineTo(x + 42, y); g.lineTo(x, y + 24); g.lineTo(x - 42, y); g.closePath(); g.fill();
-    }
-    g.restore();
-    g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 8; circle(g, 0, 0, 198); g.stroke();
-  }
-  function crestJuve(g) {
-    g.fillStyle = '#0c0d10'; circle(g, 0, 0, 250); g.fill();
-    g.fillStyle = '#fff'; circle(g, 0, 0, 234); g.fill();
-    g.strokeStyle = '#0c0d10'; g.lineCap = 'butt'; g.lineJoin = 'round';
-    g.lineWidth = 72;
-    g.beginPath(); g.moveTo(120, -168); g.lineTo(120, 26); g.bezierCurveTo(120, 122, 36, 154, -40, 154); g.stroke();
-    g.beginPath(); g.moveTo(-62, -168); g.lineTo(-62, -32); g.stroke();
-  }
-  function crestLiverpool(g) {
-    function shield() { g.beginPath(); g.moveTo(-185, -215); g.lineTo(185, -215); g.lineTo(185, 48); g.quadraticCurveTo(185, 176, 0, 238); g.quadraticCurveTo(-185, 176, -185, 48); g.closePath(); }
-    shield(); g.fillStyle = '#C8102E'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 16; g.stroke();
-    g.fillStyle = '#fff'; g.font = '900 54px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('LIVERPOOL', 0, -142);
-    g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.moveTo(-160, -100); g.lineTo(160, -100); g.stroke();
-    /* liver bird (stylised) */
-    g.fillStyle = '#fff';
-    g.beginPath(); g.ellipse(-6, -8, 82, 44, -0.12, 0, Math.PI * 2); g.fill();          // body
-    g.beginPath(); g.moveTo(-86, -22); g.lineTo(-150, -64); g.lineTo(-128, -8); g.lineTo(-158, 6); g.lineTo(-84, 16); g.closePath(); g.fill(); // tail
-    g.beginPath(); g.ellipse(44, -64, 26, 52, 0.42, 0, Math.PI * 2); g.fill();         // neck
-    g.beginPath(); g.arc(64, -112, 27, 0, Math.PI * 2); g.fill();                        // head
-    g.beginPath(); g.moveTo(86, -118); g.lineTo(138, -104); g.lineTo(86, -96); g.closePath(); g.fill(); // beak
-    g.beginPath(); g.moveTo(-28, 12); g.quadraticCurveTo(22, 44, 88, 10); g.quadraticCurveTo(40, 66, -28, 12); g.closePath(); g.fill(); // wing
-    g.fillRect(-16, 34, 8, 42); g.fillRect(10, 34, 8, 42);                               // legs
-    g.font = '700 21px Arial, sans-serif'; g.fillText("YOU'LL NEVER WALK ALONE", 0, 168);
+  /* ---------------- crests: real club logos (transparent PNG) ---------------- */
+  var CREST_SRC = {
+    bayern: 'logos/bayern.png',
+    juve: 'logos/juventus.png',
+    liverpool: 'logos/liverpool.png',
+    manutd: 'logos/manutd.png',
+    barca: 'logos/barcelona.png',
+    realmadrid: 'logos/realmadrid.png'
+  };
+  var crestCache = {};
+  function buildCrests() {
+    var ids = Object.keys(CREST_SRC);
+    return Promise.all(ids.map(function (id) {
+      return new Promise(function (resolve) {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var c = document.createElement('canvas'); c.width = 600; c.height = 600;
+            var g = c.getContext('2d');
+            var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+            if (id === 'juve') {
+              g.fillStyle = '#ffffff'; g.beginPath(); g.arc(300, 300, 276, 0, Math.PI * 2); g.fill();
+              var sj = Math.min(360 / iw, 372 / ih), wj = iw * sj, hj = ih * sj;
+              g.drawImage(img, (600 - wj) / 2, (600 - hj) / 2 + 4, wj, hj);
+            } else {
+              var s = Math.min(552 / iw, 552 / ih), w = iw * s, h = ih * s;
+              g.drawImage(img, (600 - w) / 2, (600 - h) / 2, w, h);
+            }
+            crestCache[id] = c;
+          } catch (e) {
+            window.__ERR = window.__ERR || []; window.__ERR.push('crest ' + id + ': ' + e.message);
+          }
+          resolve();
+        };
+        img.onerror = function () {
+          window.__ERR = window.__ERR || []; window.__ERR.push('crest load failed: ' + id);
+          resolve();
+        };
+        img.src = CREST_SRC[id];
+      });
+    }));
   }
