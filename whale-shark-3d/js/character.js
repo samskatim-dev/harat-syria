@@ -19,8 +19,8 @@ export class Actor {
     this.morphs = {};
     this.root.traverse(o => { if (o.isMesh && o.morphTargetDictionary) for (const k in o.morphTargetDictionary) (this.morphs[k] = this.morphs[k] || []).push([o, o.morphTargetDictionary[k]]); });
 
-    // style: hide cowboy hat + beard, turn the suit top into a warm shirt
-    const hide = ['Mesh', 'Wolf3D_Beard'];
+    // style: hide hat + beard, turn the suit top into a warm shirt
+    const hide = ['Mesh', 'Wolf3D_Beard', 'Wolf3D_Headwear'];
     this.root.traverse(o => { if (o.isMesh && hide.includes(o.name)) o.visible = false; });
     this.root.traverse(o => {
       if (!o.isMesh) return;
