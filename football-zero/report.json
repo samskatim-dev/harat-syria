@@ -1,56 +1,56 @@
 {
- "when": "2026-12-28T14:49:45.843Z",
+ "when": "2026-12-28T14:52:45.859Z",
  "browser": "Chrome/159.0.8154.58",
  "frames": [
   {
    "t": 0.55,
    "name": "hook_slam",
-   "bytes": 315549,
+   "bytes": 315253,
    "probe": {
-    "mean": 35.2,
-    "nonblack": 0.81
+    "mean": 35.3,
+    "nonblack": 0.82
    }
   },
   {
    "t": 1.6,
    "name": "hook",
-   "bytes": 308232,
+   "bytes": 308584,
    "probe": {
-    "mean": 36.6,
-    "nonblack": 0.83
+    "mean": 36.4,
+    "nonblack": 0.82
    }
   },
   {
    "t": 2.79,
    "name": "hook_chips",
-   "bytes": 312592,
+   "bytes": 312816,
    "probe": {
-    "mean": 37.9,
+    "mean": 38,
     "nonblack": 0.82
    }
   },
   {
    "t": 4.41,
    "name": "hook_label",
-   "bytes": 323758,
+   "bytes": 326217,
    "probe": {
-    "mean": 40.5,
-    "nonblack": 0.81
+    "mean": 40.4,
+    "nonblack": 0.8
    }
   },
   {
    "t": 5.87,
    "name": "intro_25",
-   "bytes": 347489,
+   "bytes": 347485,
    "probe": {
-    "mean": 43.1,
-    "nonblack": 0.84
+    "mean": 42.8,
+    "nonblack": 0.83
    }
   },
   {
    "t": 8.68,
    "name": "intro_question",
-   "bytes": 345319,
+   "bytes": 345391,
    "probe": {
     "mean": 44.5,
     "nonblack": 0.83
@@ -59,253 +59,199 @@
   {
    "t": 11.2,
    "name": "bayern_crest",
-   "bytes": 337763,
+   "bytes": 335015,
    "probe": {
-    "mean": 33.1,
-    "nonblack": 0.78
+    "mean": 33.3,
+    "nonblack": 0.8
    }
   },
   {
-   "t": 15.88,
+   "t": 15.67,
    "name": "bayern_count",
-   "bytes": 229212,
+   "bytes": 316086,
    "probe": {
-    "mean": 30.2,
-    "nonblack": 0.82
+    "mean": 37,
+    "nonblack": 0.79
    }
   },
   {
-   "t": 15.93,
-   "name": "bayern_mid",
-   "bytes": 192115,
-   "probe": {
-    "mean": 73.5,
-    "nonblack": 1
-   }
-  },
-  {
-   "t": 16.42,
+   "t": 16.43,
    "name": "juve_crest",
-   "bytes": 315122,
+   "bytes": 316321,
    "probe": {
-    "mean": 38.7,
+    "mean": 38.8,
     "nonblack": 0.77
    }
   },
   {
-   "t": 19.12,
+   "t": 19.08,
    "name": "juve_count",
-   "bytes": 273155,
+   "bytes": 259587,
+   "probe": {
+    "mean": 42.2,
+    "nonblack": 0.77
+   }
+  },
+  {
+   "t": 23.57,
+   "name": "juve_ex",
+   "bytes": 301417,
    "probe": {
     "mean": 41.7,
-    "nonblack": 0.75
+    "nonblack": 0.64
    }
   },
   {
-   "t": 20.62,
-   "name": "juve_mid",
-   "bytes": 316692,
-   "probe": {
-    "mean": 42,
-    "nonblack": 0.76
-   }
-  },
-  {
-   "t": 23.56,
-   "name": "juve_ex",
-   "bytes": 300455,
-   "probe": {
-    "mean": 42,
-    "nonblack": 0.65
-   }
-  },
-  {
-   "t": 27.21,
+   "t": 27.22,
    "name": "liv_crest",
-   "bytes": 322359,
+   "bytes": 321134,
    "probe": {
-    "mean": 34.3,
-    "nonblack": 0.82
+    "mean": 34.2,
+    "nonblack": 0.81
    }
   },
   {
-   "t": 30.16,
+   "t": 30.12,
    "name": "liv_count",
-   "bytes": 279471,
+   "bytes": 269392,
    "probe": {
-    "mean": 35.8,
-    "nonblack": 0.82
-   }
-  },
-  {
-   "t": 31.66,
-   "name": "liv_mid",
-   "bytes": 301101,
-   "probe": {
-    "mean": 35.8,
-    "nonblack": 0.66
+    "mean": 35.4,
+    "nonblack": 0.83
    }
   },
   {
    "t": 33.33,
    "name": "liv_ex",
-   "bytes": 293644,
+   "bytes": 292882,
    "probe": {
     "mean": 34.1,
-    "nonblack": 0.67
+    "nonblack": 0.66
    }
   },
   {
-   "t": 36.97,
+   "t": 36.96,
    "name": "utd_crest",
-   "bytes": 324507,
+   "bytes": 326301,
    "probe": {
-    "mean": 35.1,
-    "nonblack": 0.82
-   }
-  },
-  {
-   "t": 39.81,
-   "name": "utd_count",
-   "bytes": 278749,
-   "probe": {
-    "mean": 37.5,
+    "mean": 35.2,
     "nonblack": 0.83
    }
   },
   {
-   "t": 41.32,
-   "name": "utd_mid",
-   "bytes": 292667,
+   "t": 39.75,
+   "name": "utd_count",
+   "bytes": 274260,
    "probe": {
-    "mean": 33.6,
-    "nonblack": 0.65
+    "mean": 37.3,
+    "nonblack": 0.83
    }
   },
   {
-   "t": 42.79,
+   "t": 42.78,
    "name": "utd_ex",
-   "bytes": 307066,
+   "bytes": 308342,
    "probe": {
-    "mean": 34.6,
+    "mean": 34.7,
     "nonblack": 0.67
    }
   },
   {
    "t": 45.03,
    "name": "barca_crest",
-   "bytes": 320087,
+   "bytes": 321942,
    "probe": {
     "mean": 29.9,
     "nonblack": 0.77
    }
   },
   {
-   "t": 47.4,
+   "t": 47.35,
    "name": "barca_count",
-   "bytes": 278412,
+   "bytes": 254351,
    "probe": {
-    "mean": 32.8,
-    "nonblack": 0.79
-   }
-  },
-  {
-   "t": 48.9,
-   "name": "barca_mid",
-   "bytes": 310083,
-   "probe": {
-    "mean": 30.7,
-    "nonblack": 0.73
+    "mean": 32.9,
+    "nonblack": 0.8
    }
   },
   {
    "t": 50.94,
    "name": "barca_ex",
-   "bytes": 309888,
+   "bytes": 312792,
    "probe": {
-    "mean": 33.7,
+    "mean": 33.6,
     "nonblack": 0.65
    }
   },
   {
    "t": 53.63,
    "name": "rm_crest",
-   "bytes": 330937,
+   "bytes": 332669,
    "probe": {
-    "mean": 37.7,
+    "mean": 37.8,
     "nonblack": 0.83
    }
   },
   {
-   "t": 57.56,
+   "t": 57.51,
    "name": "rm_count",
-   "bytes": 294270,
+   "bytes": 259301,
    "probe": {
-    "mean": 40.2,
+    "mean": 40,
     "nonblack": 0.83
-   }
-  },
-  {
-   "t": 59.06,
-   "name": "rm_mid",
-   "bytes": 244486,
-   "probe": {
-    "mean": 38.5,
-    "nonblack": 0.66
    }
   },
   {
    "t": 59.2,
    "name": "rm_ex",
-   "bytes": 301508,
+   "bytes": 302084,
    "probe": {
     "mean": 39,
-    "nonblack": 0.64
+    "nonblack": 0.65
    }
   },
   {
    "t": 58.54,
    "name": "rm_remove",
-   "bytes": 311150,
+   "bytes": 312424,
    "probe": {
-    "mean": 40.7,
+    "mean": 40.8,
     "nonblack": 0.65
    }
   },
   {
    "t": 59.01,
    "name": "rm_tie",
-   "bytes": 262112,
+   "bytes": 264898,
    "probe": {
-    "mean": 39,
-    "nonblack": 0.66
+    "mean": 39.2,
+    "nonblack": 0.67
    }
   },
   {
    "t": 59.74,
    "name": "rm_back",
-   "bytes": 299470,
+   "bytes": 299815,
    "probe": {
     "mean": 38.2,
-    "nonblack": 0.66
+    "nonblack": 0.65
    }
   },
   {
    "t": 61.52,
    "name": "outro",
-   "bytes": 331920,
+   "bytes": 337773,
    "probe": {
-    "mean": 36.4,
-    "nonblack": 0.83
+    "mean": 37,
+    "nonblack": 0.82
    }
   },
   {
    "t": 64.28,
    "name": "outro_follow",
-   "bytes": 340117,
+   "bytes": 338417,
    "probe": {
-    "mean": 39.9,
-    "nonblack": 0.82
+    "mean": 40.1,
+    "nonblack": 0.83
    }
   }
  ],
@@ -319,11 +265,11 @@
   "crests": 6,
   "audio": true,
   "audioReady": true,
-  "audioDuration": 64.730167,
+  "audioDuration": 64.727479,
   "font900": true,
   "err": []
  },
- "bootMs": 851,
+ "bootMs": 1005,
  "checks": {
   "timingSource": "timing.js",
   "duration": 64.73,
@@ -371,59 +317,43 @@
    "name": "bayern_crest"
   },
   {
-   "t": 15.88,
+   "t": 15.67,
    "name": "bayern_count"
   },
   {
-   "t": 15.93,
-   "name": "bayern_mid"
-  },
-  {
-   "t": 16.42,
+   "t": 16.43,
    "name": "juve_crest"
   },
   {
-   "t": 19.12,
+   "t": 19.08,
    "name": "juve_count"
   },
   {
-   "t": 20.62,
-   "name": "juve_mid"
-  },
-  {
-   "t": 23.56,
+   "t": 23.57,
    "name": "juve_ex"
   },
   {
-   "t": 27.21,
+   "t": 27.22,
    "name": "liv_crest"
   },
   {
-   "t": 30.16,
+   "t": 30.12,
    "name": "liv_count"
-  },
-  {
-   "t": 31.66,
-   "name": "liv_mid"
   },
   {
    "t": 33.33,
    "name": "liv_ex"
   },
   {
-   "t": 36.97,
+   "t": 36.96,
    "name": "utd_crest"
   },
   {
-   "t": 39.81,
+   "t": 39.75,
    "name": "utd_count"
   },
   {
-   "t": 41.32,
-   "name": "utd_mid"
-  },
-  {
-   "t": 42.79,
+   "t": 42.78,
    "name": "utd_ex"
   },
   {
@@ -431,12 +361,8 @@
    "name": "barca_crest"
   },
   {
-   "t": 47.4,
+   "t": 47.35,
    "name": "barca_count"
-  },
-  {
-   "t": 48.9,
-   "name": "barca_mid"
   },
   {
    "t": 50.94,
@@ -447,12 +373,8 @@
    "name": "rm_crest"
   },
   {
-   "t": 57.56,
+   "t": 57.51,
    "name": "rm_count"
-  },
-  {
-   "t": 59.06,
-   "name": "rm_mid"
   },
   {
    "t": 59.2,
