@@ -1,0 +1,59 @@
+name: whale-mg-shots
+
+on:
+  push:
+    paths:
+      - 'whale-shark-mg/**'
+      - '.github/workflows/whale-mg-shots.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: whale-mg-shots
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: fetch deploy bundle
+        run: |
+          set -e
+          curl -fsSL "[[file-download-link-XAH5]]" -o /tmp/bundle.tgz
+          mkdir -p "$GITHUB_WORKSPACE/whale-shark-mg"
+          tar -xzf /tmp/bundle.tgz -C "$GITHUB_WORKSPACE/whale-shark-mg"
+          ls -la "$GITHUB_WORKSPACE/whale-shark-mg"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: install puppeteer-core
+        run: |
+          mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null 2>&1 && npm i puppeteer-core@23 >/dev/null 2>&1
+          cp "$GITHUB_WORKSPACE/whale-shark-mg/tools/shots.mjs" /tmp/pt/shots.mjs
+      - name: serve repo
+        run: |
+          (cd "$GITHUB_WORKSPACE" && nohup python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/http.log 2>&1 &)
+          sleep 1
+      - name: screenshots + report
+        env:
+          REPO_ROOT: ${{ github.workspace }}
+          BASE_URL: http://127.0.0.1:8123
+          NODE_PATH: /tmp/pt/node_modules
+        run: |
+          cd /tmp/pt && node shots.mjs
+      - name: commit deploy + shots + report
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add whale-shark-mg || true
+          git diff --cached --quiet || git commit -m "whale-shark-mg: preview shots + report [skip ci]"
+          git pull --rebase origin main || true
+          git push origin main || true
