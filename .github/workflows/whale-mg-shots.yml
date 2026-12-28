@@ -24,8 +24,8 @@ jobs:
           ref: main
       - name: build voice (edge-tts, Levantine male)
         run: |
-          python3 -m pip install --quiet edge-tts
-          if [ ! -s whale-shark-mg/voice.mp3 ]; then python3 whale-shark-mg/tools/make_voice.py; fi
+          python3 -m pip install --quiet edge-tts imageio-ffmpeg
+          if [ ! -s whale-shark-mg/voice.mp3 ]; then python3 whale-shark-mg/tools/make_voice.py || echo 'voice build failed - continuing'; fi
           ls -la whale-shark-mg/voice.mp3 || true
       - uses: actions/setup-node@v4
         with:

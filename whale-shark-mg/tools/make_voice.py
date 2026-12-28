@@ -1,7 +1,19 @@
 #!/usr/bin/env python3
 # whale-shark-mg: build voice.mp3 (Arabic narration, male Levantine) timed to the caption windows.
-# Runs in GitHub Actions (needs internet + edge-tts + ffmpeg).
+# Runs in GitHub Actions (needs internet + edge-tts + ffmpeg or imageio-ffmpeg).
 import os, subprocess, sys, array, asyncio, tempfile, shutil
+
+def ffmpeg_exe():
+    w = shutil.which('ffmpeg')
+    if w:
+        return w
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return 'ffmpeg'
+
+FFMPEG = ffmpeg_exe()
 
 SITE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(SITE), 'voice.mp3')
@@ -46,7 +58,7 @@ def tts(text, out_path):
 
 def wav_pcm(path, af=None):
     w = path + '.wav'
-    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', path]
+    cmd = [FFMPEG, '-y', '-loglevel', 'error', '-i', path]
     if af:
         cmd += ['-af', af]
     cmd += ['-ac', '1', '-ar', str(SR), '-f', 's16le', w]
@@ -85,7 +97,7 @@ for i, (t0, t1, text) in enumerate(GROUPS):
 raw = os.path.join(tmp, 'mix.raw')
 with open(raw, 'wb') as f:
     f.write(buf.tobytes())
-run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', raw,
+run([FFMPEG, '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', raw,
      '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-b:a', '32k', OUT])
 print('voice groups', ok, '/', len(GROUPS), '->', OUT, os.path.getsize(OUT))
 shutil.rmtree(tmp, ignore_errors=True)
