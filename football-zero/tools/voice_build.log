@@ -1,0 +1,18 @@
+ffmpeg: /home/runner/.local/lib/python3.14/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2
+line  0  0.00- 2.00 have  3.58s tempo 1.65 words 0
+line  1  2.05- 3.32 have  2.95s tempo 1.65 words 0
+line  2  3.60- 5.06 have  2.57s tempo 1.65 words 0
+line  3  5.30- 8.36 have  8.09s tempo 1.65 words 0
+line  4  8.60-11.36 have  7.85s tempo 1.65 words 0
+line  5 11.60-15.16 have  6.77s tempo 1.65 words 0
+line  6 15.40-20.46 have  9.31s tempo 1.65 words 0
+line  7 20.75-25.32 have  5.38s tempo 1.23 words 0
+line  8 25.55-28.12 have  9.26s tempo 1.65 words 0
+line  9 28.45-32.36 have  6.89s tempo 1.65 words 0
+line 10 32.55-36.36 have  5.57s tempo 1.52 words 0
+line 11 36.60-39.30 have  6.48s tempo 1.65 words 0
+line 12 39.45-42.80 have  6.77s tempo 1.65 words 0
+line 13 43.05-46.56 have  6.67s tempo 1.65 words 0
+line 14 46.70-49.10 have  5.47s tempo 1.65 words 0
+line 15 49.35-52.15 have  5.40s tempo 1.65 words 0
+voice lines 16/16 mode edge voice ar-LB-RamiNeural -> /home/runner/work/harat-syria/harat-syria/football-zero/voice.mp3 (418412 bytes) in 55.4s

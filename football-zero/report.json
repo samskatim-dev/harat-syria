@@ -1,0 +1,276 @@
+{
+ "when": "2026-12-28T14:33:46.024Z",
+ "browser": "Chrome/159.0.8154.58",
+ "frames": [
+  {
+   "t": 0.55,
+   "name": "hook_slam",
+   "bytes": 316722,
+   "probe": {
+    "mean": 36.5,
+    "nonblack": 0.82
+   }
+  },
+  {
+   "t": 1.6,
+   "name": "hook",
+   "bytes": 309975,
+   "probe": {
+    "mean": 36.7,
+    "nonblack": 0.81
+   }
+  },
+  {
+   "t": 2.7,
+   "name": "hook_chips",
+   "bytes": 315582,
+   "probe": {
+    "mean": 40.4,
+    "nonblack": 0.83
+   }
+  },
+  {
+   "t": 4.3,
+   "name": "hook_label",
+   "bytes": 324995,
+   "probe": {
+    "mean": 41.1,
+    "nonblack": 0.81
+   }
+  },
+  {
+   "t": 5.6,
+   "name": "intro_25",
+   "bytes": 304954,
+   "probe": {
+    "mean": 34.6,
+    "nonblack": 0.83
+   }
+  },
+  {
+   "t": 7.5,
+   "name": "intro_question",
+   "bytes": 346814,
+   "probe": {
+    "mean": 43.6,
+    "nonblack": 0.8
+   }
+  },
+  {
+   "t": 8.9,
+   "name": "bayern_crest",
+   "bytes": 338832,
+   "probe": {
+    "mean": 33.6,
+    "nonblack": 0.8
+   }
+  },
+  {
+   "t": 10.9,
+   "name": "bayern_count",
+   "bytes": 347422,
+   "probe": {
+    "mean": 37.3,
+    "nonblack": 0.79
+   }
+  },
+  {
+   "t": 12.3,
+   "name": "juve_crest",
+   "bytes": 316148,
+   "probe": {
+    "mean": 39.2,
+    "nonblack": 0.74
+   }
+  },
+  {
+   "t": 14.6,
+   "name": "juve_count",
+   "bytes": 262006,
+   "probe": {
+    "mean": 42,
+    "nonblack": 0.77
+   }
+  },
+  {
+   "t": 16.8,
+   "name": "juve_hais",
+   "bytes": 302573,
+   "probe": {
+    "mean": 43.3,
+    "nonblack": 0.65
+   }
+  },
+  {
+   "t": 19.3,
+   "name": "juve_beforeafter",
+   "bytes": 297100,
+   "probe": {
+    "mean": 42.2,
+    "nonblack": 0.64
+   }
+  },
+  {
+   "t": 21.6,
+   "name": "liv_crest",
+   "bytes": 318237,
+   "probe": {
+    "mean": 33.5,
+    "nonblack": 0.81
+   }
+  },
+  {
+   "t": 24.3,
+   "name": "liv_count",
+   "bytes": 333958,
+   "probe": {
+    "mean": 37.7,
+    "nonblack": 0.82
+   }
+  },
+  {
+   "t": 26.9,
+   "name": "liv_bad",
+   "bytes": 296370,
+   "probe": {
+    "mean": 35.4,
+    "nonblack": 0.69
+   }
+  },
+  {
+   "t": 29.3,
+   "name": "utd_crest",
+   "bytes": 328228,
+   "probe": {
+    "mean": 35.8,
+    "nonblack": 0.84
+   }
+  },
+  {
+   "t": 31.6,
+   "name": "utd_count",
+   "bytes": 299348,
+   "probe": {
+    "mean": 39.5,
+    "nonblack": 0.85
+   }
+  },
+  {
+   "t": 34.2,
+   "name": "utd_ferguson",
+   "bytes": 305803,
+   "probe": {
+    "mean": 34.9,
+    "nonblack": 0.68
+   }
+  },
+  {
+   "t": 37.4,
+   "name": "barca_crest",
+   "bytes": 322607,
+   "probe": {
+    "mean": 30.8,
+    "nonblack": 0.77
+   }
+  },
+  {
+   "t": 39.1,
+   "name": "barca_count",
+   "bytes": 254885,
+   "probe": {
+    "mean": 32.1,
+    "nonblack": 0.79
+   }
+  },
+  {
+   "t": 40.9,
+   "name": "barca_bad",
+   "bytes": 310468,
+   "probe": {
+    "mean": 33,
+    "nonblack": 0.64
+   }
+  },
+  {
+   "t": 43.7,
+   "name": "rm_crest",
+   "bytes": 327111,
+   "probe": {
+    "mean": 37.5,
+    "nonblack": 0.82
+   }
+  },
+  {
+   "t": 45.7,
+   "name": "rm_count",
+   "bytes": 335155,
+   "probe": {
+    "mean": 40.6,
+    "nonblack": 0.82
+   }
+  },
+  {
+   "t": 47.6,
+   "name": "rm_remove",
+   "bytes": 302004,
+   "probe": {
+    "mean": 39.1,
+    "nonblack": 0.65
+   }
+  },
+  {
+   "t": 48.2,
+   "name": "rm_tie",
+   "bytes": 268021,
+   "probe": {
+    "mean": 39.2,
+    "nonblack": 0.67
+   }
+  },
+  {
+   "t": 48.85,
+   "name": "rm_back",
+   "bytes": 302972,
+   "probe": {
+    "mean": 39.5,
+    "nonblack": 0.65
+   }
+  },
+  {
+   "t": 50.5,
+   "name": "outro",
+   "bytes": 346705,
+   "probe": {
+    "mean": 40.2,
+    "nonblack": 0.82
+   }
+  },
+  {
+   "t": 51.8,
+   "name": "outro_follow",
+   "bytes": 344815,
+   "probe": {
+    "mean": 40.3,
+    "nonblack": 0.81
+   }
+  }
+ ],
+ "errors": [],
+ "diag": {
+  "duration": 52.23,
+  "lines": 16,
+  "words": 173,
+  "wordsSource": "tts",
+  "chunks": 49,
+  "crests": 6,
+  "audio": true,
+  "audioReady": true,
+  "audioDuration": 52.229979,
+  "font900": true,
+  "err": []
+ },
+ "bootMs": 756,
+ "consoleErrors": [
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ]
+}
