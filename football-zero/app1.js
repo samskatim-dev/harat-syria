@@ -8,6 +8,11 @@
   var WORDS = window.FZ_WORDS || null;
   var FONT = "Cairo, 'Noto Kufi Arabic', 'Droid Arabic Kufi', 'Tahoma', sans-serif";
   var GOLD = '#F5C451', GOLD2 = '#FFE08A', WHITE = '#FFFFFF', BG0 = '#05070d';
+  if (window.FZ_TIMING && window.FZ_TIMING.lines) {
+    var TL = window.FZ_TIMING.lines;
+    for (var ti = 0; ti < LINES.length && ti < TL.length; ti++) { LINES[ti].t0 = TL[ti].t0; LINES[ti].t1 = TL[ti].t1; }
+    if (window.FZ_TIMING.duration) DUR = window.FZ_TIMING.duration;
+  }
 
   /* ---------------- utils ---------------- */
   function clamp(x, a, b) { return x < a ? a : (x > b ? b : x); }
@@ -76,21 +81,4 @@
     g.beginPath(); g.moveTo(-28, 12); g.quadraticCurveTo(22, 44, 88, 10); g.quadraticCurveTo(40, 66, -28, 12); g.closePath(); g.fill(); // wing
     g.fillRect(-16, 34, 8, 42); g.fillRect(10, 34, 8, 42);                               // legs
     g.font = '700 21px Arial, sans-serif'; g.fillText("YOU'LL NEVER WALK ALONE", 0, 168);
-  }
-  function crestManUtd(g) {
-    g.beginPath(); g.moveTo(-185, -200); g.lineTo(185, -200); g.lineTo(185, 66); g.quadraticCurveTo(185, 190, 0, 242); g.quadraticCurveTo(-185, 190, -185, 66); g.closePath();
-    g.fillStyle = '#DA291C'; g.fill(); g.strokeStyle = '#FBE122'; g.lineWidth = 16; g.stroke();
-    /* top ribbon */
-    g.fillStyle = '#FBE122'; rr(g, -168, -186, 336, 66, 14); g.fill();
-    g.fillStyle = '#DA291C'; g.font = '900 44px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MANCHESTER', 0, -151);
-    /* trident/ship */
-    g.strokeStyle = '#FBE122'; g.lineWidth = 14; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(0, -96); g.lineTo(0, 96); g.stroke();
-    g.beginPath(); g.moveTo(-58, -96); g.lineTo(-58, 20); g.stroke();
-    g.beginPath(); g.moveTo(58, -96); g.lineTo(58, 20); g.stroke();
-    g.beginPath(); g.moveTo(-58, 20); g.quadraticCurveTo(0, 78, 58, 20); g.stroke();
-    g.beginPath(); g.moveTo(-30, -60); g.lineTo(0, -112); g.lineTo(30, -60); g.stroke();
-    /* bottom banner */
-    g.fillStyle = '#FBE122'; rr(g, -132, 112, 264, 58, 12); g.fill();
-    g.fillStyle = '#DA291C'; g.font = '900 40px Arial, sans-serif'; g.fillText('UNITED', 0, 142);
   }
