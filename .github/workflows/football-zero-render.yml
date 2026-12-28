@@ -1,0 +1,99 @@
+name: football-zero-render
+
+on:
+  push:
+    paths:
+      - '.github/workflows/football-zero-render.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: football-zero-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: install puppeteer-core
+        run: mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null 2>&1 && npm i puppeteer-core@23 >/dev/null 2>&1
+
+      - name: serve repo
+        run: |
+          (cd "$GITHUB_WORKSPACE" && nohup python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/http.log 2>&1 &)
+          sleep 1
+          curl -s -o /dev/null -w "http %{http_code}\n" http://127.0.0.1:8123/football-zero/index.html
+
+      - name: render frames + offline SFX
+        env:
+          REPO_ROOT: ${{ github.workspace }}
+          BASE_URL: http://127.0.0.1:8123
+          NODE_PATH: /tmp/pt/node_modules
+          OUT_DIR: /tmp/fz_out
+          MAX_FRAMES: '45'
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/fz_out/frames
+          cp "$GITHUB_WORKSPACE/football-zero/tools/render.mjs" /tmp/pt/render.mjs
+          cd /tmp/pt && node render.mjs 2>&1 | tee /tmp/fz_out/render.log
+
+      - name: encode
+        env:
+          REPO_ROOT: ${{ github.workspace }}
+        run: bash "$GITHUB_WORKSPACE/football-zero/tools/render.sh"
+
+      - name: release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="football-zero-2026-12-28"
+          cd /tmp/fz_out
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "football-zero — final render 2026-12-28" --notes "«مواسم صفرية» motion graphics — final render: 1080x1920, 30fps, 64.7s, Arabic voice + SFX."
+          fi
+          for f in football-zero-2026-12-28.mp4 football-zero-2026-12-28-light.mp4 football-zero-2026-12-28-poster.jpg football-zero-2026-12-28-sheet.jpg; do
+            for i in 1 2 3; do gh release upload "$TAG" "$f" -R "$GITHUB_REPOSITORY" --clobber && break || sleep 8; done
+          done
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size)"'
+
+      - name: artifact report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-zero-render-report
+          path: |
+            /tmp/fz_out/report.json
+            /tmp/fz_out/render.log
+          if-no-files-found: ignore
+
+      - name: commit poster, sheet, report
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p football-zero/final
+          cp /tmp/fz_out/football-zero-2026-12-28-poster.jpg football-zero/final/poster.jpg 2>/dev/null || true
+          cp /tmp/fz_out/football-zero-2026-12-28-sheet.jpg football-zero/final/sheet.jpg 2>/dev/null || true
+          cp /tmp/fz_out/report.json football-zero/final/report.json 2>/dev/null || true
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add football-zero/final || true
+          git diff --cached --quiet || git commit -m "football-zero: final render poster, sheet, report [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && break || sleep 3; done
+          git push origin main || true
