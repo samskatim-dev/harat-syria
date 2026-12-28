@@ -46,11 +46,14 @@ async function openPage(url) {
 }
 
 async function grabCanvas(page, t) {
-  const dataUrl = await page.evaluate((tt) => {
-    window.__seek(tt);
-    return document.getElementById('c').toDataURL('image/jpeg', 0.86);
+  const res = await page.evaluate((tt) => {
+    try {
+      window.__seek(tt);
+      return { ok: true, data: document.getElementById('c').toDataURL('image/jpeg', 0.86) };
+    } catch (e) { return { ok: false, err: String(e && e.stack || e) }; }
   }, t);
-  return Buffer.from(dataUrl.split(',')[1], 'base64');
+  if (!res.ok) throw new Error(res.err);
+  return Buffer.from(res.data.split(',')[1], 'base64');
 }
 
 // ---------- v2
@@ -66,7 +69,7 @@ try {
       try { probe = await page.evaluate((tt) => { const p = window.__probe(tt, 4, 7); return { mean: p.mean, nonblack: p.nonblack }; }, t); } catch (e) { }
       report.v2.frames.push({ t, name, bytes: buf.length, probe });
       console.log('V2', name, t, buf.length, probe && probe.mean);
-    } catch (e) { report.v2.frames.push({ t, name, error: String(e && e.message || e) }); console.log('V2 FAIL', name, e.message); }
+    } catch (e) { report.v2.frames.push({ t, name, error: String(e && e.message || e).slice(0, 1400) }); console.log('V2 FAIL', name, e.message); }
   }
   try {
     await page.setViewport({ width: 405, height: 720, deviceScaleFactor: 1 });
