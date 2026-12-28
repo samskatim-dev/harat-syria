@@ -1,111 +1,135 @@
-  /* ---------------- drawing: progress / flash / shake ---------------- */
-  function drawProgress(g, t) {
-    g.save();
-    g.fillStyle = 'rgba(255,255,255,0.10)'; rr(g, 60, 1846, W - 120, 8, 4); g.fill();
-    var w = (W - 120) * clamp(t / DUR, 0, 1);
-    var grd = g.createLinearGradient(60, 0, W - 60, 0); grd.addColorStop(0, '#C99A2E'); grd.addColorStop(1, GOLD2);
-    g.fillStyle = grd; rr(g, 60, 1846, Math.max(8, w), 8, 4); g.fill();
+  function card(g, cx, cy, w, h, color, p, out, inner) {
+    var s = outBack(clamp(p, 0, 1), 1.3) * (1 - out * 0.25);
+    g.save(); g.translate(cx, cy + (1 - outCubic(p)) * 60); g.scale(s, s); g.globalAlpha = clamp(p * 1.6, 0, 1) * (1 - out);
+    g.fillStyle = 'rgba(7,10,18,0.88)'; rr(g, -w / 2, -h / 2, w, h, 34); g.fill();
+    g.strokeStyle = withAlpha(color.indexOf('rgb') >= 0 ? '#ffffff' : color, 0.75); g.lineWidth = 4; rr(g, -w / 2, -h / 2, w, h, 34); g.stroke();
+    g.save(); g.translate(0, 0); inner(g); g.restore();
     g.restore();
   }
-  function drawFlash(g, t) {
-    var starts = [0, 5.25, 8.45, 11.45, 20.65, 28.30, 36.45, 42.95, 49.2];
-    for (var i = 0; i < starts.length; i++) {
-      var p = seg(t, starts[i], starts[i] + 0.18);
-      if (t >= starts[i] && p < 1) { g.fillStyle = 'rgba(255,255,255,' + (0.20 * (1 - p)).toFixed(3) + ')'; g.fillRect(0, 0, W, H); }
+
+  function drawClubPhase(g, t) {
+    var c = clubAt(t); if (!c) return;
+    var lt = t - c.t0;
+    /* entrance: crest */
+    var pc = seg(t, c.t0, c.t0 + 0.45);
+    var csc = outBack(pc, 1.8);
+    var ringP = seg(t, c.t0 + 0.05, c.t0 + 0.7);
+    if (ringP > 0 && ringP < 1) {
+      g.save(); g.globalAlpha = (1 - ringP) * 0.7; g.strokeStyle = c.c1; g.lineWidth = 9 * (1 - ringP) + 2;
+      circle(g, 540, 470, 120 + ringP * 380); g.stroke(); g.restore();
     }
+    drawCrest(g, c.id, 540, 470, 320 * csc, clamp(pc * 2, 0, 1), (1 - outCubic(pc)) * -0.5, c.c1);
+    /* name */
+    var pn = seg(t, c.t0 + 0.18, c.t0 + 0.55);
+    if (pn > 0) {
+      g.save(); g.globalAlpha = clamp(pn * 1.5, 0, 1); g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '900 82px ' + FONT; g.fillStyle = '#fff';
+      g.fillText(c.name, 540, 700 + (1 - outCubic(pn)) * 26);
+      g.fillStyle = c.c1; var uw = 260 * outCubic(pn);
+      rr(g, 540 - uw / 2, 752, uw, 10, 5); g.fill();
+      g.restore();
+    }
+    /* big count */
+    var cp = seg(t, c._ct, c._ct + c._cd);
+    if (t >= c._ct - 0.12) {
+      var val = Math.floor(c.zeros * outCubic(cp) + 0.0001);
+      var landed = t >= c._ct + c._cd;
+      var pulse = landed ? 1 + 0.10 * (1 - outCubic(seg(t, c._ct + c._cd, c._ct + c._cd + 0.32))) : 1;
+      g.save(); g.translate(540, 900); g.scale(pulse, pulse);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '900 280px ' + FONT;
+      var grd = g.createLinearGradient(0, -150, 0, 130);
+      grd.addColorStop(0, '#ffffff'); grd.addColorStop(1, mix('#ffffff', c.c1, 0.55));
+      g.fillStyle = landed ? GOLD : '#fff';
+      g.shadowColor = withAlpha(c.c1, 0.85); g.shadowBlur = landed ? 55 : 25;
+      g.fillText(String(val), 0, 0);
+      g.restore();
+      /* label */
+      g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '900 50px ' + FONT; g.fillStyle = GOLD;
+      g.fillText('موسم صفري', 540, 1072);
+      g.font = '700 32px ' + FONT; g.fillStyle = 'rgba(255,255,255,0.5)';
+      g.textAlign = 'left'; g.fillText('من أصل 25', 150, 1072);
+      g.restore();
+    }
+    /* 25 grid */
+    var dimGrid = inEX(c.id, t) ? 0.24 : 1;
+    drawGrid(g, t, c, dimGrid);
+    /* extras */
+    if (EXTRAS[c.id]) EXTRAS[c.id](g, t, c);
   }
-  function shakeAt(t) {
-    var dx = 0, dy = 0;
-    for (var i = 0; i < IMPACTS.length; i++) {
-      var im = IMPACTS[i], d = t - im.t;
-      if (d >= 0 && d < 0.34) { var a = im.amp * Math.pow(1 - d / 0.34, 2); dx += Math.sin(t * 97 + i) * a; dy += Math.cos(t * 83 + i * 2) * a; }
+  function drawGrid(g, t, c, dim) {
+    var cell = 58, gap = 12, cols = 5, n = 25;
+    var totalW = cols * cell + (cols - 1) * gap, totalH = 5 * cell + 4 * gap;
+    var x0 = 540 - totalW / 2, y0 = 1110;
+    var step = c._cd / Math.max(1, c.zeros);
+    for (var i = 0; i < n; i++) {
+      var r = Math.floor(i / cols), col = i % cols;
+      var x = x0 + col * (cell + gap), y = y0 + r * (cell + gap);
+      var tFill = c._ct + i * step;
+      var filled = i < c.zeros && t >= tFill;
+      g.save(); g.globalAlpha = dim;
+      if (!filled) {
+        g.fillStyle = 'rgba(255,255,255,0.045)'; rr(g, x, y, cell, cell, 10); g.fill();
+        g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 2; rr(g, x, y, cell, cell, 10); g.stroke();
+      } else {
+        var pp = outBack(seg(t, tFill, tFill + 0.18), 2.4);
+        var cx = x + cell / 2, cy = y + cell / 2;
+        g.translate(cx, cy); g.scale(pp, pp); g.translate(-cx, -cy);
+        var grd = g.createLinearGradient(x, y, x + cell, y + cell);
+        grd.addColorStop(0, c.c1); grd.addColorStop(1, mix(c.c1, '#000000', 0.35));
+        g.fillStyle = grd; g.shadowColor = c.c1; g.shadowBlur = 14;
+        rr(g, x, y, cell, cell, 10); g.fill();
+        g.shadowBlur = 0;
+        g.fillStyle = 'rgba(255,255,255,0.35)'; rr(g, x + 8, y + 8, cell - 16, 10, 5); g.fill();
+      }
+      g.restore();
     }
-    return [dx, dy];
   }
 
-  /* ---------------- render ---------------- */
-  var cv, ctx;
-  function render(t) {
-    t = clamp(t, 0, DUR);
-    ctx.save();
-    var sh = shakeAt(t); ctx.translate(sh[0], sh[1]);
-    drawBg(ctx, t);
-    var ph = phaseAt(t);
-    if (ph.name === 'hook') drawHook(ctx, t);
-    else if (ph.name === 'intro') drawIntro(ctx, t);
-    else if (ph.name === 'club') drawClubPhase(ctx, t);
-    else drawOutro(ctx, t);
-    drawChips(ctx, t);
-    drawHeader(ctx, t);
-    drawCaption(ctx, t);
-    drawProgress(ctx, t);
-    drawFlash(ctx, t);
-    ctx.restore();
-  }
-
-  /* ---------------- playback ---------------- */
-  var audioEl = null, playing = false, tCur = 0, lastTs = 0, clockMode = 'perf', audioReady = false;
-  function fmt(s) { s = Math.max(0, s); var m = Math.floor(s / 60), ss = Math.floor(s % 60); return m + ':' + (ss < 10 ? '0' : '') + ss; }
-  function ui() {
-    var pp = document.getElementById('pp'), tm = document.getElementById('tm'), sl = document.getElementById('t');
-    if (pp) pp.textContent = playing ? '❚❚' : '▶';
-    if (tm) tm.textContent = fmt(tCur);
-    if (sl && !sl._drag) sl.value = tCur.toFixed(3);
-  }
-  function tick(ts) {
-    if (playing) {
-      var prev = tCur;
-      if (clockMode === 'audio' && audioEl && !audioEl.paused) tCur = audioEl.currentTime;
-      else { var dt = Math.min(0.06, (ts - lastTs) / 1000); tCur = Math.min(DUR, tCur + dt); }
-      lastTs = ts;
-      fireSfx(prev, tCur);
-      if (tCur >= DUR - 0.02) { tCur = DUR; stopPlay(); }
-      render(tCur); ui();
+  /* ---------------- drawing: outro ---------------- */
+  function drawOutro(g, t) {
+    var lt = t - OUTRO_T;
+    var pt = seg(lt, 0.02, 0.36);
+    g.save(); g.globalAlpha = pt; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '900 66px ' + FONT; g.fillStyle = GOLD; g.fillText('الترتيب النهائي', 540, 300);
+    g.font = '700 34px ' + FONT; g.fillStyle = 'rgba(255,255,255,0.6)'; g.fillText('مواسم صفرية بآخر 25 سنة', 540, 358);
+    g.restore();
+    var order = FZ.finalOrder || CLUBS.map(function (c) { return c.id; });
+    for (var k = 0; k < order.length; k++) {
+      var c = null; for (var q = 0; q < CLUBS.length; q++) if (CLUBS[q].id === order[k]) c = CLUBS[q];
+      if (!c) continue;
+      var p = seg(lt, 0.15 + k * 0.09, 0.5 + k * 0.09); if (p <= 0) continue;
+      var y = 452 + k * 122, xIn = (1 - outCubic(p)) * 120;
+      g.save(); g.globalAlpha = clamp(p * 1.6, 0, 1);
+      drawCrest(g, c.id, 130 + xIn, y, 92, 1, 0, null);
+      g.textAlign = 'left'; g.textBaseline = 'middle';
+      g.font = '900 42px ' + FONT; g.fillStyle = '#fff'; g.fillText(c.name, 192 + xIn, y - 2);
+      var bx = 520, maxW = 330, bw = maxW * (c.zeros / 9) * outCubic(seg(lt, 0.25 + k * 0.09, 0.8 + k * 0.09));
+      g.fillStyle = 'rgba(255,255,255,0.08)'; rr(g, bx, y - 16, maxW, 32, 16); g.fill();
+      var grd = g.createLinearGradient(bx, 0, bx + maxW, 0);
+      grd.addColorStop(0, mix(c.c1, '#000000', 0.25)); grd.addColorStop(1, c.c1);
+      g.fillStyle = grd; rr(g, bx, y - 16, Math.max(34, bw), 32, 16); g.fill();
+      g.textAlign = 'right'; g.font = '900 62px ' + FONT; g.fillStyle = GOLD;
+      g.fillText(String(c.zeros), 980 - xIn, y);
+      g.restore();
     }
-    requestAnimationFrame(tick);
-  }
-  function playVid() {
-    if (tCur >= DUR - 0.05) tCur = 0;
-    playing = true; ac();
-    if (audioEl && audioReady) { try { audioEl.currentTime = tCur; audioEl.play(); clockMode = 'audio'; } catch (e) { clockMode = 'perf'; } }
-    else clockMode = 'perf';
-    lastTs = performance.now(); ui();
-    if (window.__sfx_unlock !== true) { /* first gesture already here */ }
-  }
-  function stopPlay() { playing = false; if (audioEl) { try { audioEl.pause(); } catch (e) { } } ui(); }
-
-  function init() {
-    cv = document.getElementById('c'); ctx = cv.getContext('2d');
-    makeNoise(); buildCrests();
-    audioEl = document.getElementById('au');
-    if (audioEl) {
-      audioEl.addEventListener('canplaythrough', function () { audioReady = true; });
-      audioEl.addEventListener('ended', function () { tCur = DUR; stopPlay(); render(DUR); });
-      audioEl.addEventListener('error', function () { audioReady = false; });
+    /* follow badge */
+    var pf = seg(lt, 0.9, 1.3);
+    if (pf > 0) {
+      var s = outBack(pf, 1.8), cx = 540, cy = 1292;
+      var ring = (lt * 0.9) % 1;
+      g.save(); g.globalAlpha = (1 - ring) * 0.5; g.strokeStyle = GOLD; g.lineWidth = 4;
+      rr(g, cx - 260 - ring * 60, cy - 62 - ring * 34, 520 + ring * 120, 124 + ring * 68, 62 + ring * 34); g.stroke(); g.restore();
+      g.save(); g.translate(cx, cy); g.scale(s, s);
+      var grd2 = g.createLinearGradient(0, -60, 0, 60); grd2.addColorStop(0, '#FFE08A'); grd2.addColorStop(1, '#E0A21B');
+      g.fillStyle = grd2; rr(g, -250, -60, 500, 120, 60); g.fill();
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '900 62px ' + FONT; g.fillStyle = '#101010';
+      g.fillText('تابع', -36, 4);
+      g.fillStyle = '#101010';
+      g.beginPath(); g.moveTo(96, 6); g.quadraticCurveTo(96, -30, 124, -34); g.quadraticCurveTo(152, -30, 152, 6); g.lineTo(160, 20); g.lineTo(88, 20); g.closePath(); g.fill();
+      g.beginPath(); g.arc(124, 26, 10, 0, Math.PI); g.fill();
+      g.restore();
     }
-    var pp = document.getElementById('pp'), sl = document.getElementById('t');
-    if (pp) pp.addEventListener('click', function () { if (playing) stopPlay(); else playVid(); });
-    if (sl) {
-      sl.max = DUR.toFixed(3);
-      sl.addEventListener('input', function () { sl._drag = true; stopPlay(); tCur = parseFloat(sl.value) || 0; render(tCur); ui(); });
-      sl.addEventListener('change', function () { sl._drag = false; });
-    }
-    var sf = document.getElementById('sfx');
-    if (sf) sf.addEventListener('click', function () { sfxOn = !sfxOn; sf.textContent = sfxOn ? '🔊' : '🔇'; });
-    window.__seek = function (t) { stopPlay(); tCur = clamp(t, 0, DUR); render(tCur); ui(); return true; };
-    window.__probe = function (t) { window.__seek(t); var d = ctx.getImageData(0, 0, W, H).data, n = 0, sum = 0; for (var i = 0; i < d.length; i += 4000) { var l = (d[i] + d[i + 1] + d[i + 2]) / 3; sum += l; if (l > 18) n++; } var cnt = Math.ceil(d.length / 4000); return { mean: +(sum / cnt).toFixed(1), nonblack: +(n / cnt).toFixed(2) }; };
-    window.__diag = function () {
-      return {
-        duration: DUR, lines: LINES.length, words: WORDS_BY_LINE.reduce(function (a, b) { return a + b.length; }, 0),
-        wordsSource: WORDS ? 'tts' : 'estimated', chunks: CHUNKS.length, crests: Object.keys(crestCache).length,
-        audio: !!(audioEl && audioEl.src), audioReady: audioReady, audioDuration: audioEl ? audioEl.duration : 0,
-        font900: document.fonts ? document.fonts.check('900 60px Cairo') : null, err: (window.__ERR || []).slice(0, 10)
-      };
-    };
-    render(0); ui(); requestAnimationFrame(tick);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mcache = {}; render(tCur); window.__ready = true; });
-    else window.__ready = true;
-    setTimeout(function () { window.__ready = true; }, 2500);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-
