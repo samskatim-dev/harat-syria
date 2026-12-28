@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بداية تحرير سوريا — معاينة الأنمي</title>
+<style>
+@font-face{font-family:'CairoP';src:url('cairo.woff') format('woff');font-weight:200 1000;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#07080b;color:#e9edf3;font-family:'CairoP','Cairo',system-ui,Tahoma,Arial,sans-serif}
+body{min-height:100vh;display:flex;justify-content:center}
+.wrap{width:100%;max-width:1180px;padding:14px 12px 28px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:2px 2px 10px}
+.head h1{font-size:20px;margin:0;font-weight:800;letter-spacing:0}
+.head .sub{color:#8f9aab;font-size:13px}
+.player{position:relative;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px #000a;border:1px solid #1b2230}
+.player:fullscreen{border-radius:0;border:0;display:flex;align-items:center;justify-content:center;width:100vw;height:100vh}
+.stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;direction:ltr;--fs:34px}
+.player:fullscreen .stage{width:min(100vw,177.78vh);height:min(100vh,56.25vw);aspect-ratio:auto}
+.slide{position:absolute;inset:0;opacity:0;will-change:opacity;overflow:hidden}
+.slide .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+.slide.port .bgi{position:absolute;left:-6%;top:-6%;width:112%;height:112%;object-fit:cover;filter:blur(34px) brightness(.42) saturate(.85);transform-origin:50% 50%}
+.slide.port .bgi2{position:absolute;inset:0;background:radial-gradient(ellipse at center,#0000 30%,#000a 100%)}
+.slide.port .pic{inset:auto;top:-10%;left:50%;height:120%;width:auto;max-width:none;transform-origin:50% 50%;box-shadow:0 0 60px #000c}
+.slide.card .bgi{position:absolute;left:-6%;top:-6%;width:112%;height:112%;object-fit:cover;filter:blur(26px) brightness(.28) saturate(.8)}
+.slide.card .dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#07080bcc 0%,#050608f2 75%)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#0000 42%,#000000b0 100%)}
+.grad{position:absolute;left:0;right:0;bottom:0;height:44%;pointer-events:none;background:linear-gradient(to top,#000000d9 0%,#00000080 34%,#0000 100%);opacity:.9}
+.grain{position:absolute;inset:-40px;pointer-events:none;opacity:.085;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.bars{position:absolute;inset:0;pointer-events:none}
+.bars::before,.bars::after{content:'';position:absolute;left:0;right:0;height:5.4%;background:#000}
+.bars::before{top:0}.bars::after{bottom:0}
+.cap{position:absolute;left:0;right:0;bottom:8.2%;display:flex;flex-direction:column;align-items:center;gap:.35em;padding:0 7%;text-align:center;direction:rtl;opacity:0;pointer-events:none}
+.cap .kick{font-size:calc(var(--fs)*.56);font-weight:800;color:#f3c46a;letter-spacing:.01em;text-shadow:0 2px 12px #000,0 0 3px #000}
+.cap .txt{font-size:var(--fs);font-weight:700;line-height:1.5;color:#fff;text-shadow:0 3px 16px #000,0 0 4px #000c;max-width:100%}
+.cap.small .txt{font-size:calc(var(--fs)*.62);font-weight:600;line-height:1.75;color:#e7ebf2}
+.cap.small .kick{font-size:calc(var(--fs)*.62);color:#fff}
+.cap.small .txt b{color:#f3c46a;font-weight:800}
+.cap.long .txt{font-size:calc(var(--fs)*.84)}
+.titlecard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl;opacity:0;pointer-events:none;padding:0 8%}
+.titlecard .t1{font-size:calc(var(--fs)*1.75);font-weight:900;color:#fff;line-height:1.25;text-shadow:0 6px 40px #000,0 0 6px #000}
+.titlecard .rule{width:calc(var(--fs)*3.2);height:2px;background:linear-gradient(90deg,#f3c46a00,#f3c46a,#f3c46a00);margin:calc(var(--fs)*.42) 0}
+.titlecard .t2{font-size:calc(var(--fs)*.62);font-weight:700;color:#f3c46a;letter-spacing:.02em;text-shadow:0 2px 12px #000}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000;color:#96a2b4;font-size:15px;z-index:5;transition:opacity .4s}
+.loading.hide{opacity:0;pointer-events:none}
+.controls{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+button{font-family:inherit;font-size:15px;font-weight:700;border-radius:11px;border:1px solid #263144;background:#141b27;color:#e9edf3;padding:9px 14px;cursor:pointer;line-height:1.2}
+button:hover{background:#1a2333}
+button.primary{background:#f3c46a;border-color:#f3c46a;color:#1a1400;min-width:112px}
+button.primary:hover{background:#f7d188}
+button.ghost{font-weight:600;color:#a9b4c6}
+.time{font-variant-numeric:tabular-nums;font-size:14px;color:#a9b4c6;direction:ltr;min-width:96px;text-align:center}
+.seekwrap{flex:1 1 240px;min-width:180px;display:flex;align-items:center;gap:10px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;direction:ltr;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,#f3c46a 0%,#f3c46a var(--p,0%),#2a3444 var(--p,0%),#2a3444 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;margin-top:-5px;box-shadow:0 0 0 2px #f3c46a}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#2a3444}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:#f3c46a}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #f3c46a}
+.note{margin:12px 2px 0;color:#8f9aab;font-size:13.5px;line-height:1.8}
+.note b{color:#cfd7e3;font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:12.5px;color:#a9b4c6;border:1px solid #222c3c;border-radius:8px;padding:3px 8px;cursor:pointer;background:#0e141d}
+.chip.on{border-color:#f3c46a;color:#f3c46a}
+@media (max-width:560px){.head h1{font-size:17px}.head .sub{font-size:12px}.wrap{padding:8px 6px 20px}.controls{gap:8px}button{font-size:14px;padding:8px 11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>بداية تحرير سوريا <span style="color:#8f9aab;font-weight:600;font-size:.72em">— معاينة الأنمي</span></h1>
+    <div class="sub">٩ بانلز منظّرة · ٠:٥٩ · بلا تعليق صوتي — نص عربي + موسيقى ومؤثرات</div>
+  </div>
+  <div class="player" id="player">
+    <div class="stage" id="stage">
+      <div id="slides"></div>
+      <div class="grad"></div>
+      <div class="vig"></div>
+      <div class="grain" id="grain"></div>
+      <div class="bars"></div>
+      <div class="titlecard" id="titleCard">
+        <div class="t1">بداية تحرير سوريا</div>
+        <div class="rule"></div>
+        <div class="t2">٢٧ تشرين الثاني — ٨ كانون الأول ٢٠٢٤</div>
+      </div>
+      <div class="cap" id="cap"><div class="kick" id="kick"></div><div class="txt" id="txt"></div></div>
+      <div class="loading" id="loading">جاري التحميل…</div>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="primary" id="play">▶ تشغيل</button>
+    <button class="ghost" id="restart" title="من البداية">↺ من البداية</button>
+    <div class="seekwrap">
+      <input type="range" id="seek" min="0" max="59.5" step="0.01" value="0" aria-label="شريط الوقت">
+    </div>
+    <div class="time" id="time">0:00 / 0:59</div>
+    <button class="ghost" id="mute">الصوت: شغّال</button>
+    <button class="ghost" id="fs">⛶ ملء الشاشة</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="note"><b>معاينة قبل الرندر:</b> شغّل وتوقّف واسحب شريط الوقت متى بدك. بلا أي حكي — بس البانلز الملوّنة بحركة كاميرا خفيفة، والنص العربي عالشاشة، والموسيقى والمؤثرات. بعد موافقتك يترندر mp4.</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var DUR = 59.5, XF = 0.6;
+var SEG = [
+ {id:'title', t0:0,    t1:2.5,  img:1, kind:'card', kb:[1.16,0,0,1.24,0,-0.6]},
+ {id:'s1', t0:2.5,  t1:8.5,  img:1, kicker:'٢٧ تشرين الثاني ٢٠٢٤', text:'هجوم واسع ينطلق من ريف إدلب باتجاه ريف حلب الغربي', kb:[1.06,-2.4,0.4,1.15,2.4,-0.8]},
+ {id:'s2', t0:8.5,  t1:14.0, img:2, text:'بعد سنوات من الجمود، مواقع كانت الحكومة تسيطر عليها منذ ٢٠١٦ تسقط خلال أيام', kb:[1.06,2.2,1.2,1.17,-2.0,0.2]},
+ {id:'s3', t0:14.0, t1:21.0, img:3, port:true, kicker:'٢٩–٣٠ تشرين الثاني', text:'الفصائل تدخل حلب، والجيش السوري ينسحب منها ومن ريفها، في أول خروج كامل للقوات الحكومية منذ ٢٠١٢', kb:[1.02,4.2,4.2,1.06,-4.2,-4.2]},
+ {id:'s4', t0:21.0, t1:26.5, img:4, text:'عشرات آلاف المدنيين خرجوا إلى الشوارع؛ تماثيل سقطت وصور نُزعت من الأبنية العامة', kb:[1.05,1.8,0.6,1.15,-1.0,-1.4]},
+ {id:'s5', t0:26.5, t1:31.5, img:5, kicker:'٥ كانون الأول', text:'حماة تسقط بعد معارك قصيرة', kb:[1.05,2.0,0,1.15,-1.8,-0.6]},
+ {id:'s6', t0:31.5, t1:36.5, img:6, kicker:'٧ كانون الأول', text:'الفصائل تصل أطراف حمص، وينهار خط الدفاع الحكومي هناك', kb:[1.05,1.2,1.2,1.16,-0.6,-1.4]},
+ {id:'s7', t0:36.5, t1:43.5, img:7, port:true, kicker:'٨ كانون الأول', text:'الفصائل تدخل دمشق دون قتال يُذكر، ويعلن الجيش السوري انتهاء عهد الرئيس بشار الأسد', kb:[1.02,-4.5,-4.5,1.06,4.5,4.5]},
+ {id:'s8', t0:43.5, t1:49.0, img:8, text:'المعتقلات تُفتح، ومنها سجن صيدنايا؛ آلاف الموقوفين يخرجون', kb:[1.04,2.4,0.4,1.15,-1.2,-0.4]},
+ {id:'s9', t0:49.0, t1:55.5, img:9, text:'مع غياب الأسد عن المشهد، دخلت سوريا مرحلة انتقالية؛ نتائجها ما زالت مفتوحة', kb:[1.05,-1.6,0.6,1.15,1.6,-0.8]},
+ {id:'end',t0:55.5, t1:59.5, img:9, kind:'card', kb:[1.22,0,0,1.3,0,-0.4]}
+];
+var END_HTML = '<div class="kick">ملاحظة</div><div class="txt">«تحرير» ليست كلمة محايدة: مؤيدو الهجوم يصفونه تحريراً لدمشق من نظام قمعي، وآخرون يسمّونه تغييراً بالقوة.<br><b>الوقائع:</b> بدأ الهجوم في ٢٧ تشرين الثاني ٢٠٢٤، وسقط النظام عسكرياً في ٨ كانون الأول ٢٠٢٤.</div>';
+var SIMPLE_IDS = ['s1','s2','s3','s4','s5','s6','s7','s8','s9'];
+
+var stage = document.getElementById('stage');
+var slidesEl = document.getElementById('slides');
+var cap = document.getElementById('cap'), kickEl = document.getElementById('kick'), txtEl = document.getElementById('txt');
+var titleCard = document.getElementById('titleCard');
+var grain = document.getElementById('grain');
+var loadingEl = document.getElementById('loading');
+var playBtn = document.getElementById('play'), seek = document.getElementById('seek'), timeEl = document.getElementById('time');
+var restartBtn = document.getElementById('restart'), muteBtn = document.getElementById('mute'), fsBtn = document.getElementById('fs');
+var chipsEl = document.getElementById('chips');
+
+var slides = [];
+var imgEls = {};
+var audio = new Audio();
+audio.preload = 'auto';
+audio.src = 'audio.mp3';
+audio.muted = false;
+audio.loop = false;
+var audioOK = true, audioBlocked = false;
+
+var t = 0, playing = false, lastNow = 0, curSeg = -1, curCapKey = '';
+
+function clamp(x,a,b){return x<a?a:(x>b?b:x)}
+function smooth(a,b,x){var u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)}
+function fmt(s){s=Math.max(0,s);var m=Math.floor(s/60),ss=Math.floor(s-m*60);return m+':'+(ss<10?'0':'')+ss}
+function E(t0,t1,t){return t1<=t0?1:clamp((t-t0)/(t1-t0),0,1)}
+
+// build slides
+SEG.forEach(function(seg,i){
+  var el=document.createElement('div');
+  el.className='slide'+(seg.port?' port':'')+(seg.kind==='card'?' card':'');
+  if(seg.port){
+    var b=document.createElement('img'); b.className='bgi'; b.src='img/p'+('0'+seg.img).slice(-2)+'.jpg'; b.alt=''; b.draggable=false; el.appendChild(b);
+    var d=document.createElement('div'); d.className='bgi2'; el.appendChild(d);
+    var f=document.createElement('img'); f.className='pic'; f.src='img/p'+('0'+seg.img).slice(-2)+'.jpg'; f.alt=''; f.draggable=false; el.appendChild(f);
+    seg._bg=b; seg._pic=f;
+  } else if(seg.kind==='card'){
+    var b2=document.createElement('img'); b2.className='bgi'; b2.src='img/p'+('0'+seg.img).slice(-2)+'.jpg'; b2.alt=''; b2.draggable=false; el.appendChild(b2);
+    var d2=document.createElement('div'); d2.className='dim'; el.appendChild(d2);
+    seg._bg=b2; seg._pic=null;
+  } else {
+    var p=document.createElement('img'); p.className='pic'; p.src='img/p'+('0'+seg.img).slice(-2)+'.jpg'; p.alt=''; p.draggable=false; el.appendChild(p);
+    seg._pic=p; seg._bg=null;
+  }
+  el.style.opacity='0';
+  slidesEl.appendChild(el);
+  seg._el=el;
+  slides.push(el);
+});
+
+function applyKB(seg,p){
+  var k=seg.kb;
+  var s=k[0]+(k[3]-k[0])*p, x=k[1]+(k[4]-k[1])*p, y=k[2]+(k[5]-k[2])*p;
+  var tr='translate('+x.toFixed(3)+'%,'+y.toFixed(3)+'%) scale('+s.toFixed(4)+')';
+  if(seg.port){
+    seg._pic.style.transform='translate(-50%,'+y.toFixed(3)+'%) scale('+s.toFixed(4)+')';
+    seg._bg.style.transform='translate('+(-x*0.7).toFixed(3)+'%,'+(-y*0.5).toFixed(3)+'%) scale('+((1.1+(s-1)*1.2)).toFixed(4)+')';
+  } else if(seg.kind==='card'){
+    seg._bg.style.transform=tr;
+  } else {
+    seg._pic.style.transform=tr;
+  }
+}
+
+function segAt(tt){
+  for(var i=0;i<SEG.length;i++){ if(tt < SEG[i].t1) return i; }
+  return SEG.length-1;
+}
+
+function render(tt){
+  tt=clamp(tt,0,DUR);
+  var i=segAt(tt), seg=SEG[i];
+  var segStart=seg.t0;
+  // opacity crossfade
+  for(var j=0;j<SEG.length;j++){
+    var el=slides[j], op=0;
+    if(j===i){
+      if(i>0 && tt < segStart+XF){ op = smooth(segStart, segStart+XF, tt); }
+      else op=1;
+    } else if(j===i-1 && tt < segStart+XF){
+      op = 1 - smooth(segStart, segStart+XF, tt);
+    }
+    el.style.opacity = op>0.001 ? op.toFixed(3) : '0';
+    el.style.visibility = op>0.001 ? 'visible':'hidden';
+    if(op>0.001){
+      var p = clamp((tt - SEG[j].t0)/(SEG[j].t1-SEG[j].t0),0,1);
+      applyKB(SEG[j], p);
+    }
+  }
+  // captions
+  if(seg.id==='end'){
+    if(curCapKey!=='end'){ curCapKey='end'; cap.className='cap small'; cap.innerHTML=END_HTML; }
+    var o1=smooth(seg.t0+0.25, seg.t0+0.75, tt)*(1-smooth(seg.t1-0.45, seg.t1-0.05, tt));
+    cap.style.opacity=o1.toFixed(3);
+  } else if(seg.kind==='card'){
+    cap.style.opacity='0';
+  } else {
+    if(curCapKey!==seg.id){ curCapKey=seg.id; cap.className='cap'+(seg.text.length>70?' long':''); kickEl.textContent=seg.kicker||''; kickEl.style.display=seg.kicker?'block':'none'; txtEl.textContent=seg.text; }
+    var o=smooth(seg.t0+0.5, seg.t0+0.95, tt)*(1-smooth(seg.t1-0.5, seg.t1-0.06, tt));
+    cap.style.opacity=o.toFixed(3);
+    cap.style.transform='translateY('+((1-smooth(seg.t0+0.5, seg.t0+0.95, tt))*10).toFixed(2)+'px)';
+  }
+  // title card
+  var tOp=0;
+  if(tt < SEG[0].t1) tOp = smooth(0.3,0.85,tt)*(1-smooth(1.65,2.15,tt));
+  titleCard.style.opacity=tOp.toFixed(3);
+  // grain
+  grain.style.transform='translate('+((((tt*977)%40)-20)).toFixed(1)+'px,'+((((tt*613)%40)-20)).toFixed(1)+'px)';
+  // ui
+  seek.value = tt.toFixed(2);
+  seek.style.setProperty('--p', (tt/DUR*100).toFixed(2)+'%');
+  timeEl.textContent = fmt(tt)+' / '+fmt(DUR);
+}
+
+function setPlaying(on){
+  if(on){
+    if(t>=DUR-0.02) t=0;
+    playing=true;
+    playBtn.textContent='⏸ إيقاف';
+    lastNow=performance.now();
+    try{ if(audioOK){ if(Math.abs(audio.currentTime-t)>0.2) audio.currentTime=t; audio.muted=false; var pr=audio.play(); if(pr&&pr.catch){pr.catch(function(e){ audioBlocked=true; });} } }catch(e){audioBlocked=true;}
+  } else {
+    playing=false;
+    playBtn.textContent='▶ تشغيل';
+    try{ audio.pause(); }catch(e){}
+  }
+}
+
+function tick(now){
+  if(playing){
+    var dt=Math.min(0.1,(now-lastNow)/1000); lastNow=now;
+    t+=dt;
+    try{
+      if(audioOK && !audio.paused && !audioBlocked && audio.readyState>=2){
+        var at=audio.currentTime;
+        if(Math.abs(at-t)>0.12 && at>0.05) t=at;
+      }
+    }catch(e){}
+    if(t>=DUR){ t=DUR; setPlaying(false); playBtn.textContent='↺ إعادة'; }
+    render(t);
+  }
+  requestAnimationFrame(tick);
+}
+
+playBtn.addEventListener('click',function(){ setPlaying(!playing); });
+restartBtn.addEventListener('click',function(){ t=0; if(playing){ try{audio.currentTime=0;}catch(e){} } render(t); });
+seek.addEventListener('input',function(){ t=parseFloat(seek.value); if(playing){ try{audio.currentTime=t;}catch(e){} lastNow=performance.now(); } render(t); });
+muteBtn.addEventListener('click',function(){ audio.muted=!audio.muted; muteBtn.textContent = audio.muted?'الصوت: مكتوم':'الصوت: شغّال'; });
+fsBtn.addEventListener('click',function(){
+  var pl=document.getElementById('player');
+  if(document.fullscreenElement){ document.exitFullscreen&&document.exitFullscreen(); }
+  else if(pl.requestFullscreen){ pl.requestFullscreen().catch(function(){}); }
+  else if(pl.webkitRequestFullscreen){ pl.webkitRequestFullscreen(); }
+});
+stage.addEventListener('click',function(){ setPlaying(!playing); });
+document.addEventListener('keydown',function(e){
+  if(e.code==='Space'){ e.preventDefault(); setPlaying(!playing); }
+  else if(e.code==='ArrowRight'){ t=clamp(t+2,0,DUR); if(playing){try{audio.currentTime=t;}catch(x){}} render(t); }
+  else if(e.code==='ArrowLeft'){ t=clamp(t-2,0,DUR); if(playing){try{audio.currentTime=t;}catch(x){}} render(t); }
+});
+document.addEventListener('fullscreenchange',function(){ setTimeout(layout,80); });
+window.addEventListener('resize',layout);
+
+function layout(){
+  var w=stage.clientWidth||800;
+  var fs=Math.max(13, Math.min(46, w*0.034));
+  stage.style.setProperty('--fs', fs.toFixed(2)+'px');
+}
+
+// chips: quick jumps to each segment
+SEG.forEach(function(seg,i){
+  if(seg.kind) return;
+  var c=document.createElement('div'); c.className='chip'; c.textContent=(i)+'. '+seg.id.replace('s','')+' — '+fmt(seg.t0);
+  c.addEventListener('click',function(){ t=seg.t0+0.05; if(playing){try{audio.currentTime=t;}catch(e){}} render(t); });
+  chipsEl.appendChild(c);
+});
+
+// preload images
+var imgs=[];
+for(var k=1;k<=9;k++){ var im=new Image(); im.src='img/p'+('0'+k).slice(-2)+'.jpg'; imgs.push(im); }
+function allLoaded(cb){
+  var done=0, total=imgs.length, called=false;
+  function one(){ done++; if(done>=total && !called){ called=true; cb(); } }
+  imgs.forEach(function(im){ if(im.complete&&im.naturalWidth>0) one(); else { im.onload=one; im.onerror=one; } });
+  setTimeout(function(){ if(!called){ called=true; cb(); } }, 9000);
+}
+audio.addEventListener('error',function(){ audioOK=false; });
+layout();
+render(0);
+allLoaded(function(){ loadingEl.classList.add('hide'); });
+
+window.__dur=DUR; window.__segments=SEG.map(function(s){return {id:s.id,t0:s.t0,t1:s.t1}});
+window.__seek=function(tt){ t=clamp(tt,0,DUR); if(playing){ try{audio.currentTime=t;}catch(e){} } render(t); };
+window.__state=function(){ return {t:t, playing:playing, audioOK:audioOK, audioBlocked:audioBlocked, audioTime:(function(){try{return audio.currentTime}catch(e){return -1}})(), audioPaused:(function(){try{return audio.paused}catch(e){return true}})(), curSeg:SEG[segAt(t)].id}; };
+window.__segAt=function(tt){ return SEG[segAt(tt)].id; };
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
