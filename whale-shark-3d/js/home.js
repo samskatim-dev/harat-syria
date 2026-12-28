@@ -29,9 +29,9 @@ export function buildHome(scene) {
   const matRug = new THREE.MeshStandardMaterial({ map: cloneRep(fg.map, 4, 3), normalMap: cloneRep(fg.normalMap, 4, 3), roughness: 0.98, normalScale: V2(1, 1), envMapIntensity: 0.2 });
   const matBrass = new THREE.MeshStandardMaterial({ color: 0xc79a4a, roughness: 0.28, metalness: 1.0, envMapIntensity: 1.2 });
   const matDarkFrame = new THREE.MeshStandardMaterial({ color: 0x2a2119, roughness: 0.5, metalness: 0.1 });
-  const matGlass = new THREE.MeshPhysicalMaterial({ color: 0xdff6ff, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.13, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 2.2, depthWrite: false, side: THREE.DoubleSide, ior: 1.5, specularIntensity: 1 });
+  const matGlass = new THREE.MeshPhysicalMaterial({ color: 0xe9fbff, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.08, clearcoat: 0.5, clearcoatRoughness: 0.04, envMapIntensity: 0.7, depthWrite: false, side: THREE.DoubleSide, ior: 1.5, specularIntensity: 0.6 });
   const matRim = new THREE.MeshStandardMaterial({ color: 0x14161b, roughness: 0.55, metalness: 0.2 });
-  const matWaterBody = new THREE.MeshPhysicalMaterial({ color: 0x2d95bd, transparent: true, opacity: 0.34, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0.7, depthWrite: false, side: THREE.DoubleSide });
+  const matWaterBody = new THREE.MeshPhysicalMaterial({ color: 0x1f86ad, transparent: true, opacity: 0.26, roughness: 0.05, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.06, envMapIntensity: 0.4, depthWrite: false, side: THREE.DoubleSide });
   const matGravel = new THREE.MeshStandardMaterial({ map: cloneRep(TX.gravelTex().map, 3, 2), roughness: 0.92, metalness: 0, envMapIntensity: 0.3 });
   const matPlant = new THREE.MeshStandardMaterial({ color: 0x2e8a43, roughness: 0.6, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.4 });
   const matRock = new THREE.MeshStandardMaterial({ color: 0x6f6a63, roughness: 0.85, metalness: 0, flatShading: true, envMapIntensity: 0.3 });
@@ -140,7 +140,7 @@ export function buildHome(scene) {
       void main(){ vec2 p=vUv*vec2(9.0,5.0); float w=sin(p.x*1.9+uT*2.4)*0.5+sin(p.y*2.7-uT*1.9)*0.5+sin((p.x+p.y)*1.3+uT*3.4)*0.4;
         float glint=smoothstep(0.72,0.95, sin(p.x*3.1+w*1.4+uT*1.2)*0.5+0.5);
         vec3 col=mix(uColA,uColB,0.35+0.35*w*0.5)+vec3(1.0,0.98,0.9)*glint*0.55;
-        gl_FragColor=vec4(col, 0.72); }`
+        gl_FragColor=vec4(col, 0.62); }`
   });
   const surf = new THREE.Mesh(new THREE.PlaneGeometry(innerW - 0.004, innerD - 0.004, 18, 10), surfMat);
   surf.rotation.x = -Math.PI / 2; surf.renderOrder = 4; tankG.add(surf);
