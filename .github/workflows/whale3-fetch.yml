@@ -1,0 +1,38 @@
+name: whale3-fetch
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/whale3-fetch.yml'
+      - 'whale-shark-3d/tools/inspect_glb.py'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: fetch character + inspect
+        run: |
+          set -euo pipefail
+          mkdir -p whale-shark-3d/assets
+          curl -fsSL --retry 3 -o whale-shark-3d/assets/character.glb "https://models.readyplayer.me/6185a4acfb622cf1cdc49348.glb?morphTargets=ARKit&textureAtlas=1024&textureSizeLimit=1024&textureFormat=webp"
+          ls -la whale-shark-3d/assets
+          python3 whale-shark-3d/tools/inspect_glb.py whale-shark-3d/assets/character.glb > whale-shark-3d/assets/character.info.json
+          head -c 600 whale-shark-3d/assets/character.info.json
+      - name: commit
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add whale-shark-3d/assets || true
+          git diff --cached --quiet || git commit -m "whale-shark-3d: character asset + info [skip ci]"
+          git pull --rebase origin main || true
+          git push origin main || true
