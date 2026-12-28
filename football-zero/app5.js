@@ -1,119 +1,116 @@
-  /* ---------------- drawing: club scenes ---------------- */
-  function trophy(g, x, y, s, alpha) {
-    g.save(); g.translate(x, y); g.scale(s, s); g.globalAlpha = alpha == null ? 1 : alpha;
-    g.fillStyle = '#F5C451';
-    g.beginPath(); g.moveTo(-34, -58); g.lineTo(34, -58); g.quadraticCurveTo(34, 6, 10, 20); g.lineTo(10, 34); g.lineTo(-10, 34); g.lineTo(-10, 20); g.quadraticCurveTo(-34, 6, -34, -58); g.closePath(); g.fill();
-    g.strokeStyle = '#F5C451'; g.lineWidth = 9;
-    g.beginPath(); g.arc(-38, -34, 20, Math.PI * 0.5, Math.PI * 1.5); g.stroke();
-    g.beginPath(); g.arc(38, -34, 20, -Math.PI * 0.5, Math.PI * 0.5); g.stroke();
-    g.fillStyle = '#8a6a1a'; g.fillRect(-26, 36, 52, 12); g.fillRect(-34, 48, 68, 14);
+  function drawCaption(g, t) {
+    var chunk = null;
+    for (var i = 0; i < CHUNKS.length; i++) { if (t >= CHUNKS[i].t0 - 0.04 && t < CHUNKS[i].t1) { chunk = CHUNKS[i]; break; } }
+    if (!chunk) return;
+    var ws = chunk.words, fs = 76, space = 20, font = '900 ' + fs + 'px ' + FONT;
+    var total = 0;
+    for (var k = 0; k < ws.length; k++) total += tw(g, ws[k].w, font);
+    total += space * (ws.length - 1);
+    if (total > 940) { var f2 = fs * 940 / total; font = '900 ' + f2 + 'px ' + FONT; fs = f2; space = fs * 0.26; total = 0; for (k = 0; k < ws.length; k++) total += tw(g, ws[k].w, font); total += space * (ws.length - 1); }
+    var cx = 540, cy = 1552, x = cx + total / 2;
+    g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    for (k = 0; k < ws.length; k++) {
+      var wd = ws[k], ww = tw(g, wd.w, font);
+      var appear = seg(t, wd.t - 0.06, wd.t + 0.10);
+      if (appear > 0) {
+        var active = t < wd.t + Math.max(wd.d, 0.26);
+        var pop = 1 + 0.16 * (1 - outCubic(appear));
+        var dy = (1 - outCubic(appear)) * 16;
+        g.save(); g.translate(x - ww / 2, cy + dy); g.scale(pop, pop);
+        g.font = font;
+        g.strokeStyle = 'rgba(0,0,0,0.94)'; g.lineWidth = fs * 0.17; g.strokeText(wd.w, 0, 0);
+        g.fillStyle = active ? GOLD2 : WHITE; g.fillText(wd.w, 0, 0);
+        g.restore();
+      }
+      x -= ww + space;
+    }
     g.restore();
   }
-  var EXTRAS = {
-    juve: function (g, t, c) {
-      var A0 = 15.55, A1 = 18.35, B1 = 20.45;
-      if (t >= A0 && t < A1) {
-        var p = seg(t, A0, A0 + 0.3), out = seg(t, A1 - 0.2, A1);
-        card(g, 540, 1280, 900, 430, c.c1, p, out, function (gg) {
-          gg.textAlign = 'center'; gg.textBaseline = 'middle';
-          gg.font = '900 68px ' + FONT; gg.fillStyle = GOLD; gg.fillText('فترة هيمنة', 0, -120);
-          gg.font = '900 54px ' + FONT; gg.fillStyle = '#fff'; gg.fillText('على الدوري الإيطالي', 0, -44);
-          for (var i = 0; i < 3; i++) {
-            var pt = seg(t, A0 + 0.35 + i * 0.16, A0 + 0.65 + i * 0.16);
-            if (pt > 0) trophy(gg, (i - 1) * 170, 70, outBack(pt, 2) * 1.15, clamp(pt * 1.5, 0, 1));
-          }
-        });
-      } else if (t >= A1 && t < B1) {
-        var p2 = seg(t, A1, A1 + 0.3), out2 = seg(t, B1 - 0.2, B1);
-        card(g, 540, 1280, 900, 430, c.c1, p2, out2, function (gg) {
-          gg.textAlign = 'center'; gg.textBaseline = 'middle';
-          gg.font = '900 60px ' + FONT; gg.fillStyle = '#fff'; gg.fillText('قبل الهيمنة… وبعدها', 0, -110);
-          gg.font = '900 50px ' + FONT; gg.fillStyle = GOLD2; gg.fillText('ما كان دائمًا منافس على البطولات', 0, 10);
-          gg.strokeStyle = 'rgba(255,255,255,0.35)'; gg.lineWidth = 8; gg.lineCap = 'round';
-          gg.beginPath(); gg.moveTo(-320, 110); gg.lineTo(320, 110); gg.stroke();
-          gg.fillStyle = GOLD; gg.fillRect(-40, 88, 80, 44);
-        });
-      }
-    },
-    liverpool: function (g, t, c) {
-      var A0 = 25.62, A1 = 28.12;
-      if (t < A0 || t > A1) return;
-      var p = seg(t, A0, A0 + 0.3), out = seg(t, A1 - 0.18, A1);
-      card(g, 540, 1280, 900, 430, c.c1, p, out, function (gg) {
-        gg.textAlign = 'center'; gg.textBaseline = 'middle';
-        gg.font = '900 66px ' + FONT; gg.fillStyle = '#FF6B6B'; gg.fillText('الفترة السيئة', 0, -104);
-        gg.font = '900 52px ' + FONT; gg.fillStyle = '#fff'; gg.fillText('غاب فيها عن البطولات', 0, -20);
-        gg.strokeStyle = 'rgba(255,255,255,0.28)'; gg.lineWidth = 10; gg.lineCap = 'round';
-        for (var i = 0; i < 5; i++) {
-          var w = seg(t, A0 + 0.4 + i * 0.1, A0 + 0.7 + i * 0.1);
-          gg.globalAlpha = 0.15 + 0.0; gg.beginPath(); gg.moveTo(-300 + i * 125, 96); gg.lineTo(-300 + i * 125 + 85 * outCubic(w), 96); gg.stroke();
-        }
-      });
-    },
-    manutd: function (g, t, c) {
-      var A0 = 32.62, A1 = 36.34;
-      if (t < A0 || t > A1) return;
-      var p = seg(t, A0, A0 + 0.3), out = seg(t, A1 - 0.18, A1);
-      card(g, 540, 1280, 900, 450, c.c1, p, out, function (gg) {
-        gg.textAlign = 'center'; gg.textBaseline = 'middle';
-        gg.font = '900 60px ' + FONT; gg.fillStyle = GOLD; gg.fillText('أغلبها بعد فيرغسون', 0, -120);
-        gg.font = '700 42px ' + FONT; gg.fillStyle = '#fff'; gg.fillText('ترك النادي سنة 2013', 0, -48);
-        /* timeline bar 2001..2026, marker 2013 → (2013-2001)/25 = 0.48 */
-        var bx = -350, bw = 700, by = 60;
-        gg.fillStyle = 'rgba(255,255,255,0.12)'; rr(gg, bx, by, bw, 16, 8); gg.fill();
-        gg.fillStyle = withAlpha(c.c1, 0.9); rr(gg, bx + bw * 0.48, by, bw * 0.52 * outCubic(seg(t, A0 + 0.2, A0 + 0.8)), 16, 8); gg.fill();
-        gg.strokeStyle = '#FBE122'; gg.lineWidth = 6; gg.beginPath(); gg.moveTo(bx + bw * 0.48, by - 42); gg.lineTo(bx + bw * 0.48, by + 54); gg.stroke();
-        var dots = [0.22, 0.36, 0.56, 0.62, 0.68, 0.74, 0.80, 0.86, 0.92];
-        for (var i = 0; i < dots.length; i++) {
-          var pd = seg(t, A0 + 0.5 + i * 0.09, A0 + 0.72 + i * 0.09); if (pd <= 0) continue;
-          gg.fillStyle = dots[i] > 0.5 ? '#FF6B6B' : 'rgba(255,255,255,0.55)';
-          circle(gg, bx + bw * dots[i], by + 84, 13 * outBack(pd, 2)); gg.fill();
-        }
-      });
-    },
-    barca: function (g, t, c) {
-      var A0 = 39.5, A1 = 42.78;
-      if (t < A0 || t > A1) return;
-      var p = seg(t, A0, A0 + 0.3), out = seg(t, A1 - 0.18, A1);
-      card(g, 540, 1280, 900, 430, c.c1, p, out, function (gg) {
-        gg.textAlign = 'center'; gg.textBaseline = 'middle';
-        gg.font = '900 58px ' + FONT; gg.fillStyle = '#9CC3FF'; gg.fillText('فترة سيئة', 0, -118);
-        gg.font = '900 58px ' + FONT; gg.fillStyle = GOLD2; gg.fillText('بس ما غاب عن البطولات', 0, -40);
-        for (var i = 0; i < 4; i++) {
-          var pt = seg(t, A0 + 0.5 + i * 0.14, A0 + 0.8 + i * 0.14);
-          if (pt > 0) trophy(gg, (i - 1.5) * 150, 86, outBack(pt, 2) * 1.05, clamp(pt * 1.5, 0, 1));
-        }
-      });
-    },
-    realmadrid: function (g, t, c) {
-      var A0 = 46.75, A1 = 49.06;
-      if (t < A0 || t > A1) return;
-      var p = seg(t, A0, A0 + 0.3), out = seg(t, A1 - 0.2, A1);
-      card(g, 540, 1280, 940, 470, c.c1, p, out, function (gg) {
-        gg.textAlign = 'center'; gg.textBaseline = 'middle';
-        var remove = outCubic(seg(t, 47.35, 47.9)), back = outCubic(seg(t, 48.5, 48.95));
-        var rmVal = 6 - 2 * remove + 2 * back;
-        var tie = t >= 48.0 && t < 48.5;
-        /* RM column (right) */
-        drawCrest(gg, 'realmadrid', 250, -60, 150, 1, 0, null);
-        gg.font = '900 120px ' + FONT; gg.fillStyle = GOLD; gg.fillText(String(Math.round(rmVal)), 250, 110);
-        gg.font = '700 34px ' + FONT; gg.fillStyle = '#fff'; gg.fillText('ريال مدريد', 250, 186);
-        /* Barca column (left) */
-        drawCrest(gg, 'barca', -250, -60, 150, 1, 0, null);
-        gg.font = '900 120px ' + FONT; gg.fillStyle = '#fff'; gg.fillText('4', -250, 110);
-        gg.font = '700 34px ' + FONT; gg.fillStyle = '#fff'; gg.fillText('برشلونة', -250, 186);
-        /* center relation */
-        var sc = tie ? outBack(seg(t, 48.0, 48.25), 2.6) : 1;
-        gg.save(); gg.translate(0, 20); gg.scale(sc, sc);
-        gg.font = '900 140px ' + FONT; gg.fillStyle = tie ? '#FF6B6B' : GOLD;
-        gg.fillText(tie ? '=' : '>', 0, 0);
-        gg.restore();
-        if (tie) {
-          gg.font = '900 46px ' + FONT; gg.fillStyle = '#FF6B6B'; gg.fillText('تعادل 4 - 4', 0, -190);
-        } else if (remove > 0.5 && back < 0.5) {
-          gg.font = '900 42px ' + FONT; gg.fillStyle = GOLD2; gg.fillText('لولا آخر موسمين… 4 فقط', 0, -196);
-        }
-      });
-    }
-  };
 
+  /* ---------------- drawing: hook ---------------- */
+  function drawHook(g, t) {
+    var pIn = seg(t, 0.04, 0.55);
+    var sc = lerp(2.6, 1, outQuint(pIn));
+    /* burst ring */
+    var rp = seg(t, 0.05, 0.75);
+    if (rp > 0 && rp < 1) {
+      g.save(); g.globalAlpha = (1 - rp) * 0.8; g.strokeStyle = GOLD; g.lineWidth = 10 * (1 - rp) + 2;
+      circle(g, 540, 500, 120 + rp * 520); g.stroke(); g.restore();
+    }
+    drawCrest(g, 'realmadrid', 540, 490, 340 * sc, 1, (1 - outCubic(pIn)) * -0.7, '#F5C451');
+    /* name */
+    var pn = seg(t, 0.35, 0.8);
+    if (pn > 0) {
+      g.save(); g.globalAlpha = pn; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '900 100px ' + FONT; g.fillStyle = '#fff';
+      g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = 24;
+      g.fillText('ريال مدريد', 540, 780 + (1 - outCubic(pn)) * 40);
+      g.restore();
+    }
+    /* two zero-season chips */
+    var l1 = LINES[1];
+    var times = [l1.t0 + 0.06, l1.t0 + (l1.t1 - l1.t0) * 0.58];
+    for (var i = 0; i < 2; i++) {
+      var p = seg(t, times[i], times[i] + 0.34); if (p <= 0) continue;
+      var s = outBack(p, 2.2), cx = 540 + (i === 0 ? -135 : 135), cy = 1000;
+      g.save(); g.translate(cx, cy); g.scale(s, s); g.rotate((1 - p) * (i ? 0.4 : -0.4));
+      var grd = g.createLinearGradient(0, -95, 0, 95);
+      grd.addColorStop(0, '#ff4a55'); grd.addColorStop(1, '#8c0d1c');
+      g.fillStyle = grd; rr(g, -95, -95, 190, 190, 30); g.fill();
+      g.strokeStyle = GOLD; g.lineWidth = 6; rr(g, -95, -95, 190, 190, 30); g.stroke();
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = '#fff'; g.font = '900 82px ' + FONT; g.fillText('0', 0, -8);
+      g.fillStyle = 'rgba(255,255,255,0.85)'; g.font = '700 30px ' + FONT; g.fillText('موسم صفري', 0, 54);
+      g.restore();
+    }
+    var pl = seg(t, LINES[2].t0 + 0.02, LINES[2].t0 + 0.30);
+    if (pl > 0) {
+      g.save(); g.globalAlpha = pl; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '900 62px ' + FONT; g.fillStyle = GOLD;
+      g.fillText('موسمين صفريين', 540, 1200 + (1 - outCubic(pl)) * 30);
+      g.restore();
+    }
+  }
+
+  /* ---------------- drawing: intro ---------------- */
+  function drawIntro(g, t) {
+    var lt = t - HOOK_T;
+    var l3d = Math.max(0.6, LINES[3].t1 - LINES[3].t0);
+    /* title */
+    var pt = seg(lt, 0.04, 0.4);
+    g.save(); g.globalAlpha = pt; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '900 78px ' + FONT; g.fillStyle = '#fff';
+    g.fillText('الأندية الكبيرة', 540, 300 - (1 - outCubic(pt)) * 30);
+    g.restore();
+    /* big 25 */
+    var p25 = seg(t, LINES[3].t0 + 0.05, LINES[3].t0 + Math.min(1.1, l3d * 0.6));
+    var val = Math.round(25 * outCubic(p25));
+    g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '900 300px ' + FONT;
+    g.fillStyle = GOLD; g.shadowColor = 'rgba(245,196,81,0.55)'; g.shadowBlur = 40;
+    g.fillText(String(val), 430, 520);
+    g.shadowBlur = 0; g.font = '900 86px ' + FONT; g.fillStyle = '#fff';
+    g.textAlign = 'left'; g.fillText('سنة', 590, 575);
+    g.restore();
+    /* six crests */
+    var pos = [[225, 830], [540, 800], [855, 830], [225, 1090], [540, 1120], [855, 1090]];
+    for (var i = 0; i < CLUBS.length && i < 6; i++) {
+      var p = seg(lt, 0.05 + i * 0.06, 0.45 + i * 0.06); if (p <= 0) continue;
+      var s = outBack(p, 1.9);
+      var fx = lerp((i % 3 - 1) * 900 + 540, pos[i][0], outCubic(p));
+      var fy = lerp(i < 3 ? -200 : H + 200, pos[i][1], outCubic(p));
+      drawCrest(g, CLUBS[i].id, fx, fy, 200 * s, clamp(p * 2, 0, 1), (1 - p) * 0.8, CLUBS[i].c1);
+    }
+    /* question banner */
+    var pq = seg(t, wtime(3, 'بكم') - 0.35, wtime(3, 'بكم') - 0.05);
+    if (pq > 0) {
+      var s2 = outBack(pq, 1.6);
+      g.save(); g.translate(540, 1318); g.scale(s2, s2);
+      g.fillStyle = 'rgba(6,8,14,0.82)'; rr(g, -430, -62, 860, 124, 62); g.fill();
+      g.strokeStyle = GOLD; g.lineWidth = 4; rr(g, -430, -62, 860, 124, 62); g.stroke();
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '900 56px ' + FONT; g.fillStyle = GOLD2;
+      g.fillText('بكم موسم صفري طلعوا؟', 0, 2);
+      g.restore();
+    }
+  }
