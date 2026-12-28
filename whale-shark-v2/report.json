@@ -1,222 +1,220 @@
 {
- "when": "2026-12-28T10:40:30.917Z",
+ "when": "2026-12-28T11:25:09.641Z",
  "browser": "Chrome/159.0.8154.58",
  "v2": {
   "frames": [
    {
     "t": 1.5,
     "name": "a_home",
-    "bytes": 89754,
+    "bytes": 104452,
     "probe": {
-     "mean": 78,
-     "nonblack": 28
+     "mean": 153,
+     "nonblack": 100
     }
    },
    {
     "t": 3.8,
     "name": "a_pour",
-    "bytes": 95590,
+    "bytes": 97656,
     "probe": {
-     "mean": 81,
-     "nonblack": 28
+     "mean": 140,
+     "nonblack": 100
     }
    },
    {
     "t": 9.8,
     "name": "b_whale",
-    "bytes": 125186,
+    "bytes": 111460,
     "probe": {
-     "mean": 123,
-     "nonblack": 28
+     "mean": 134,
+     "nonblack": 100
     }
    },
    {
     "t": 13.6,
     "name": "b_grow",
-    "bytes": 92278,
+    "bytes": 129679,
     "probe": {
-     "mean": 134,
-     "nonblack": 28
+     "mean": 150,
+     "nonblack": 100
     }
    },
    {
     "t": 16.5,
     "name": "b_crack",
-    "bytes": 149028,
+    "bytes": 120717,
     "probe": {
-     "mean": 160,
-     "nonblack": 28
+     "mean": 166,
+     "nonblack": 100
     }
    },
    {
     "t": 17.8,
     "name": "b_burst",
-    "bytes": 110432,
+    "bytes": 122685,
     "probe": {
-     "mean": 134,
-     "nonblack": 28
+     "mean": 166,
+     "nonblack": 100
     }
    },
    {
     "t": 22.6,
     "name": "c_pressure",
-    "bytes": 87977,
+    "bytes": 59388,
     "probe": {
-     "mean": 69,
-     "nonblack": 28
+     "mean": 200,
+     "nonblack": 100
     }
    },
    {
     "t": 30.6,
     "name": "d_window",
-    "bytes": 113418,
+    "bytes": 111356,
     "probe": {
-     "mean": 98,
-     "nonblack": 28
+     "mean": 205,
+     "nonblack": 100
     }
    },
    {
     "t": 35.6,
     "name": "d_green",
-    "bytes": 106310,
+    "bytes": 117006,
     "probe": {
-     "mean": 105,
-     "nonblack": 28
+     "mean": 181,
+     "nonblack": 100
     }
    },
    {
     "t": 41.2,
     "name": "d_acrylic",
-    "bytes": 102368,
+    "bytes": 109730,
     "probe": {
-     "mean": 110,
-     "nonblack": 28
+     "mean": 190,
+     "nonblack": 100
     }
    },
    {
     "t": 53.6,
     "name": "d_heat",
-    "bytes": 97889,
+    "bytes": 54441,
     "probe": {
-     "mean": 109,
-     "nonblack": 28
+     "mean": 214,
+     "nonblack": 100
     }
    },
    {
     "t": 63.2,
     "name": "d_lift",
-    "bytes": 115209,
+    "bytes": 93621,
     "probe": {
-     "mean": 104,
-     "nonblack": 28
+     "mean": 165,
+     "nonblack": 89
     }
    },
    {
     "t": 75.5,
     "name": "d_gasket",
-    "bytes": 132123,
+    "bytes": 78354,
     "probe": {
-     "mean": 110,
-     "nonblack": 28
+     "mean": 171,
+     "nonblack": 100
     }
    },
    {
     "t": 88.2,
     "name": "d_arch",
-    "bytes": 109495,
+    "bytes": 156886,
     "probe": {
-     "mean": 96,
-     "nonblack": 28
+     "mean": 152,
+     "nonblack": 100
     }
    },
    {
     "t": 94.5,
     "name": "d_tunnel",
-    "bytes": 109463,
+    "bytes": 130241,
     "probe": {
-     "mean": 127,
-     "nonblack": 28
+     "mean": 183,
+     "nonblack": 100
     }
    },
    {
     "t": 101.5,
     "name": "e_plane",
-    "bytes": 82007,
+    "bytes": 59554,
     "probe": {
-     "mean": 176,
-     "nonblack": 28
+     "mean": 225,
+     "nonblack": 100
     }
    },
    {
     "t": 113.5,
     "name": "d_pumps",
-    "bytes": 102176,
+    "bytes": 118865,
     "probe": {
-     "mean": 62,
-     "nonblack": 28
+     "mean": 147,
+     "nonblack": 100
     }
    },
    {
     "t": 119,
     "name": "d_bubbles",
-    "bytes": 105354,
+    "bytes": 174659,
     "probe": {
-     "mean": 59,
-     "nonblack": 28
+     "mean": 197,
+     "nonblack": 100
     }
    },
    {
     "t": 129.5,
     "name": "d_rise",
-    "bytes": 126174,
+    "bytes": 60161,
     "probe": {
-     "mean": 84,
-     "nonblack": 28
+     "mean": 190,
+     "nonblack": 100
     }
    },
    {
     "t": 140.5,
     "name": "d_shadow",
-    "bytes": 130194,
+    "bytes": 135463,
     "probe": {
-     "mean": 78,
-     "nonblack": 28
+     "mean": 89,
+     "nonblack": 68
     }
    },
    {
     "t": 144,
     "name": "d_whale",
-    "bytes": 149605,
+    "bytes": 179080,
     "probe": {
-     "mean": 87,
-     "nonblack": 28
+     "mean": 126,
+     "nonblack": 100
     }
    },
    {
     "t": 148.2,
     "name": "d_finale",
-    "bytes": 86770,
+    "bytes": 146848,
     "probe": {
-     "mean": 41,
-     "nonblack": 28
+     "mean": 165,
+     "nonblack": 100
     }
    }
   ],
-  "errors": [
-   "THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. [object Object]"
-  ],
+  "errors": [],
   "diag": {
    "t": 0,
    "ready": true,
    "errors": [],
-   "caps": 57,
-   "shots": 12,
-   "style": "cartoon-3d-short-v2"
+   "caps": 346,
+   "shots": 32,
+   "style": "whale-shark-v2-canvas2d",
+   "dur": 151.22
   },
-  "bootMs": 993,
+  "bootMs": 562,
   "consoleErrors": [
-   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
-   "console: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. JSHandle@object"
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
   ]
  },
  "v1": {
