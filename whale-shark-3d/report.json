@@ -1,122 +1,122 @@
 {
- "when": "2026-12-28T12:02:57.022Z",
+ "when": "2026-12-28T12:07:35.007Z",
  "qp": "low",
  "frames": [
   {
    "t": 0.6,
    "name": "01_idle",
-   "bytes": 60898,
-   "probe": {
-    "mean": 166,
-    "nonblack": 100
-   },
-   "ms": 7299
-  },
-  {
-   "t": 1.5,
-   "name": "02_before",
-   "bytes": 62627,
+   "bytes": 62879,
    "probe": {
     "mean": 165,
     "nonblack": 100
    },
-   "ms": 2682
+   "ms": 8887
+  },
+  {
+   "t": 1.5,
+   "name": "02_before",
+   "bytes": 64649,
+   "probe": {
+    "mean": 163,
+    "nonblack": 100
+   },
+   "ms": 3455
   },
   {
    "t": 1.9,
    "name": "03_raise",
-   "bytes": 61758,
+   "bytes": 63825,
    "probe": {
-    "mean": 164,
+    "mean": 163,
     "nonblack": 100
    },
-   "ms": 2657
+   "ms": 3459
   },
   {
    "t": 2.35,
    "name": "04_up",
-   "bytes": 60933,
+   "bytes": 62983,
    "probe": {
-    "mean": 164,
+    "mean": 163,
     "nonblack": 100
    },
-   "ms": 2660
+   "ms": 3478
   },
   {
    "t": 2.62,
    "name": "05_pour_start",
-   "bytes": 63562,
+   "bytes": 65728,
    "probe": {
-    "mean": 166,
+    "mean": 165,
     "nonblack": 100
    },
-   "ms": 2684
+   "ms": 3446
   },
   {
    "t": 2.9,
    "name": "06_pour",
-   "bytes": 64727,
-   "probe": {
-    "mean": 166,
-    "nonblack": 100
-   },
-   "ms": 2713
-  },
-  {
-   "t": 3.15,
-   "name": "07_pour_end",
-   "bytes": 66149,
+   "bytes": 66736,
    "probe": {
     "mean": 164,
     "nonblack": 100
    },
-   "ms": 2726
+   "ms": 3511
+  },
+  {
+   "t": 3.15,
+   "name": "07_pour_end",
+   "bytes": 68215,
+   "probe": {
+    "mean": 162,
+    "nonblack": 100
+   },
+   "ms": 3543
   },
   {
    "t": 3.7,
    "name": "08_lower",
-   "bytes": 60472,
+   "bytes": 62559,
    "probe": {
-    "mean": 168,
+    "mean": 166,
     "nonblack": 100
    },
-   "ms": 2733
+   "ms": 3586
   },
   {
    "t": 4.5,
    "name": "09_admire",
-   "bytes": 59037,
+   "bytes": 61216,
    "probe": {
-    "mean": 168,
+    "mean": 167,
     "nonblack": 100
    },
-   "ms": 2760
+   "ms": 3608
   },
   {
    "t": 5.6,
    "name": "10_think",
-   "bytes": 60731,
+   "bytes": 63031,
    "probe": {
-    "mean": 172,
+    "mean": 170,
     "nonblack": 100
    },
-   "ms": 2850
+   "ms": 3733
   },
   {
    "t": 6.8,
    "name": "11_end",
-   "bytes": 62502,
+   "bytes": 65177,
    "probe": {
-    "mean": 175,
+    "mean": 173,
     "nonblack": 100
    },
-   "ms": 3098
+   "ms": 4208
   }
  ],
  "errors": [
   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
  ],
- "bootMs": 9994,
+ "bootMs": 15185,
  "diag262": {
   "quality": "low",
   "size": [
@@ -237,9 +237,9 @@
    },
    {
     "n": "Wolf3D_Headwear",
-    "v": false,
+    "v": true,
     "mat": "Wolf3D_Headwear",
-    "tris": 2498
+    "tris": 836
    },
    {
     "n": "Wolf3D_Body",
@@ -273,7 +273,7 @@
   ]
  },
  "bench": {
-  "ms": 4.30000000000291,
+  "ms": 5,
   "quality": "low"
  },
  "diagFinal": {
@@ -396,9 +396,9 @@
    },
    {
     "n": "Wolf3D_Headwear",
-    "v": false,
+    "v": true,
     "mat": "Wolf3D_Headwear",
-    "tris": 2498
+    "tris": 836
    },
    {
     "n": "Wolf3D_Body",
