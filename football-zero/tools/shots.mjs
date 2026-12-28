@@ -125,9 +125,7 @@ try {
       for (const c of C) {
         const n = pre[c.id] || c.id;
         add(c.t0 + 0.5, n + '_crest');
-        add(c._ct + c._cd + 0.3, n + '_count');
-        const mid = ((c._ct + c._cd) + Math.min(c.t1, c._ct + c._cd + 3.2)) / 2 + 0.2;
-        add(mid, n + '_mid');
+        add(Math.min(c._ct + c._cd + 0.25, c.t1 - 0.22), n + '_count');
         if (c.lineEnd > c.lineStart && L[c.lineEnd]) add((L[c.lineEnd].t0 + L[c.lineEnd].t1) / 2, n + '_ex');
       }
       if (RM && isFinite(RM.kan)) { add(RM.kan - 0.25, 'rm_remove'); add(RM.kan + 0.22, 'rm_tie'); add(RM.kan + 0.95, 'rm_back'); }
