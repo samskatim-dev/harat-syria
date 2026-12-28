@@ -1,0 +1,53 @@
+name: props-pack-sync
+
+on:
+  push:
+    paths:
+      - '.github/workflows/props-pack-sync.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: props-pack-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: fetch prop pack
+        run: |
+          set -e
+          curl -fsSL --retry 3 -o /tmp/props-pack.zip "[[file-download-link-CHDF]]"
+          file /tmp/props-pack.zip
+          unzip -o /tmp/props-pack.zip -d .
+          ls -l props | head -20
+          ls -l props/shots | head -30
+      - name: verify glb
+        run: |
+          python3 - <<'PY'
+          import struct, json, glob
+          for p in sorted(glob.glob('props/*.glb')):
+              d = open(p, 'rb').read()
+              magic, ver, length = struct.unpack('<III', d[:12])
+              assert magic == 0x46546c67 and ver == 2 and length == len(d), p
+              clen, ctype = struct.unpack('<II', d[12:20])
+              j = json.loads(d[20:20+clen])
+              tris = sum(j['accessors'][pr['indices']]['count'] // 3 for pr in j['meshes'][0]['primitives'])
+              print(p, len(d), 'bytes', tris, 'tris', len(j.get('images', [])), 'images')
+          PY
+      - name: commit
+        run: |
+          set -e
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add props
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "props: publish Levantine prop pack v1 (4 GLBs + gallery + credits)"
+          git pull --rebase origin main || true
+          git push origin main
