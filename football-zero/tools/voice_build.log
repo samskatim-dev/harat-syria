@@ -1,18 +1,18 @@
 ffmpeg: /home/runner/.local/lib/python3.14/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2
-line  0   0.44-  2.32 raw  2.07 lead 0.15 dur  1.88 words 6
-line  1   2.43-  3.82 raw  1.53 lead 0.14 dur  1.39 words 4
-line  2   4.10-  5.27 raw  1.28 lead 0.14 dur  1.17 words 3
-line  3   5.51- 10.61 raw  5.60 lead 0.14 dur  5.10 words 13
-line  4  10.85- 15.84 raw  5.48 lead 0.15 dur  4.99 words 12
-line  5  16.08- 20.30 raw  4.63 lead 0.14 dur  4.22 words 11
-line  6  20.54- 26.58 raw  6.64 lead 0.14 dur  6.04 words 20
-line  7  26.87- 30.08 raw  3.53 lead 0.15 dur  3.21 words 8
-line  8  30.31- 36.33 raw  6.60 lead 0.15 dur  6.01 words 18
-line  9  36.63- 40.93 raw  4.72 lead 0.14 dur  4.31 words 11
-line 10  41.12- 44.45 raw  3.65 lead 0.15 dur  3.33 words 11
-line 11  44.69- 48.69 raw  4.39 lead 0.14 dur  4.01 words 10
-line 12  48.84- 53.03 raw  4.61 lead 0.14 dur  4.19 words 14
-line 13  53.28- 57.44 raw  4.56 lead 0.14 dur  4.15 words 11
-line 14  57.58- 60.82 raw  3.55 lead 0.14 dur  3.24 words 11
-line 15  61.07- 64.28 raw  3.52 lead 0.14 dur  3.21 words 10
-voice lines 16/16 mode edge voice ar-LB-RamiNeural dur 64.73s -> /home/runner/work/harat-syria/harat-syria/football-zero/voice.mp3 (518252 bytes) in 9.5s
+line  0   0.44-  2.33 raw  2.07 lead 0.15 dur  1.89 words 6
+line  1   2.44-  3.83 raw  1.53 lead 0.14 dur  1.39 words 4
+line  2   4.11-  5.28 raw  1.28 lead 0.14 dur  1.17 words 3
+line  3   5.52- 10.63 raw  5.60 lead 0.14 dur  5.11 words 13
+line  4  10.87- 15.84 raw  5.48 lead 0.15 dur  4.98 words 12
+line  5  16.08- 20.31 raw  4.63 lead 0.14 dur  4.22 words 11
+line  6  20.55- 26.58 raw  6.64 lead 0.14 dur  6.04 words 20
+line  7  26.87- 30.09 raw  3.53 lead 0.15 dur  3.22 words 8
+line  8  30.32- 36.32 raw  6.60 lead 0.15 dur  5.99 words 18
+line  9  36.62- 40.92 raw  4.72 lead 0.14 dur  4.30 words 11
+line 10  41.11- 44.44 raw  3.65 lead 0.15 dur  3.33 words 11
+line 11  44.68- 48.68 raw  4.39 lead 0.14 dur  4.00 words 10
+line 12  48.83- 53.02 raw  4.61 lead 0.14 dur  4.19 words 14
+line 13  53.27- 57.43 raw  4.56 lead 0.14 dur  4.15 words 11
+line 14  57.57- 60.81 raw  3.55 lead 0.14 dur  3.24 words 11
+line 15  61.06- 64.25 raw  3.52 lead 0.14 dur  3.19 words 10
+voice lines 16/16 mode edge voice ar-LB-RamiNeural dur 64.70s -> /home/runner/work/harat-syria/harat-syria/football-zero/voice.mp3 (518060 bytes) in 13.7s
