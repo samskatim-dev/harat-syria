@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - '.github/workflows/whale3-sync.yml'
+      - 'whale-shark-3d/sync/bundle.b64'
 
 permissions:
   contents: write
@@ -17,18 +17,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: fetch site zip + commit
+      - name: decode bundle + commit site files
         run: |
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
-          curl -fsSL --retry 3 -o /tmp/site.zip "[[file-download-link-R6Z7]]"
-          mkdir -p whale-shark-3d
-          unzip -o /tmp/site.zip -d whale-shark-3d/ >/dev/null
-          ls -la whale-shark-3d whale-shark-3d/js whale-shark-3d/tools
+          python3 - <<'PY'
+          import base64, io, zipfile
+          s = open('whale-shark-3d/sync/bundle.b64').read()
+          z = zipfile.ZipFile(io.BytesIO(base64.b64decode(s)))
+          print(z.namelist())
+          z.extractall('whale-shark-3d')
+          PY
+          ls -la whale-shark-3d whale-shark-3d/js
           git config user.name "pally-build"
           git config user.email "actions@users.noreply.github.com"
-          git add whale-shark-3d/index.html whale-shark-3d/data.js whale-shark-3d/js whale-shark-3d/tools
-          git rm -f whale-shark-3d/assets/fetch.log >/dev/null 2>&1 || true
-          git diff --cached --quiet || git commit -m "whale-shark-3d: 3D level test build (scene A) [skip ci]"
+          git add whale-shark-3d/index.html whale-shark-3d/data.js whale-shark-3d/js whale-shark-3d/tools || true
+          git diff --cached --quiet || git commit -m "whale-shark-3d: site build from bundle [skip ci]"
           git pull --rebase origin main || true
           git push origin main || true
