@@ -1,0 +1,434 @@
+{
+ "when": "2026-12-28T11:56:26.578Z",
+ "qp": "low",
+ "frames": [
+  {
+   "t": 0.6,
+   "name": "01_idle",
+   "bytes": 57234,
+   "probe": {
+    "mean": 168,
+    "nonblack": 100
+   },
+   "ms": 9126
+  },
+  {
+   "t": 1.5,
+   "name": "02_before",
+   "bytes": 57485,
+   "probe": {
+    "mean": 166,
+    "nonblack": 100
+   },
+   "ms": 3527
+  },
+  {
+   "t": 1.9,
+   "name": "03_raise",
+   "bytes": 56452,
+   "probe": {
+    "mean": 169,
+    "nonblack": 100
+   },
+   "ms": 3518
+  },
+  {
+   "t": 2.35,
+   "name": "04_up",
+   "bytes": 56351,
+   "probe": {
+    "mean": 169,
+    "nonblack": 100
+   },
+   "ms": 3631
+  },
+  {
+   "t": 2.62,
+   "name": "05_pour_start",
+   "bytes": 56506,
+   "probe": {
+    "mean": 169,
+    "nonblack": 100
+   },
+   "ms": 3559
+  },
+  {
+   "t": 2.9,
+   "name": "06_pour",
+   "bytes": 56559,
+   "probe": {
+    "mean": 168,
+    "nonblack": 100
+   },
+   "ms": 3611
+  },
+  {
+   "t": 3.15,
+   "name": "07_pour_end",
+   "bytes": 58528,
+   "probe": {
+    "mean": 166,
+    "nonblack": 100
+   },
+   "ms": 3724
+  },
+  {
+   "t": 3.7,
+   "name": "08_lower",
+   "bytes": 55801,
+   "probe": {
+    "mean": 169,
+    "nonblack": 100
+   },
+   "ms": 3686
+  },
+  {
+   "t": 4.5,
+   "name": "09_admire",
+   "bytes": 54994,
+   "probe": {
+    "mean": 170,
+    "nonblack": 100
+   },
+   "ms": 3742
+  },
+  {
+   "t": 5.6,
+   "name": "10_think",
+   "bytes": 55945,
+   "probe": {
+    "mean": 173,
+    "nonblack": 100
+   },
+   "ms": 3853
+  },
+  {
+   "t": 6.8,
+   "name": "11_end",
+   "bytes": 56979,
+   "probe": {
+    "mean": 178,
+    "nonblack": 100
+   },
+   "ms": 4059
+  }
+ ],
+ "errors": [
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "bootMs": 16737,
+ "diag262": {
+  "quality": "low",
+  "size": [
+   540,
+   960
+  ],
+  "render": {
+   "calls": 1,
+   "tris": 1
+  },
+  "errors": [],
+  "bones": {
+   "Hips": [
+    0,
+    0.978,
+    -0.23
+   ],
+   "Spine2": [
+    0,
+    1.313,
+    -0.26
+   ],
+   "Head": [
+    0,
+    1.573,
+    -0.233
+   ],
+   "LeftArm": [
+    0.159,
+    1.443,
+    -0.277
+   ],
+   "LeftForeArm": [
+    0.297,
+    1.207,
+    -0.297
+   ],
+   "LeftHand": [
+    0.432,
+    1.026,
+    -0.21
+   ],
+   "RightArm": [
+    -0.159,
+    1.443,
+    -0.277
+   ],
+   "RightForeArm": [
+    -0.297,
+    1.207,
+    -0.297
+   ],
+   "RightHand": [
+    -0.432,
+    1.026,
+    -0.21
+   ],
+   "RightHandIndex1": [
+    -0.474,
+    0.961,
+    -0.148
+   ],
+   "RightHandIndex2": [
+    -0.487,
+    0.925,
+    -0.129
+   ],
+   "RightHandPinky1": [
+    -0.475,
+    0.942,
+    -0.219
+   ],
+   "LeftFoot": [
+    0.146,
+    0.121,
+    -0.28
+   ],
+   "RightFoot": [
+    -0.146,
+    0.121,
+    -0.28
+   ]
+  },
+  "morphs": [
+   "mouthOpen",
+   "mouthSmile"
+  ],
+  "meshes": [
+   {
+    "n": "EyeLeft",
+    "v": true,
+    "mat": "Wolf3D_Eye",
+    "tris": 206
+   },
+   {
+    "n": "EyeRight",
+    "v": true,
+    "mat": "Wolf3D_Eye",
+    "tris": 206
+   },
+   {
+    "n": "Wolf3D_Head",
+    "v": true,
+    "mat": "Wolf3D_Skin",
+    "tris": 4094
+   },
+   {
+    "n": "Wolf3D_Teeth",
+    "v": true,
+    "mat": "Wolf3D_Teeth",
+    "tris": 100
+   },
+   {
+    "n": "Wolf3D_Beard",
+    "v": false,
+    "mat": "Wolf3D_Beard",
+    "tris": 236
+   },
+   {
+    "n": "Wolf3D_Headwear",
+    "v": true,
+    "mat": "Wolf3D_Headwear",
+    "tris": 2498
+   },
+   {
+    "n": "Wolf3D_Body",
+    "v": true,
+    "mat": "Wolf3D_Body",
+    "tris": 1674
+   },
+   {
+    "n": "Wolf3D_Outfit_Bottom",
+    "v": true,
+    "mat": "Wolf3D_Outfit_Bottom",
+    "tris": 2236
+   },
+   {
+    "n": "Wolf3D_Outfit_Footwear",
+    "v": true,
+    "mat": "Wolf3D_Outfit_Footwear",
+    "tris": 1148
+   },
+   {
+    "n": "Wolf3D_Outfit_Top",
+    "v": true,
+    "mat": "Wolf3D_Outfit_Top",
+    "tris": 3419
+   }
+  ],
+  "cam": [
+   0.014,
+   1.588,
+   1.977
+  ]
+ },
+ "bench": {
+  "ms": 4.349999999976717,
+  "quality": "low"
+ },
+ "diagFinal": {
+  "quality": "low",
+  "size": [
+   540,
+   960
+  ],
+  "render": {
+   "calls": 1,
+   "tris": 1
+  },
+  "errors": [],
+  "bones": {
+   "Hips": [
+    0,
+    0.978,
+    -0.23
+   ],
+   "Spine2": [
+    0,
+    1.313,
+    -0.26
+   ],
+   "Head": [
+    0,
+    1.573,
+    -0.233
+   ],
+   "LeftArm": [
+    0.159,
+    1.443,
+    -0.277
+   ],
+   "LeftForeArm": [
+    0.297,
+    1.207,
+    -0.297
+   ],
+   "LeftHand": [
+    0.432,
+    1.026,
+    -0.21
+   ],
+   "RightArm": [
+    -0.159,
+    1.443,
+    -0.277
+   ],
+   "RightForeArm": [
+    -0.297,
+    1.207,
+    -0.297
+   ],
+   "RightHand": [
+    -0.432,
+    1.026,
+    -0.21
+   ],
+   "RightHandIndex1": [
+    -0.474,
+    0.961,
+    -0.148
+   ],
+   "RightHandIndex2": [
+    -0.487,
+    0.925,
+    -0.129
+   ],
+   "RightHandPinky1": [
+    -0.475,
+    0.942,
+    -0.219
+   ],
+   "LeftFoot": [
+    0.146,
+    0.121,
+    -0.28
+   ],
+   "RightFoot": [
+    -0.146,
+    0.121,
+    -0.28
+   ]
+  },
+  "morphs": [
+   "mouthOpen",
+   "mouthSmile"
+  ],
+  "meshes": [
+   {
+    "n": "EyeLeft",
+    "v": true,
+    "mat": "Wolf3D_Eye",
+    "tris": 206
+   },
+   {
+    "n": "EyeRight",
+    "v": true,
+    "mat": "Wolf3D_Eye",
+    "tris": 206
+   },
+   {
+    "n": "Wolf3D_Head",
+    "v": true,
+    "mat": "Wolf3D_Skin",
+    "tris": 4094
+   },
+   {
+    "n": "Wolf3D_Teeth",
+    "v": true,
+    "mat": "Wolf3D_Teeth",
+    "tris": 100
+   },
+   {
+    "n": "Wolf3D_Beard",
+    "v": false,
+    "mat": "Wolf3D_Beard",
+    "tris": 236
+   },
+   {
+    "n": "Wolf3D_Headwear",
+    "v": true,
+    "mat": "Wolf3D_Headwear",
+    "tris": 2498
+   },
+   {
+    "n": "Wolf3D_Body",
+    "v": true,
+    "mat": "Wolf3D_Body",
+    "tris": 1674
+   },
+   {
+    "n": "Wolf3D_Outfit_Bottom",
+    "v": true,
+    "mat": "Wolf3D_Outfit_Bottom",
+    "tris": 2236
+   },
+   {
+    "n": "Wolf3D_Outfit_Footwear",
+    "v": true,
+    "mat": "Wolf3D_Outfit_Footwear",
+    "tris": 1148
+   },
+   {
+    "n": "Wolf3D_Outfit_Top",
+    "v": true,
+    "mat": "Wolf3D_Outfit_Top",
+    "tris": 3419
+   }
+  ],
+  "cam": [
+   0.014,
+   1.588,
+   1.977
+  ]
+ }
+}
