@@ -1,0 +1,235 @@
+{
+ "when": "2026-12-28T10:28:12.210Z",
+ "browser": "Chrome/159.0.8154.58",
+ "v2": {
+  "frames": [
+   {
+    "t": 1.5,
+    "name": "a_home",
+    "bytes": 94547,
+    "probe": {
+     "mean": 94,
+     "nonblack": 28
+    }
+   },
+   {
+    "t": 3.8,
+    "name": "a_pour",
+    "bytes": 100732,
+    "probe": {
+     "mean": 92,
+     "nonblack": 28
+    }
+   },
+   {
+    "t": 9.8,
+    "name": "b_whale",
+    "bytes": 131296,
+    "probe": {
+     "mean": 118,
+     "nonblack": 28
+    }
+   },
+   {
+    "t": 13.6,
+    "name": "b_grow",
+    "bytes": 94486,
+    "probe": {
+     "mean": 127,
+     "nonblack": 28
+    }
+   },
+   {
+    "t": 16.5,
+    "name": "b_crack",
+    "bytes": 150632,
+    "probe": {
+     "mean": 162,
+     "nonblack": 28
+    }
+   },
+   {
+    "t": 17.8,
+    "name": "b_burst",
+    "bytes": 113537,
+    "probe": {
+     "mean": 133,
+     "nonblack": 28
+    }
+   },
+   {
+    "t": 22.6,
+    "name": "c_pressure",
+    "bytes": 93405,
+    "probe": {
+     "mean": 68,
+     "nonblack": 28
+    }
+   },
+   {
+    "t": 30.6,
+    "name": "d_window",
+    "bytes": 112226,
+    "probe": {
+     "mean": 92,
+     "nonblack": 28
+    }
+   },
+   {
+    "t": 35.6,
+    "name": "d_green",
+    "error": "Cannot read properties of undefined (reading 'value')"
+   },
+   {
+    "t": 41.2,
+    "name": "d_acrylic",
+    "error": "Cannot read properties of undefined (reading 'value')"
+   },
+   {
+    "t": 53.6,
+    "name": "d_heat",
+    "error": "Cannot read properties of undefined (reading 'value')"
+   },
+   {
+    "t": 63.2,
+    "name": "d_lift",
+    "error": "Cannot read properties of undefined (reading 'value')"
+   },
+   {
+    "t": 75.5,
+    "name": "d_gasket",
+    "error": "Cannot read properties of undefined (reading 'value')"
+   },
+   {
+    "t": 88.2,
+    "name": "d_arch",
+    "error": "Cannot read properties of undefined (reading 'value')"
+   },
+   {
+    "t": 94.5,
+    "name": "d_tunnel",
+    "error": "Cannot read properties of undefined (reading 'value')"
+   },
+   {
+    "t": 101.5,
+    "name": "e_plane",
+    "bytes": 94810,
+    "probe": {
+     "mean": 181,
+     "nonblack": 28
+    }
+   },
+   {
+    "t": 113.5,
+    "name": "d_pumps",
+    "error": "Cannot read properties of undefined (reading 'value')"
+   },
+   {
+    "t": 119,
+    "name": "d_bubbles",
+    "error": "Cannot read properties of undefined (reading 'value')"
+   },
+   {
+    "t": 129.5,
+    "name": "d_rise",
+    "error": "Cannot read properties of undefined (reading 'value')"
+   },
+   {
+    "t": 140.5,
+    "name": "d_shadow",
+    "error": "Cannot read properties of undefined (reading 'value')"
+   },
+   {
+    "t": 144,
+    "name": "d_whale",
+    "error": "Cannot read properties of undefined (reading 'value')"
+   },
+   {
+    "t": 148.2,
+    "name": "d_finale",
+    "error": "Cannot read properties of undefined (reading 'value')"
+   }
+  ],
+  "errors": [
+   "THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. [object Object]"
+  ],
+  "diag": {
+   "t": 0.1,
+   "ready": true,
+   "errors": [],
+   "caps": 57,
+   "shots": 12,
+   "style": "cartoon-3d-short-v2"
+  },
+  "bootMs": 4381,
+  "consoleErrors": [
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "console: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. JSHandle@object"
+  ]
+ },
+ "v1": {
+  "frames": [
+   {
+    "t": 1.5,
+    "name": "a_home",
+    "bytes": 104333
+   },
+   {
+    "t": 9.8,
+    "name": "b_whale",
+    "bytes": 128213
+   },
+   {
+    "t": 17.8,
+    "name": "b_burst",
+    "bytes": 121856
+   },
+   {
+    "t": 35.6,
+    "name": "d_green",
+    "bytes": 116096
+   },
+   {
+    "t": 75.5,
+    "name": "d_gasket",
+    "bytes": 130466
+   },
+   {
+    "t": 94.5,
+    "name": "d_tunnel",
+    "bytes": 133870
+   },
+   {
+    "t": 144,
+    "name": "d_whale",
+    "bytes": 201654
+   },
+   {
+    "t": 148.2,
+    "name": "d_finale",
+    "bytes": 85172
+   }
+  ],
+  "errors": [
+   "THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. [object Object]"
+  ],
+  "diag": null,
+  "consoleErrors": [
+   "console: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. JSHandle@object"
+  ]
+ },
+ "compares": [
+  {
+   "name": "a_home",
+   "file": "whale-shark-v2/shots/compare_a_home.jpg"
+  },
+  {
+   "name": "b_whale",
+   "file": "whale-shark-v2/shots/compare_b_whale.jpg"
+  },
+  {
+   "name": "b_burst",
+   "file": "whale-shark-v2/shots/compare_b_burst.jpg"
+  }
+ ]
+}
