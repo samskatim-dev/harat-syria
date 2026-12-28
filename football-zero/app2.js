@@ -1,3 +1,20 @@
+  function crestManUtd(g) {
+    g.beginPath(); g.moveTo(-185, -200); g.lineTo(185, -200); g.lineTo(185, 66); g.quadraticCurveTo(185, 190, 0, 242); g.quadraticCurveTo(-185, 190, -185, 66); g.closePath();
+    g.fillStyle = '#DA291C'; g.fill(); g.strokeStyle = '#FBE122'; g.lineWidth = 16; g.stroke();
+    /* top ribbon */
+    g.fillStyle = '#FBE122'; rr(g, -168, -186, 336, 66, 14); g.fill();
+    g.fillStyle = '#DA291C'; g.font = '900 44px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MANCHESTER', 0, -151);
+    /* trident/ship */
+    g.strokeStyle = '#FBE122'; g.lineWidth = 14; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(0, -96); g.lineTo(0, 96); g.stroke();
+    g.beginPath(); g.moveTo(-58, -96); g.lineTo(-58, 20); g.stroke();
+    g.beginPath(); g.moveTo(58, -96); g.lineTo(58, 20); g.stroke();
+    g.beginPath(); g.moveTo(-58, 20); g.quadraticCurveTo(0, 78, 58, 20); g.stroke();
+    g.beginPath(); g.moveTo(-30, -60); g.lineTo(0, -112); g.lineTo(30, -60); g.stroke();
+    /* bottom banner */
+    g.fillStyle = '#FBE122'; rr(g, -132, 112, 264, 58, 12); g.fill();
+    g.fillStyle = '#DA291C'; g.font = '900 40px Arial, sans-serif'; g.fillText('UNITED', 0, 142);
+  }
   function crestBarca(g) {
     g.beginPath(); g.moveTo(-172, -208); g.lineTo(172, -208); g.lineTo(172, 52); g.quadraticCurveTo(172, 178, 0, 236); g.quadraticCurveTo(-172, 178, -172, 52); g.closePath();
     g.fillStyle = '#004D98'; g.fill(); g.strokeStyle = '#F2C230'; g.lineWidth = 18; g.stroke();
@@ -84,30 +101,3 @@
     }
     return out;
   })();
-
-  /* ---------------- timeline helpers ---------------- */
-  var PHASES = (FZ.phases || []);
-  function phaseAt(t) { for (var i = 0; i < PHASES.length; i++) if (t >= PHASES[i].t0 && t < PHASES[i].t1) return PHASES[i]; return PHASES[PHASES.length - 1]; }
-  function clubAt(t) { for (var i = 0; i < CLUBS.length; i++) if (t >= CLUBS[i].t0 && t < CLUBS[i].t1) return CLUBS[i]; return null; }
-  var P_START = [];
-  CLUBS.forEach(function (c) {
-    var line = c.countLine != null ? LINES[c.countLine] : null, ct = null;
-    if (line) {
-      var ws = WORDS_BY_LINE[c.countLine] || [], target = strip(c.countWord || '');
-      for (var i = 0; i < ws.length; i++) if (strip(ws[i].w).indexOf(target) >= 0) { ct = ws[i].t; break; }
-      if (ct == null) ct = line.t0 + (line.t1 - line.t0) * 0.45;
-    } else ct = c.t0 + 0.6;
-    c._ct = ct; c._cd = 1.05;
-  });
-  var IMPACTS = [{ t: 0.05, amp: 10 }];
-  CLUBS.forEach(function (c) { IMPACTS.push({ t: c._ct + c._cd, amp: 12 }); IMPACTS.push({ t: c.t0, amp: 7 }); });
-  IMPACTS.push({ t: 48.05, amp: 14 }); IMPACTS.push({ t: 49.2, amp: 8 });
-
-  function accentAt(t) {
-    var club = clubAt(t);
-    if (club) return { a: club.c1, b: club.c2 };
-    if (t < 5.25) return { a: '#F5C451', b: '#00529F' };
-    if (t < 8.45) return { a: '#F5C451', b: '#DA291C' };
-    return { a: '#F5C451', b: '#A50044' };
-  }
-
