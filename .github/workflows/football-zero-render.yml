@@ -46,7 +46,7 @@ jobs:
           BASE_URL: http://127.0.0.1:8123
           NODE_PATH: /tmp/pt/node_modules
           OUT_DIR: /tmp/fz_out
-          MAX_FRAMES: '45'
+          MAX_FRAMES: '0'
         run: |
           set -o pipefail
           mkdir -p /tmp/fz_out/frames
