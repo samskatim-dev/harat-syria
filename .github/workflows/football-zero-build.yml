@@ -1,0 +1,62 @@
+name: football-zero-build
+
+on:
+  push:
+    paths:
+      - 'football-zero/**'
+      - '.github/workflows/football-zero-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: football-zero-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: deps + voice + pack
+        run: |
+          python3 -m pip install --quiet --break-system-packages edge-tts imageio-ffmpeg gTTS 2>/dev/null || python3 -m pip install --quiet edge-tts imageio-ffmpeg gTTS
+          python3 football-zero/tools/build_voice.py > football-zero/tools/voice_build.log 2>&1 || echo "VOICE_SCRIPT_FAILED" >> football-zero/tools/voice_build.log
+          ls -la football-zero/voice.mp3 || true
+          mkdir -p football-zero/fonts
+          curl -sL -o football-zero/fonts/Cairo-900.ttf "https://fonts.gstatic.com/s/cairo/v31/SLXgc1nY6HkvangtZmpQdkhzfH5lkSs2SgRjCAGMQ1z0hEk5W1Q.ttf" || true
+          curl -sL -o football-zero/fonts/Cairo-700.ttf "https://fonts.gstatic.com/s/cairo/v31/SLXgc1nY6HkvangtZmpQdkhzfH5lkSs2SgRjCAGMQ1z0hAc5W1Q.ttf" || true
+          ls -la football-zero/fonts || true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: install puppeteer-core
+        run: |
+          mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null 2>&1 && npm i puppeteer-core@23 >/dev/null 2>&1
+      - name: serve repo
+        run: |
+          (cd "$GITHUB_WORKSPACE" && nohup python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/http.log 2>&1 &)
+          sleep 1
+      - name: screenshots + report
+        continue-on-error: true
+        env:
+          REPO_ROOT: ${{ github.workspace }}
+          BASE_URL: http://127.0.0.1:8123
+          NODE_PATH: /tmp/pt/node_modules
+        run: |
+          cp "$GITHUB_WORKSPACE/football-zero/tools/shots.mjs" /tmp/pt/shots.mjs
+          cd /tmp/pt && node shots.mjs > "$GITHUB_WORKSPACE/football-zero/tools/shots.log" 2>&1 || true
+      - name: commit results
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add football-zero || true
+          git diff --cached --quiet || git commit -m "football-zero: voice + preview + QA shots [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && break || sleep 3; done
+          git push origin main || true
