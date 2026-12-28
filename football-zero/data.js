@@ -20,12 +20,12 @@ window.FZ = {
     { t0: 49.35, t1: 52.15, text: "بالآخر لا تنسى تعمل فولو لتعرف معلومات جديدة عن ناديك" }
   ],
   clubs: [
-    { id: "bayern",    name: "بايرن ميونخ",      zeros: 3, t0: 8.45,  t1: 11.45, c1: "#DC052D", c2: "#0066B2", countLine: 4,  countWord: "بثلاث" },
-    { id: "juve",      name: "يوفنتوس",          zeros: 6, t0: 11.45, t1: 20.65, c1: "#E9E9EC", c2: "#1B1B1F", countLine: 5,  countWord: "بست" },
-    { id: "liverpool", name: "ليفربول",          zeros: 8, t0: 20.65, t1: 28.30, c1: "#C8102E", c2: "#00A398", countLine: 7,  countWord: "بثماني" },
-    { id: "manutd",    name: "مانشستر يونايتد",  zeros: 9, t0: 28.30, t1: 36.45, c1: "#DA291C", c2: "#FBE122", countLine: 9,  countWord: "تسع" },
-    { id: "barca",     name: "برشلونة",          zeros: 4, t0: 36.45, t1: 42.95, c1: "#A50044", c2: "#004D98", countLine: 11, countWord: "بأربع" },
-    { id: "realmadrid",name: "ريال مدريد",       zeros: 6, t0: 42.95, t1: 49.20, c1: "#F5C451", c2: "#00529F", countLine: 13, countWord: "بست" }
+    { id: "bayern",    name: "بايرن ميونخ",      zeros: 3, t0: 8.45,  t1: 11.45, c1: "#DC052D", c2: "#0066B2", countLine: 4,  countWord: "بثلاث", lineStart: 4, lineEnd: 4 },
+    { id: "juve",      name: "يوفنتوس",          zeros: 6, t0: 11.45, t1: 20.65, c1: "#E9E9EC", c2: "#1B1B1F", countLine: 5,  countWord: "بست", lineStart: 5, lineEnd: 6 },
+    { id: "liverpool", name: "ليفربول",          zeros: 8, t0: 20.65, t1: 28.30, c1: "#C8102E", c2: "#00A398", countLine: 7,  countWord: "بثماني", lineStart: 7, lineEnd: 8 },
+    { id: "manutd",    name: "مانشستر يونايتد",  zeros: 9, t0: 28.30, t1: 36.45, c1: "#DA291C", c2: "#FBE122", countLine: 9,  countWord: "تسع", lineStart: 9, lineEnd: 10 },
+    { id: "barca",     name: "برشلونة",          zeros: 4, t0: 36.45, t1: 42.95, c1: "#A50044", c2: "#004D98", countLine: 11, countWord: "بأربع", lineStart: 11, lineEnd: 12 },
+    { id: "realmadrid",name: "ريال مدريد",       zeros: 6, t0: 42.95, t1: 49.20, c1: "#F5C451", c2: "#00529F", countLine: 13, countWord: "بست", lineStart: 13, lineEnd: 14 }
   ],
   phases: [
     { name: "hook",  t0: 0.00,  t1: 5.25 },
