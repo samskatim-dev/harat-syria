@@ -1,0 +1,70 @@
+name: whale3-sync
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'whale-shark-3d/sync/**.b64'
+      - '.github/workflows/whale3-sync.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: whale3-build
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: verify bundle parts
+        run: |
+          set -e
+          python3 - <<'PY'
+import base64, glob, hashlib
+parts = sorted(glob.glob('whale-shark-3d/sync/part*.b64'))
+print('parts:', [p.split('/')[-1] for p in parts])
+buf = ''
+for p in parts:
+    s = ''.join(open(p, 'r', encoding='utf-8').read().split())
+    print('PART', p.split('/')[-1], len(s), hashlib.sha256(s.encode()).hexdigest()[:16])
+    buf += s
+raw = base64.b64decode(buf + '=' * (-len(buf) % 4))
+print('ZIP', len(raw), hashlib.sha256(raw).hexdigest())
+open('/tmp/site-sync.zip', 'wb').write(raw)
+PY
+      - name: unpack into whale-shark-3d
+        run: |
+          set -e
+          echo "8e29c790929b9a63a2078bf0f153152cff2256588f634474c4c276c61cfe10ee  /tmp/site-sync.zip" | sha256sum -c -
+          unzip -t /tmp/site-sync.zip
+          unzip -o /tmp/site-sync.zip -d whale-shark-3d
+          ls -l whale-shark-3d/js whale-shark-3d/data.js whale-shark-3d/tools/shots.mjs
+      - name: commit site files
+        run: |
+          set -e
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add whale-shark-3d/js whale-shark-3d/data.js whale-shark-3d/tools/shots.mjs
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "whale-shark-3d: sync site bundle (31 scenes + rig + home) [skip ci]"
+            git pull --rebase origin main || true
+            git push origin main
+          fi
+      - name: run whale3-build
+        run: |
+          set -e
+          curl -fsSL -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/whale3-build.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo dispatched
