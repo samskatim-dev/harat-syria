@@ -37,7 +37,7 @@ async function openPage(url) {
   await page.setViewport({ width: 540, height: 960, deviceScaleFactor: 1 });
   const errors = [];
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text().slice(0, 300)); });
-  page.on('pageerror', e => errors.push('pageerror: ' + String(e.message || e).slice(0, 400));
+  page.on('pageerror', e => errors.push('pageerror: ' + String(e.message || e).slice(0, 400)));
   const t0 = Date.now();
   await page.goto(url, { waitUntil: 'load', timeout: 240000 });
   await page.waitForFunction('window.__ready === true', { timeout: 300000 });
