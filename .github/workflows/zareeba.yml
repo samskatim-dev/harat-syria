@@ -1,0 +1,72 @@
+name: zareeba
+
+on:
+  push:
+    paths:
+      - 'zareeba/src/**'
+      - 'zareeba/template.html'
+      - 'zareeba/tools/**'
+      - '.github/workflows/zareeba.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zareeba-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: font
+        run: |
+          mkdir -p zareeba/fonts
+          if [ ! -s zareeba/fonts/Cairo-900.ttf ]; then
+            curl -fsSL -o zareeba/fonts/Cairo-900.ttf "https://fonts.gstatic.com/s/cairo/v31/SLXgc1nY6HkvangtZmpQdkhzfH5lkSs2SgRjCAGMQ1z0hEk5W1Q.ttf" || cp football-zero/fonts/Cairo-900.ttf zareeba/fonts/Cairo-900.ttf || true
+          fi
+          ls -la zareeba/fonts
+      - name: build index.html (inline font + app)
+        run: python3 zareeba/tools/pack.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: install puppeteer-core
+        run: |
+          mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null 2>&1 && npm i puppeteer-core@23 >/dev/null 2>&1
+          cp "$GITHUB_WORKSPACE/zareeba/tools/shots.mjs" /tmp/pt/shots.mjs
+      - name: serve repo
+        run: |
+          (cd "$GITHUB_WORKSPACE" && nohup python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/http.log 2>&1 &)
+          sleep 1
+          curl -s -o /dev/null -w "http %{http_code}\n" http://127.0.0.1:8123/zareeba/index.html
+      - name: screenshots + report
+        env:
+          REPO_ROOT: ${{ github.workspace }}
+          BASE_URL: http://127.0.0.1:8123
+          NODE_PATH: /tmp/pt/node_modules
+        run: |
+          cd /tmp/pt && node shots.mjs
+      - name: commit index + shots + report
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add zareeba/index.html zareeba/shots zareeba/report.json zareeba/fonts || true
+          git diff --cached --quiet || git commit -m "zareeba: preview page + shots + report [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && break || sleep 4; done
+          git push origin main || true
+      - name: upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zareeba-report
+          path: |
+            zareeba/report.json
+            zareeba/shots
