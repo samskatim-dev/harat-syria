@@ -1,91 +1,91 @@
 {
- "when": "2026-12-29T05:17:47.742Z",
+ "when": "2026-12-29T05:24:07.636Z",
  "browser": "Chrome/159.0.8154.58",
  "shots": [
   {
    "t": 1.5,
    "name": "s01_barn",
-   "bytes": 129162
+   "bytes": 129201
   },
   {
    "t": 6.6,
    "name": "s02_barn_oath",
-   "bytes": 130242
+   "bytes": 130008
   },
   {
    "t": 9.3,
    "name": "s03_gate",
-   "bytes": 117768
+   "bytes": 117789
   },
   {
    "t": 11.6,
    "name": "s04_palace",
-   "bytes": 193614
+   "bytes": 193017
   },
   {
    "t": 13.9,
    "name": "s05_incense",
-   "bytes": 180528
+   "bytes": 180057
   },
   {
    "t": 16.4,
    "name": "s06_day1_mud",
-   "bytes": 174939
+   "bytes": 174726
   },
   {
    "t": 18.9,
    "name": "s07_day2_curtain",
-   "bytes": 171546
+   "bytes": 171393
   },
   {
    "t": 21,
    "name": "s08_day3_sleep",
-   "bytes": 180561
+   "bytes": 180393
   },
   {
    "t": 22.4,
    "name": "s09_fountain",
-   "bytes": 191610
+   "bytes": 191247
   },
   {
    "t": 25.4,
    "name": "s10_talk",
-   "bytes": 190647
+   "bytes": 190554
   },
   {
    "t": 27.8,
    "name": "s11_clean",
-   "bytes": 189555
+   "bytes": 189327
   },
   {
    "t": 30.2,
    "name": "s12_blue_rug",
-   "bytes": 180822
+   "bytes": 180681
   },
   {
    "t": 31.75,
    "name": "s13_mirror",
-   "bytes": 182733
+   "bytes": 181803
   },
   {
    "t": 33.2,
    "name": "s14_furniture",
-   "bytes": 187152
+   "bytes": 186660
   },
   {
    "t": 35,
    "name": "s15_ruin",
-   "bytes": 197373
+   "bytes": 197070
   },
   {
    "t": 40.8,
    "name": "s16_trader_ruin",
-   "bytes": 196302
+   "bytes": 195585
   },
   {
    "t": 44.8,
    "name": "s17_bull_ruin",
-   "bytes": 197052
+   "bytes": 196428
   },
   {
    "t": 46.2,
@@ -95,12 +95,12 @@
   {
    "t": 48,
    "name": "s19_dusk_wide",
-   "bytes": 93234
+   "bytes": 95148
   },
   {
    "t": 50.5,
    "name": "s20_office",
-   "bytes": 95586
+   "bytes": 98145
   },
   {
    "t": 53.4,
@@ -115,12 +115,12 @@
   {
    "t": 59,
    "name": "s23_barn_solo",
-   "bytes": 117516
+   "bytes": 117117
   },
   {
    "t": 63,
    "name": "s24_herd",
-   "bytes": 129990
+   "bytes": 118617
   },
   {
    "t": 65.8,
@@ -138,7 +138,7 @@
   "font": true,
   "title": "الزريبة والثور — معاينة (بلا حكي)"
  },
- "bootMs": 442,
+ "bootMs": 376,
  "textWidths": [
   {
    "t0": 0.4,
