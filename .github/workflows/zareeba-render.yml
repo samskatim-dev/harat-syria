@@ -1,0 +1,71 @@
+name: zareeba-render
+
+on:
+  push:
+    paths:
+      - 'zareeba/RENDER'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zareeba-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: install puppeteer-core
+        run: |
+          mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null 2>&1 && npm i puppeteer-core@23 >/dev/null 2>&1
+          cp "$GITHUB_WORKSPACE/zareeba/tools/render.mjs" /tmp/pt/render.mjs
+      - name: serve repo
+        run: |
+          (cd "$GITHUB_WORKSPACE" && nohup python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/http.log 2>&1 &)
+          sleep 1
+          curl -s -o /dev/null -w "http %{http_code}\n" http://127.0.0.1:8123/zareeba/index.html
+      - name: render frames + audio
+        env:
+          BASE_URL: http://127.0.0.1:8123
+          OUT_DIR: /tmp/zb_out
+          NODE_PATH: /tmp/pt/node_modules
+        run: |
+          mkdir -p /tmp/zb_out/frames
+          cd /tmp/pt && node render.mjs
+      - name: encode
+        env:
+          OUT_DIR: /tmp/zb_out
+        run: bash "$GITHUB_WORKSPACE/zareeba/tools/render.sh"
+      - name: release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="zareeba-2026-12-29"
+          cd /tmp/zb_out
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "الزريبة والثور — رندر نهائي 2026-12-29" --notes "1080x1920 30fps 68.4s — Canvas 2D + WebAudio, بلا حكي."
+          fi
+          for f in zareeba-2026-12-29.mp4 zareeba-2026-12-29-light.mp4; do
+            for i in 1 2 3; do gh release upload "$TAG" "$f" -R "$GITHUB_REPOSITORY" --clobber && break || sleep 8; done
+          done
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size)"'
+      - name: upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zareeba-render
+          path: /tmp/zb_out/*.mp4
