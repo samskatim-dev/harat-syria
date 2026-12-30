@@ -17,12 +17,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Download preview.mp4 + poster.jpg
+      - name: Download preview.mp4 + poster.jpg from release
         run: |
           set -e
+          base="https://github.com/samskatim-dev/harat-syria/releases/download/yalla-preview-v1"
           mkdir -p yalla-story-test
-          curl -fsSL --retry 3 -o yalla-story-test/preview.mp4 "[[file-download-link-8UZB]]"
-          curl -fsSL --retry 3 -o yalla-story-test/poster.jpg "[[file-download-link-PNWX]]"
+          curl -fsSL --retry 3 -o yalla-story-test/preview.mp4 "$base/preview.mp4"
+          curl -fsSL --retry 3 -o yalla-story-test/poster.jpg "$base/poster.jpg"
           ls -l yalla-story-test
           file yalla-story-test/preview.mp4 yalla-story-test/poster.jpg
           test "$(stat -c%s yalla-story-test/preview.mp4)" -gt 500000
