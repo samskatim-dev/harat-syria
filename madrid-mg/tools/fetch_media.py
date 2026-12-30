@@ -132,13 +132,17 @@ def face_detect(img):
         faces = clf.detectMultiScale(gray, scaleFactor=1.05, minNeighbors=3, minSize=(22, 22))
     if len(faces) == 0:
         return None
+    # drop false positives in the bottom band (ties/suit/collar), e.g. suit portraits
+    cand = [f for f in faces if (f[1] + f[3] / 2.0) < H * 0.72]
+    if not cand:
+        return None
     # prefer a large face near the horizontal centre and upper-middle of the frame
     def score(f):
         fx, fy, fw, fh = f
         cx = fx + fw / 2.0
         cy = fy + fh / 2.0
         return fw * fh - 0.10 * abs(cx - W / 2.0) - 0.08 * abs(cy - H * 0.36)
-    return max(faces, key=score)
+    return max(cand, key=score)
 
 
 def crop_square(img):
