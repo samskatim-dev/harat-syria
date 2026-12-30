@@ -1,20 +1,20 @@
 {
- "when": "2026-12-30T06:34:48.350Z",
+ "when": "2026-12-30T06:43:34.044Z",
  "browser": "Chrome/159.0.8154.58",
  "frames": [
   {
    "t": 0.35,
    "name": "intro_a",
-   "bytes": 69227,
+   "bytes": 67474,
    "probe": {
-    "mean": 29,
+    "mean": 30,
     "nonblack": 25
    }
   },
   {
    "t": 0.86,
    "name": "intro_clash",
-   "bytes": 102510,
+   "bytes": 100326,
    "probe": {
     "mean": 33,
     "nonblack": 25
@@ -23,25 +23,25 @@
   {
    "t": 1.75,
    "name": "intro_title",
-   "bytes": 142470,
+   "bytes": 139929,
    "probe": {
-    "mean": 132,
-    "nonblack": 96
+    "mean": 134,
+    "nonblack": 100
    }
   },
   {
    "t": 2.9,
    "name": "intro_tag",
-   "bytes": 173233,
+   "bytes": 171304,
    "probe": {
-    "mean": 141,
+    "mean": 150,
     "nonblack": 100
    }
   },
   {
    "t": 5.15,
    "name": "p01_in",
-   "bytes": 154255,
+   "bytes": 153622,
    "probe": {
     "mean": 124,
     "nonblack": 100
@@ -50,7 +50,7 @@
   {
    "t": 6.05,
    "name": "p01_cards",
-   "bytes": 173708,
+   "bytes": 173120,
    "probe": {
     "mean": 128,
     "nonblack": 100
@@ -59,7 +59,7 @@
   {
    "t": 7.2,
    "name": "p01_stats",
-   "bytes": 173573,
+   "bytes": 173002,
    "probe": {
     "mean": 123,
     "nonblack": 100
@@ -68,7 +68,7 @@
   {
    "t": 9,
    "name": "p01_reveal",
-   "bytes": 179843,
+   "bytes": 178847,
    "probe": {
     "mean": 119,
     "nonblack": 100
@@ -77,7 +77,7 @@
   {
    "t": 10.97,
    "name": "p02_in",
-   "bytes": 161957,
+   "bytes": 161275,
    "probe": {
     "mean": 139,
     "nonblack": 100
@@ -86,7 +86,7 @@
   {
    "t": 11.87,
    "name": "p02_cards",
-   "bytes": 181472,
+   "bytes": 180953,
    "probe": {
     "mean": 142,
     "nonblack": 100
@@ -95,7 +95,7 @@
   {
    "t": 13.02,
    "name": "p02_stats",
-   "bytes": 180827,
+   "bytes": 180438,
    "probe": {
     "mean": 139,
     "nonblack": 100
@@ -104,7 +104,7 @@
   {
    "t": 14.82,
    "name": "p02_reveal",
-   "bytes": 186634,
+   "bytes": 185895,
    "probe": {
     "mean": 132,
     "nonblack": 100
@@ -113,7 +113,7 @@
   {
    "t": 16.79,
    "name": "p03_in",
-   "bytes": 164960,
+   "bytes": 164302,
    "probe": {
     "mean": 139,
     "nonblack": 100
@@ -122,7 +122,7 @@
   {
    "t": 17.69,
    "name": "p03_cards",
-   "bytes": 183435,
+   "bytes": 182865,
    "probe": {
     "mean": 143,
     "nonblack": 100
@@ -131,7 +131,7 @@
   {
    "t": 18.84,
    "name": "p03_stats",
-   "bytes": 184165,
+   "bytes": 183687,
    "probe": {
     "mean": 139,
     "nonblack": 100
@@ -140,7 +140,7 @@
   {
    "t": 20.64,
    "name": "p03_reveal",
-   "bytes": 189277,
+   "bytes": 188454,
    "probe": {
     "mean": 132,
     "nonblack": 100
@@ -149,7 +149,7 @@
   {
    "t": 22.61,
    "name": "p04_in",
-   "bytes": 167079,
+   "bytes": 166451,
    "probe": {
     "mean": 139,
     "nonblack": 100
@@ -158,7 +158,7 @@
   {
    "t": 23.51,
    "name": "p04_cards",
-   "bytes": 182362,
+   "bytes": 181874,
    "probe": {
     "mean": 142,
     "nonblack": 100
@@ -167,7 +167,7 @@
   {
    "t": 24.66,
    "name": "p04_stats",
-   "bytes": 183690,
+   "bytes": 183125,
    "probe": {
     "mean": 139,
     "nonblack": 100
@@ -176,7 +176,7 @@
   {
    "t": 26.46,
    "name": "p04_reveal",
-   "bytes": 189398,
+   "bytes": 189431,
    "probe": {
     "mean": 105,
     "nonblack": 100
@@ -185,7 +185,7 @@
   {
    "t": 28.43,
    "name": "p05_in",
-   "bytes": 163886,
+   "bytes": 163233,
    "probe": {
     "mean": 139,
     "nonblack": 100
@@ -194,7 +194,7 @@
   {
    "t": 29.33,
    "name": "p05_cards",
-   "bytes": 183653,
+   "bytes": 183091,
    "probe": {
     "mean": 143,
     "nonblack": 100
@@ -203,7 +203,7 @@
   {
    "t": 30.48,
    "name": "p05_stats",
-   "bytes": 183848,
+   "bytes": 183374,
    "probe": {
     "mean": 140,
     "nonblack": 100
@@ -212,7 +212,7 @@
   {
    "t": 32.28,
    "name": "p05_reveal",
-   "bytes": 187384,
+   "bytes": 186575,
    "probe": {
     "mean": 133,
     "nonblack": 100
@@ -221,7 +221,7 @@
   {
    "t": 34.25,
    "name": "p06_in",
-   "bytes": 172128,
+   "bytes": 171517,
    "probe": {
     "mean": 140,
     "nonblack": 100
@@ -230,7 +230,7 @@
   {
    "t": 35.15,
    "name": "p06_cards",
-   "bytes": 187185,
+   "bytes": 186757,
    "probe": {
     "mean": 143,
     "nonblack": 100
@@ -239,7 +239,7 @@
   {
    "t": 36.3,
    "name": "p06_stats",
-   "bytes": 188950,
+   "bytes": 188540,
    "probe": {
     "mean": 140,
     "nonblack": 100
@@ -248,7 +248,7 @@
   {
    "t": 38.1,
    "name": "p06_reveal",
-   "bytes": 195684,
+   "bytes": 195693,
    "probe": {
     "mean": 106,
     "nonblack": 100
@@ -257,7 +257,7 @@
   {
    "t": 40.07,
    "name": "p07_in",
-   "bytes": 160379,
+   "bytes": 159754,
    "probe": {
     "mean": 141,
     "nonblack": 100
@@ -266,7 +266,7 @@
   {
    "t": 40.97,
    "name": "p07_cards",
-   "bytes": 180414,
+   "bytes": 179846,
    "probe": {
     "mean": 144,
     "nonblack": 100
@@ -275,7 +275,7 @@
   {
    "t": 42.12,
    "name": "p07_stats",
-   "bytes": 181226,
+   "bytes": 180680,
    "probe": {
     "mean": 140,
     "nonblack": 100
@@ -284,7 +284,7 @@
   {
    "t": 43.92,
    "name": "p07_reveal",
-   "bytes": 185171,
+   "bytes": 184389,
    "probe": {
     "mean": 135,
     "nonblack": 100
@@ -293,7 +293,7 @@
   {
    "t": 45.89,
    "name": "p08_in",
-   "bytes": 175070,
+   "bytes": 174449,
    "probe": {
     "mean": 140,
     "nonblack": 100
@@ -302,7 +302,7 @@
   {
    "t": 46.79,
    "name": "p08_cards",
-   "bytes": 194167,
+   "bytes": 193532,
    "probe": {
     "mean": 144,
     "nonblack": 100
@@ -311,7 +311,7 @@
   {
    "t": 47.94,
    "name": "p08_stats",
-   "bytes": 195264,
+   "bytes": 194648,
    "probe": {
     "mean": 140,
     "nonblack": 100
@@ -320,7 +320,7 @@
   {
    "t": 49.74,
    "name": "p08_reveal",
-   "bytes": 199791,
+   "bytes": 199783,
    "probe": {
     "mean": 106,
     "nonblack": 100
@@ -329,7 +329,7 @@
   {
    "t": 51.71,
    "name": "p09_in",
-   "bytes": 160314,
+   "bytes": 159674,
    "probe": {
     "mean": 141,
     "nonblack": 100
@@ -338,7 +338,7 @@
   {
    "t": 52.61,
    "name": "p09_cards",
-   "bytes": 180913,
+   "bytes": 180447,
    "probe": {
     "mean": 144,
     "nonblack": 100
@@ -347,7 +347,7 @@
   {
    "t": 53.76,
    "name": "p09_stats",
-   "bytes": 180307,
+   "bytes": 179784,
    "probe": {
     "mean": 141,
     "nonblack": 100
@@ -356,7 +356,7 @@
   {
    "t": 55.56,
    "name": "p09_reveal",
-   "bytes": 186274,
+   "bytes": 185498,
    "probe": {
     "mean": 135,
     "nonblack": 100
@@ -365,7 +365,7 @@
   {
    "t": 57.53,
    "name": "p10_in",
-   "bytes": 167879,
+   "bytes": 167272,
    "probe": {
     "mean": 140,
     "nonblack": 100
@@ -374,7 +374,7 @@
   {
    "t": 58.43,
    "name": "p10_cards",
-   "bytes": 182817,
+   "bytes": 182221,
    "probe": {
     "mean": 143,
     "nonblack": 100
@@ -383,7 +383,7 @@
   {
    "t": 59.58,
    "name": "p10_stats",
-   "bytes": 184386,
+   "bytes": 183837,
    "probe": {
     "mean": 139,
     "nonblack": 100
@@ -392,7 +392,7 @@
   {
    "t": 61.38,
    "name": "p10_reveal",
-   "bytes": 190802,
+   "bytes": 190780,
    "probe": {
     "mean": 106,
     "nonblack": 100
@@ -401,7 +401,7 @@
   {
    "t": 63.35,
    "name": "p11_in",
-   "bytes": 175578,
+   "bytes": 174958,
    "probe": {
     "mean": 139,
     "nonblack": 100
@@ -410,7 +410,7 @@
   {
    "t": 64.25,
    "name": "p11_cards",
-   "bytes": 191119,
+   "bytes": 190752,
    "probe": {
     "mean": 143,
     "nonblack": 100
@@ -419,7 +419,7 @@
   {
    "t": 65.4,
    "name": "p11_stats",
-   "bytes": 192901,
+   "bytes": 192518,
    "probe": {
     "mean": 140,
     "nonblack": 100
@@ -428,7 +428,7 @@
   {
    "t": 67.2,
    "name": "p11_reveal",
-   "bytes": 197385,
+   "bytes": 197658,
    "probe": {
     "mean": 106,
     "nonblack": 100
@@ -437,7 +437,7 @@
   {
    "t": 69.17,
    "name": "p12_in",
-   "bytes": 161869,
+   "bytes": 161270,
    "probe": {
     "mean": 139,
     "nonblack": 100
@@ -446,7 +446,7 @@
   {
    "t": 70.07,
    "name": "p12_cards",
-   "bytes": 177221,
+   "bytes": 176608,
    "probe": {
     "mean": 143,
     "nonblack": 100
@@ -455,7 +455,7 @@
   {
    "t": 71.22,
    "name": "p12_stats",
-   "bytes": 177188,
+   "bytes": 176518,
    "probe": {
     "mean": 139,
     "nonblack": 100
@@ -464,7 +464,7 @@
   {
    "t": 73.02,
    "name": "p12_reveal",
-   "bytes": 182828,
+   "bytes": 181830,
    "probe": {
     "mean": 133,
     "nonblack": 100
@@ -473,7 +473,7 @@
   {
    "t": 74.99,
    "name": "p13_in",
-   "bytes": 160407,
+   "bytes": 159772,
    "probe": {
     "mean": 141,
     "nonblack": 100
@@ -482,7 +482,7 @@
   {
    "t": 75.89,
    "name": "p13_cards",
-   "bytes": 177383,
+   "bytes": 176824,
    "probe": {
     "mean": 144,
     "nonblack": 100
@@ -491,7 +491,7 @@
   {
    "t": 77.04,
    "name": "p13_stats",
-   "bytes": 178748,
+   "bytes": 178160,
    "probe": {
     "mean": 140,
     "nonblack": 100
@@ -500,7 +500,7 @@
   {
    "t": 78.84,
    "name": "p13_reveal",
-   "bytes": 186266,
+   "bytes": 186234,
    "probe": {
     "mean": 142,
     "nonblack": 100
@@ -509,7 +509,7 @@
   {
    "t": 80.7,
    "name": "outro_a",
-   "bytes": 77888,
+   "bytes": 76291,
    "probe": {
     "mean": 24,
     "nonblack": 29
@@ -518,18 +518,18 @@
   {
    "t": 82.4,
    "name": "outro_cta",
-   "bytes": 124200,
+   "bytes": 120407,
    "probe": {
-    "mean": 47,
+    "mean": 39,
     "nonblack": 39
    }
   },
   {
    "t": 85,
    "name": "outro_b",
-   "bytes": 120389,
+   "bytes": 116190,
    "probe": {
-    "mean": 61,
+    "mean": 54,
     "nonblack": 50
    }
   }
@@ -545,14 +545,14 @@
   "style": "madrid-barca-2027-MG",
   "dur": 88,
   "voice": false,
-  "voiceSrc": true
+  "voiceSrc": false
  },
  "voice": {
   "url": true,
   "diagVoice": true,
   "src": true
  },
- "bootMs": 426,
+ "bootMs": 297,
  "frameCount": 59,
  "nonblackAvg": 94
 }
