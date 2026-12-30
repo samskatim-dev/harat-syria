@@ -1,0 +1,34 @@
+{
+ "voice": {
+  "l1": {
+   "voice": "ar-SA-HamedNeural",
+   "rate": "+8%",
+   "text": "ماذا لو سمعت أفكار الناس؟",
+   "ok": true
+  },
+  "l2": {
+   "voice": "ar-SA-HamedNeural",
+   "rate": "+8%",
+   "text": "جربتها في المدرسة...",
+   "ok": true
+  },
+  "l3": {
+   "voice": "ar-SA-HamedNeural",
+   "rate": "+8%",
+   "text": "كلهم يفكرون في الفطور!",
+   "ok": true
+  },
+  "l4": {
+   "voice": "ar-SA-HamedNeural",
+   "rate": "+8%",
+   "text": "إلا واحد... يفكر في شيء غريب.",
+   "ok": true
+  },
+  "l5": {
+   "voice": "ar-SA-HamedNeural",
+   "rate": "+8%",
+   "text": "خمن ماذا يفكر فيه؟",
+   "ok": true
+  }
+ }
+}
