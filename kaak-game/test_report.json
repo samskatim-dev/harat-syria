@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-30T07:47:13.776Z",
+  "when": "2026-12-30T09:59:27.243Z",
   "url": "http://127.0.0.1:8123/kaak-game/",
   "viewport": "844x390 @1x (landscape, isMobile/hasTouch)",
   "checks": {
@@ -172,18 +172,18 @@
       }
     ],
     "bake_progress_in_zone": {
-      "p": 0.776,
+      "p": 0.815,
       "zone": {
         "lo": 0.5,
         "hi": 0.82
       }
     },
-    "bar_marker_in_zone": 77.5692,
+    "bar_marker_in_zone": 81.5385,
     "golden_after_release": [
       {
         "slot": 0,
         "state": "golden",
-        "progress": 0.776,
+        "progress": 0.815,
         "topping": null,
         "age": 0.06
       },
@@ -220,7 +220,7 @@
       {
         "slot": 0,
         "state": "topped",
-        "progress": 0.776,
+        "progress": 0.815,
         "topping": "zaatar",
         "age": 0.06
       },
@@ -262,7 +262,7 @@
         "id": 1,
         "order": "zaatar",
         "state": "happy",
-        "patience": 22.2,
+        "patience": 22,
         "patienceMax": 26,
         "walkT": 1,
         "paid": 110000
@@ -350,7 +350,7 @@
           "state": "golden",
           "progress": 0.654,
           "topping": null,
-          "age": 2.647
+          "age": 2.587
         },
         {
           "slot": 1,
@@ -388,7 +388,7 @@
         "state": "golden",
         "progress": 0.654,
         "topping": null,
-        "age": 4.347
+        "age": 4.287
       },
       {
         "slot": 1,
@@ -447,7 +447,7 @@
       "lo": 0.4,
       "hi": 0.9
     },
-    "soak_180s_clock": 180.12,
+    "soak_180s_clock": 180.05999999999997,
     "soak_served": 34,
     "soak_earned": 5122000,
     "soak_spawned": 35,
@@ -455,7 +455,7 @@
     "soak_money_valid": 5832000,
     "soak_max_waiting": 2,
     "soak_few_burnt": 0,
-    "raf_loop_running": 25,
+    "raf_loop_running": 24,
     "no_console_errors": [],
     "no_page_errors": [],
     "fallback_glb": "fallback",
@@ -531,7 +531,7 @@
     "paid": 110000
   },
   "soak": {
-    "dTime": 180.12,
+    "dTime": 180.05999999999997,
     "dServed": 34,
     "dEarned": 5122000,
     "dSpawned": 35,
@@ -554,7 +554,7 @@
     }
   },
   "perf": {
-    "framesIn3s": 25,
+    "framesIn3s": 24,
     "fps": 12,
     "calls": 75,
     "tris": 27966
