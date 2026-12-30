@@ -1,0 +1,34 @@
+name: yalla-short-tts
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/yalla-short-tts.yml
+      - yalla-short/tts/lines.json
+      - yalla-short/tts/tts.py
+
+permissions:
+  contents: write
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install edge-tts
+        run: pip install edge-tts
+      - name: Synthesize Arabic lines
+        run: python3 yalla-short/tts/tts.py
+      - name: Commit voice lines
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add yalla-short/tts/out
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "yalla-short: Gulf voice lines (edge-tts HamedNeural)"
+            git push
+          fi
