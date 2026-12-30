@@ -1,0 +1,558 @@
+{
+ "when": "2026-12-30T06:34:48.350Z",
+ "browser": "Chrome/159.0.8154.58",
+ "frames": [
+  {
+   "t": 0.35,
+   "name": "intro_a",
+   "bytes": 69227,
+   "probe": {
+    "mean": 29,
+    "nonblack": 25
+   }
+  },
+  {
+   "t": 0.86,
+   "name": "intro_clash",
+   "bytes": 102510,
+   "probe": {
+    "mean": 33,
+    "nonblack": 25
+   }
+  },
+  {
+   "t": 1.75,
+   "name": "intro_title",
+   "bytes": 142470,
+   "probe": {
+    "mean": 132,
+    "nonblack": 96
+   }
+  },
+  {
+   "t": 2.9,
+   "name": "intro_tag",
+   "bytes": 173233,
+   "probe": {
+    "mean": 141,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 5.15,
+   "name": "p01_in",
+   "bytes": 154255,
+   "probe": {
+    "mean": 124,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 6.05,
+   "name": "p01_cards",
+   "bytes": 173708,
+   "probe": {
+    "mean": 128,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 7.2,
+   "name": "p01_stats",
+   "bytes": 173573,
+   "probe": {
+    "mean": 123,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 9,
+   "name": "p01_reveal",
+   "bytes": 179843,
+   "probe": {
+    "mean": 119,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 10.97,
+   "name": "p02_in",
+   "bytes": 161957,
+   "probe": {
+    "mean": 139,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 11.87,
+   "name": "p02_cards",
+   "bytes": 181472,
+   "probe": {
+    "mean": 142,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 13.02,
+   "name": "p02_stats",
+   "bytes": 180827,
+   "probe": {
+    "mean": 139,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 14.82,
+   "name": "p02_reveal",
+   "bytes": 186634,
+   "probe": {
+    "mean": 132,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 16.79,
+   "name": "p03_in",
+   "bytes": 164960,
+   "probe": {
+    "mean": 139,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 17.69,
+   "name": "p03_cards",
+   "bytes": 183435,
+   "probe": {
+    "mean": 143,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 18.84,
+   "name": "p03_stats",
+   "bytes": 184165,
+   "probe": {
+    "mean": 139,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 20.64,
+   "name": "p03_reveal",
+   "bytes": 189277,
+   "probe": {
+    "mean": 132,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 22.61,
+   "name": "p04_in",
+   "bytes": 167079,
+   "probe": {
+    "mean": 139,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 23.51,
+   "name": "p04_cards",
+   "bytes": 182362,
+   "probe": {
+    "mean": 142,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 24.66,
+   "name": "p04_stats",
+   "bytes": 183690,
+   "probe": {
+    "mean": 139,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 26.46,
+   "name": "p04_reveal",
+   "bytes": 189398,
+   "probe": {
+    "mean": 105,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 28.43,
+   "name": "p05_in",
+   "bytes": 163886,
+   "probe": {
+    "mean": 139,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 29.33,
+   "name": "p05_cards",
+   "bytes": 183653,
+   "probe": {
+    "mean": 143,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 30.48,
+   "name": "p05_stats",
+   "bytes": 183848,
+   "probe": {
+    "mean": 140,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 32.28,
+   "name": "p05_reveal",
+   "bytes": 187384,
+   "probe": {
+    "mean": 133,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 34.25,
+   "name": "p06_in",
+   "bytes": 172128,
+   "probe": {
+    "mean": 140,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 35.15,
+   "name": "p06_cards",
+   "bytes": 187185,
+   "probe": {
+    "mean": 143,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 36.3,
+   "name": "p06_stats",
+   "bytes": 188950,
+   "probe": {
+    "mean": 140,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 38.1,
+   "name": "p06_reveal",
+   "bytes": 195684,
+   "probe": {
+    "mean": 106,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 40.07,
+   "name": "p07_in",
+   "bytes": 160379,
+   "probe": {
+    "mean": 141,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 40.97,
+   "name": "p07_cards",
+   "bytes": 180414,
+   "probe": {
+    "mean": 144,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 42.12,
+   "name": "p07_stats",
+   "bytes": 181226,
+   "probe": {
+    "mean": 140,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 43.92,
+   "name": "p07_reveal",
+   "bytes": 185171,
+   "probe": {
+    "mean": 135,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 45.89,
+   "name": "p08_in",
+   "bytes": 175070,
+   "probe": {
+    "mean": 140,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 46.79,
+   "name": "p08_cards",
+   "bytes": 194167,
+   "probe": {
+    "mean": 144,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 47.94,
+   "name": "p08_stats",
+   "bytes": 195264,
+   "probe": {
+    "mean": 140,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 49.74,
+   "name": "p08_reveal",
+   "bytes": 199791,
+   "probe": {
+    "mean": 106,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 51.71,
+   "name": "p09_in",
+   "bytes": 160314,
+   "probe": {
+    "mean": 141,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 52.61,
+   "name": "p09_cards",
+   "bytes": 180913,
+   "probe": {
+    "mean": 144,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 53.76,
+   "name": "p09_stats",
+   "bytes": 180307,
+   "probe": {
+    "mean": 141,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 55.56,
+   "name": "p09_reveal",
+   "bytes": 186274,
+   "probe": {
+    "mean": 135,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 57.53,
+   "name": "p10_in",
+   "bytes": 167879,
+   "probe": {
+    "mean": 140,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 58.43,
+   "name": "p10_cards",
+   "bytes": 182817,
+   "probe": {
+    "mean": 143,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 59.58,
+   "name": "p10_stats",
+   "bytes": 184386,
+   "probe": {
+    "mean": 139,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 61.38,
+   "name": "p10_reveal",
+   "bytes": 190802,
+   "probe": {
+    "mean": 106,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 63.35,
+   "name": "p11_in",
+   "bytes": 175578,
+   "probe": {
+    "mean": 139,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 64.25,
+   "name": "p11_cards",
+   "bytes": 191119,
+   "probe": {
+    "mean": 143,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 65.4,
+   "name": "p11_stats",
+   "bytes": 192901,
+   "probe": {
+    "mean": 140,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 67.2,
+   "name": "p11_reveal",
+   "bytes": 197385,
+   "probe": {
+    "mean": 106,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 69.17,
+   "name": "p12_in",
+   "bytes": 161869,
+   "probe": {
+    "mean": 139,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 70.07,
+   "name": "p12_cards",
+   "bytes": 177221,
+   "probe": {
+    "mean": 143,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 71.22,
+   "name": "p12_stats",
+   "bytes": 177188,
+   "probe": {
+    "mean": 139,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 73.02,
+   "name": "p12_reveal",
+   "bytes": 182828,
+   "probe": {
+    "mean": 133,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 74.99,
+   "name": "p13_in",
+   "bytes": 160407,
+   "probe": {
+    "mean": 141,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 75.89,
+   "name": "p13_cards",
+   "bytes": 177383,
+   "probe": {
+    "mean": 144,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 77.04,
+   "name": "p13_stats",
+   "bytes": 178748,
+   "probe": {
+    "mean": 140,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 78.84,
+   "name": "p13_reveal",
+   "bytes": 186266,
+   "probe": {
+    "mean": 142,
+    "nonblack": 100
+   }
+  },
+  {
+   "t": 80.7,
+   "name": "outro_a",
+   "bytes": 77888,
+   "probe": {
+    "mean": 24,
+    "nonblack": 29
+   }
+  },
+  {
+   "t": 82.4,
+   "name": "outro_cta",
+   "bytes": 124200,
+   "probe": {
+    "mean": 47,
+    "nonblack": 39
+   }
+  },
+  {
+   "t": 85,
+   "name": "outro_b",
+   "bytes": 120389,
+   "probe": {
+    "mean": 61,
+    "nonblack": 50
+   }
+  }
+ ],
+ "errors": [
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "diag": {
+  "t": 0,
+  "ready": true,
+  "errors": [],
+  "pairs": 13,
+  "style": "madrid-barca-2027-MG",
+  "dur": 88,
+  "voice": false,
+  "voiceSrc": true
+ },
+ "voice": {
+  "url": true,
+  "diagVoice": true,
+  "src": true
+ },
+ "bootMs": 426,
+ "frameCount": 59,
+ "nonblackAvg": 94
+}
