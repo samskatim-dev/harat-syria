@@ -1,11 +1,11 @@
 {
- "when": "2026-12-28T14:23:15.714Z",
+ "when": "2026-12-30T07:47:38.981Z",
  "browser": "Chrome/159.0.8154.58",
  "frames": [
   {
    "t": 3.2,
    "name": "home",
-   "bytes": 88950,
+   "bytes": 88940,
    "probe": {
     "mean": 57,
     "nonblack": 100
@@ -317,7 +317,7 @@
   "diagVoice": true,
   "src": true
  },
- "bootMs": 488,
+ "bootMs": 443,
  "consoleErrors": [
   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
  ]
