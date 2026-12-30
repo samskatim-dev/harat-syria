@@ -1,10 +1,10 @@
 {
- "when": "2026-12-30T07:47:25.816Z",
+ "when": "2026-12-30T09:59:32.894Z",
  "fps": 30,
  "jpegQuality": 0.95,
  "errors": [],
  "browser": "Chrome/159.0.8154.58",
- "bootMs": 397,
+ "bootMs": 931,
  "diag": {
   "duration": 64.69,
   "lines": 16,
@@ -14,46 +14,46 @@
   "crests": 6,
   "audio": true,
   "audioReady": true,
-  "audioDuration": 64.691396,
+  "audioDuration": 64.685667,
   "font900": true,
   "err": []
  },
  "duration": 64.69,
  "probes": {
   "0.50": {
-   "mean": 34,
+   "mean": 34.1,
    "nonblack": 0.82
   },
   "19.41": {
-   "mean": 44.7,
-   "nonblack": 0.78
+   "mean": 44.8,
+   "nonblack": 0.77
   },
   "38.81": {
-   "mean": 38.9,
-   "nonblack": 0.81
+   "mean": 39.3,
+   "nonblack": 0.83
   },
   "63.69": {
-   "mean": 40.3,
-   "nonblack": 0.82
+   "mean": 40.8,
+   "nonblack": 0.84
   }
  },
  "sfx": {
   "events": 54,
-  "peak": 0.413,
+  "peak": 0.416,
   "samples": 3105120
  },
  "frames": 1941,
- "captureSec": 881,
+ "captureSec": 1345,
  "frameBytes": {
-  "min": 420953,
-  "max": 792512,
-  "avg": 714466,
-  "totalMB": 1322.5,
+  "min": 404543,
+  "max": 792344,
+  "avg": 716013,
+  "totalMB": 1325.4,
   "blankSuspicious": 0
  },
  "consoleErrors": [
   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
  ],
  "pageErrors": [],
- "finishedAt": "2026-12-30T08:02:12.365Z"
+ "finishedAt": "2026-12-30T10:22:11.558Z"
 }
