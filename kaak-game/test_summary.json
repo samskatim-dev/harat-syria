@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-28T05:16:10.754Z",
+  "when": "2026-12-30T07:47:13.776Z",
   "ok": true,
   "checks": 45,
   "failed": [],
@@ -12,7 +12,7 @@
     "paid": 110000
   },
   "soak": {
-    "dTime": 180.06,
+    "dTime": 180.12,
     "dServed": 34,
     "dEarned": 5122000,
     "dSpawned": 35,
@@ -35,7 +35,7 @@
     }
   },
   "perf": {
-    "framesIn3s": 19,
+    "framesIn3s": 25,
     "fps": 12,
     "calls": 75,
     "tris": 27966
