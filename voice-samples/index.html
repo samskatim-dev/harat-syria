@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أصوات عربية حقيقية — معاينة اللهجات</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 48px;
+    background: #12100e; color: #f2ede6;
+    font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.45rem; margin: 0 0 6px; color: #e9c99a; }
+  .sub { color: #b7ada0; font-size: .95rem; margin: 0 0 22px; }
+  .card {
+    background: #1c1916; border: 1px solid #33291f; border-radius: 16px;
+    padding: 16px; margin: 0 0 14px;
+  }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .name { font-size: 1.2rem; font-weight: 700; color: #fff; }
+  .meta { font-size: .85rem; color: #c7a068; }
+  .desc { color: #d9d1c6; font-size: .95rem; margin: 6px 0 4px; }
+  .quote { color: #a89f93; font-size: .88rem; margin: 0 0 12px; }
+  audio { width: 100%; height: 40px; display: block; }
+  .lic { color: #8b8277; font-size: .78rem; margin-top: 10px; }
+  .note { color: #8b8277; font-size: .82rem; margin-top: 22px; border-top: 1px solid #33291f; padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>أصوات عربية حقيقية — معاينة اللهجات</h1>
+  <p class="sub">خمس عيّنات من تسجيلات رجال حقيقيين (مش أصوات صناعية) — اضغط شغّل واسمع اللهجة</p>
+
+  <div class="card">
+    <div class="head"><span class="name">١. شامي — أردني</span><span class="meta">رجل · 9.4 ثانية</span></div>
+    <p class="desc">أقرب شي للشامي (سوري/لبناني). صوت عادي، تردد ~113Hz.</p>
+    <p class="quote">«بدي أروح على السوق بعد الدوام وأشتري خبز وحليب، الجو اليوم حلو كثير، خلينا نطلع نتمشى شوي، أخوي ساكن بإربد وبيجي يزورنا كل يوم جمعة.»</p>
+    <audio controls preload="none" src="real-01-shami-jordanian.ogg"></audio>
+    <div class="lic">المصدر: Sygma-ASR-Arabic — ترخيص Apache-2.0</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="name">٢. مصري — عامية</span><span class="meta">رجل · 7.8 ثانية</span></div>
+    <p class="desc">لهجة مصرية عامية واضحة، تردد ~142Hz.</p>
+    <p class="quote">«فتروح مجاوب على طول باليقين اللي عندك، ممكن تبقى حاجات زي الأرض بتلف حوالين نفسها كل قد إيه؟ تقوله 24 ساعة.»</p>
+    <audio controls preload="none" src="real-02-masri-egyptian.ogg"></audio>
+    <div class="lic">المصدر: Habibi benchmark — ترخيص Apache-2.0</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="name">٣. عراقي</span><span class="meta">رجل · 9.1 ثانية</span></div>
+    <p class="desc">لهجة عراقية، أعمق صوت بين الخمسة، تردد ~106Hz.</p>
+    <p class="quote">«منتخب الليوث أيضاً بقيادة العمدة عماد محمد، هذا المنتخب اللي سماه قبل فترة منتخب إرادة.»</p>
+    <audio controls preload="none" src="real-03-iraqi.ogg"></audio>
+    <div class="lic">المصدر: Habibi benchmark — ترخيص Apache-2.0</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="name">٤. مغربي — دارجة</span><span class="meta">رجل · 7.4 ثانية</span></div>
+    <p class="desc">دارجة مغربية، تردد ~128Hz.</p>
+    <p class="quote">«علاش واجب على كل شخص باغي يتعلم بناء وتطوير وبرمجة مواقع ولا la création de sites web.»</p>
+    <audio controls preload="none" src="real-04-moroccan-darija.ogg"></audio>
+    <div class="lic">المصدر: Habibi benchmark — ترخيص Apache-2.0</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="name">٥. خليجي — سعودي</span><span class="meta">رجل · 8.0 ثانية</span></div>
+    <p class="desc">لهجة خليجية سعودية، تردد ~120Hz.</p>
+    <p class="quote">«المهم إنه هذا اللي يصبوه. خلنا نصلح له لعبوه شاهي بدون سكر علشان صحته.»</p>
+    <audio controls preload="none" src="real-05-khaliji-saudi.ogg"></audio>
+    <div class="lic">المصدر: Habibi benchmark (SADA) — ترخيص CC-BY-NC-SA-4.0 (غير تجاري)</div>
+  </div>
+
+  <p class="note">تسجيلات بشر حقيقيين من مصادر عامة (مش TTS). أربعة منها بترخيص Apache-2.0 (الاستخدام التجاري مسموح مع الإسناد)، والخليجية بترخيص CC-BY-NC-SA (غير تجاري فقط). الصوت هون مضغوط للسرعة — الملفات الأصلية WAV 16kHz محفوظة عند محمد.</p>
+</div>
+</body>
+</html>
