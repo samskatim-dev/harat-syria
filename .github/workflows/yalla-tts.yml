@@ -1,0 +1,34 @@
+name: yalla-story-tts
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/yalla-tts.yml
+      - yalla-story-test/tts/tts.py
+      - yalla-story-test/tts/lines.json
+
+permissions:
+  contents: write
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install edge-tts
+        run: pip install edge-tts
+      - name: Synthesize Arabic lines
+        run: python3 yalla-story-test/tts/tts.py
+      - name: Commit voice lines
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add yalla-story-test/tts/out
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "yalla-story test: Arabic voice lines (edge-tts)"
+            git push
+          fi
