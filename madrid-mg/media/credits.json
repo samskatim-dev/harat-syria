@@ -1,0 +1,21 @@
+{
+ "logos": {
+  "rm": {
+   "file": "football-zero/logos/realmadrid.png",
+   "note": "club crest (repo asset)",
+   "size": [
+    315,
+    420
+   ]
+  },
+  "fcb": {
+   "file": "football-zero/logos/barcelona.png",
+   "note": "club crest (repo asset)",
+   "size": [
+    415,
+    420
+   ]
+  }
+ },
+ "players": []
+}
