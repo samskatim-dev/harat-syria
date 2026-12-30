@@ -708,11 +708,11 @@ function sDirtyWater() {
       waterMat.opacity = lerp(0.4, 0.78, u);
       wh.userData.tail.rotation.y = Math.sin(lt * 2) * 0.4; wh.position.x = -0.6 + u * 0.9;
       sch.userData.update(lt, 0.3, th * 0.62, 0);
-      dirty2(dirt, u, lt);
+      dirty2(dirt, u);
       camera.position.set(0, 2.6, 11.2 - u * 0.5); camera.lookAt(0, 2.4, 0);
     }
   };
-  function dirty2(d, u, lt) { d.visible = u > 0.25; d.userData.update(lt * 0.7); }
+  function dirty2(d, u) { d.visible = u > 0.25; d.userData.update(lt * 0.7); }
 }
 
 /* 25. pumps_sand — pipes, pump and sand filter tank */
