@@ -23,9 +23,13 @@ jobs:
         with:
           ref: main
       - name: install python deps
-        run: python3 -m pip install --quiet edge-tts imageio-ffmpeg pillow opencv-python-headless numpy
+        run: |
+          python3 -m pip install --quiet edge-tts imageio-ffmpeg pillow "opencv-python-headless<5" numpy
+          python3 -c "import cv2; print('cv2', cv2.__version__, 'CascadeClassifier', hasattr(cv2, 'CascadeClassifier'))"
       - name: rebuild source v2 (crests + photos patch)
         run: python3 madrid-mg/tools/rebuild_v2.py
+      - name: build hotfix (site/index.html + cv2 CascadeClassifier guard)
+        run: python3 madrid-mg/tools/hotfix.py
       - name: fetch media (real crests + free-licensed player photos)
         run: python3 madrid-mg/tools/fetch_media.py
       - name: build voice (edge-tts, Levantine male)
