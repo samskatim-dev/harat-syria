@@ -4,7 +4,7 @@ import edge_tts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
-VOICES = [("voice", "ar-SA-HamedNeural", "+8%")]
+VOICES = [("voice", "ar-SA-HamedNeural", "+15%")]
 
 async def synth(text, voice, rate, path):
     for attempt in range(3):
