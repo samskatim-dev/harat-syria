@@ -1,0 +1,158 @@
+[
+ {
+  "id": "mou_a",
+  "ar": "مورينيو",
+  "name": "José Mourinho",
+  "wiki": "José Mourinho"
+ },
+ {
+  "id": "mou_b",
+  "ar": "فليك",
+  "name": "Hansi Flick",
+  "wiki": "Hansi Flick"
+ },
+ {
+  "id": "arn_a",
+  "ar": "أرنولد",
+  "name": "Trent Alexander-Arnold",
+  "wiki": "Trent Alexander-Arnold"
+ },
+ {
+  "id": "arn_b",
+  "ar": "كوندي",
+  "name": "Jules Koundé",
+  "wiki": "Jules Koundé"
+ },
+ {
+  "id": "dum_a",
+  "ar": "دومفريس",
+  "name": "Denzel Dumfries",
+  "wiki": "Denzel Dumfries"
+ },
+ {
+  "id": "dum_b",
+  "ar": "فورت",
+  "name": "Héctor Fort",
+  "wiki": "Héctor Fort"
+ },
+ {
+  "id": "cor_a",
+  "ar": "كوريلا",
+  "name": "Marc Cucurella",
+  "wiki": "Marc Cucurella"
+ },
+ {
+  "id": "cor_b",
+  "ar": "بالدي",
+  "name": "Alejandro Balde",
+  "wiki": "Alejandro Balde"
+ },
+ {
+  "id": "kon_a",
+  "ar": "كوناتي",
+  "name": "Ibrahima Konaté",
+  "wiki": "Ibrahima Konaté"
+ },
+ {
+  "id": "kon_b",
+  "ar": "كريستنسن",
+  "name": "Andreas Christensen",
+  "wiki": "Andreas Christensen"
+ },
+ {
+  "id": "bel_a",
+  "ar": "بيلينغهام",
+  "name": "Jude Bellingham",
+  "wiki": "Jude Bellingham"
+ },
+ {
+  "id": "bel_b",
+  "ar": "بيدري",
+  "name": "Pedri",
+  "wiki": "Pedri"
+ },
+ {
+  "id": "val_a",
+  "ar": "فالفيردي",
+  "name": "Federico Valverde",
+  "wiki": "Federico Valverde"
+ },
+ {
+  "id": "val_b",
+  "ar": "دي يونغ",
+  "name": "Frenkie de Jong",
+  "wiki": "Frenkie de Jong"
+ },
+ {
+  "id": "mas_a",
+  "ar": "ماستانتونو",
+  "name": "Franco Mastantuono",
+  "wiki": "Franco Mastantuono"
+ },
+ {
+  "id": "mas_b",
+  "ar": "فيرمين",
+  "name": "Fermín López",
+  "wiki": "Fermín López"
+ },
+ {
+  "id": "vin_a",
+  "ar": "فينيسيوس",
+  "name": "Vinícius Júnior",
+  "wiki": "Vinícius Júnior"
+ },
+ {
+  "id": "vin_b",
+  "ar": "رافينيا",
+  "name": "Raphinha",
+  "wiki": "Raphinha"
+ },
+ {
+  "id": "end_a",
+  "ar": "إندريك",
+  "name": "Endrick",
+  "wiki": "Endrick"
+ },
+ {
+  "id": "end_b",
+  "ar": "أديمي",
+  "name": "Karim Adeyemi",
+  "wiki": "Karim Adeyemi"
+ },
+ {
+  "id": "dia_a",
+  "ar": "إبراهيم دياز",
+  "name": "Brahim Díaz",
+  "wiki": "Brahim Díaz"
+ },
+ {
+  "id": "dia_b",
+  "ar": "غوردون",
+  "name": "Anthony Gordon",
+  "wiki": "Anthony Gordon (footballer)"
+ },
+ {
+  "id": "rod_a",
+  "ar": "رودريغو",
+  "name": "Rodrygo",
+  "wiki": "Rodrygo"
+ },
+ {
+  "id": "rod_b",
+  "ar": "باردغجي",
+  "name": "Roony Bardghji",
+  "wiki": "Roony Bardghji"
+ },
+ {
+  "id": "mba_a",
+  "ar": "مبابي",
+  "name": "Kylian Mbappé",
+  "wiki": "Kylian Mbappé"
+ },
+ {
+  "id": "mba_b",
+  "ar": "يامال",
+  "name": "Lamine Yamal",
+  "wiki": "Lamine Yamal"
+ }
+]

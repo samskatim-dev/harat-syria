@@ -17,16 +17,23 @@ concurrency:
 jobs:
   shots:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: install python deps
+        run: python3 -m pip install --quiet edge-tts imageio-ffmpeg pillow opencv-python-headless numpy
+      - name: rebuild source v2 (crests + photos patch)
+        run: python3 madrid-mg/tools/rebuild_v2.py
+      - name: fetch media (real crests + free-licensed player photos)
+        run: python3 madrid-mg/tools/fetch_media.py
       - name: build voice (edge-tts, Levantine male)
         run: |
-          python3 -m pip install --quiet edge-tts imageio-ffmpeg
           python3 madrid-mg/tools/make_voice.py || echo 'voice build failed - continuing'
           ls -la madrid-mg/voice.mp3 || true
+      - name: pack preview (index.html + parts)
+        run: python3 madrid-mg/tools/pack.py
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -45,13 +52,13 @@ jobs:
           NODE_PATH: /tmp/pt/node_modules
         run: |
           cd /tmp/pt && node shots.mjs
-      - name: commit deploy + shots + report
+      - name: commit media + build + shots + report
         if: always()
         run: |
           cd "$GITHUB_WORKSPACE"
           git config user.name "pally-build"
           git config user.email "actions@users.noreply.github.com"
           git add madrid-mg || true
-          git diff --cached --quiet || git commit -m "madrid-mg: preview shots + report [skip ci]"
+          git diff --cached --quiet || git commit -m "madrid-mg: real crests + player photos + preview shots [skip ci]"
           git pull --rebase origin main || true
           git push origin main || true
