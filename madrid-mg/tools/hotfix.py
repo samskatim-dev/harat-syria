@@ -2,6 +2,7 @@
 # madrid-mg build hotfix (idempotent):
 #  1) copy madrid-mg/index.html -> madrid-mg/site/index.html when the template is missing (pack.py needs it)
 #  2) guard fetch_media.py against opencv without cv2.CascadeClassifier / cv2.data (opencv 5) -> fallback crop
+#  3) drop bottom-band face false positives (suit/tie detections) so crops fall back to the headshot box
 import os, io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -97,14 +98,55 @@ def patch_fetch_media():
     s = io.open(p, encoding='utf-8').read()
     if '_face_clf' in s:
         print('hotfix: fetch_media.py already guarded')
-        return
-    if OLD not in s:
+    elif OLD not in s:
         print('hotfix: WARNING fetch_media.py anchor not found - guard skipped')
+    else:
+        s = s.replace(OLD, NEW)
+        s = s.replace('_FACE.detectMultiScale', 'clf.detectMultiScale')
+        io.open(p, 'w', encoding='utf-8', newline='').write(s)
+        print('hotfix: fetch_media.py cv2 guard applied')
+    patch_face_pick()
+
+
+OLD2 = '''    if len(faces) == 0:
+        return None
+    # prefer a large face near the horizontal centre and upper-middle of the frame
+    def score(f):
+        fx, fy, fw, fh = f
+        cx = fx + fw / 2.0
+        cy = fy + fh / 2.0
+        return fw * fh - 0.10 * abs(cx - W / 2.0) - 0.08 * abs(cy - H * 0.36)
+    return max(faces, key=score)
+'''
+
+NEW2 = '''    if len(faces) == 0:
+        return None
+    # drop false positives in the bottom band (ties/suit/collar), e.g. suit portraits
+    cand = [f for f in faces if (f[1] + f[3] / 2.0) < H * 0.72]
+    if not cand:
+        return None
+    # prefer a large face near the horizontal centre and upper-middle of the frame
+    def score(f):
+        fx, fy, fw, fh = f
+        cx = fx + fw / 2.0
+        cy = fy + fh / 2.0
+        return fw * fh - 0.10 * abs(cx - W / 2.0) - 0.08 * abs(cy - H * 0.36)
+    return max(cand, key=score)
+'''
+
+
+def patch_face_pick():
+    p = os.path.join(HERE, 'fetch_media.py')
+    s = io.open(p, encoding='utf-8').read()
+    if 'drop false positives in the bottom band' in s:
+        print('hotfix: fetch_media.py face pick already patched')
         return
-    s = s.replace(OLD, NEW)
-    s = s.replace('_FACE.detectMultiScale', 'clf.detectMultiScale')
+    if OLD2 not in s:
+        print('hotfix: WARNING fetch_media.py face-pick anchor not found - skipped')
+        return
+    s = s.replace(OLD2, NEW2)
     io.open(p, 'w', encoding='utf-8', newline='').write(s)
-    print('hotfix: fetch_media.py cv2 guard applied')
+    print('hotfix: fetch_media.py bottom-band face filter applied')
 
 
 if __name__ == '__main__':
