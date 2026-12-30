@@ -5,7 +5,7 @@ import edge_tts
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 VOICE = "ar-SA-HamedNeural"
-RATE = "+10%"
+RATE = "+35%"
 PITCH = "+0Hz"
 
 async def synth(text, path):
