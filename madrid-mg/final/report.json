@@ -1,0 +1,73 @@
+{
+ "when": "2026-12-30T07:29:30.463Z",
+ "fps": 30,
+ "jpegQuality": 0.95,
+ "errors": [],
+ "browser": "Chrome/159.0.8154.58",
+ "bootMs": 817,
+ "diag": {
+  "t": 0,
+  "ready": true,
+  "errors": [],
+  "pairs": 13,
+  "style": "madrid-barca-2027-MG",
+  "dur": 88,
+  "voice": false,
+  "voiceSrc": true,
+  "media": {
+   "wanted": 28,
+   "loaded": 28,
+   "failed": []
+  }
+ },
+ "voice": {
+  "ok": true,
+  "duration": 88
+ },
+ "duration": 88,
+ "probes": {
+  "0.50": {
+   "mean": 19,
+   "nonblack": 22,
+   "w": 8,
+   "h": 14
+  },
+  "26.40": {
+   "mean": 104,
+   "nonblack": 95,
+   "w": 8,
+   "h": 14
+  },
+  "52.80": {
+   "mean": 135,
+   "nonblack": 100,
+   "w": 8,
+   "h": 14
+  },
+  "87.00": {
+   "mean": 28,
+   "nonblack": 35,
+   "w": 8,
+   "h": 14
+  }
+ },
+ "sfx": {
+  "events": 931,
+  "peak": 0.24,
+  "samples": 4224000
+ },
+ "frames": 2640,
+ "captureSec": 1882,
+ "frameBytes": {
+  "min": 59284,
+  "max": 420487,
+  "avg": 353307,
+  "totalMB": 889.5,
+  "blankSuspicious": 0
+ },
+ "consoleErrors": [
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "pageErrors": [],
+ "finishedAt": "2026-12-30T08:01:18.913Z"
+}
