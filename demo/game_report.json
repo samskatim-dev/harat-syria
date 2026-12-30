@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-28T05:20:44.538Z",
+  "when": "2026-12-30T07:52:07.923Z",
   "viewport": "844x390 @2x (landscape)",
   "bench": {
     "fpsAvg": 1,
@@ -28,7 +28,7 @@
     "botPool": 3,
     "rigOk": true,
     "zoneOn": true,
-    "loot": 108,
+    "loot": 111,
     "borderPts": 40,
     "roads": 132,
     "landmarks": 2,
@@ -384,8 +384,8 @@
     "flags": 65,
     "posters": 0,
     "planePath": {
-      "ang": 6.128,
-      "off": 235,
+      "ang": 0.379,
+      "off": 258,
       "inside": 7
     },
     "gun": {
@@ -481,7 +481,7 @@
         "roads": 132,
         "land": 2
       },
-      "syria_loot": 107,
+      "syria_loot": 110,
       "syria_roads": {
         "segs": 132,
         "km": 5254.1
@@ -699,7 +699,7 @@
         "okG": true,
         "flashT": 0.095
       },
-      "minimap_live": 9,
+      "minimap_live": 8,
       "chute_after": "chute",
       "chute_lands_v19": "ground"
     },
@@ -709,112 +709,112 @@
   "shots": [
     {
       "name": "game_menu",
-      "size": 90438,
+      "size": 90574,
       "errors": []
     },
     {
       "name": "game_settings",
-      "size": 77652,
+      "size": 77692,
       "errors": []
     },
     {
       "name": "game_plane",
-      "size": 173565,
+      "size": 132231,
       "errors": []
     },
     {
       "name": "game_chute",
-      "size": 126670,
+      "size": 113057,
       "errors": []
     },
     {
       "name": "game_tps",
-      "size": 204484,
+      "size": 204072,
       "errors": []
     },
     {
       "name": "game_fps",
-      "size": 196886,
+      "size": 195020,
       "errors": []
     },
     {
       "name": "game_shoot",
-      "size": 197106,
+      "size": 197098,
       "errors": []
     },
     {
       "name": "game_scope",
-      "size": 141682,
+      "size": 141420,
       "errors": []
     },
     {
       "name": "game_loot",
-      "size": 201105,
+      "size": 199908,
       "errors": []
     },
     {
       "name": "game_city",
-      "size": 147370,
+      "size": 148458,
       "errors": []
     },
     {
       "name": "game_district",
-      "size": 183068,
+      "size": 184210,
       "errors": []
     },
     {
       "name": "game_map",
-      "size": 148375,
+      "size": 148625,
       "errors": []
     },
     {
       "name": "game_roads",
-      "size": 167146,
+      "size": 167005,
       "errors": []
     },
     {
       "name": "game_gas",
-      "size": 131953,
+      "size": 131468,
       "errors": []
     },
     {
       "name": "game_coast",
-      "size": 219048,
+      "size": 218803,
       "errors": []
     },
     {
       "name": "game_ghab",
-      "size": 228221,
+      "size": 229269,
       "errors": []
     },
     {
       "name": "game_hauran",
-      "size": 152302,
+      "size": 152017,
       "errors": []
     },
     {
       "name": "game_biomes",
-      "size": 165847,
+      "size": 165725,
       "errors": []
     },
     {
       "name": "game_flags",
-      "size": 126580,
+      "size": 127184,
       "errors": []
     },
     {
       "name": "game_apt8",
-      "size": 158433,
+      "size": 158724,
       "errors": []
     },
     {
       "name": "game_freefall",
-      "size": 180730,
+      "size": 173858,
       "errors": []
     },
     {
       "name": "game_bigmap",
-      "size": 113284,
+      "size": 114163,
       "errors": []
     }
   ],
@@ -825,7 +825,7 @@
     "rig_ok": true,
     "cities": 55,
     "border_pts": 40,
-    "loot_total": 108,
+    "loot_total": 111,
     "road_segs": 132,
     "road_km": 5254.1,
     "gas_stations": 10,
@@ -887,7 +887,7 @@
       "state": {
         "on": false,
         "vis": false,
-        "draws": 17
+        "draws": 19
       }
     },
     "mapClose": {
