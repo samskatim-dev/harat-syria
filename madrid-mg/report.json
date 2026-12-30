@@ -1,5 +1,5 @@
 {
- "when": "2026-12-30T07:08:15.665Z",
+ "when": "2026-12-30T07:47:38.757Z",
  "browser": "Chrome/159.0.8154.58",
  "frames": [
   {
@@ -185,7 +185,7 @@
   {
    "t": 28.43,
    "name": "p05_in",
-   "bytes": 196084,
+   "bytes": 196076,
    "probe": {
     "mean": 134,
     "nonblack": 100
@@ -230,7 +230,7 @@
   {
    "t": 35.15,
    "name": "p06_cards",
-   "bytes": 222365,
+   "bytes": 222397,
    "probe": {
     "mean": 138,
     "nonblack": 100
@@ -239,7 +239,7 @@
   {
    "t": 36.3,
    "name": "p06_stats",
-   "bytes": 225375,
+   "bytes": 225399,
    "probe": {
     "mean": 134,
     "nonblack": 100
@@ -248,7 +248,7 @@
   {
    "t": 38.1,
    "name": "p06_reveal",
-   "bytes": 219417,
+   "bytes": 219373,
    "probe": {
     "mean": 103,
     "nonblack": 100
@@ -401,7 +401,7 @@
   {
    "t": 63.35,
    "name": "p11_in",
-   "bytes": 208773,
+   "bytes": 208781,
    "probe": {
     "mean": 138,
     "nonblack": 100
@@ -500,7 +500,7 @@
   {
    "t": 78.84,
    "name": "p13_reveal",
-   "bytes": 230123,
+   "bytes": 230130,
    "probe": {
     "mean": 134,
     "nonblack": 100
@@ -557,7 +557,7 @@
   "diagVoice": true,
   "src": true
  },
- "bootMs": 360,
+ "bootMs": 273,
  "frameCount": 59,
  "nonblackAvg": 94
 }
