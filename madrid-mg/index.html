@@ -62,6 +62,7 @@
       for (i = 0; i < s64.length; i++) bin[i] = s64.charCodeAt(i);
       var stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
       var data = JSON.parse(await new Response(stream).text());
+      try { if (document.fonts && document.fonts.load) { await Promise.all([document.fonts.load('900 20px Cairo'), document.fonts.load('800 14px Cairo'), document.fonts.load('700 14px Cairo')]); } } catch (fe) {}
       var order = ['data.js', 'app.js'];
       for (i = 0; i < order.length; i++) {
         var sc = document.createElement('script');
