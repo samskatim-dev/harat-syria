@@ -2,20 +2,611 @@
  "logos": {
   "rm": {
    "file": "football-zero/logos/realmadrid.png",
-   "note": "club crest (repo asset)",
-   "size": [
-    315,
-    420
-   ]
+   "note": "club crest (repo asset)"
   },
   "fcb": {
    "file": "football-zero/logos/barcelona.png",
-   "note": "club crest (repo asset)",
-   "size": [
-    415,
-    420
-   ]
+   "note": "club crest (repo asset)"
   }
  },
- "players": []
+ "players": [
+  {
+   "id": "mou_a",
+   "ar": "مورينيو",
+   "name": "José Mourinho",
+   "wiki": "José Mourinho",
+   "file": "José_Mourinho_20250206_(1).jpg",
+   "artist": "Zafer",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mourinho_20250206_(1).jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Jos%C3%A9_Mourinho_20250206_%281%29.jpg/960px-Jos%C3%A9_Mourinho_20250206_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    52,
+    0,
+    912,
+    860
+   ],
+   "orig": [
+    960,
+    1205
+   ]
+  },
+  {
+   "id": "mou_b",
+   "ar": "فليك",
+   "name": "Hansi Flick",
+   "wiki": "Hansi Flick",
+   "file": "2022_Hansi_Flick_(cropped).jpg",
+   "artist": "Steffen Prößdorf",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2022_Hansi_Flick_(cropped).jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/2022_Hansi_Flick_%28cropped%29.jpg/960px-2022_Hansi_Flick_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    0,
+    0,
+    960,
+    960
+   ],
+   "orig": [
+    960,
+    1415
+   ]
+  },
+  {
+   "id": "arn_a",
+   "ar": "أرنولد",
+   "name": "Trent Alexander-Arnold",
+   "wiki": "Trent Alexander-Arnold",
+   "file": "Trent_Alexander-Arnold_2018_(cropped).jpg",
+   "artist": "Антон Зайцев",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Trent_Alexander-Arnold_2018_(cropped).jpg",
+   "source_img": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Trent_Alexander-Arnold_2018_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "crop": "face",
+   "box": [
+    0,
+    0,
+    288,
+    288
+   ],
+   "orig": [
+    288,
+    414
+   ]
+  },
+  {
+   "id": "arn_b",
+   "ar": "كوندي",
+   "name": "Jules Koundé",
+   "wiki": "Jules Koundé",
+   "file": "Jules_Kounde_France_v_Senegal_16_June_2026-449_(cropped).jpg",
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jules_Kounde_France_v_Senegal_16_June_2026-449_(cropped).jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Jules_Kounde_France_v_Senegal_16_June_2026-449_%28cropped%29.jpg/960px-Jules_Kounde_France_v_Senegal_16_June_2026-449_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    0,
+    83,
+    943,
+    1026
+   ],
+   "orig": [
+    960,
+    1439
+   ]
+  },
+  {
+   "id": "dum_a",
+   "ar": "دومفريس",
+   "name": "Denzel Dumfries",
+   "wiki": "Denzel Dumfries",
+   "file": "Edison_ndreca_inter_egnati_(cropped_Denzel_Dumfries).jpg",
+   "artist": "Erjonallaraj",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Edison_ndreca_inter_egnati_(cropped_Denzel_Dumfries).jpg",
+   "source_img": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Edison_ndreca_inter_egnati_%28cropped_Denzel_Dumfries%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "crop": "face",
+   "box": [
+    0,
+    70,
+    195,
+    265
+   ],
+   "orig": [
+    313,
+    390
+   ]
+  },
+  {
+   "id": "dum_b",
+   "ar": "فورت",
+   "name": "Héctor Fort",
+   "wiki": "Héctor Fort",
+   "file": "Héctor_Fort_García.jpg",
+   "artist": "FCBarcelona",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:H%C3%A9ctor_Fort_Garc%C3%ADa.jpg",
+   "source_img": "https://upload.wikimedia.org/wikipedia/commons/5/58/H%C3%A9ctor_Fort_Garc%C3%ADa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "crop": "face",
+   "box": [
+    79,
+    184,
+    736,
+    841
+   ],
+   "orig": [
+    736,
+    1308
+   ]
+  },
+  {
+   "id": "cor_a",
+   "ar": "كوريلا",
+   "name": "Marc Cucurella",
+   "wiki": "Marc Cucurella",
+   "file": "Marc_Cucurella_Argentina_v_Spain_19_July_2026-064_(cropped).jpg",
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Marc_Cucurella_Argentina_v_Spain_19_July_2026-064_(cropped).jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Marc_Cucurella_Argentina_v_Spain_19_July_2026-064_%28cropped%29.jpg/960px-Marc_Cucurella_Argentina_v_Spain_19_July_2026-064_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    0,
+    20,
+    960,
+    980
+   ],
+   "orig": [
+    960,
+    1345
+   ]
+  },
+  {
+   "id": "cor_b",
+   "ar": "بالدي",
+   "name": "Alejandro Balde",
+   "wiki": "Alejandro Balde",
+   "file": "Esapana-inglaterra-74_(48899354493).jpg",
+   "artist": "Pedro Semitiel from Cehegín, España",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Esapana-inglaterra-74_(48899354493).jpg",
+   "source_img": "https://upload.wikimedia.org/wikipedia/commons/9/93/Esapana-inglaterra-74_%2848899354493%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "crop": "face",
+   "box": [
+    86,
+    153,
+    688,
+    755
+   ],
+   "orig": [
+    800,
+    1200
+   ]
+  },
+  {
+   "id": "kon_a",
+   "ar": "كوناتي",
+   "name": "Ibrahima Konaté",
+   "wiki": "Ibrahima Konaté",
+   "file": "Ibrahima_Konate_France_v_Senegal_16_June_2026-516_(cropped).jpg",
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ibrahima_Konate_France_v_Senegal_16_June_2026-516_(cropped).jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Ibrahima_Konate_France_v_Senegal_16_June_2026-516_%28cropped%29.jpg/960px-Ibrahima_Konate_France_v_Senegal_16_June_2026-516_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    0,
+    0,
+    960,
+    960
+   ],
+   "orig": [
+    960,
+    1440
+   ]
+  },
+  {
+   "id": "kon_b",
+   "ar": "كريستنسن",
+   "name": "Andreas Christensen",
+   "wiki": "Andreas Christensen",
+   "file": "Andreas_Christensen_2019.jpg",
+   "artist": "Антон Зайцев",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Andreas_Christensen_2019.jpg",
+   "source_img": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Andreas_Christensen_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "crop": "face",
+   "box": [
+    53,
+    0,
+    311,
+    258
+   ],
+   "orig": [
+    317,
+    373
+   ]
+  },
+  {
+   "id": "bel_a",
+   "ar": "بيلينغهام",
+   "name": "Jude Bellingham",
+   "wiki": "Jude Bellingham",
+   "file": "Jude_Bellingham_England_v_Ghana_23_June_2026-061_(cropped).jpg",
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jude_Bellingham_England_v_Ghana_23_June_2026-061_(cropped).jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg/960px-Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    0,
+    13,
+    960,
+    973
+   ],
+   "orig": [
+    960,
+    1440
+   ]
+  },
+  {
+   "id": "bel_b",
+   "ar": "بيدري",
+   "name": "Pedri",
+   "wiki": "Pedri",
+   "file": "Pedri_France_v_Spain_7.24.26-245.jpg",
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pedri_France_v_Spain_7.24.26-245.jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Pedri_France_v_Spain_7.24.26-245.jpg/960px-Pedri_France_v_Spain_7.24.26-245.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    0,
+    0,
+    960,
+    960
+   ],
+   "orig": [
+    960,
+    1440
+   ]
+  },
+  {
+   "id": "val_a",
+   "ar": "فالفيردي",
+   "name": "Federico Valverde",
+   "wiki": "Federico Valverde",
+   "file": "Federico_Valverde_2021_(cropped).jpg",
+   "artist": "Real Madrid",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Federico_Valverde_2021_(cropped).jpg",
+   "source_img": "https://upload.wikimedia.org/wikipedia/commons/7/73/Federico_Valverde_2021_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "crop": "face",
+   "box": [
+    60,
+    0,
+    740,
+    680
+   ],
+   "orig": [
+    895,
+    680
+   ]
+  },
+  {
+   "id": "val_b",
+   "ar": "دي يونغ",
+   "name": "Frenkie de Jong",
+   "wiki": "Frenkie de Jong",
+   "file": "Frenkie_De_Jong_(2025)2_(cropped).png",
+   "artist": "AMIRI",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Frenkie_De_Jong_(2025)2_(cropped).png",
+   "source_img": "https://upload.wikimedia.org/wikipedia/commons/6/61/Frenkie_De_Jong_%282025%292_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "crop": "face",
+   "box": [
+    186,
+    376,
+    342,
+    532
+   ],
+   "orig": [
+    494,
+    532
+   ]
+  },
+  {
+   "id": "mas_a",
+   "ar": "ماستانتونو",
+   "name": "Franco Mastantuono",
+   "wiki": "Franco Mastantuono",
+   "file": "Franco_Mastantuono_in_2025_(cropped).jpg",
+   "artist": "Crispybeatle",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Franco_Mastantuono_in_2025_(cropped).jpg",
+   "source_img": "https://upload.wikimedia.org/wikipedia/commons/0/00/Franco_Mastantuono_in_2025_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "crop": "face",
+   "box": [
+    0,
+    141,
+    541,
+    682
+   ],
+   "orig": [
+    541,
+    785
+   ]
+  },
+  {
+   "id": "mas_b",
+   "ar": "فيرمين",
+   "name": "Fermín López",
+   "wiki": "Fermín López",
+   "file": "Fermín_López_(cropped).jpg",
+   "artist": "Biso",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ferm%C3%ADn_L%C3%B3pez_(cropped).jpg",
+   "source_img": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Ferm%C3%ADn_L%C3%B3pez_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "crop": "face",
+   "box": [
+    60,
+    36,
+    728,
+    704
+   ],
+   "orig": [
+    766,
+    1139
+   ]
+  },
+  {
+   "id": "vin_a",
+   "ar": "فينيسيوس",
+   "name": "Vinícius Júnior",
+   "wiki": "Vinícius Júnior",
+   "file": "Vinícius_Júnior_Brazil_V_Morocco_13_June_2026-207_(cropped).jpg",
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_(cropped).jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_%28cropped%29.jpg/960px-Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    157,
+    636,
+    960,
+    1439
+   ],
+   "orig": [
+    960,
+    1439
+   ]
+  },
+  {
+   "id": "vin_b",
+   "ar": "رافينيا",
+   "name": "Raphinha",
+   "wiki": "Raphinha",
+   "file": "Raphinha_Brazil_V_Morocco_13_June_2026-133_(cropped).jpg",
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Raphinha_Brazil_V_Morocco_13_June_2026-133_(cropped).jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Raphinha_Brazil_V_Morocco_13_June_2026-133_%28cropped%29.jpg/960px-Raphinha_Brazil_V_Morocco_13_June_2026-133_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    0,
+    0,
+    960,
+    960
+   ],
+   "orig": [
+    960,
+    1328
+   ]
+  },
+  {
+   "id": "end_a",
+   "ar": "إندريك",
+   "name": "Endrick",
+   "wiki": "Endrick",
+   "file": "Team_Brazil_at_2026_FIFA_World_Cup_by_YantsImages_(Endrick).jpg",
+   "artist": "YantsImages",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Team_Brazil_at_2026_FIFA_World_Cup_by_YantsImages_(Endrick).jpg",
+   "source_img": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Team_Brazil_at_2026_FIFA_World_Cup_by_YantsImages_%28Endrick%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "crop": "face",
+   "box": [
+    125,
+    40,
+    501,
+    416
+   ],
+   "orig": [
+    600,
+    803
+   ]
+  },
+  {
+   "id": "end_b",
+   "ar": "أديمي",
+   "name": "Karim Adeyemi",
+   "wiki": "Karim Adeyemi",
+   "file": "FC_Salzburg_gegen_FC_Bayern_München_(Championsleague_Achtelfinale_Hinspiel_16._Februar_2022)_63.jpg",
+   "artist": "Werner100359",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_FC_Bayern_M%C3%BCnchen_(Championsleague_Achtelfinale_Hinspiel_16._Februar_2022)_63.jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/FC_Salzburg_gegen_FC_Bayern_M%C3%BCnchen_%28Championsleague_Achtelfinale_Hinspiel_16._Februar_2022%29_63.jpg/960px-FC_Salzburg_gegen_FC_Bayern_M%C3%BCnchen_%28Championsleague_Achtelfinale_Hinspiel_16._Februar_2022%29_63.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    12,
+    0,
+    960,
+    948
+   ],
+   "orig": [
+    960,
+    1366
+   ]
+  },
+  {
+   "id": "dia_a",
+   "ar": "إبراهيم دياز",
+   "name": "Brahim Díaz",
+   "wiki": "Brahim Díaz",
+   "file": "Brahim_Diaz_Morocco_v_Norway_7_June_2026-36_(cropped_3-4).jpg",
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Brahim_Diaz_Morocco_v_Norway_7_June_2026-36_(cropped_3-4).jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Brahim_Diaz_Morocco_v_Norway_7_June_2026-36_%28cropped_3-4%29.jpg/960px-Brahim_Diaz_Morocco_v_Norway_7_June_2026-36_%28cropped_3-4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    0,
+    0,
+    960,
+    960
+   ],
+   "orig": [
+    960,
+    1278
+   ]
+  },
+  {
+   "id": "dia_b",
+   "ar": "غوردون",
+   "name": "Anthony Gordon",
+   "wiki": "Anthony Gordon (footballer)",
+   "file": "Anthony_Gordon_England_v_Ghana_23_June_2026-017_(cropped).jpg",
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Anthony_Gordon_England_v_Ghana_23_June_2026-017_(cropped).jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Anthony_Gordon_England_v_Ghana_23_June_2026-017_%28cropped%29.jpg/960px-Anthony_Gordon_England_v_Ghana_23_June_2026-017_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    0,
+    0,
+    960,
+    960
+   ],
+   "orig": [
+    960,
+    1355
+   ]
+  },
+  {
+   "id": "rod_a",
+   "ar": "رودريغو",
+   "name": "Rodrygo",
+   "wiki": "Rodrygo",
+   "file": "Rodrygo_2023_(cropped).jpg",
+   "artist": "Junta de Andalucía",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rodrygo_2023_(cropped).jpg",
+   "source_img": "https://upload.wikimedia.org/wikipedia/commons/0/05/Rodrygo_2023_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "crop": "face",
+   "box": [
+    121,
+    0,
+    737,
+    616
+   ],
+   "orig": [
+    855,
+    1004
+   ]
+  },
+  {
+   "id": "rod_b",
+   "ar": "باردغجي",
+   "name": "Roony Bardghji",
+   "wiki": "Roony Bardghji",
+   "file": "Roony_Bardghji,_Vejle_Boldklub_-_FC_København,_29._July_2023_-_opvarmning_(cropped).jpg",
+   "artist": "Thomas Dahlstrøm Nielsen",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Roony_Bardghji,_Vejle_Boldklub_-_FC_K%C3%B8benhavn,_29._July_2023_-_opvarmning_(cropped).jpg",
+   "source_img": "https://upload.wikimedia.org/wikipedia/commons/9/96/Roony_Bardghji%2C_Vejle_Boldklub_-_FC_K%C3%B8benhavn%2C_29._July_2023_-_opvarmning_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "crop": "face",
+   "box": [
+    108,
+    29,
+    407,
+    328
+   ],
+   "orig": [
+    476,
+    458
+   ]
+  },
+  {
+   "id": "mba_a",
+   "ar": "مبابي",
+   "name": "Kylian Mbappé",
+   "wiki": "Kylian Mbappé",
+   "file": "Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg",
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg/960px-Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    0,
+    0,
+    959,
+    959
+   ],
+   "orig": [
+    960,
+    1440
+   ]
+  },
+  {
+   "id": "mba_b",
+   "ar": "يامال",
+   "name": "Lamine Yamal",
+   "wiki": "Lamine Yamal",
+   "file": "Lamine_Yamal_France_v_Spain_7.24.26-142.jpg",
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_France_v_Spain_7.24.26-142.jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Lamine_Yamal_France_v_Spain_7.24.26-142.jpg/960px-Lamine_Yamal_France_v_Spain_7.24.26-142.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop": "face",
+   "box": [
+    11,
+    95,
+    913,
+    997
+   ],
+   "orig": [
+    960,
+    1440
+   ]
+  }
+ ]
 }

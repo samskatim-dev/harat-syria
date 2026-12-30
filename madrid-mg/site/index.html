@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ريال مدريد × برشلونة ٢٠٢٧ — موشن جرافيك | معاينة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+  #wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+  #holder{position:relative;width:min(100vw, calc((100vh - 58px) * 9 / 16));width:min(100vw, calc((100dvh - 58px) * 9 / 16));aspect-ratio:9/16;background:#000;overflow:hidden}
+  #c{width:100%;height:100%;display:block;background:#000}
+  #bar{width:min(100vw, 520px);display:flex;align-items:center;gap:10px;padding:6px 12px calc(6px + env(safe-area-inset-bottom));box-sizing:border-box;background:#000;flex:0 0 auto}
+  #pp{width:42px;height:42px;border-radius:50%;border:0;background:#1e1e22;color:#fff;font-size:15px;line-height:1;flex:0 0 auto;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  #pp:active{background:#333}
+  #t{flex:1;height:30px;accent-color:#e8c15a;background:transparent;margin:0}
+  #tm{color:#b9b9b9;font-size:13px;font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+  #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#ddd;background:#000;font-size:15px;z-index:5;text-align:center;padding:24px;direction:rtl}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage"><div id="holder">
+    <canvas id="c" width="1080" height="1920"></canvas>
+  </div></div>
+  <div id="bar">
+    <button id="pp" aria-label="تشغيل / إيقاف">▶</button>
+    <input id="t" type="range" min="0" max="88.0" step="0.001" value="0" aria-label="الوقت">
+    <span id="tm">0:00</span>
+  </div>
+</div>
+<div id="load">جاري التحميل…</div>
+<script>window.__NPARTS = 4;</script>
+<script>
+(function () {
+  var loadEl = document.getElementById('load');
+  function fail(msg) { if (loadEl) { loadEl.style.display = 'flex'; loadEl.textContent = msg; } }
+  window.addEventListener('error', function (e) { if (!window.__ready) fail('خطأ: ' + (e.message || e)); });
+  async function loadVoice() {
+    try {
+      var r = await fetch('voice.mp3', { cache: 'no-store' });
+      if (!r.ok) throw new Error('voice HTTP ' + r.status);
+      var buf = await r.arrayBuffer();
+      window.__VOICE_URL = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
+    } catch (err) { /* voice optional for preview */ }
+  }
+  (async function () {
+    try {
+      var N = window.__NPARTS, chunks = [], i;
+      if (!N) throw new Error('no parts');
+      for (i = 1; i <= N; i++) {
+        var r = await fetch('p' + ('0' + i).slice(-2) + '.txt', { cache: 'no-store' });
+        if (!r.ok) throw new Error('part ' + i + ' HTTP ' + r.status);
+        chunks.push((await r.text()).trim().replace(/^B:/, ''));
+      }
+      var b64 = chunks.join('');
+      var s64 = atob(b64);
+      var bin = new Uint8Array(s64.length);
+      for (i = 0; i < s64.length; i++) bin[i] = s64.charCodeAt(i);
+      var stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
+      var data = JSON.parse(await new Response(stream).text());
+      try { if (document.fonts && document.fonts.load) { await Promise.all([document.fonts.load('900 20px Cairo'), document.fonts.load('800 14px Cairo'), document.fonts.load('700 14px Cairo')]); } } catch (fe) {}
+      var order = ['data.js', 'app.js'];
+      for (i = 0; i < order.length; i++) {
+        var sc = document.createElement('script');
+        sc.textContent = data[order[i]];
+        document.head.appendChild(sc);
+      }
+      loadVoice();
+    } catch (err) { fail('فشل التحميل: ' + (err && err.message ? err.message : err)); }
+  })();
+  setTimeout(function () {
+    if (!window.__ready && loadEl && loadEl.style.display !== 'flex') loadEl.textContent = 'ما عم يوصل التحميل — تأكد من الإنترنت وأعد فتح الصفحة';
+  }, 25000);
+})();
+</script>
+</body>
+</html>
