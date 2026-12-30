@@ -1,0 +1,102 @@
+name: madrid-mg-render
+
+on:
+  push:
+    paths:
+      - '.github/workflows/madrid-mg-render.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: madrid-mg-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: install puppeteer-core
+        run: mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null 2>&1 && npm i puppeteer-core@23 >/dev/null 2>&1
+
+      - name: serve repo
+        run: |
+          (cd "$GITHUB_WORKSPACE" && nohup python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/http.log 2>&1 &)
+          sleep 1
+          curl -s -o /dev/null -w "index http %{http_code}\n" http://127.0.0.1:8123/madrid-mg/index.html
+          curl -s -o /dev/null -w "voice http %{http_code} %{size_download}\n" http://127.0.0.1:8123/madrid-mg/voice.mp3
+          curl -s -o /dev/null -w "rm.webp http %{http_code}\n" http://127.0.0.1:8123/madrid-mg/media/rm.webp
+
+      - name: render frames + offline music/SFX
+        env:
+          REPO_ROOT: ${{ github.workspace }}
+          BASE_URL: http://127.0.0.1:8123
+          NODE_PATH: /tmp/pt/node_modules
+          OUT_DIR: /tmp/mm_out
+          MAX_FRAMES: '0'
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/mm_out/frames
+          cp "$GITHUB_WORKSPACE/madrid-mg-render/tools/render.mjs" /tmp/pt/render.mjs
+          cd /tmp/pt && node render.mjs 2>&1 | tee /tmp/mm_out/render.log
+
+      - name: encode
+        env:
+          REPO_ROOT: ${{ github.workspace }}
+        run: bash "$GITHUB_WORKSPACE/madrid-mg-render/tools/render.sh"
+
+      - name: release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="madrid-mg-2026-12-30"
+          cd /tmp/mm_out
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "madrid-mg — final render 2026-12-30" --notes "«الريال ضد البرشا ٢٠٢٧» motion graphics — final render: 1080x1920, 30fps, 88s, Arabic voice + music/SFX."
+          fi
+          for f in madrid-mg-2026-12-30.mp4 madrid-mg-2026-12-30-light.mp4 madrid-mg-2026-12-30-poster.jpg madrid-mg-2026-12-30-sheet.jpg; do
+            for i in 1 2 3; do gh release upload "$TAG" "$f" -R "$GITHUB_REPOSITORY" --clobber && break || sleep 8; done
+          done
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size)"'
+
+      - name: artifact report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: madrid-mg-render-report
+          path: |
+            /tmp/mm_out/report.json
+            /tmp/mm_out/render.log
+          if-no-files-found: ignore
+
+      - name: commit poster, sheet, report
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p madrid-mg/final
+          cp /tmp/mm_out/madrid-mg-2026-12-30-poster.jpg madrid-mg/final/poster.jpg 2>/dev/null || true
+          cp /tmp/mm_out/madrid-mg-2026-12-30-sheet.jpg madrid-mg/final/sheet.jpg 2>/dev/null || true
+          cp /tmp/mm_out/report.json madrid-mg/final/report.json 2>/dev/null || true
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add madrid-mg/final || true
+          git diff --cached --quiet || git commit -m "madrid-mg: final render poster, sheet, report [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && break || sleep 3; done
+          git push origin main || true
