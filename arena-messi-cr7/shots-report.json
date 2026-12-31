@@ -1,0 +1,41 @@
+{
+ "when": "2026-12-31T15:59:52.122Z",
+ "diag": {
+  "calls": 126,
+  "tris": 20948,
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "posterT": 59.2,
+ "times": [
+  0.8,
+  5,
+  7.6,
+  9.8,
+  13.5,
+  16,
+  17.8,
+  19.8,
+  23.5,
+  27.5,
+  29.4,
+  31.2,
+  33,
+  34.6,
+  36.4,
+  38.6,
+  41.2,
+  43.6,
+  46.6,
+  50,
+  52.6,
+  55.6,
+  60,
+  63.6
+ ],
+ "errors": [
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ]
+}
