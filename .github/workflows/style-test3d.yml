@@ -29,6 +29,13 @@ jobs:
         with:
           ref: main
 
+      - name: apply fix scripts
+        run: |
+          for f in "$GITHUB_WORKSPACE"/style-test3d/tools/fix_*.py; do
+            [ -e "$f" ] || continue
+            python3 "$f" && rm -f "$f"
+          done
+
       - name: ffmpeg
         run: |
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
