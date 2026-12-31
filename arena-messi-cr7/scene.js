@@ -299,7 +299,7 @@ function buildWorld() {
     new THREE.Vector2(0.001, 0.125),
   ];
   const cupGeo = new THREE.LatheGeometry(cupPts, 12);
-  const silverMat = new THREE.MeshStandardMaterial({ color: 0xdfe5ee, roughness: 0.22, metalness: 0.92 });
+  const silverMat = new THREE.MeshStandardMaterial({ color: 0xeef2f8, roughness: 0.28, metalness: 0.45, emissive: 0x4a5568, emissiveIntensity: 0.22 });
   const TRO_COLS = 7, TRO_ROWS = 7, TRO_N = TRO_COLS * TRO_ROWS;
   const trophies = new THREE.InstancedMesh(cupGeo, silverMat, TRO_N * 2);
   trophies.castShadow = false; trophies.frustumCulled = false; scene.add(trophies);
@@ -314,15 +314,15 @@ function buildWorld() {
   }
 
   // ---- golden balls + boots (instanced) ----
-  const goldMat = new THREE.MeshStandardMaterial({ color: 0xffc93c, roughness: 0.18, metalness: 0.95, emissive: 0x3a2400, emissiveIntensity: 0.35 });
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xffcf3a, roughness: 0.32, metalness: 0.35, emissive: 0xe08a00, emissiveIntensity: 0.35 });
   const ballGeo = new THREE.SphereGeometry(0.072, 18, 14);
   const balls = new THREE.InstancedMesh(ballGeo, goldMat, 16);
   const bootGeo = new THREE.SphereGeometry(0.058, 16, 12);
   const boots = new THREE.InstancedMesh(bootGeo, goldMat, 12);
   balls.frustumCulled = false; boots.frustumCulled = false; scene.add(balls); scene.add(boots);
   const trayPos = {
-    m: { x: -1.28, ballY: 2.36, bootY: 2.64, z: 0.45 },
-    r: { x: 1.28, ballY: 2.36, bootY: 2.64, z: 0.45 },
+    m: { x: -1.28, ballY: 2.28, bootY: 2.54, z: 0.45 },
+    r: { x: 1.28, ballY: 2.28, bootY: 2.54, z: 0.45 },
   };
   function slotPos(who, kind, idx) {
     const tp = trayPos[who]; const cols = 4;
@@ -365,10 +365,10 @@ function buildWorld() {
       x.fillText(label + ' ✓', w / 2, h / 2 + 6);
     });
   }
-  const cardM = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.37), new THREE.MeshBasicMaterial({ map: cardTex('ميسي', '#1f5fd0', '#ffffff'), transparent: true, toneMapped: false }));
-  cardM.position.set(-0.95, 0.62, 1.55); cardM.visible = false; scene.add(cardM);
-  const cardR = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.37), new THREE.MeshBasicMaterial({ map: cardTex('رونالدو', '#f2b705', '#1a1a1a'), transparent: true, toneMapped: false }));
-  cardR.position.set(0.95, 0.62, 1.55); cardR.visible = false; scene.add(cardR);
+  const cardM = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 0.33), new THREE.MeshBasicMaterial({ map: cardTex('ميسي', '#1f5fd0', '#ffffff'), transparent: true, toneMapped: false }));
+  cardM.position.set(-0.46, 1.0, 2.1); cardM.visible = false; scene.add(cardM);
+  const cardR = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 0.33), new THREE.MeshBasicMaterial({ map: cardTex('رونالدو', '#f2b705', '#1a1a1a'), transparent: true, toneMapped: false }));
+  cardR.position.set(0.46, 1.0, 2.1); cardR.visible = false; scene.add(cardR);
 
   // ---- characters ----
   function makeToon(o) {
@@ -489,11 +489,11 @@ function buildWorld() {
     ronaldo: { p: [1.05, 2.15, 6.3], l: [0.98, 1.35, 0.2], f: 42, mx: 0.08 },
     left: { p: [-1.55, 1.9, 5.8], l: [-1.95, 1.3, -0.35], f: 44, mx: 0.07 },
     right: { p: [1.55, 1.9, 5.8], l: [1.95, 1.3, -0.35], f: 44, mx: 0.07 },
-    ballsM: { p: [-0.5, 2.32, 5.2], l: [-1.15, 1.98, 0.1], f: 44, mx: 0.06 },
-    ballsR: { p: [0.5, 2.32, 5.2], l: [1.15, 1.98, 0.1], f: 44, mx: 0.06 },
-    bootsM: { p: [-0.5, 2.5, 5.4], l: [-1.15, 2.18, 0.1], f: 44, mx: 0.06 },
-    bootsR: { p: [0.5, 2.5, 5.4], l: [1.15, 2.18, 0.1], f: 44, mx: 0.06 },
-    boat: { p: [0.35, 1.15, 3.9], l: [0.62, 0.62, 1.0], f: 42, mx: 0.08 },
+    ballsM: { p: [-0.5, 2.32, 5.2], l: [-1.15, 1.9, 0.1], f: 44, mx: 0.06 },
+    ballsR: { p: [0.5, 2.32, 5.2], l: [1.15, 1.9, 0.1], f: 44, mx: 0.06 },
+    bootsM: { p: [-0.5, 2.46, 5.4], l: [-1.15, 2.08, 0.1], f: 44, mx: 0.06 },
+    bootsR: { p: [0.5, 2.46, 5.4], l: [1.15, 2.08, 0.1], f: 44, mx: 0.06 },
+    boat: { p: [0.45, 1.35, 5.0], l: [0.62, 0.72, 1.0], f: 42, mx: 0.08 },
     water: { p: [0.2, 2.9, 9.2], l: [0.3, 1.1, 0], f: 46, mx: 0.16 },
     crowd_rise: { p: [0, 4.6, 12.4], l: [0, 0.95, 0.6], f: 46, mx: 0.16 },
     crowd: { p: [0, 5.0, 12.2], l: [0, 0.9, 0.7], f: 46, mx: 0.16 },

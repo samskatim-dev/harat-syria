@@ -61,17 +61,17 @@ function drawScoreboard(x, t) {
     x.fillStyle = c.accent; x.fillRect(c.x, 96, 478, 9);
     x.restore();
     x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillStyle = c.nameCol; x.font = `800 44px ${RTL_FONT}`;
-    x.fillText(c.name, c.x + 239, 138);
+    x.fillStyle = c.nameCol; x.font = `800 42px ${RTL_FONT}`;
+    x.fillText(c.name, c.x + 239, 122);
     const hasStats = c.stats[0] > 0 || c.stats[1] > 0;
-    x.save(); x.translate(c.x + 239, hasStats ? 178 : 200); x.scale(pulse, pulse);
-    x.fillStyle = '#ffffff'; x.font = hasStats ? '900 76px Arial, sans-serif' : '900 88px Arial, sans-serif';
+    x.save(); x.translate(c.x + 239, hasStats ? 178 : 194); x.scale(pulse, pulse);
+    x.fillStyle = '#ffffff'; x.font = hasStats ? '900 78px Arial, sans-serif' : '900 92px Arial, sans-serif';
     x.strokeStyle = 'rgba(0,0,0,0.55)'; x.lineWidth = 8; x.lineJoin = 'round';
     x.strokeText(String(c.num), 0, 0); x.fillText(String(c.num), 0, 0);
     x.restore();
     if (hasStats) {
-      x.font = '900 32px Arial, sans-serif'; x.fillStyle = '#fff'; x.textAlign = 'left'; x.textBaseline = 'middle';
-      const by = 233, bx = c.x + 148;
+      x.font = '900 30px Arial, sans-serif'; x.fillStyle = '#fff'; x.textAlign = 'left'; x.textBaseline = 'middle';
+      const by = 236, bx = c.x + 152;
       drawBallIcon(x, bx, by, 13); x.fillText(String(c.stats[0]), bx + 20, by + 1);
       drawBootIcon(x, bx + 96, by, 12); x.fillText(String(c.stats[1]), bx + 116, by + 1);
     }
@@ -89,8 +89,8 @@ function drawCaption(x, t, shot) {
   const n = lines.length;
   const a = clamp(age / 0.16, 0, 1);
   const sc = 0.84 + 0.16 * easeOutBack(clamp(age / 0.34, 0, 1));
-  const baseY = n === 1 ? (shot.sub ? 318 : 350) : (shot.sub ? 268 : 318);
-  const lineH = n === 1 ? 0 : 112;
+  const baseY = n === 1 ? 344 : 320;
+  const lineH = n === 1 ? 0 : 114;
   for (let i = 0; i < n; i++) {
     const [txt, style] = lines[i];
     const size = fitFont(x, txt, 992, 102, 900);
@@ -111,7 +111,7 @@ function drawCaption(x, t, shot) {
   if (shot.sub) {
     const sz = fitFont(x, shot.sub, 900, 54, 800);
     x.save(); x.globalAlpha = a;
-    x.translate(540, (n === 1 ? 318 : 268) + n * 112 + 40); x.scale(sc, sc);
+    x.translate(540, baseY + n * 114 + 34); x.scale(sc, sc);
     x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${sz}px ${RTL_FONT}`;
     x.lineJoin = 'round'; x.lineWidth = sz * 0.2; x.strokeStyle = 'rgba(8,8,14,0.95)'; x.strokeText(shot.sub, 0, 0);
     x.fillStyle = '#ffffff'; x.fillText(shot.sub, 0, 0);
