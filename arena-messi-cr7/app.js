@@ -62,16 +62,16 @@ function drawScoreboard(x, t) {
     x.restore();
     x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillStyle = c.nameCol; x.font = `800 42px ${RTL_FONT}`;
-    x.fillText(c.name, c.x + 239, 122);
+    x.fillText(c.name, c.x + 239, 112);
     const hasStats = c.stats[0] > 0 || c.stats[1] > 0;
-    x.save(); x.translate(c.x + 239, hasStats ? 178 : 194); x.scale(pulse, pulse);
-    x.fillStyle = '#ffffff'; x.font = hasStats ? '900 78px Arial, sans-serif' : '900 92px Arial, sans-serif';
+    x.save(); x.translate(c.x + 239, hasStats ? 184 : 192); x.scale(pulse, pulse);
+    x.fillStyle = '#ffffff'; x.font = hasStats ? '900 64px Arial, sans-serif' : '900 80px Arial, sans-serif';
     x.strokeStyle = 'rgba(0,0,0,0.55)'; x.lineWidth = 8; x.lineJoin = 'round';
     x.strokeText(String(c.num), 0, 0); x.fillText(String(c.num), 0, 0);
     x.restore();
     if (hasStats) {
       x.font = '900 30px Arial, sans-serif'; x.fillStyle = '#fff'; x.textAlign = 'left'; x.textBaseline = 'middle';
-      const by = 236, bx = c.x + 152;
+      const by = 232, bx = c.x + 152;
       drawBallIcon(x, bx, by, 13); x.fillText(String(c.stats[0]), bx + 20, by + 1);
       drawBootIcon(x, bx + 96, by, 12); x.fillText(String(c.stats[1]), bx + 116, by + 1);
     }
@@ -89,7 +89,7 @@ function drawCaption(x, t, shot) {
   const n = lines.length;
   const a = clamp(age / 0.16, 0, 1);
   const sc = 0.84 + 0.16 * easeOutBack(clamp(age / 0.34, 0, 1));
-  const baseY = n === 1 ? 344 : 320;
+  const baseY = 344;
   const lineH = n === 1 ? 0 : 114;
   for (let i = 0; i < n; i++) {
     const [txt, style] = lines[i];

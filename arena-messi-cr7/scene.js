@@ -366,9 +366,9 @@ function buildWorld() {
     });
   }
   const cardM = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 0.33), new THREE.MeshBasicMaterial({ map: cardTex('ميسي', '#1f5fd0', '#ffffff'), transparent: true, toneMapped: false }));
-  cardM.position.set(-0.46, 1.0, 2.1); cardM.visible = false; scene.add(cardM);
+  cardM.position.set(-0.46, 1.3, 3.2); cardM.visible = false; scene.add(cardM);
   const cardR = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 0.33), new THREE.MeshBasicMaterial({ map: cardTex('رونالدو', '#f2b705', '#1a1a1a'), transparent: true, toneMapped: false }));
-  cardR.position.set(0.46, 1.0, 2.1); cardR.visible = false; scene.add(cardR);
+  cardR.position.set(0.46, 1.3, 3.2); cardR.visible = false; scene.add(cardR);
 
   // ---- characters ----
   function makeToon(o) {
@@ -690,7 +690,7 @@ function buildWorld() {
         boat.rotation.z = (t > 40.2 && t < 44.6 ? Math.sin(t * 2.2) * 0.07 : 0) + settle * 0.6;
         boat.position.x = 0.62 + (t > 40.2 && t < 44.6 ? clamp((t - 40.2) * 0.18, 0, 0.5) : 0);
         const fade = t > 44.6 ? 1 - clamp((t - 44.6) / 1.0, 0, 1) : 1;
-        boat.scale.setScalar(Math.max(0.001, 0.85 * easeOutBack(k) * fade));
+        boat.scale.setScalar(Math.max(0.001, easeOutBack(k) * fade));
       } else boat.visible = false;
     }
     // vote cards
