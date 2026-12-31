@@ -1,0 +1,56 @@
+{
+ "when": "2026-12-31T18:33:21.189Z",
+ "fps": 30,
+ "jpegQuality": 0.95,
+ "errors": [],
+ "browser": "Chrome/159.0.8154.58",
+ "bootMs": 3224,
+ "diag": {
+  "calls": 68,
+  "tris": 116306,
+  "size": [
+   1080,
+   1920
+  ],
+  "missing": []
+ },
+ "duration": 64,
+ "clip": false,
+ "probes": {
+  "0.30": {
+   "t": 0.3,
+   "shot": "messi"
+  },
+  "19.20": {
+   "t": 19.2,
+   "shot": "right"
+  },
+  "35.20": {
+   "t": 35.2,
+   "shot": "wide"
+  },
+  "63.50": {
+   "t": 63.5,
+   "shot": "end"
+  }
+ },
+ "sfx": {
+  "events": 1135,
+  "peak": 0.377,
+  "samples": 3086400
+ },
+ "frames": 1920,
+ "captureSec": 1724,
+ "frameBytes": {
+  "min": 387413,
+  "max": 616079,
+  "avg": 502867,
+  "totalMB": 920.8,
+  "blankSuspicious": 0
+ },
+ "consoleErrors": [
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "pageErrors": [],
+ "finishedAt": "2026-12-31T19:02:19.064Z"
+}
