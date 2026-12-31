@@ -1,0 +1,34 @@
+name: arena-messi-cr7-fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: apply patch
+        run: node arena-messi-cr7/tools/patch-final.mjs
+      - name: syntax check
+        run: |
+          set -e
+          for f in scene.js app.js audio.js timeline.js; do cp "arena-messi-cr7/$f" "/tmp/$f.mjs"; node --check "/tmp/$f.mjs"; echo "ok $f"; done
+      - name: commit
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add arena-messi-cr7
+          git diff --cached --quiet || git commit -m "arena-messi-cr7: card name/number/stats, caption gap, vote cards, boat 100% [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && break || sleep 3; done
+          git push origin main || true
