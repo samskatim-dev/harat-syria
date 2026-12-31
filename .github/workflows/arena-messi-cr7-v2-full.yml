@@ -25,7 +25,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/bin"
           FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
           ln -sf "$FF" "$RUNNER_TEMP/bin/ffmpeg"
-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_ENV"
+          echo "PATH=$RUNNER_TEMP/bin:$PATH" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/bin/ffmpeg" -version | head -1
 
       - uses: actions/setup-node@v4
