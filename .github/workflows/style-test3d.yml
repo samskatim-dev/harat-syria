@@ -103,6 +103,7 @@ jobs:
             /tmp/shots.log
             /tmp/render.log
             /tmp/st3d_out/report.json
+            style-test3d/shots
           if-no-files-found: ignore
 
       - name: commit results
@@ -119,7 +120,7 @@ jobs:
             cp /tmp/st3d_out/style-test3d-light.mp4 style-test3d/style-test3d.mp4 2>/dev/null || true
             cp /tmp/st3d_out/report.json style-test3d/report.json 2>/dev/null || true
           fi
-          git add style-test3d/shots style-test3d/poster.jpg style-test3d/sheet.jpg style-test3d/style-test3d.mp4 style-test3d/report.json 2>/dev/null || true
+          git add -A style-test3d || true
           if ! git diff --cached --quiet; then
             git commit -m "style-test3d: build outputs [skip ci]" || true
             for i in 1 2 3; do git pull --rebase origin main && break || sleep 3; done
