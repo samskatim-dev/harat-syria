@@ -61,12 +61,15 @@ function makeCloudTexture() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 128;
   const x = c.getContext('2d');
   x.clearRect(0, 0, 256, 128);
-  for (let i = 0; i < 16; i++) {
-    const r1 = rnd(i * 5.3 + 1), r2 = rnd(i * 9.7 + 2), r3 = rnd(i * 3.1 + 3);
-    const cx = 34 + r1 * 188, cy = 54 + (r2 - 0.5) * 30, rr = 26 + r3 * 30;
-    const g = x.createRadialGradient(cx, cy, 0, cx, cy, rr);
-    g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(0.55, 'rgba(255,255,255,0.62)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, rr, 0, 7); x.fill();
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = 0; i < 16; i++) {
+      const r1 = rnd(i * 5.3 + 1), r2 = rnd(i * 9.7 + 2), r3 = rnd(i * 3.1 + 3);
+      const cx = 34 + r1 * 188, cy = 50 + (r2 - 0.5) * 28 + pass * 10, rr = 26 + r3 * 30;
+      const g = x.createRadialGradient(cx, cy, 0, cx, cy, rr);
+      if (pass === 0) { g.addColorStop(0, 'rgba(150,180,205,0.85)'); g.addColorStop(0.6, 'rgba(160,190,212,0.5)'); g.addColorStop(1, 'rgba(160,190,212,0)'); }
+      else { g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.55, 'rgba(255,255,255,0.75)'); g.addColorStop(1, 'rgba(255,255,255,0)'); }
+      x.fillStyle = g; x.beginPath(); x.arc(cx, cy, rr, 0, 7); x.fill();
+    }
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
@@ -184,8 +187,8 @@ scene.add(fireLight);
 const cloudTex = makeCloudTexture();
 const cloudMats = [];
 const cloudDefs = [
-  [-80, 20, -170, 64, 22], [-26, 13, -156, 50, 17], [26, 17, -162, 68, 23], [78, 22, -172, 58, 20],
-  [-52, 9, -140, 42, 14], [8, 8, -142, 46, 15], [54, 10, -146, 44, 14], [-104, 16, -176, 54, 18]
+  [-78, 26, -160, 66, 23], [-24, 17, -150, 52, 18], [28, 22, -156, 70, 24], [78, 27, -164, 60, 21],
+  [-50, 12, -136, 44, 15], [8, 11, -138, 48, 16], [54, 13, -142, 46, 15], [-104, 22, -168, 56, 19]
 ];
 for (const [x, y, z, sx, sy] of cloudDefs) {
   const m = new THREE.SpriteMaterial({ map: cloudTex, transparent: true, depthWrite: false, opacity: 0.95, fog: false, color: new THREE.Color('#ffffff') });
@@ -311,8 +314,8 @@ function buildCharacter() {
   const fr1 = ball(hc, 0.17, M.hair, [-0.22, 0.425, 0.30], [1.15, 0.68, 0.85], 24); fr1.rotation.z = 0.35;
   const fr2 = ball(hc, 0.19, M.hair, [0.02, 0.465, 0.33], [1.1, 0.70, 0.9], 24); fr2.rotation.z = -0.2;
   const fr3 = ball(hc, 0.155, M.hair, [0.25, 0.41, 0.275], [1.0, 0.66, 0.85], 24); fr3.rotation.z = -0.45;
-  const t1 = ball(hc, 0.165, M.hair, [0.07, 0.565, 0.09], [1.15, 0.85, 1.0], 24); t1.rotation.z = -0.3;
-  const t2 = ball(hc, 0.13, M.hair, [-0.14, 0.54, 0.03], [1.05, 0.9, 1.0], 24); t2.rotation.z = 0.3;
+  const t1 = ball(hc, 0.12, M.hair, [0.06, 0.535, 0.11], [1.3, 0.7, 1.0], 24); t1.rotation.z = -0.25;
+  const t2 = ball(hc, 0.10, M.hair, [-0.16, 0.51, 0.05], [1.1, 0.75, 1.0], 24); t2.rotation.z = 0.25;
   ball(hc, 0.125, M.hair, [-0.465, 0.07, 0.14], [0.55, 1.3, 0.85], 20);
   ball(hc, 0.125, M.hair, [0.465, 0.07, 0.14], [0.55, 1.3, 0.85], 20);
 
@@ -329,16 +332,16 @@ function buildCharacter() {
 
     const bg = new THREE.Group(); bg.position.set(side * 0.172, 0.222, 0.445); hc.add(bg);
     const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.024, 0.15, 4, 10), M.black);
-    brow.rotation.z = Math.PI / 2 + side * 0.10;
+    brow.rotation.z = Math.PI / 2 - side * 0.12;
     brow.castShadow = false; bg.add(brow);
     bg.userData.baseY = 0.222;
     C.brows.push(bg);
   }
 
   // mouth
-  const mg = new THREE.Group(); mg.position.set(0, -0.175, 0.43); hc.add(mg); C.mouth = mg;
-  ball(mg, 0.11, M.mouth, [0, 0, 0], [1.32, 0.62, 0.42], 26);
-  const teeth = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.215, 4, 12), M.teeth);
+  const mg = new THREE.Group(); mg.position.set(0, -0.18, 0.43); hc.add(mg); C.mouth = mg;
+  ball(mg, 0.11, M.mouth, [0, 0, 0], [1.42, 0.66, 0.42], 26);
+  const teeth = new THREE.Mesh(new THREE.CapsuleGeometry(0.033, 0.23, 4, 12), M.teeth);
   teeth.rotation.z = Math.PI / 2; teeth.position.set(0, 0.028, 0.032); teeth.scale.set(1, 1, 0.65); mg.add(teeth);
 
   // ---------- poses
@@ -444,10 +447,10 @@ scene.add(boat);
 boat.add(boy.root);
 
 // ============================================================ burning ship + smoke (shot 2)
-const SHIP_POS = new THREE.Vector3(1.6, 0, -60);
+const SHIP_POS = new THREE.Vector3(1.1, 0, -52);
 function buildShip() {
   const S = new THREE.Group();
-  const hullM = std('#39414f', 0.75), deckM = std('#b6ad9c', 0.85), cabM = std('#ddd6c6', 0.72), darkM = std('#22262e', 0.6), redM = std('#b8382a', 0.6), winM = std('#1a2028', 0.3);
+  const hullM = std('#4a5262', 0.75), deckM = std('#c2b9a6', 0.85), cabM = std('#e8e2d4', 0.72), darkM = std('#2c313b', 0.6), redM = std('#c03c2d', 0.6), winM = std('#1a2028', 0.3);
   box(S, 15, 2.5, 4.2, hullM, [0, 0.6, 0], { cast: false });
   box(S, 15.5, 0.26, 4.5, deckM, [0, 1.95, 0], { cast: false });
   box(S, 4.8, 2.6, 3.5, cabM, [-2.7, 3.4, 0], { cast: false });
@@ -469,7 +472,7 @@ function buildShip() {
   box(S, 1.3, 0.32, 0.5, std('#d9702a', 0.6), [-3.2, 2.55, 1.6], { cast: false });
   box(S, 1.3, 0.32, 0.5, std('#d9702a', 0.6), [-1.4, 2.55, 1.6], { cast: false });
 
-  const F = new THREE.Group(); F.position.set(0.4, 2.05, 1.2); S.add(F); S.userData.fire = F;
+  const F = new THREE.Group(); F.position.set(0.4, 2.05, 1.2); F.scale.setScalar(1.5); S.add(F); S.userData.fire = F;
   const fMat1 = new THREE.MeshBasicMaterial({ color: 0xff7a1a });
   const fMat2 = new THREE.MeshBasicMaterial({ color: 0xffc23e });
   const fMat3 = new THREE.MeshBasicMaterial({ color: 0xffe58a });
@@ -481,33 +484,33 @@ function buildShip() {
     f.position.set(fx, fy + fh * 0.35, fz); F.add(f); flames.push(f);
   }
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeGlowTexture(), color: new THREE.Color('#ff8a30'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: 0.85 }));
-  glow.position.set(0.0, 1.6, 0.6); glow.scale.set(13, 11, 1); F.add(glow);
+  glow.position.set(0.0, 1.5, 0.6); glow.scale.set(10, 8.5, 1); F.add(glow);
   S.userData.flames = flames;
   return S;
 }
 const ship = buildShip();
 ship.position.copy(SHIP_POS);
-ship.rotation.y = -0.10;
-ship.scale.setScalar(0.95);
+ship.rotation.y = 0.30;
+ship.scale.setScalar(1.0);
 scene.add(ship);
 
-const smokeMats = [std('#4d403c', 1.0), std('#5f4f48', 1.0), std('#3c322f', 1.0)];
+const smokeMats = [std('#6b5a52', 0.95, { emissive: new THREE.Color('#2a1c15'), emissiveIntensity: 0.55 }), std('#7d6a60', 0.95, { emissive: new THREE.Color('#31211a'), emissiveIntensity: 0.5 }), std('#574841', 0.95, { emissive: new THREE.Color('#221713'), emissiveIntensity: 0.6 })];
 const puffs = [];
 const smokeGeo = new THREE.SphereGeometry(1, 18, 12);
-for (let i = 0; i < 26; i++) {
+for (let i = 0; i < 32; i++) {
   const m = new THREE.Mesh(smokeGeo, smokeMats[i % 3]);
   m.castShadow = false; m.receiveShadow = false;
   scene.add(m); puffs.push(m);
 }
-const FIRE_W = new THREE.Vector3(SHIP_POS.x + 0.4, 4.4, SHIP_POS.z + 1.7);
+const FIRE_W = new THREE.Vector3(SHIP_POS.x + 0.4, 4.6, SHIP_POS.z + 1.9);
 fireLight.position.copy(FIRE_W);
 
 // ============================================================ shot configs
 const col = (h) => new THREE.Color(h);
 const CFG = {
   1: {
-    skyTop: col('#2f6fba'), skyMid: col('#7fb9e1'), skyHor: col('#dceef4'),
-    seaDeep: col('#0c4a66'), seaMid: col('#1e9bbd'), seaHor: col('#8ed2de'), foam: col('#ffffff'),
+    skyTop: col('#2f6fba'), skyMid: col('#69a8dc'), skyHor: col('#cfe6f2'),
+    seaDeep: col('#0c4a66'), seaMid: col('#1d97b8'), seaHor: col('#7fcbdb'), foam: col('#ffffff'),
     sunCol: col('#ffe6bd'), sunAmt: 0.30, sunDir: new THREE.Vector3(-0.38, 0.5, 0.55).normalize(),
     hemiSky: col('#d3e6ff'), hemiGnd: col('#a2785c'), hemiI: 1.0,
     dirCol: col('#fff0d2'), dirI: 3.5, dirPos: [-4.5, 8, 6],
@@ -516,7 +519,7 @@ const CFG = {
   },
   2: {
     skyTop: col('#223a75'), skyMid: col('#bf5f7a'), skyHor: col('#ffb066'),
-    seaDeep: col('#1b3048'), seaMid: col('#3d5a74'), seaHor: col('#f2a273'), foam: col('#ffdcc0'),
+    seaDeep: col('#162a42'), seaMid: col('#35516c'), seaHor: col('#f0a070'), foam: col('#ffdcc0'),
     sunCol: col('#ff9e4e'), sunAmt: 1.0, sunDir: new THREE.Vector3(0.05, 0.09, -0.99).normalize(),
     hemiSky: col('#9aa8d0'), hemiGnd: col('#7a5546'), hemiI: 0.8,
     dirCol: col('#ff9c58'), dirI: 2.8, dirPos: [6.5, 4.0, -12],
@@ -648,15 +651,15 @@ function applyTime(t) {
 
   if (shot === 1) {
     const k = clamp(t / CUT, 0, 1);
-    camera.position.set(lerp(-0.22, 0.10, k), lerp(2.38, 2.27, k), lerp(5.30, 5.00, k));
+    camera.position.set(lerp(-0.22, 0.10, k), lerp(2.36, 2.25, k), lerp(5.30, 5.02, k));
     camera.up.set(0, 1, 0);
-    camera.lookAt(0, 1.44, 0);
+    camera.lookAt(0, 1.50, 0);
     camera.rotateZ(lerp(0.062, 0.046, k));
   } else {
     const k = clamp((t - CUT) / (DUR - CUT), 0, 1);
-    camera.position.set(lerp(0.34, 0.12, k), lerp(2.34, 2.26, k), lerp(5.05, 4.62, k));
+    camera.position.set(lerp(0.52, 0.30, k), lerp(2.32, 2.24, k), lerp(5.55, 5.18, k));
     camera.up.set(0, 1, 0);
-    camera.lookAt(lerp(0.95, 0.85, k), lerp(4.65, 4.95, k), -40);
+    camera.lookAt(lerp(0.45, 0.40, k), lerp(4.30, 4.58, k), -40);
     camera.rotateZ(lerp(0.05, 0.036, k));
   }
 
@@ -667,7 +670,7 @@ function applyTime(t) {
   if (curShot !== shot) {
     curShot = shot;
     if (shot === 1) { boy.setPose('sit'); boy.root.position.set(0, 0, 0); boy.root.rotation.y = 0.0; }
-    else { boy.setPose('stand'); boy.root.position.set(0.78, 0, 0.50); boy.root.rotation.y = Math.PI + 0.12; }
+    else { boy.setPose('stand'); boy.root.position.set(1.24, 0, 0.22); boy.root.rotation.y = Math.PI + 0.16; }
   }
   boy.root.position.y = Math.sin(t * 2.1) * 0.012;
   boy.head.rotation.x = (shot === 1 ? 0.045 : -0.14) + Math.sin(t * 1.5) * 0.028;
@@ -688,17 +691,19 @@ function applyTime(t) {
       const s = 1 + 0.14 * Math.sin(t * 12.5 + i * 2.1) + 0.08 * Math.sin(t * 7.3 + i * 1.3);
       fl[i].scale.set(1 + 0.06 * Math.sin(t * 9 + i), s, 1 + 0.06 * Math.cos(t * 8 + i));
     }
-    fireLight.intensity = 700 + 170 * Math.sin(t * 15.0) + 110 * Math.sin(t * 8.6 + 1.2);
+    fireLight.intensity = 950 + 220 * Math.sin(t * 15.0) + 140 * Math.sin(t * 8.6 + 1.2);
     for (let i = 0; i < puffs.length; i++) {
-      const p = ((t * 0.125 + i / puffs.length) % 1 + 1) % 1;
+      const p = ((t * 0.115 + i / puffs.length) % 1 + 1) % 1;
       const ang = i * 2.399;
+      const seedA = rnd(i * 1.7 + 3), seedB = rnd(i * 2.3 + 7);
       const puff = puffs[i];
-      const fade = smooth(0, 0.07, p) * (1 - smooth(0.72, 1.0, p));
-      const sc = (0.7 + 8.2 * Math.pow(p, 0.9)) * fade;
+      const fade = smooth(0, 0.06, p) * (1 - smooth(0.82, 1.0, p));
+      const spread = 2.0 + 7.0 * p;
+      const sc = (0.8 + 9.2 * Math.pow(p, 0.9)) * fade;
       puff.position.set(
-        FIRE_W.x - 11 * p * p + 1.2 * p + 0.8 * Math.sin(ang + p * 4.0),
-        FIRE_W.y + 0.6 + 26 * Math.pow(p, 1.12),
-        FIRE_W.z + 1.4 + 1.8 * Math.cos(ang + p * 3.0) + p * 4.0
+        FIRE_W.x - 13 * p * p + 1.0 * p + Math.cos(ang + p * 3.0 + seedA * 6.28) * spread * 0.55,
+        FIRE_W.y + 0.4 + 25 * Math.pow(p, 1.15) + seedB * 1.6,
+        FIRE_W.z + 1.0 + Math.sin(ang + p * 2.5) * spread * 0.5 + p * 5.0
       );
       puff.scale.set(sc, sc * 0.92, sc);
       puff.visible = sc > 0.02;
