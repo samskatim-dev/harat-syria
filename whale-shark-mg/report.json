@@ -1,11 +1,11 @@
 {
- "when": "2026-12-31T06:19:31.301Z",
- "browser": "Chrome/159.0.8154.58",
+ "when": "2026-12-31T18:02:56.842Z",
+ "browser": "Chrome/159.0.8154.112",
  "frames": [
   {
    "t": 3.2,
    "name": "home",
-   "bytes": 88940,
+   "bytes": 88950,
    "probe": {
     "mean": 57,
     "nonblack": 100
@@ -309,7 +309,7 @@
   "shots": 32,
   "style": "whale-shark-MG-2d-infographic",
   "dur": 151.22,
-  "voice": true,
+  "voice": false,
   "voiceSrc": true
  },
  "voice": {
@@ -317,7 +317,7 @@
   "diagVoice": true,
   "src": true
  },
- "bootMs": 1055,
+ "bootMs": 522,
  "consoleErrors": [
   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
  ]
