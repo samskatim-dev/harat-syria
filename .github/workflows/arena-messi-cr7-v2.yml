@@ -32,7 +32,6 @@ jobs:
             "https://github.com/samskatim-dev/harat-syria/releases/download/arena-v2-src/arena-messi-cr7-v2-src.tar.gz" -o /tmp/arena-src.tgz
           rm -rf /tmp/arena-src && mkdir -p /tmp/arena-src
           tar xzf /tmp/arena-src.tgz -C /tmp/arena-src
-          ls -la /tmp/arena-src
           mkdir -p arena-messi-cr7/tools
           cp /tmp/arena-src/index.html /tmp/arena-src/app.js /tmp/arena-src/scene.js /tmp/arena-src/timeline.js /tmp/arena-src/audio.js arena-messi-cr7/
           cp /tmp/arena-src/fetch_media.py /tmp/arena-src/render.mjs /tmp/arena-src/render.sh /tmp/arena-src/shots.mjs arena-messi-cr7/tools/
@@ -49,7 +48,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/bin"
           FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
           ln -sf "$FF" "$RUNNER_TEMP/bin/ffmpeg"
-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_ENV"
+          echo "PATH=$RUNNER_TEMP/bin:$PATH" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/bin/ffmpeg" -version | head -1
 
       - uses: actions/setup-node@v4
