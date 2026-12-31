@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-31T06:23:43.541Z",
+  "when": "2026-12-31T18:06:28.170Z",
   "viewport": "844x390 @2x (landscape)",
   "bench": {
     "fpsAvg": 1,
@@ -28,7 +28,7 @@
     "botPool": 3,
     "rigOk": true,
     "zoneOn": true,
-    "loot": 111,
+    "loot": 110,
     "borderPts": 40,
     "roads": 132,
     "landmarks": 2,
@@ -384,9 +384,9 @@
     "flags": 65,
     "posters": 0,
     "planePath": {
-      "ang": 0.809,
-      "off": 356,
-      "inside": 8
+      "ang": 2.694,
+      "off": -420,
+      "inside": 7
     },
     "gun": {
       "length": 0.9,
@@ -481,7 +481,7 @@
         "roads": 132,
         "land": 2
       },
-      "syria_loot": 106,
+      "syria_loot": 105,
       "syria_roads": {
         "segs": 132,
         "km": 5254.1
@@ -640,7 +640,7 @@
         "live": 1
       },
       "nade_boom": {
-        "hp": 0,
+        "hp": -18,
         "ex": 1
       },
       "gfx": {
@@ -673,7 +673,7 @@
       "settings_saved": 1.7,
       "hud_ok": "18 / 150",
       "planePaths": {
-        "distinct": 4,
+        "distinct": 5,
         "crossOk": 5
       },
       "plane_dur": 26,
@@ -709,112 +709,112 @@
   "shots": [
     {
       "name": "game_menu",
-      "size": 88410,
+      "size": 85755,
       "errors": []
     },
     {
       "name": "game_settings",
-      "size": 77188,
+      "size": 77000,
       "errors": []
     },
     {
       "name": "game_plane",
-      "size": 160408,
+      "size": 157518,
       "errors": []
     },
     {
       "name": "game_chute",
-      "size": 187801,
+      "size": 131229,
       "errors": []
     },
     {
       "name": "game_tps",
-      "size": 203685,
+      "size": 203343,
       "errors": []
     },
     {
       "name": "game_fps",
-      "size": 198564,
+      "size": 197080,
       "errors": []
     },
     {
       "name": "game_shoot",
-      "size": 197110,
+      "size": 198004,
       "errors": []
     },
     {
       "name": "game_scope",
-      "size": 141511,
+      "size": 141439,
       "errors": []
     },
     {
       "name": "game_loot",
-      "size": 201291,
+      "size": 201075,
       "errors": []
     },
     {
       "name": "game_city",
-      "size": 146664,
+      "size": 147807,
       "errors": []
     },
     {
       "name": "game_district",
-      "size": 183866,
+      "size": 184762,
       "errors": []
     },
     {
       "name": "game_map",
-      "size": 148459,
+      "size": 148470,
       "errors": []
     },
     {
       "name": "game_roads",
-      "size": 167069,
+      "size": 163761,
       "errors": []
     },
     {
       "name": "game_gas",
-      "size": 131106,
+      "size": 132341,
       "errors": []
     },
     {
       "name": "game_coast",
-      "size": 219111,
+      "size": 218856,
       "errors": []
     },
     {
       "name": "game_ghab",
-      "size": 228400,
+      "size": 228812,
       "errors": []
     },
     {
       "name": "game_hauran",
-      "size": 152307,
+      "size": 153156,
       "errors": []
     },
     {
       "name": "game_biomes",
-      "size": 165937,
+      "size": 165989,
       "errors": []
     },
     {
       "name": "game_flags",
-      "size": 126293,
+      "size": 127085,
       "errors": []
     },
     {
       "name": "game_apt8",
-      "size": 158494,
+      "size": 158584,
       "errors": []
     },
     {
       "name": "game_freefall",
-      "size": 188697,
+      "size": 185660,
       "errors": []
     },
     {
       "name": "game_bigmap",
-      "size": 112576,
+      "size": 114049,
       "errors": []
     }
   ],
@@ -825,7 +825,7 @@
     "rig_ok": true,
     "cities": 55,
     "border_pts": 40,
-    "loot_total": 111,
+    "loot_total": 110,
     "road_segs": 132,
     "road_km": 5254.1,
     "gas_stations": 10,
@@ -850,7 +850,7 @@
     "sys_error": null,
     "shots_ok": 22,
     "shots_total": 22,
-    "touch_view": false,
+    "touch_view": true,
     "touch_menu": true,
     "touch_map_open": false,
     "touch_map_close": true,
@@ -862,7 +862,7 @@
   "touch": {
     "view": {
       "before": "tps",
-      "after": "tps",
+      "after": "fps",
       "rect": {
         "x": 807,
         "y": 155,
@@ -887,7 +887,7 @@
       "state": {
         "on": false,
         "vis": false,
-        "draws": 17
+        "draws": 15
       }
     },
     "mapClose": {

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-31T06:23:43.541Z",
+ "when": "2026-12-31T18:06:28.170Z",
  "checks": {
   "all_loaded": true,
   "no_js_errors": true,
@@ -7,7 +7,7 @@
   "rig_ok": true,
   "cities": 55,
   "border_pts": 40,
-  "loot_total": 111,
+  "loot_total": 110,
   "road_segs": 132,
   "road_km": 5254.1,
   "gas_stations": 10,
@@ -32,7 +32,7 @@
   "sys_error": null,
   "shots_ok": 22,
   "shots_total": 22,
-  "touch_view": false,
+  "touch_view": true,
   "touch_menu": true,
   "touch_map_open": false,
   "touch_map_close": true,
@@ -68,7 +68,7 @@
   "botPool": 3,
   "rigOk": true,
   "zoneOn": true,
-  "loot": 111,
+  "loot": 110,
   "borderPts": 40,
   "roads": 132,
   "landmarks": 2,
@@ -424,9 +424,9 @@
   "flags": 65,
   "posters": 0,
   "planePath": {
-   "ang": 0.809,
-   "off": 356,
-   "inside": 8
+   "ang": 2.694,
+   "off": -420,
+   "inside": 7
   },
   "gun": {
    "length": 0.9,
@@ -522,7 +522,7 @@
     "roads": 132,
     "land": 2
    },
-   "syria_loot": 106,
+   "syria_loot": 105,
    "syria_roads": {
     "segs": 132,
     "km": 5254.1
@@ -681,7 +681,7 @@
     "live": 1
    },
    "nade_boom": {
-    "hp": 0,
+    "hp": -18,
     "ex": 1
    },
    "gfx": {
@@ -714,7 +714,7 @@
    "settings_saved": 1.7,
    "hud_ok": "18 / 150",
    "planePaths": {
-    "distinct": 4,
+    "distinct": 5,
     "crossOk": 5
    },
    "plane_dur": 26,
@@ -773,7 +773,7 @@
  "touch": {
   "view": {
    "before": "tps",
-   "after": "tps",
+   "after": "fps",
    "rect": {
     "x": 807,
     "y": 155,
@@ -798,7 +798,7 @@
    "state": {
     "on": false,
     "vis": false,
-    "draws": 17
+    "draws": 15
    }
   },
   "mapClose": {
