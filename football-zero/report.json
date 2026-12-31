@@ -1,245 +1,245 @@
 {
- "when": "2026-12-30T09:59:35.048Z",
- "browser": "Chrome/159.0.8154.58",
+ "when": "2026-12-31T18:03:02.550Z",
+ "browser": "Chrome/159.0.8154.112",
  "frames": [
   {
    "t": 0.55,
    "name": "hook_slam",
-   "bytes": 325962,
+   "bytes": 327079,
    "probe": {
-    "mean": 34.1,
-    "nonblack": 0.83
+    "mean": 33.9,
+    "nonblack": 0.82
    }
   },
   {
    "t": 1.6,
    "name": "hook",
-   "bytes": 320925,
+   "bytes": 320853,
    "probe": {
-    "mean": 35,
-    "nonblack": 0.82
+    "mean": 34.7,
+    "nonblack": 0.81
    }
   },
   {
    "t": 2.78,
    "name": "hook_chips",
-   "bytes": 323836,
+   "bytes": 325279,
    "probe": {
-    "mean": 36.3,
+    "mean": 36.6,
     "nonblack": 0.81
    }
   },
   {
    "t": 4.4,
    "name": "hook_label",
-   "bytes": 336258,
+   "bytes": 337991,
    "probe": {
-    "mean": 39.3,
-    "nonblack": 0.8
+    "mean": 39.5,
+    "nonblack": 0.82
    }
   },
   {
    "t": 5.86,
    "name": "intro_25",
-   "bytes": 371994,
+   "bytes": 372891,
    "probe": {
-    "mean": 44.6,
-    "nonblack": 0.85
+    "mean": 44.2,
+    "nonblack": 0.82
    }
   },
   {
    "t": 8.68,
    "name": "intro_question",
-   "bytes": 371515,
+   "bytes": 372472,
    "probe": {
-    "mean": 46.6,
-    "nonblack": 0.84
+    "mean": 46.7,
+    "nonblack": 0.85
    }
   },
   {
    "t": 11.2,
    "name": "bayern_crest",
-   "bytes": 341444,
+   "bytes": 340222,
    "probe": {
-    "mean": 34.5,
+    "mean": 34.4,
     "nonblack": 0.8
    }
   },
   {
    "t": 15.67,
    "name": "bayern_count",
-   "bytes": 314232,
+   "bytes": 315217,
    "probe": {
-    "mean": 38.5,
+    "mean": 38.4,
     "nonblack": 0.79
    }
   },
   {
    "t": 16.43,
    "name": "juve_crest",
-   "bytes": 312720,
+   "bytes": 312193,
    "probe": {
-    "mean": 41.1,
+    "mean": 41.3,
     "nonblack": 0.78
    }
   },
   {
-   "t": 19.07,
+   "t": 19.08,
    "name": "juve_count",
-   "bytes": 235420,
+   "bytes": 262322,
    "probe": {
     "mean": 44.3,
     "nonblack": 0.77
    }
   },
   {
-   "t": 23.56,
+   "t": 23.57,
    "name": "juve_ex",
-   "bytes": 295554,
+   "bytes": 297117,
    "probe": {
-    "mean": 44.3,
-    "nonblack": 0.65
+    "mean": 43.7,
+    "nonblack": 0.64
    }
   },
   {
-   "t": 27.21,
+   "t": 27.22,
    "name": "liv_crest",
-   "bytes": 340660,
+   "bytes": 340595,
    "probe": {
-    "mean": 34.4,
-    "nonblack": 0.82
+    "mean": 34.2,
+    "nonblack": 0.81
    }
   },
   {
-   "t": 30.11,
+   "t": 30.12,
    "name": "liv_count",
-   "bytes": 263882,
+   "bytes": 303286,
    "probe": {
-    "mean": 35.6,
+    "mean": 35.9,
     "nonblack": 0.84
    }
   },
   {
    "t": 33.33,
    "name": "liv_ex",
-   "bytes": 311043,
+   "bytes": 312119,
    "probe": {
-    "mean": 34.4,
+    "mean": 34.3,
     "nonblack": 0.67
    }
   },
   {
-   "t": 36.97,
+   "t": 36.96,
    "name": "utd_crest",
-   "bytes": 347601,
+   "bytes": 347760,
    "probe": {
-    "mean": 34.8,
-    "nonblack": 0.82
+    "mean": 34.7,
+    "nonblack": 0.83
    }
   },
   {
-   "t": 39.76,
+   "t": 39.75,
    "name": "utd_count",
-   "bytes": 294289,
+   "bytes": 290306,
    "probe": {
-    "mean": 36.8,
-    "nonblack": 0.82
+    "mean": 36.7,
+    "nonblack": 0.83
    }
   },
   {
    "t": 42.78,
    "name": "utd_ex",
-   "bytes": 330102,
+   "bytes": 329808,
    "probe": {
-    "mean": 34.5,
+    "mean": 34.3,
     "nonblack": 0.68
    }
   },
   {
    "t": 45.02,
    "name": "barca_crest",
-   "bytes": 333889,
+   "bytes": 334835,
    "probe": {
-    "mean": 30.2,
-    "nonblack": 0.77
+    "mean": 30.3,
+    "nonblack": 0.78
    }
   },
   {
    "t": 47.34,
    "name": "barca_count",
-   "bytes": 295046,
+   "bytes": 298491,
    "probe": {
-    "mean": 33.7,
-    "nonblack": 0.8
+    "mean": 33.3,
+    "nonblack": 0.79
    }
   },
   {
    "t": 50.92,
    "name": "barca_ex",
-   "bytes": 323463,
+   "bytes": 325765,
    "probe": {
-    "mean": 33.7,
-    "nonblack": 0.63
+    "mean": 34.1,
+    "nonblack": 0.65
    }
   },
   {
    "t": 53.61,
    "name": "rm_crest",
-   "bytes": 346011,
+   "bytes": 348725,
    "probe": {
-    "mean": 36.6,
+    "mean": 36.7,
     "nonblack": 0.82
    }
   },
   {
    "t": 57.5,
    "name": "rm_count",
-   "bytes": 277955,
+   "bytes": 278347,
    "probe": {
-    "mean": 39,
+    "mean": 39.1,
     "nonblack": 0.84
    }
   },
   {
    "t": 59.19,
    "name": "rm_ex",
-   "bytes": 323001,
+   "bytes": 324071,
    "probe": {
-    "mean": 38,
+    "mean": 38.2,
     "nonblack": 0.66
    }
   },
   {
    "t": 58.53,
    "name": "rm_remove",
-   "bytes": 331225,
+   "bytes": 333173,
    "probe": {
-    "mean": 39.7,
-    "nonblack": 0.66
+    "mean": 39.8,
+    "nonblack": 0.65
    }
   },
   {
    "t": 59,
    "name": "rm_tie",
-   "bytes": 269938,
+   "bytes": 272455,
    "probe": {
-    "mean": 37.2,
-    "nonblack": 0.67
+    "mean": 36.9,
+    "nonblack": 0.66
    }
   },
   {
    "t": 59.73,
    "name": "rm_back",
-   "bytes": 321237,
+   "bytes": 322499,
    "probe": {
-    "mean": 37.1,
-    "nonblack": 0.67
+    "mean": 37,
+    "nonblack": 0.66
    }
   },
   {
    "t": 61.5,
    "name": "outro",
-   "bytes": 342540,
+   "bytes": 342206,
    "probe": {
     "mean": 36.6,
     "nonblack": 0.82
@@ -248,9 +248,9 @@
   {
    "t": 64.26,
    "name": "outro_follow",
-   "bytes": 346911,
+   "bytes": 346470,
    "probe": {
-    "mean": 40.4,
+    "mean": 40.5,
     "nonblack": 0.83
    }
   }
@@ -265,11 +265,11 @@
   "crests": 6,
   "audio": true,
   "audioReady": true,
-  "audioDuration": 64.713563,
+  "audioDuration": 64.714063,
   "font900": true,
   "err": []
  },
- "bootMs": 816,
+ "bootMs": 888,
  "checks": {
   "timingSource": "timing.js",
   "duration": 64.71,
@@ -325,19 +325,19 @@
    "name": "juve_crest"
   },
   {
-   "t": 19.07,
+   "t": 19.08,
    "name": "juve_count"
   },
   {
-   "t": 23.56,
+   "t": 23.57,
    "name": "juve_ex"
   },
   {
-   "t": 27.21,
+   "t": 27.22,
    "name": "liv_crest"
   },
   {
-   "t": 30.11,
+   "t": 30.12,
    "name": "liv_count"
   },
   {
@@ -345,11 +345,11 @@
    "name": "liv_ex"
   },
   {
-   "t": 36.97,
+   "t": 36.96,
    "name": "utd_crest"
   },
   {
-   "t": 39.76,
+   "t": 39.75,
    "name": "utd_count"
   },
   {
