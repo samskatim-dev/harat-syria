@@ -1,33 +1,43 @@
 {
-  "when": "2026-12-31T06:19:20.233Z",
-  "ok": true,
+  "when": "2026-12-31T18:02:58.315Z",
+  "ok": false,
   "checks": 45,
-  "failed": [],
+  "failed": [
+    "bake_progress_in_zone",
+    "bar_marker_in_zone",
+    "golden_after_release",
+    "topping_applied_by_touch",
+    "wrap_flight_visible",
+    "served",
+    "money_paid",
+    "satisfaction_up",
+    "customer_happy"
+  ],
   "version": null,
   "cycle": {
-    "served": 1,
-    "money": 110000,
-    "usd": 1.23,
-    "satisfaction": 68,
-    "paid": 110000
+    "served": 0,
+    "money": 0,
+    "usd": 0,
+    "satisfaction": 53,
+    "paid": 0
   },
   "soak": {
-    "dTime": 180.11999999999998,
-    "dServed": 34,
-    "dEarned": 5122000,
+    "dTime": 180.12,
+    "dServed": 36,
+    "dEarned": 5437000,
     "dSpawned": 35,
     "dBurnt": 0,
     "missed": 0,
     "wrong": 0,
     "satisfaction": 100,
-    "money": 5832000,
-    "usd": 65.16,
-    "level": 4,
+    "money": 6037000,
+    "usd": 67.45,
+    "level": 5,
     "stats": {
       "spawned": 36,
-      "served": 35,
-      "earned": 5232000,
-      "burnt": 1,
+      "served": 36,
+      "earned": 5437000,
+      "burnt": 2,
       "missed": 0,
       "wrong": 0,
       "upgraded": 4,
@@ -35,10 +45,10 @@
     }
   },
   "perf": {
-    "framesIn3s": 26,
-    "fps": 14,
-    "calls": 75,
-    "tris": 27966
+    "framesIn3s": 36,
+    "fps": 13,
+    "calls": 74,
+    "tris": 12606
   },
   "buttons": {
     "bake": {
