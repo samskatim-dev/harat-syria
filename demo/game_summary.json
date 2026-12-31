@@ -1,5 +1,5 @@
 {
- "when": "2026-12-30T07:52:07.923Z",
+ "when": "2026-12-31T06:23:43.541Z",
  "checks": {
   "all_loaded": true,
   "no_js_errors": true,
@@ -424,9 +424,9 @@
   "flags": 65,
   "posters": 0,
   "planePath": {
-   "ang": 0.379,
-   "off": 258,
-   "inside": 7
+   "ang": 0.809,
+   "off": 356,
+   "inside": 8
   },
   "gun": {
    "length": 0.9,
@@ -522,7 +522,7 @@
     "roads": 132,
     "land": 2
    },
-   "syria_loot": 110,
+   "syria_loot": 106,
    "syria_roads": {
     "segs": 132,
     "km": 5254.1
@@ -681,7 +681,7 @@
     "live": 1
    },
    "nade_boom": {
-    "hp": -18,
+    "hp": 0,
     "ex": 1
    },
    "gfx": {
@@ -714,7 +714,7 @@
    "settings_saved": 1.7,
    "hud_ok": "18 / 150",
    "planePaths": {
-    "distinct": 5,
+    "distinct": 4,
     "crossOk": 5
    },
    "plane_dur": 26,
@@ -740,7 +740,7 @@
     "okG": true,
     "flashT": 0.095
    },
-   "minimap_live": 8,
+   "minimap_live": 9,
    "chute_after": "chute",
    "chute_lands_v19": "ground"
   },
@@ -798,7 +798,7 @@
    "state": {
     "on": false,
     "vis": false,
-    "draws": 19
+    "draws": 17
    }
   },
   "mapClose": {
