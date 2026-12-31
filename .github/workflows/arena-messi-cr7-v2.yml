@@ -1,0 +1,138 @@
+name: arena-messi-cr7-v2
+
+on:
+  workflow_dispatch:
+    inputs:
+      render_test:
+        description: 'render the 5s test clip (1 = yes, 0 = media+shots only)'
+        default: '1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arena-messi-cr7-v2
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: apply source bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          curl -sSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" \
+            "https://github.com/samskatim-dev/harat-syria/releases/download/arena-v2-src/arena-messi-cr7-v2-src.tar.gz" -o /tmp/arena-src.tgz
+          rm -rf /tmp/arena-src && mkdir -p /tmp/arena-src
+          tar xzf /tmp/arena-src.tgz -C /tmp/arena-src
+          ls -la /tmp/arena-src
+          mkdir -p arena-messi-cr7/tools
+          cp /tmp/arena-src/index.html /tmp/arena-src/app.js /tmp/arena-src/scene.js /tmp/arena-src/timeline.js /tmp/arena-src/audio.js arena-messi-cr7/
+          cp /tmp/arena-src/fetch_media.py /tmp/arena-src/render.mjs /tmp/arena-src/render.sh /tmp/arena-src/shots.mjs arena-messi-cr7/tools/
+          wc -c arena-messi-cr7/index.html arena-messi-cr7/scene.js arena-messi-cr7/tools/fetch_media.py
+
+      - name: python deps
+        run: python3 -m pip install --quiet pillow numpy "opencv-python-headless<5"
+
+      - name: fetch real crests + player photos
+        run: python3 arena-messi-cr7/tools/fetch_media.py
+
+      - name: ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: syntax check
+        run: |
+          set -e
+          for f in app.js audio.js timeline.js scene.js; do cp "arena-messi-cr7/$f" "/tmp/$f.mjs"; node --check "/tmp/$f.mjs"; echo "syntax ok: $f"; done
+
+      - name: install puppeteer-core
+        run: mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null 2>&1 && npm i puppeteer-core@23 >/dev/null 2>&1
+
+      - name: serve repo
+        run: |
+          (cd "$GITHUB_WORKSPACE" && nohup python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/http.log 2>&1 &)
+          sleep 1
+          curl -s -o /dev/null -w "index http %{http_code}\n" "http://127.0.0.1:8123/arena-messi-cr7/index.html"
+          curl -s -o /dev/null -w "font %{http_code}\n" "http://127.0.0.1:8123/zareeba/fonts/Cairo-900.ttf"
+          curl -s -o /dev/null -w "crest_bar %{http_code}\n" "http://127.0.0.1:8123/arena-messi-cr7/assets/crest_bar.webp"
+          curl -s -o /dev/null -w "player_m %{http_code}\n" "http://127.0.0.1:8123/arena-messi-cr7/assets/player_m.webp"
+
+      - name: shots + motion check + poster
+        env:
+          BASE_URL: http://127.0.0.1:8123
+          OUT_WEB: ${{ github.workspace }}/arena-messi-cr7
+          POSTER_T: '59.5'
+        run: |
+          set -o pipefail
+          cp "$GITHUB_WORKSPACE/arena-messi-cr7/tools/shots.mjs" /tmp/pt/shots.mjs
+          cd /tmp/pt && node shots.mjs 2>&1 | tee /tmp/shots.log
+
+      - name: render 5s test clip
+        if: ${{ inputs.render_test == '1' }}
+        env:
+          BASE_URL: http://127.0.0.1:8123
+          OUT_DIR: /tmp/am_out
+          CLIP_SECONDS: '5'
+          MAX_FRAMES: '0'
+        run: |
+          set -o pipefail
+          rm -rf /tmp/am_out && mkdir -p /tmp/am_out/frames
+          cp "$GITHUB_WORKSPACE/arena-messi-cr7/tools/render.mjs" /tmp/pt/render.mjs
+          cd /tmp/pt && node render.mjs 2>&1 | tee /tmp/am_out/render.log
+          OUT_DIR=/tmp/am_out NAME=test5s CLIP_SECONDS=5 MAKE_GIF=1 bash "$GITHUB_WORKSPACE/arena-messi-cr7/tools/render.sh" 2>&1 | tee -a /tmp/am_out/render.log
+          mkdir -p "$GITHUB_WORKSPACE/arena-messi-cr7/test"
+          cp /tmp/am_out/test5s.mp4 /tmp/am_out/test5s.gif /tmp/am_out/test5s-poster.jpg /tmp/am_out/test5s-sheet.jpg /tmp/am_out/report.json "$GITHUB_WORKSPACE/arena-messi-cr7/test/" || true
+
+      - name: release test assets
+        if: ${{ inputs.render_test == '1' && always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          TAG="arena-messi-cr7-v2-test"
+          cd /tmp/am_out 2>/dev/null || exit 0
+          [ -f test5s.mp4 ] || exit 0
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "ARENA LIVE v2 - 5s motion test" --notes "First 5 seconds of ARENA LIVE v2 (real crests + real player photos + full motion)."
+          fi
+          for f in test5s.mp4 test5s.gif test5s-poster.jpg test5s-sheet.jpg report.json; do
+            [ -f "$f" ] || continue
+            for i in 1 2 3; do gh release upload "$TAG" "$f" -R "$GITHUB_REPOSITORY" --clobber && break || sleep 6; done
+          done
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size)"'
+
+      - name: commit media + shots + test
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add arena-messi-cr7 || true
+          git diff --cached --quiet || git commit -m "arena-messi-cr7 v2: real crests + real player photos, full motion, 5s test [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && break || sleep 3; done
+          git push origin main || true
+
+      - name: upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-v2-logs
+          path: |
+            /tmp/shots.log
+            /tmp/am_out/render.log
+            /tmp/am_out/report.json
+            /tmp/http.log
+          if-no-files-found: ignore
