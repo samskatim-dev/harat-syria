@@ -29,7 +29,7 @@ jobs:
       - name: syntax check
         run: |
           set -e
-          for f in app.js audio.js timeline.js; do cp "arena-messi-cr7/$f" "/tmp/$f.mjs"; node --check "/tmp/$f.mjs"; echo "syntax ok: $f"; done
+          for f in app.js audio.js timeline.js scene.js; do cp "arena-messi-cr7/$f" "/tmp/$f.mjs"; node --check "/tmp/$f.mjs"; echo "syntax ok: $f"; done
 
       - name: install puppeteer-core
         run: mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null 2>&1 && npm i puppeteer-core@23 >/dev/null 2>&1
