@@ -146,15 +146,15 @@ const sea = new THREE.Mesh(seaGeo, new THREE.ShaderMaterial({
       vec3 V = normalize(cameraPosition - vW);
       float fres = pow(1.0 - max(dot(N,V), 0.0), 3.0);
       float t = smoothstep(4.0, 150.0, dist);
-      vec3 col = mix(uDeep, uMid, smoothstep(0.0, 42.0, dist));
-      col = mix(col, uHor, clamp(fres*0.75 + t*0.42, 0.0, 1.0));
+      vec3 col = mix(uDeep, uMid, smoothstep(0.0, 34.0, dist));
+      col = mix(col, uHor, clamp(fres*0.70 + t*0.34, 0.0, 1.0));
       vec3 H = normalize(normalize(uSunDir) + V);
       col += uSunCol * pow(max(dot(N,H), 0.0), 260.0) * 2.2 * uSunAmt;
       float n = noise(p*1.6 + vec2(uTime*0.32, -uTime*0.2));
       float n2 = noise(p*5.5 - vec2(uTime*0.5, uTime*0.28));
       float foam = smoothstep(0.80, 0.97, n*0.62 + n2*0.46) * smoothstep(8.0, 34.0, dist);
       col = mix(col, uFoam, foam*0.30);
-      float fog = 1.0 - exp(-dist*0.0085);
+      float fog = 1.0 - exp(-dist*0.0062);
       col = mix(col, uHor, clamp(fog, 0.0, 0.94));
       gl_FragColor = vec4(col, 1.0);
       #include <tonemapping_fragment>
@@ -184,8 +184,8 @@ scene.add(fireLight);
 const cloudTex = makeCloudTexture();
 const cloudMats = [];
 const cloudDefs = [
-  [-78, 24, -170, 62, 21], [-24, 19, -158, 48, 16], [26, 23, -164, 66, 22], [78, 27, -172, 56, 19],
-  [-50, 15, -146, 40, 13], [8, 14, -148, 44, 14], [52, 16, -150, 42, 13], [-104, 22, -178, 52, 17]
+  [-80, 20, -170, 64, 22], [-26, 13, -156, 50, 17], [26, 17, -162, 68, 23], [78, 22, -172, 58, 20],
+  [-52, 9, -140, 42, 14], [8, 8, -142, 46, 15], [54, 10, -146, 44, 14], [-104, 16, -176, 54, 18]
 ];
 for (const [x, y, z, sx, sy] of cloudDefs) {
   const m = new THREE.SpriteMaterial({ map: cloudTex, transparent: true, depthWrite: false, opacity: 0.95, fog: false, color: new THREE.Color('#ffffff') });
@@ -194,7 +194,7 @@ for (const [x, y, z, sx, sy] of cloudDefs) {
 }
 const sunMat = new THREE.SpriteMaterial({ map: makeGlowTexture(), color: new THREE.Color('#ffb060'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
 const sunSprite = new THREE.Sprite(sunMat);
-sunSprite.position.set(10, 11, -190); sunSprite.scale.set(80, 80, 1);
+sunSprite.position.set(6, 13, -200); sunSprite.scale.set(95, 95, 1);
 scene.add(sunSprite);
 
 // ============================================================ helpers
@@ -222,16 +222,16 @@ function box(parent, w, h, d, mat, pos, opts = {}) {
 // ============================================================ character (cartoon boy: big head, black hair, orange vest)
 function buildCharacter() {
   const M = {
-    skin: std('#f3d6bd', 0.52),
-    hair: std('#14131a', 0.36),
+    skin: std('#f9d3b0', 0.5),
+    hair: std('#17161c', 0.5),
     shirt: std('#f4efe2', 0.72),
-    vest: std('#e8641b', 0.55, { side: THREE.DoubleSide }),
+    vest: std('#ef6a1c', 0.55, { side: THREE.DoubleSide }),
     trim: std('#8a4a1e', 0.6),
     pants: std('#6f4526', 0.78),
     shoe: std('#2c1b12', 0.55),
     black: std('#0e0d11', 0.35),
     eyeW: std('#ffffff', 0.28),
-    mouth: std('#5a1c16', 0.6),
+    mouth: std('#611e18', 0.6),
     teeth: std('#fffdf3', 0.32),
     rod: std('#5a3418', 0.6),
     line: std('#f0f0f0', 0.5)
@@ -298,48 +298,48 @@ function buildCharacter() {
   C.head = new THREE.Group(); C.head.position.set(0, 1.30, 0.02); body.add(C.head);
   const hc = new THREE.Group(); hc.position.set(0, 0.34, 0); C.head.add(hc); C.headCore = hc;
 
-  ball(hc, 0.50, M.skin, [0, 0, 0], [1.0, 1.04, 0.95], 48);
+  ball(hc, 0.50, M.skin, [0, 0, 0], [1.0, 1.03, 0.94], 48);
   // ears
-  ball(hc, 0.105, M.skin, [-0.485, 0.0, -0.02], [0.55, 1.0, 0.78]);
-  ball(hc, 0.105, M.skin, [0.485, 0.0, -0.02], [0.55, 1.0, 0.78]);
+  ball(hc, 0.10, M.skin, [-0.48, 0.0, -0.02], [0.55, 1.0, 0.78]);
+  ball(hc, 0.10, M.skin, [0.48, 0.0, -0.02], [0.55, 1.0, 0.78]);
   // nose
-  ball(hc, 0.072, M.skin, [0, -0.045, 0.505], [1, 0.86, 0.92]);
+  ball(hc, 0.062, M.skin, [0, -0.03, 0.495], [1, 0.85, 0.92]);
 
   // hair
-  ball(hc, 0.53, M.hair, [0, 0.13, -0.06], [1.04, 0.99, 1.02], 40);
-  ball(hc, 0.40, M.hair, [0, 0.02, -0.24], [1.12, 1.0, 0.78], 32);
-  const fr1 = ball(hc, 0.19, M.hair, [-0.22, 0.42, 0.30], [1.15, 0.72, 0.85], 24); fr1.rotation.z = 0.35;
-  const fr2 = ball(hc, 0.215, M.hair, [0.02, 0.475, 0.33], [1.1, 0.75, 0.9], 24); fr2.rotation.z = -0.2;
-  const fr3 = ball(hc, 0.17, M.hair, [0.255, 0.41, 0.275], [1.0, 0.7, 0.85], 24); fr3.rotation.z = -0.45;
-  const t1 = ball(hc, 0.195, M.hair, [0.10, 0.60, 0.07], [1.15, 0.85, 1.0], 24); t1.rotation.z = -0.3;
-  const t2 = ball(hc, 0.15, M.hair, [-0.15, 0.57, 0.02], [1.05, 0.9, 1.0], 24); t2.rotation.z = 0.3;
-  ball(hc, 0.14, M.hair, [-0.47, 0.08, 0.14], [0.55, 1.35, 0.85], 20);
-  ball(hc, 0.14, M.hair, [0.47, 0.08, 0.14], [0.55, 1.35, 0.85], 20);
+  ball(hc, 0.52, M.hair, [0, 0.12, -0.05], [1.02, 0.98, 1.0], 40);
+  ball(hc, 0.38, M.hair, [0, 0.02, -0.24], [1.10, 1.0, 0.78], 32);
+  const fr1 = ball(hc, 0.17, M.hair, [-0.22, 0.425, 0.30], [1.15, 0.68, 0.85], 24); fr1.rotation.z = 0.35;
+  const fr2 = ball(hc, 0.19, M.hair, [0.02, 0.465, 0.33], [1.1, 0.70, 0.9], 24); fr2.rotation.z = -0.2;
+  const fr3 = ball(hc, 0.155, M.hair, [0.25, 0.41, 0.275], [1.0, 0.66, 0.85], 24); fr3.rotation.z = -0.45;
+  const t1 = ball(hc, 0.165, M.hair, [0.07, 0.565, 0.09], [1.15, 0.85, 1.0], 24); t1.rotation.z = -0.3;
+  const t2 = ball(hc, 0.13, M.hair, [-0.14, 0.54, 0.03], [1.05, 0.9, 1.0], 24); t2.rotation.z = 0.3;
+  ball(hc, 0.125, M.hair, [-0.465, 0.07, 0.14], [0.55, 1.3, 0.85], 20);
+  ball(hc, 0.125, M.hair, [0.465, 0.07, 0.14], [0.55, 1.3, 0.85], 20);
 
   // eyes
   C.eyes = []; C.brows = [];
   for (const side of [-1, 1]) {
-    const eg = new THREE.Group(); eg.position.set(side * 0.185, 0.055, 0.40); hc.add(eg);
-    ball(eg, 0.142, M.black, [0, 0, -0.03], [1, 1.15, 0.5], 24);
-    ball(eg, 0.126, M.eyeW, [0, 0, 0.006], [1, 1.15, 0.62], 24);
-    ball(eg, 0.066, M.black, [0.008 * side, -0.004, 0.085], [1, 1.16, 0.55], 20);
-    const gl = ball(eg, 0.022, new THREE.MeshBasicMaterial({ color: 0xffffff }), [0.026, 0.032, 0.112], [1, 1, 1], 10);
+    const eg = new THREE.Group(); eg.position.set(side * 0.168, 0.045, 0.415); hc.add(eg);
+    ball(eg, 0.128, M.black, [0, 0, -0.03], [1, 1.13, 0.5], 24);
+    ball(eg, 0.113, M.eyeW, [0, 0, 0.006], [1, 1.13, 0.62], 24);
+    ball(eg, 0.058, M.black, [0.008 * side, -0.004, 0.078], [1, 1.15, 0.55], 20);
+    const gl = ball(eg, 0.02, new THREE.MeshBasicMaterial({ color: 0xffffff }), [0.024, 0.03, 0.102], [1, 1, 1], 10);
     gl.castShadow = false;
     C.eyes.push(eg);
 
-    const bg = new THREE.Group(); bg.position.set(side * 0.19, 0.245, 0.425); hc.add(bg);
-    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.027, 0.16, 4, 10), M.black);
-    brow.rotation.z = Math.PI / 2 + side * 0.13;
+    const bg = new THREE.Group(); bg.position.set(side * 0.172, 0.222, 0.445); hc.add(bg);
+    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.024, 0.15, 4, 10), M.black);
+    brow.rotation.z = Math.PI / 2 + side * 0.10;
     brow.castShadow = false; bg.add(brow);
-    bg.userData.baseY = 0.245;
+    bg.userData.baseY = 0.222;
     C.brows.push(bg);
   }
 
   // mouth
-  const mg = new THREE.Group(); mg.position.set(0, -0.195, 0.435); hc.add(mg); C.mouth = mg;
-  ball(mg, 0.125, M.mouth, [0, 0, 0], [1.5, 0.7, 0.42], 26);
-  const teeth = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.255, 4, 12), M.teeth);
-  teeth.rotation.z = Math.PI / 2; teeth.position.set(0, 0.042, 0.035); teeth.scale.set(1, 1, 0.65); mg.add(teeth);
+  const mg = new THREE.Group(); mg.position.set(0, -0.175, 0.43); hc.add(mg); C.mouth = mg;
+  ball(mg, 0.11, M.mouth, [0, 0, 0], [1.32, 0.62, 0.42], 26);
+  const teeth = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.215, 4, 12), M.teeth);
+  teeth.rotation.z = Math.PI / 2; teeth.position.set(0, 0.028, 0.032); teeth.scale.set(1, 1, 0.65); mg.add(teeth);
 
   // ---------- poses
   C.setPose = function (pose) {
@@ -407,12 +407,12 @@ function buildBoat() {
     box(B, 0.085, 0.42, 0.085, sideMat2, [x, 0.40, z]);
   }
 
-  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, 3.4, 16), sideMat2);
-  mast.position.set(0.82, 1.7, -1.45); mast.castShadow = true; B.add(mast);
-  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.7, 12), sideMat2);
-  boom.rotation.z = Math.PI / 2 - 0.12; boom.position.set(0.05, 2.5, -1.45); boom.castShadow = true; B.add(boom);
-  const sailRoll = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 1.35, 6, 16), std('#e9dcc0', 0.9));
-  sailRoll.rotation.z = Math.PI / 2 - 0.12; sailRoll.position.set(0.05, 2.36, -1.45); sailRoll.castShadow = true; B.add(sailRoll);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, 3.6, 16), sideMat2);
+  mast.position.set(-0.95, 1.8, -1.62); mast.castShadow = true; B.add(mast);
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.3, 12), sideMat2);
+  boom.rotation.z = Math.PI / 2 - 0.10; boom.position.set(-0.38, 2.62, -1.62); boom.castShadow = true; B.add(boom);
+  const sailRoll = new THREE.Mesh(new THREE.CapsuleGeometry(0.10, 1.05, 6, 16), std('#e9dcc0', 0.9));
+  sailRoll.rotation.z = Math.PI / 2 - 0.10; sailRoll.position.set(-0.38, 2.50, -1.62); sailRoll.castShadow = true; B.add(sailRoll);
 
   for (let i = 0; i < 3; i++) {
     const tr = new THREE.Mesh(new THREE.TorusGeometry(0.20 - i * 0.015, 0.055, 10, 28), ropeMat);
@@ -444,7 +444,7 @@ scene.add(boat);
 boat.add(boy.root);
 
 // ============================================================ burning ship + smoke (shot 2)
-const SHIP_POS = new THREE.Vector3(4.6, 0, -44);
+const SHIP_POS = new THREE.Vector3(1.6, 0, -60);
 function buildShip() {
   const S = new THREE.Group();
   const hullM = std('#39414f', 0.75), deckM = std('#b6ad9c', 0.85), cabM = std('#ddd6c6', 0.72), darkM = std('#22262e', 0.6), redM = std('#b8382a', 0.6), winM = std('#1a2028', 0.3);
@@ -469,7 +469,7 @@ function buildShip() {
   box(S, 1.3, 0.32, 0.5, std('#d9702a', 0.6), [-3.2, 2.55, 1.6], { cast: false });
   box(S, 1.3, 0.32, 0.5, std('#d9702a', 0.6), [-1.4, 2.55, 1.6], { cast: false });
 
-  const F = new THREE.Group(); F.position.set(2.0, 2.15, 0.4); S.add(F); S.userData.fire = F;
+  const F = new THREE.Group(); F.position.set(0.4, 2.05, 1.2); S.add(F); S.userData.fire = F;
   const fMat1 = new THREE.MeshBasicMaterial({ color: 0xff7a1a });
   const fMat2 = new THREE.MeshBasicMaterial({ color: 0xffc23e });
   const fMat3 = new THREE.MeshBasicMaterial({ color: 0xffe58a });
@@ -481,46 +481,47 @@ function buildShip() {
     f.position.set(fx, fy + fh * 0.35, fz); F.add(f); flames.push(f);
   }
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeGlowTexture(), color: new THREE.Color('#ff8a30'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: 0.85 }));
-  glow.position.set(0.0, 1.6, 0.6); glow.scale.set(11, 9, 1); F.add(glow);
+  glow.position.set(0.0, 1.6, 0.6); glow.scale.set(13, 11, 1); F.add(glow);
   S.userData.flames = flames;
   return S;
 }
 const ship = buildShip();
 ship.position.copy(SHIP_POS);
-ship.rotation.y = -0.08;
+ship.rotation.y = -0.10;
+ship.scale.setScalar(0.95);
 scene.add(ship);
 
-const smokeMats = [std('#2a2321', 1.0), std('#39302c', 1.0), std('#1f1a19', 1.0)];
+const smokeMats = [std('#4d403c', 1.0), std('#5f4f48', 1.0), std('#3c322f', 1.0)];
 const puffs = [];
 const smokeGeo = new THREE.SphereGeometry(1, 18, 12);
-for (let i = 0; i < 30; i++) {
+for (let i = 0; i < 26; i++) {
   const m = new THREE.Mesh(smokeGeo, smokeMats[i % 3]);
   m.castShadow = false; m.receiveShadow = false;
   scene.add(m); puffs.push(m);
 }
-const FIRE_W = new THREE.Vector3(SHIP_POS.x + 2.0, 4.6, SHIP_POS.z + 0.9);
+const FIRE_W = new THREE.Vector3(SHIP_POS.x + 0.4, 4.4, SHIP_POS.z + 1.7);
 fireLight.position.copy(FIRE_W);
 
 // ============================================================ shot configs
 const col = (h) => new THREE.Color(h);
 const CFG = {
   1: {
-    skyTop: col('#3c79bd'), skyMid: col('#8bc0e2'), skyHor: col('#e2eff4'),
-    seaDeep: col('#0b425d'), seaMid: col('#1a84a2'), seaHor: col('#cfe9ee'), foam: col('#ffffff'),
-    sunCol: col('#ffe6bd'), sunAmt: 0.28, sunDir: new THREE.Vector3(-0.38, 0.5, 0.55).normalize(),
-    hemiSky: col('#a9d3ff'), hemiGnd: col('#8a6248'), hemiI: 1.15,
-    dirCol: col('#fff1d8'), dirI: 3.2, dirPos: [-4.5, 8, 6],
-    rimCol: col('#86b4ff'), rimI: 1.35, rimPos: [5, 3.5, -4],
-    fog: col('#cfe3ea'), cloudTint: col('#ffffff'), cloudOp: 0.92, fogNear: 30, fogFar: 220
+    skyTop: col('#2f6fba'), skyMid: col('#7fb9e1'), skyHor: col('#dceef4'),
+    seaDeep: col('#0c4a66'), seaMid: col('#1e9bbd'), seaHor: col('#8ed2de'), foam: col('#ffffff'),
+    sunCol: col('#ffe6bd'), sunAmt: 0.30, sunDir: new THREE.Vector3(-0.38, 0.5, 0.55).normalize(),
+    hemiSky: col('#d3e6ff'), hemiGnd: col('#a2785c'), hemiI: 1.0,
+    dirCol: col('#fff0d2'), dirI: 3.5, dirPos: [-4.5, 8, 6],
+    rimCol: col('#9ac0ff'), rimI: 0.9, rimPos: [5, 3.5, -4],
+    fog: col('#cfe3ea'), cloudTint: col('#ffffff'), cloudOp: 0.95, fogNear: 30, fogFar: 240
   },
   2: {
-    skyTop: col('#26417c'), skyMid: col('#b9607a'), skyHor: col('#ffae63'),
-    seaDeep: col('#152c47'), seaMid: col('#2c4c68'), seaHor: col('#ffb078'), foam: col('#ffe0c6'),
-    sunCol: col('#ff9e4e'), sunAmt: 1.0, sunDir: new THREE.Vector3(0.12, 0.075, -0.99).normalize(),
-    hemiSky: col('#8fa8d8'), hemiGnd: col('#6a4538'), hemiI: 0.85,
-    dirCol: col('#ff9c58'), dirI: 2.7, dirPos: [8.5, 4.5, -12],
-    rimCol: col('#7f97d0'), rimI: 1.0, rimPos: [-4, 3, 6],
-    fog: col('#e59a78'), cloudTint: col('#ffc09a'), cloudOp: 0.9, fogNear: 22, fogFar: 170
+    skyTop: col('#223a75'), skyMid: col('#bf5f7a'), skyHor: col('#ffb066'),
+    seaDeep: col('#1b3048'), seaMid: col('#3d5a74'), seaHor: col('#f2a273'), foam: col('#ffdcc0'),
+    sunCol: col('#ff9e4e'), sunAmt: 1.0, sunDir: new THREE.Vector3(0.05, 0.09, -0.99).normalize(),
+    hemiSky: col('#9aa8d0'), hemiGnd: col('#7a5546'), hemiI: 0.8,
+    dirCol: col('#ff9c58'), dirI: 2.8, dirPos: [6.5, 4.0, -12],
+    rimCol: col('#8fa2d8'), rimI: 0.9, rimPos: [-4, 3, 7],
+    fog: col('#e59a78'), cloudTint: col('#ffc09a'), cloudOp: 0.9, fogNear: 24, fogFar: 190
   }
 };
 
@@ -566,7 +567,7 @@ function drawCaptions(t) {
   octx.save();
   octx.direction = 'rtl';
   octx.textAlign = 'center'; octx.textBaseline = 'middle';
-  let size = 162;
+  let size = 168;
   octx.font = `400 ${size}px Lalezar, CairoLocal, sans-serif`;
   const wdt = octx.measureText(c.w).width;
   if (wdt > 850) { size = Math.floor(size * 850 / wdt); octx.font = `400 ${size}px Lalezar, CairoLocal, sans-serif`; }
@@ -574,7 +575,7 @@ function drawCaptions(t) {
   octx.scale(pop, pop);
   octx.globalAlpha = alpha;
   octx.lineJoin = 'round'; octx.lineCap = 'round';
-  octx.lineWidth = 28;
+  octx.lineWidth = 26;
   octx.strokeStyle = '#0d0d0d';
   octx.shadowColor = 'rgba(0,0,0,0.35)'; octx.shadowBlur = 16; octx.shadowOffsetY = 8;
   octx.strokeText(c.w, 0, 0);
@@ -592,7 +593,7 @@ function compose(t) {
 
   const shot2 = t >= CUT;
   const g = octx.createLinearGradient(0, 0, W, H);
-  if (!shot2) { g.addColorStop(0, 'rgba(255,190,120,0.20)'); g.addColorStop(0.55, 'rgba(255,150,90,0.06)'); g.addColorStop(1, 'rgba(30,80,130,0.16)'); }
+  if (!shot2) { g.addColorStop(0, 'rgba(255,190,120,0.15)'); g.addColorStop(0.55, 'rgba(255,150,90,0.05)'); g.addColorStop(1, 'rgba(30,80,130,0.10)'); }
   else { g.addColorStop(0, 'rgba(255,140,70,0.18)'); g.addColorStop(0.55, 'rgba(200,90,80,0.08)'); g.addColorStop(1, 'rgba(40,50,110,0.18)'); }
   octx.globalCompositeOperation = 'soft-light';
   octx.fillStyle = g; octx.fillRect(0, 0, W, H);
@@ -600,12 +601,13 @@ function compose(t) {
   bctx.setTransform(1, 0, 0, 1, 0, 0);
   bctx.globalCompositeOperation = 'source-over'; bctx.globalAlpha = 1;
   bctx.clearRect(0, 0, BW, BH);
-  bctx.filter = 'blur(3.2px)';
+  bctx.filter = 'blur(2.6px)';
   bctx.drawImage(out, 0, 0, BW, BH);
   bctx.filter = 'none';
   bctx.globalCompositeOperation = 'destination-out';
-  const rg = bctx.createRadialGradient(BW * 0.5, BH * 0.45, BH * 0.10, BW * 0.5, BH * 0.47, BH * 0.60);
-  rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(0.52, 'rgba(0,0,0,0.9)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+  const bcx = shot2 ? BW * 0.58 : BW * 0.5, bcy = shot2 ? BH * 0.64 : BH * 0.44;
+  const rg = bctx.createRadialGradient(bcx, bcy, BH * 0.16, bcx, bcy, BH * 0.66);
+  rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(0.55, 'rgba(0,0,0,0.9)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
   bctx.fillStyle = rg; bctx.fillRect(0, 0, BW, BH);
   octx.globalCompositeOperation = 'source-over';
   octx.drawImage(bcv, 0, 0, W, H);
@@ -646,16 +648,16 @@ function applyTime(t) {
 
   if (shot === 1) {
     const k = clamp(t / CUT, 0, 1);
-    camera.position.set(lerp(-0.20, 0.10, k), lerp(2.36, 2.24, k), lerp(5.28, 4.96, k));
+    camera.position.set(lerp(-0.22, 0.10, k), lerp(2.38, 2.27, k), lerp(5.30, 5.00, k));
     camera.up.set(0, 1, 0);
-    camera.lookAt(0, 1.16, 0);
-    camera.rotateZ(lerp(0.068, 0.05, k));
+    camera.lookAt(0, 1.44, 0);
+    camera.rotateZ(lerp(0.062, 0.046, k));
   } else {
     const k = clamp((t - CUT) / (DUR - CUT), 0, 1);
-    camera.position.set(lerp(0.42, 0.16, k), lerp(2.22, 2.14, k), lerp(4.72, 4.34, k));
+    camera.position.set(lerp(0.34, 0.12, k), lerp(2.34, 2.26, k), lerp(5.05, 4.62, k));
     camera.up.set(0, 1, 0);
-    camera.lookAt(lerp(2.35, 2.25, k), lerp(3.28, 3.55, k), -30);
-    camera.rotateZ(lerp(0.055, 0.04, k));
+    camera.lookAt(lerp(0.95, 0.85, k), lerp(4.65, 4.95, k), -40);
+    camera.rotateZ(lerp(0.05, 0.036, k));
   }
 
   boat.position.y = Math.sin(t * 1.15) * 0.03;
@@ -665,7 +667,7 @@ function applyTime(t) {
   if (curShot !== shot) {
     curShot = shot;
     if (shot === 1) { boy.setPose('sit'); boy.root.position.set(0, 0, 0); boy.root.rotation.y = 0.0; }
-    else { boy.setPose('stand'); boy.root.position.set(0.88, 0, 0.26); boy.root.rotation.y = Math.PI + 0.20; }
+    else { boy.setPose('stand'); boy.root.position.set(0.78, 0, 0.50); boy.root.rotation.y = Math.PI + 0.12; }
   }
   boy.root.position.y = Math.sin(t * 2.1) * 0.012;
   boy.head.rotation.x = (shot === 1 ? 0.045 : -0.14) + Math.sin(t * 1.5) * 0.028;
@@ -688,15 +690,15 @@ function applyTime(t) {
     }
     fireLight.intensity = 700 + 170 * Math.sin(t * 15.0) + 110 * Math.sin(t * 8.6 + 1.2);
     for (let i = 0; i < puffs.length; i++) {
-      const p = ((t * 0.135 + i / puffs.length) % 1 + 1) % 1;
+      const p = ((t * 0.125 + i / puffs.length) % 1 + 1) % 1;
       const ang = i * 2.399;
       const puff = puffs[i];
-      const fade = smooth(0, 0.08, p) * (1 - smooth(0.70, 1.0, p));
-      const sc = (0.9 + 11.5 * Math.pow(p, 0.92)) * fade;
+      const fade = smooth(0, 0.07, p) * (1 - smooth(0.72, 1.0, p));
+      const sc = (0.7 + 8.2 * Math.pow(p, 0.9)) * fade;
       puff.position.set(
-        FIRE_W.x - 16 * p * p + 1.6 * p + 0.9 * Math.sin(ang + p * 4.0),
-        FIRE_W.y + 1.0 + 30 * Math.pow(p, 1.12),
-        FIRE_W.z + 2.0 + 2.4 * Math.cos(ang + p * 3.0) + p * 5.0
+        FIRE_W.x - 11 * p * p + 1.2 * p + 0.8 * Math.sin(ang + p * 4.0),
+        FIRE_W.y + 0.6 + 26 * Math.pow(p, 1.12),
+        FIRE_W.z + 1.4 + 1.8 * Math.cos(ang + p * 3.0) + p * 4.0
       );
       puff.scale.set(sc, sc * 0.92, sc);
       puff.visible = sc > 0.02;
