@@ -315,20 +315,20 @@ function buildWorld() {
 
   // ---- golden balls + boots (instanced) ----
   const goldMat = new THREE.MeshStandardMaterial({ color: 0xffc93c, roughness: 0.18, metalness: 0.95, emissive: 0x3a2400, emissiveIntensity: 0.35 });
-  const ballGeo = new THREE.SphereGeometry(0.062, 18, 14);
+  const ballGeo = new THREE.SphereGeometry(0.072, 18, 14);
   const balls = new THREE.InstancedMesh(ballGeo, goldMat, 16);
   const bootGeo = new THREE.SphereGeometry(0.058, 16, 12);
   const boots = new THREE.InstancedMesh(bootGeo, goldMat, 12);
   balls.frustumCulled = false; boots.frustumCulled = false; scene.add(balls); scene.add(boots);
   const trayPos = {
-    m: { x: -0.95, ballY: 2.42, bootY: 2.72, z: 0.42 },
-    r: { x: 0.95, ballY: 2.42, bootY: 2.72, z: 0.42 },
+    m: { x: -1.28, ballY: 2.36, bootY: 2.64, z: 0.45 },
+    r: { x: 1.28, ballY: 2.36, bootY: 2.64, z: 0.45 },
   };
   function slotPos(who, kind, idx) {
     const tp = trayPos[who]; const cols = 4;
     const col = idx % cols, row = Math.floor(idx / cols);
     const baseY = kind === 'ball' ? tp.ballY : tp.bootY;
-    return [tp.x + (col - 1.5) * 0.15, baseY - row * 0.145, tp.z];
+    return [tp.x + (col - 1.5) * 0.16, baseY - row * 0.155, tp.z];
   }
 
   // ---- water plane ----
@@ -338,8 +338,8 @@ function buildWorld() {
     for (let i = 0; i < 9; i++) { x.beginPath(); x.moveTo(0, i * 30 + 8); for (let px = 0; px <= w; px += 32) x.lineTo(px, i * 30 + 8 + Math.sin(px * 0.06 + i) * 7); x.stroke(); }
   });
   waterTex.wrapS = waterTex.wrapT = THREE.RepeatWrapping; waterTex.repeat.set(6, 5);
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), new THREE.MeshStandardMaterial({ map: waterTex, color: 0x8fd0ff, transparent: true, opacity: 0, roughness: 0.12, metalness: 0.4, emissive: 0x0a2a55, emissiveIntensity: 0.5 }));
-  water.rotation.x = -Math.PI / 2; water.position.set(0, 0.035, 1.6); scene.add(water);
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(34, 24), new THREE.MeshStandardMaterial({ map: waterTex, color: 0x8fd0ff, transparent: true, opacity: 0, roughness: 0.12, metalness: 0.4, emissive: 0x0a2a55, emissiveIntensity: 0.5 }));
+  water.rotation.x = -Math.PI / 2; water.position.set(0, 0.035, 0.5); scene.add(water);
 
   // ---- boat ----
   const boat = new THREE.Group();
@@ -489,11 +489,11 @@ function buildWorld() {
     ronaldo: { p: [1.05, 2.15, 6.3], l: [0.98, 1.35, 0.2], f: 42, mx: 0.08 },
     left: { p: [-1.55, 1.9, 5.8], l: [-1.95, 1.3, -0.35], f: 44, mx: 0.07 },
     right: { p: [1.55, 1.9, 5.8], l: [1.95, 1.3, -0.35], f: 44, mx: 0.07 },
-    ballsM: { p: [-0.42, 2.35, 5.4], l: [-0.9, 1.9, 0.1], f: 44, mx: 0.06 },
-    ballsR: { p: [0.42, 2.35, 5.4], l: [0.9, 1.9, 0.1], f: 44, mx: 0.06 },
-    bootsM: { p: [-0.42, 2.55, 5.6], l: [-0.9, 2.1, 0.1], f: 44, mx: 0.06 },
-    bootsR: { p: [0.42, 2.55, 5.6], l: [0.9, 2.1, 0.1], f: 44, mx: 0.06 },
-    boat: { p: [0.3, 2.0, 7.7], l: [0.5, 1.15, 0.8], f: 44, mx: 0.08 },
+    ballsM: { p: [-0.5, 2.32, 5.2], l: [-1.15, 1.98, 0.1], f: 44, mx: 0.06 },
+    ballsR: { p: [0.5, 2.32, 5.2], l: [1.15, 1.98, 0.1], f: 44, mx: 0.06 },
+    bootsM: { p: [-0.5, 2.5, 5.4], l: [-1.15, 2.18, 0.1], f: 44, mx: 0.06 },
+    bootsR: { p: [0.5, 2.5, 5.4], l: [1.15, 2.18, 0.1], f: 44, mx: 0.06 },
+    boat: { p: [0.35, 1.15, 3.9], l: [0.62, 0.62, 1.0], f: 42, mx: 0.08 },
     water: { p: [0.2, 2.9, 9.2], l: [0.3, 1.1, 0], f: 46, mx: 0.16 },
     crowd_rise: { p: [0, 4.6, 12.4], l: [0, 0.95, 0.6], f: 46, mx: 0.16 },
     crowd: { p: [0, 5.0, 12.2], l: [0, 0.9, 0.7], f: 46, mx: 0.16 },
@@ -662,7 +662,7 @@ function buildWorld() {
             const popTime = POPS[2 + who.indexOf(w)].t + i * POP_GAP;
             const k = easeOutBack(clamp((t - popTime) / 0.22, 0, 1));
             const [x, y, z] = slotPos(w, 'boot', i);
-            setInst(boots, idxBt, x, y + Math.sin(t * 2 + i) * 0.01, z, k * 1.35, k * 0.95, k * 1.05, 0.2);
+            setInst(boots, idxBt, x, y + Math.sin(t * 2 + i) * 0.01, z, k * 1.8, k * 1.2, k * 1.35, 0.2);
           } else resetInst(boots, idxBt);
           idxBt++;
         }
@@ -707,7 +707,7 @@ function buildWorld() {
       const showT = 51.2;
       for (let i = 0; i < crowd.length; i++) {
         const c = crowd[i];
-        const rise = clamp((t - showT - c.row * 0.13) / 0.7, 0, 1);
+        const rise = clamp((t - showT - c.row * 0.19) / 0.8, 0, 1);
         if (rise <= 0) { setInst(fanBody, i, 0, -60, 0, 0.0001, 0.0001, 0.0001); setInst(fanHead, i, 0, -60, 0, 0.0001, 0.0001, 0.0001); continue; }
         const bob = Math.abs(Math.sin(t * 4.2 + c.phase)) * 0.07;
         const y = -0.7 * (1 - easeOut(rise)) + bob;
