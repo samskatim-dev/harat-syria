@@ -1,0 +1,114 @@
+name: arena-messi-cr7-v2-full
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arena-messi-cr7-v2-full
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: ffmpeg (static via pip)
+        run: |
+          python3 -m pip install --quiet imageio-ffmpeg
+          mkdir -p "$RUNNER_TEMP/bin"
+          FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+          ln -sf "$FF" "$RUNNER_TEMP/bin/ffmpeg"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/bin/ffmpeg" -version | head -1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: syntax check
+        run: |
+          set -e
+          for f in app.js audio.js timeline.js scene.js; do cp "arena-messi-cr7/$f" "/tmp/$f.mjs"; node --check "/tmp/$f.mjs"; echo "syntax ok: $f"; done
+
+      - name: install puppeteer-core
+        run: mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null 2>&1 && npm i puppeteer-core@23 >/dev/null 2>&1
+
+      - name: serve repo
+        run: |
+          (cd "$GITHUB_WORKSPACE" && nohup python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/http.log 2>&1 &)
+          sleep 1
+          curl -s -o /dev/null -w "index http %{http_code}\n" "http://127.0.0.1:8123/arena-messi-cr7/index.html"
+          curl -s -o /dev/null -w "font %{http_code}\n" "http://127.0.0.1:8123/zareeba/fonts/Cairo-900.ttf"
+          curl -s -o /dev/null -w "crest_bar %{http_code}\n" "http://127.0.0.1:8123/arena-messi-cr7/assets/crest_bar.webp"
+          curl -s -o /dev/null -w "player_m %{http_code}\n" "http://127.0.0.1:8123/arena-messi-cr7/assets/player_m.webp"
+
+      - name: render frames + offline music/SFX
+        env:
+          BASE_URL: http://127.0.0.1:8123
+          OUT_DIR: /tmp/am_out
+          MAX_FRAMES: '0'
+        run: |
+          set -o pipefail
+          rm -rf /tmp/am_out && mkdir -p /tmp/am_out/frames
+          cp "$GITHUB_WORKSPACE/arena-messi-cr7/tools/render.mjs" /tmp/pt/render.mjs
+          cd /tmp/pt && node render.mjs 2>&1 | tee /tmp/am_out/render.log
+
+      - name: encode full mp4 + light + poster + sheet
+        env:
+          OUT_DIR: /tmp/am_out
+          NAME: arena-messi-cr7-v2-2026-12-31
+          CLIP_SECONDS: '0'
+        run: |
+          set -o pipefail
+          bash "$GITHUB_WORKSPACE/arena-messi-cr7/tools/render.sh" 2>&1 | tee -a /tmp/am_out/render.log
+
+      - name: release assets
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="arena-messi-cr7-v2-2026-12-31"
+          NAME="arena-messi-cr7-v2-2026-12-31"
+          cd /tmp/am_out
+          ls -la
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "ARENA LIVE v2 — final render 2026-12-31" --notes "ARENA LIVE v2: Messi vs Ronaldo, real crests + real player photos, full motion. 1080x1920 30fps ~64s, no voice, on-screen Arabic text + music/SFX."
+          fi
+          for f in "$NAME.mp4" "$NAME-light.mp4" "$NAME-poster.jpg" "$NAME-sheet.jpg" "report.json"; do
+            [ -f "$f" ] || { echo "missing $f"; continue; }
+            for i in 1 2 3; do gh release upload "$TAG" "$f" -R "$GITHUB_REPOSITORY" --clobber && break || sleep 8; done
+          done
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size)"'
+
+      - name: artifact report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-v2-full-report
+          path: |
+            /tmp/am_out/report.json
+            /tmp/am_out/render.log
+          if-no-files-found: ignore
+
+      - name: commit poster, sheet, report
+        if: success()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p arena-messi-cr7/final-v2
+          cp /tmp/am_out/arena-messi-cr7-v2-2026-12-31-poster.jpg arena-messi-cr7/final-v2/poster.jpg 2>/dev/null || true
+          cp /tmp/am_out/arena-messi-cr7-v2-2026-12-31-sheet.jpg arena-messi-cr7/final-v2/sheet.jpg 2>/dev/null || true
+          cp /tmp/am_out/report.json arena-messi-cr7/final-v2/report.json 2>/dev/null || true
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add arena-messi-cr7/final-v2 || true
+          git diff --cached --quiet || git commit -m "arena-messi-cr7 v2: full render poster, sheet, report [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && break || sleep 3; done
+          git push origin main || true
