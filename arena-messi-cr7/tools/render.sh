@@ -17,7 +17,7 @@ ffmpeg -hide_banner -loglevel warning -y -framerate $FPS -start_number 1 -i "$FR
   -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart \
   "$OUT/$NAME.mp4"
 
-probe() { ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,pix_fmt:format=duration,size,bit_rate -of default=nw=1 "$1" | tr '\n' ' '; echo; }
+probe() { if command -v ffprobe >/dev/null; then ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,pix_fmt:format=duration,size,bit_rate -of default=nw=1 "$1" | tr '\n' ' '; echo; else echo "(ffprobe not available) $(stat -c%s "$1") bytes"; fi; }
 echo "MAIN: $(probe "$OUT/$NAME.mp4")"
 
 if [ "${CLIP_SECONDS:-0}" = "0" ]; then
@@ -70,5 +70,5 @@ done
 ffmpeg -hide_banner -loglevel warning -y "${IN[@]}" -filter_complex "${FC}${STACK}xstack=inputs=$n:layout=$LAYOUT:fill=black[o]" -map "[o]" -frames:v 1 -q:v 3 "$OUT/$NAME-sheet.jpg" || true
 
 echo "== audio check =="
-ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels,bit_rate:format=duration -of default=nw=1 "$FULL" | tr '\n' ' '; echo
+if command -v ffprobe >/dev/null; then ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels,bit_rate:format=duration -of default=nw=1 "$FULL" | tr '\n' ' '; echo; fi
 ls -la "$OUT"/*.mp4 "$OUT"/*.jpg "$OUT"/*.gif 2>/dev/null || true
