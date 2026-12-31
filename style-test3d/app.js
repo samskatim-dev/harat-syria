@@ -340,9 +340,9 @@ function buildCharacter() {
 
   // mouth
   const mg = new THREE.Group(); mg.position.set(0, -0.18, 0.43); hc.add(mg); C.mouth = mg;
-  ball(mg, 0.11, M.mouth, [0, 0, 0], [1.42, 0.66, 0.42], 26);
-  const teeth = new THREE.Mesh(new THREE.CapsuleGeometry(0.028, 0.16, 4, 12), M.teeth);
-  teeth.rotation.z = Math.PI / 2; teeth.position.set(0, 0.014, 0.030); teeth.scale.set(1, 1, 0.6); mg.add(teeth);
+  ball(mg, 0.11, M.mouth, [0, 0, 0], [1.34, 0.80, 0.42], 26);
+  const teeth = new THREE.Mesh(new THREE.CapsuleGeometry(0.031, 0.19, 4, 12), M.teeth);
+  teeth.rotation.z = Math.PI / 2; teeth.position.set(0, 0.0, 0.034); teeth.scale.set(1, 1, 0.6); mg.add(teeth);
 
   // ---------- poses
   C.setPose = function (pose) {
@@ -491,7 +491,7 @@ ship.rotation.z = 0.055;
 ship.scale.setScalar(1.10);
 scene.add(ship);
 
-const smokeMats = [std('#3c3c43', 0.95, { emissive: new THREE.Color('#ff7a2a'), emissiveIntensity: 0.10 }), std('#4a4a51', 0.95, { emissive: new THREE.Color('#ff7a2a'), emissiveIntensity: 0.08 }), std('#2f3036', 0.95, { emissive: new THREE.Color('#ff7a2a'), emissiveIntensity: 0.12 })];
+const smokeMats = [std('#33343b', 0.95, { emissive: new THREE.Color('#3a2a22'), emissiveIntensity: 0.18 }), std('#404149', 0.95, { emissive: new THREE.Color('#33251f'), emissiveIntensity: 0.16 }), std('#282930', 0.95, { emissive: new THREE.Color('#3d2c24'), emissiveIntensity: 0.2 })];
 const puffs = [];
 const smokeGeo = new THREE.SphereGeometry(1, 18, 12);
 for (let i = 0; i < 46; i++) {
@@ -667,7 +667,7 @@ function applyTime(t) {
   if (curShot !== shot) {
     curShot = shot;
     if (shot === 1) { boy.setPose('sit'); boy.root.position.set(0, 0, 0); boy.root.rotation.y = 0.0; }
-    else { boy.setPose('stand'); boy.root.position.set(0.95, 0, 0.30); boy.root.rotation.y = Math.PI + 0.18; }
+    else { boy.setPose('stand'); boy.root.position.set(1.03, 0, 0.42); boy.root.rotation.y = Math.PI + 0.20; }
   }
   boy.root.position.y = Math.sin(t * 2.1) * 0.012;
   boy.head.rotation.x = (shot === 1 ? 0.045 : -0.14) + Math.sin(t * 1.5) * 0.028;
@@ -688,7 +688,7 @@ function applyTime(t) {
       const s = 1 + 0.14 * Math.sin(t * 12.5 + i * 2.1) + 0.08 * Math.sin(t * 7.3 + i * 1.3);
       fl[i].scale.set(1 + 0.06 * Math.sin(t * 9 + i), s, 1 + 0.06 * Math.cos(t * 8 + i));
     }
-    fireLight.intensity = 950 + 220 * Math.sin(t * 15.0) + 140 * Math.sin(t * 8.6 + 1.2);
+    fireLight.intensity = 420 + 110 * Math.sin(t * 15.0) + 70 * Math.sin(t * 8.6 + 1.2);
     for (let i = 0; i < puffs.length; i++) {
       const p = ((t * 0.105 + i / puffs.length) % 1 + 1) % 1;
       const ang = i * 2.399;
