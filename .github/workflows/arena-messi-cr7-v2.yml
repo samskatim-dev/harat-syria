@@ -39,15 +39,18 @@ jobs:
           wc -c arena-messi-cr7/index.html arena-messi-cr7/scene.js arena-messi-cr7/tools/fetch_media.py
 
       - name: python deps
-        run: python3 -m pip install --quiet pillow numpy "opencv-python-headless<5"
+        run: python3 -m pip install --quiet pillow numpy "opencv-python-headless<5" imageio-ffmpeg
 
       - name: fetch real crests + player photos
         run: python3 arena-messi-cr7/tools/fetch_media.py
 
-      - name: ffmpeg
+      - name: ffmpeg (static binary via pip)
         run: |
-          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
-          ffmpeg -version | head -1
+          mkdir -p "$RUNNER_TEMP/bin"
+          FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+          ln -sf "$FF" "$RUNNER_TEMP/bin/ffmpeg"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/bin/ffmpeg" -version | head -1
 
       - uses: actions/setup-node@v4
         with:
