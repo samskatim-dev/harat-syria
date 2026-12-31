@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>اختبار الستايل — كرتون 3D «خبايا»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family:'CairoLocal'; src:url('../zareeba/fonts/Cairo-900.ttf') format('truetype'); font-weight:900; font-display:swap; }
+  :root{ --bg:#0d1117; --panel:#151c26; --line:#26303d; --ink:#eef3f8; --dim:#93a3b4; --acc:#ff8a3c; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; }
+  #c{ display:block; width:100%; max-width:420px; aspect-ratio:9/16; height:auto; background:#000; border-radius:16px; box-shadow:0 12px 40px rgba(0,0,0,.55); }
+  body.render{ margin:0; background:#000; overflow:hidden; }
+  body.render #app{ display:none; }
+  body.render #c{ position:fixed; left:0; top:0; width:1080px; height:1920px; max-width:none; border-radius:0; box-shadow:none; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:18px 16px 48px; }
+  .top{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+  .top h1{ font-family:'Lalezar','CairoLocal',sans-serif; font-weight:400; font-size:26px; margin:0; letter-spacing:0; }
+  .tag{ font-size:12px; color:var(--dim); border:1px solid var(--line); padding:5px 10px; border-radius:999px; white-space:nowrap; }
+  .grid{ display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:22px; align-items:start; }
+  @media (max-width:860px){ .grid{ grid-template-columns:1fr; } .col2{ order:2; } }
+  .stage{ display:flex; flex-direction:column; gap:10px; align-items:stretch; }
+  .ctrl{ display:flex; gap:10px; align-items:center; }
+  #playBtn{ flex:0 0 auto; background:var(--acc); color:#1a0e05; border:0; border-radius:999px; padding:11px 20px; font-size:15px; font-weight:700; cursor:pointer; font-family:inherit; }
+  #scrub{ flex:1; accent-color:var(--acc); height:26px; }
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .panel h2{ font-size:15px; margin:0 0 10px; color:var(--ink); font-weight:700; }
+  .panel p{ margin:0 0 10px; color:var(--dim); font-size:13.5px; line-height:1.7; }
+  video{ width:100%; max-width:360px; aspect-ratio:9/16; background:#000; border-radius:14px; display:block; margin:0 auto 12px; }
+  .dl{ display:flex; gap:10px; flex-wrap:wrap; }
+  .dl a{ color:var(--ink); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-size:13px; }
+  .dl a.primary{ background:var(--acc); color:#1a0e05; border-color:transparent; font-weight:700; }
+  img.poster{ width:100%; max-width:360px; border-radius:14px; display:block; margin:0 auto 10px; border:1px solid var(--line); }
+  .hint{ font-size:12px; color:var(--dim); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <div class="wrap">
+    <div class="top">
+      <h1>اختبار الستايل — كرتون 3D «خبايا»</h1>
+      <span class="tag">1080×1920 · 30fps · 7.6 ث</span>
+    </div>
+    <div class="grid">
+      <div class="stage">
+        <canvas id="c" width="1080" height="1920"></canvas>
+        <div class="ctrl">
+          <button id="playBtn">▶ تشغيل</button>
+          <input id="scrub" type="range" min="0" max="7.6" step="0.01" value="0"/>
+        </div>
+        <div class="hint">المعاينة الحيّة (3D بالكود). زر التشغيل يعيد الفيديو من البداية مع الصوت. اسحب الشريط لما يكون واقف لتشوف أي لحظة.</div>
+      </div>
+      <div class="col2">
+        <div class="panel" style="margin-bottom:16px">
+          <h2>الفيديو النهائي (رندر)</h2>
+          <video id="vid" controls playsinline poster="poster.jpg" src="style-test3d.mp4"></video>
+          <div class="dl">
+            <a class="primary" href="style-test3d.mp4" download>تحميل MP4</a>
+            <a href="poster.jpg" target="_blank">البوستر</a>
+            <a href="sheet.jpg" target="_blank">لقطات اللقطات</a>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>اللقطات (Storyboard)</h2>
+          <img class="poster" src="sheet.jpg" alt="sheet" onerror="this.style.display='none'"/>
+          <p>لقطة ١ (0–3.5ث): الصبي على القارب الخشبي — سماء نهار، بحر فيروزي، إضاءة دافئة، كابشن كلمة-كلمة بخط أبيض بحدود سودا (Lalezar).</p>
+          <p>لقطة ٢ (3.5–7.6ث): من ورا ظهره — سفينة بعيدة عم تحترق ودخان أسود كبير، غروب برتقالي، نفس الكابشن.</p>
+          <p>كله مبني بالكود: three.js + WebGL، ضلال ناعمة، عمق ميداني، حبيبات فيلم، وموسيقى/مؤثرات مولّدة بـ WebAudio.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

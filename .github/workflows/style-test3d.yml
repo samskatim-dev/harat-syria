@@ -1,0 +1,127 @@
+name: style-test3d
+
+on:
+  push:
+    paths:
+      - 'style-test3d/index.html'
+      - 'style-test3d/app.js'
+      - 'style-test3d/tools/**'
+      - '.github/workflows/style-test3d.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'shots or render'
+        default: 'render'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: style-test3d
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: install puppeteer-core
+        run: |
+          mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null 2>&1 && npm i puppeteer-core@23 >/dev/null 2>&1
+          cp "$GITHUB_WORKSPACE"/style-test3d/tools/*.mjs /tmp/pt/
+
+      - name: serve repo
+        run: |
+          (cd "$GITHUB_WORKSPACE" && nohup python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/http.log 2>&1 &)
+          sleep 1
+          curl -s -o /dev/null -w "index http %{http_code}\n" http://127.0.0.1:8123/style-test3d/index.html
+          curl -s -o /dev/null -w "app http %{http_code}\n" http://127.0.0.1:8123/style-test3d/app.js
+
+      - name: QA shots
+        if: ${{ github.event.inputs.mode != 'render' }}
+        env:
+          REPO_ROOT: ${{ github.workspace }}
+          BASE_URL: http://127.0.0.1:8123
+          NODE_PATH: /tmp/pt/node_modules
+        run: |
+          set -o pipefail
+          cd /tmp/pt && node shots.mjs 2>&1 | tee /tmp/shots.log
+
+      - name: full render
+        if: ${{ github.event.inputs.mode == 'render' }}
+        env:
+          BASE_URL: http://127.0.0.1:8123
+          NODE_PATH: /tmp/pt/node_modules
+          OUT_DIR: /tmp/st3d_out
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/st3d_out/frames
+          cd /tmp/pt && node render.mjs 2>&1 | tee /tmp/render.log
+
+      - name: encode
+        if: ${{ github.event.inputs.mode == 'render' }}
+        env:
+          OUT_DIR: /tmp/st3d_out
+          DUR: '7.6'
+        run: bash "$GITHUB_WORKSPACE/style-test3d/tools/render.sh"
+
+      - name: release assets
+        if: ${{ github.event.inputs.mode == 'render' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="style-test3d-2026-12-31"
+          cd /tmp/st3d_out
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "style-test3d — 3D cartoon style test (Khabaya)" --notes "1080x1920, 30fps, 7.6s — three.js/WebGL + WebAudio. Style test before any bigger work."
+          fi
+          for f in style-test3d.mp4 style-test3d-light.mp4 poster.jpg sheet.jpg; do
+            for i in 1 2 3; do gh release upload "$TAG" "$f" -R "$GITHUB_REPOSITORY" --clobber && break || sleep 6; done
+          done
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets -jq '.assets[] | "\(.name) \(.size)"'
+
+      - name: upload run logs artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: style-test3d-logs
+          path: |
+            /tmp/shots.log
+            /tmp/render.log
+            /tmp/st3d_out/report.json
+          if-no-files-found: ignore
+
+      - name: commit results
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          MODE="${{ github.event.inputs.mode }}"
+          if [ "$MODE" = "render" ]; then
+            cp /tmp/st3d_out/poster.jpg style-test3d/poster.jpg 2>/dev/null || true
+            cp /tmp/st3d_out/sheet.jpg style-test3d/sheet.jpg 2>/dev/null || true
+            cp /tmp/st3d_out/style-test3d-light.mp4 style-test3d/style-test3d.mp4 2>/dev/null || true
+            cp /tmp/st3d_out/report.json style-test3d/report.json 2>/dev/null || true
+          fi
+          git add style-test3d/shots style-test3d/poster.jpg style-test3d/sheet.jpg style-test3d/style-test3d.mp4 style-test3d/report.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "style-test3d: build outputs [skip ci]" || true
+            for i in 1 2 3; do git pull --rebase origin main && break || sleep 3; done
+            git push origin main || true
+          fi
