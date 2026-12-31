@@ -1,14 +1,37 @@
-// ARENA LIVE — 2D overlay (logo, scoreboard, captions) + preview controls.
-import { DUR, SHOTS, shotIndexAt, scoreInfo, popCounts, clamp, easeOut } from './timeline.js';
-import { scheduleAudio } from './audio.js';
-import { buildWorld, W, H, RTL_FONT } from './scene.js';
+// ARENA LIVE v2 — 2D overlay (logo, animated scoreboard, spring captions, cut transitions) + preview.
+import { DUR, SHOTS, shotIndexAt, scoreInfo, scoreEvents, popCounts, clamp, easeOut, easeOutCubic, easeOutBack } from './timeline.js?v=2';
+import { scheduleAudio } from './audio.js?v=2';
+import { buildWorld, W, H, RTL_FONT } from './scene.js?v=2';
 
-function easeOutBack(x) { x = clamp(x, 0, 1); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+const V = '2';
+const CREST_KEYS = ['bar', 'psg', 'mia', 'arg', 'rm', 'mu', 'juv', 'por', 'ahl'];
+
+function loadImg(src) {
+  return new Promise((res) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => res(null);
+    im.src = src + '?v=' + V;
+  });
+}
+async function loadAssets() {
+  const a = { crests: {}, players: {} };
+  await Promise.all([
+    ...CREST_KEYS.map(async k => { a.crests[k] = await loadImg('./assets/crest_' + k + '.webp'); }),
+    (async () => { a.players.m = await loadImg('./assets/player_m.webp'); })(),
+    (async () => { a.players.r = await loadImg('./assets/player_r.webp'); })(),
+  ]);
+  a.missing = [];
+  for (const k of CREST_KEYS) if (!a.crests[k]) a.missing.push('crest_' + k);
+  if (!a.players.m) a.missing.push('player_m');
+  if (!a.players.r) a.missing.push('player_r');
+  return a;
+}
 
 // =========================================================================
-//  OVERLAY (2D canvas: logo, scoreboard, captions)
+//  OVERLAY (2D canvas)
 // =========================================================================
-function drawLogo(x) {
+function drawLogo(x, t) {
   x.save();
   x.translate(34, 34);
   x.strokeStyle = '#ff8a3c'; x.lineWidth = 7; x.lineJoin = 'round';
@@ -17,6 +40,17 @@ function drawLogo(x) {
   x.fillStyle = '#ffffff'; x.font = '900 40px Arial, sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle';
   x.fillText('ARENA', 62, 28);
   x.fillStyle = '#ff8a3c'; x.font = '900 20px Arial, sans-serif'; x.fillText('L I V E', 64, 58);
+  // sweeping shine over the wordmark
+  const ph = (t % 3.2) / 3.2;
+  if (ph < 0.35) {
+    const k = ph / 0.35;
+    x.save(); x.beginPath(); x.rect(58, 2, 230, 70); x.clip();
+    const gx = 58 + 240 * k;
+    const g = x.createLinearGradient(gx - 40, 0, gx + 40, 0);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.75)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.globalCompositeOperation = 'lighter'; x.fillStyle = g; x.fillRect(58, 2, 230, 70);
+    x.restore();
+  }
   x.restore();
 }
 function roundRect(x, rx, ry, w, h, r) {
@@ -43,38 +77,69 @@ function drawBootIcon(x, cx, cy, r) {
 }
 function drawScoreboard(x, t) {
   const info = scoreInfo(t);
-  const k = easeOut(clamp((t - info.at) / 0.9, 0, 1));
-  const m = Math.round(info.from.m + (info.to.m - info.from.m) * k);
-  const r = Math.round(info.from.r + (info.to.r - info.from.r) * k);
-  const counting = t - info.at < 0.95 && (info.to.m !== info.from.m || info.to.r !== info.from.r);
-  const pulse = counting ? 1 + 0.10 * Math.sin(clamp((t - info.at) / 0.9, 0, 1) * Math.PI) : 1;
+  const dt = t - info.at;
+  const changedM = info.to.m !== info.from.m, changedR = info.to.r !== info.from.r;
+  const counting = dt >= 0 && dt < 1.05 && (changedM || changedR);
+  const k = clamp(dt / 0.92, 0, 1);
+  const ek = easeOutCubic(k);
+  const mF = info.from.m + (info.to.m - info.from.m) * ek;
+  const rF = info.from.r + (info.to.r - info.from.r) * ek;
+  const m = Math.round(mF), r = Math.round(rF);
+  // bounce while the digits roll, then a settle spring
+  const bounce = counting ? 1 + 0.16 * Math.exp(-dt * 2.4) * Math.abs(Math.sin(dt * 16)) : 1;
   const pc = popCounts(t);
+  const pcPrev = popCounts(t - 0.14);
   const cards = [
-    { x: 36, name: 'ميسي', num: m, accent: '#59c8ff', nameCol: '#c9ecff', stats: [pc.m.ball, pc.m.boot], side: 'm' },
-    { x: 566, name: 'رونالدو', num: r, accent: '#ffd23f', nameCol: '#ffeaa0', stats: [pc.r.ball, pc.r.boot], side: 'r' },
+    { x: 36, name: 'ميسي', num: m, delta: info.to.m - info.from.m, accent: '#59c8ff', nameCol: '#c9ecff', stats: [pc.m.ball, pc.m.boot], prevStats: [pcPrev.m.ball, pcPrev.m.boot], side: 'm' },
+    { x: 566, name: 'رونالدو', num: r, delta: info.to.r - info.from.r, accent: '#ffd23f', nameCol: '#ffeaa0', stats: [pc.r.ball, pc.r.boot], prevStats: [pcPrev.r.ball, pcPrev.r.boot], side: 'r' },
   ];
+  const enterK = easeOutBack(clamp(t / 0.6, 0, 1));
   for (const c of cards) {
+    const dy = -86 * (1 - enterK);
+    x.save(); x.globalAlpha = clamp(t / 0.25, 0, 1); x.translate(0, dy);
     roundRect(x, c.x, 96, 478, 170, 22);
-    x.fillStyle = 'rgba(7,12,28,0.74)'; x.fill();
+    x.fillStyle = 'rgba(7,12,28,0.76)'; x.fill();
     x.strokeStyle = 'rgba(255,255,255,0.16)'; x.lineWidth = 3; x.stroke();
     x.save(); roundRect(x, c.x, 96, 478, 170, 22); x.clip();
     x.fillStyle = c.accent; x.fillRect(c.x, 96, 478, 9);
+    if (counting && c.delta > 0) { // glowing top bar while counting
+      x.globalAlpha = 0.35 + 0.5 * Math.exp(-dt * 2);
+      x.fillStyle = '#fff6c8'; x.fillRect(c.x, 96, 478, 9);
+      x.globalAlpha = 1;
+    }
     x.restore();
     x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillStyle = c.nameCol; x.font = `800 42px ${RTL_FONT}`;
-    x.fillText(c.name, c.x + 239, 112);
+    x.fillText(c.name, c.x + 239, 122);
     const hasStats = c.stats[0] > 0 || c.stats[1] > 0;
-    x.save(); x.translate(c.x + 239, hasStats ? 184 : 192); x.scale(pulse, pulse);
-    x.fillStyle = '#ffffff'; x.font = hasStats ? '900 64px Arial, sans-serif' : '900 80px Arial, sans-serif';
+    const numY = hasStats ? 178 : 194;
+    x.save(); x.translate(c.x + 239, numY); x.scale(bounce, bounce);
+    x.fillStyle = '#ffffff'; x.font = hasStats ? '900 78px Arial, sans-serif' : '900 92px Arial, sans-serif';
+    if (counting && c.delta > 0) { x.shadowColor = c.accent; x.shadowBlur = 26 * Math.exp(-dt * 2); }
     x.strokeStyle = 'rgba(0,0,0,0.55)'; x.lineWidth = 8; x.lineJoin = 'round';
     x.strokeText(String(c.num), 0, 0); x.fillText(String(c.num), 0, 0);
     x.restore();
+    // "+N" delta chip rising and fading
+    if (c.delta > 0 && dt >= 0 && dt < 1.25) {
+      const dd = dt / 1.25;
+      x.save(); x.globalAlpha = (1 - dd) * clamp(dt / 0.08, 0, 1);
+      x.font = '900 48px Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      const tx = c.x + 239 + 122, ty = numY - 34 - 36 * dd;
+      x.lineWidth = 9; x.strokeStyle = 'rgba(0,0,0,0.75)'; x.lineJoin = 'round'; x.strokeText('+' + c.delta, tx, ty);
+      x.fillStyle = c.accent; x.fillText('+' + c.delta, tx, ty);
+      x.restore();
+    }
     if (hasStats) {
       x.font = '900 30px Arial, sans-serif'; x.fillStyle = '#fff'; x.textAlign = 'left'; x.textBaseline = 'middle';
-      const by = 232, bx = c.x + 152;
-      drawBallIcon(x, bx, by, 13); x.fillText(String(c.stats[0]), bx + 20, by + 1);
-      drawBootIcon(x, bx + 96, by, 12); x.fillText(String(c.stats[1]), bx + 116, by + 1);
+      const by = 236, bx = c.x + 152;
+      const bPop = c.stats[0] > c.prevStats[0] ? 1.5 : 1;
+      const tPop = c.stats[1] > c.prevStats[1] ? 1.5 : 1;
+      x.save(); x.translate(bx, by); x.scale(bPop, bPop); drawBallIcon(x, 0, 0, 13); x.restore();
+      x.fillText(String(c.stats[0]), bx + 20, by + 1);
+      x.save(); x.translate(bx + 96, by); x.scale(tPop, tPop); drawBootIcon(x, 0, 0, 12); x.restore();
+      x.fillText(String(c.stats[1]), bx + 116, by + 1);
     }
+    x.restore();
   }
 }
 function fitFont(x, text, maxW, size, weight) {
@@ -83,21 +148,21 @@ function fitFont(x, text, maxW, size, weight) {
   return s;
 }
 function drawCaption(x, t, shot) {
-  const age = t - shot.s;
-  if (age < 0) return;
-  const lines = shot.lines;
-  const n = lines.length;
-  const a = clamp(age / 0.16, 0, 1);
-  const sc = 0.84 + 0.16 * easeOutBack(clamp(age / 0.34, 0, 1));
-  const baseY = 344;
-  const lineH = n === 1 ? 0 : 114;
+  const lines = shot.lines; const n = lines.length;
+  const baseY = n === 1 ? (shot.sub ? 322 : 350) : (shot.sub ? 268 : 318);
+  const lineH = n === 1 ? 0 : 112;
   for (let i = 0; i < n; i++) {
+    const a0 = shot.s + i * 0.10;
+    const age = t - a0; if (age < 0) continue;
     const [txt, style] = lines[i];
     const size = fitFont(x, txt, 992, 102, 900);
-    const y = baseY + i * Math.max(lineH, size * 0.98);
+    const alpha = clamp(age / 0.13, 0, 1);
+    const sc = 0.70 + 0.30 * easeOutBack(clamp(age / 0.36, 0, 1)) + 0.02 * Math.exp(-age * 6) * Math.sin(age * 22);
+    const tilt = (i === 0 ? 1 : -1) * 0.075 * (1 - easeOut(clamp(age / 0.34, 0, 1)));
+    const y = baseY + i * Math.max(lineH, size * 0.98) + Math.sin(t * 2.2 + i) * 2;
     x.save();
-    x.globalAlpha = a;
-    x.translate(540, y); x.scale(sc, sc);
+    x.globalAlpha = alpha;
+    x.translate(540, y); x.rotate(tilt); x.scale(sc, sc);
     x.textAlign = 'center'; x.textBaseline = 'middle';
     x.font = `900 ${size}px ${RTL_FONT}`;
     x.lineJoin = 'round'; x.lineWidth = size * 0.19; x.strokeStyle = 'rgba(8,8,14,0.96)';
@@ -109,13 +174,60 @@ function drawCaption(x, t, shot) {
     x.restore();
   }
   if (shot.sub) {
-    const sz = fitFont(x, shot.sub, 900, 54, 800);
-    x.save(); x.globalAlpha = a;
-    x.translate(540, baseY + n * 114 + 34); x.scale(sc, sc);
-    x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${sz}px ${RTL_FONT}`;
-    x.lineJoin = 'round'; x.lineWidth = sz * 0.2; x.strokeStyle = 'rgba(8,8,14,0.95)'; x.strokeText(shot.sub, 0, 0);
-    x.fillStyle = '#ffffff'; x.fillText(shot.sub, 0, 0);
-    x.restore();
+    const a0 = shot.s + n * 0.10 + 0.08;
+    const age = t - a0;
+    if (age >= 0) {
+      const alpha = clamp(age / 0.15, 0, 1);
+      const sc = 0.75 + 0.25 * easeOutBack(clamp(age / 0.4, 0, 1));
+      const sz = fitFont(x, shot.sub, 900, 54, 800);
+      x.save(); x.globalAlpha = alpha;
+      x.translate(540, baseY + n * 112 + 46); x.scale(sc, sc);
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${sz}px ${RTL_FONT}`;
+      x.lineJoin = 'round'; x.lineWidth = sz * 0.2; x.strokeStyle = 'rgba(8,8,14,0.95)';
+      x.strokeText(shot.sub, 0, 0);
+      x.fillStyle = '#e8f2ff'; x.fillText(shot.sub, 0, 0);
+      x.restore();
+    }
+  }
+}
+function drawCut(x, t, si, shot) {
+  if (si === 0) {
+    const a = 1 - clamp(t / 0.55, 0, 1);
+    if (a > 0) {
+      x.save(); x.globalCompositeOperation = 'lighter';
+      x.fillStyle = `rgba(255,240,205,${0.5 * a * a})`; x.fillRect(0, 0, W, H);
+      // gold speed lines from the centre
+      x.translate(W / 2, H * 0.45);
+      for (let i = 0; i < 26; i++) {
+        const ang = (i / 26) * Math.PI * 2 + 0.2;
+        const r0 = 160 + (1 - a) * 900, r1 = r0 + 280 * a + 60;
+        x.strokeStyle = `rgba(255,230,160,${0.5 * a})`; x.lineWidth = 5 + (i % 3) * 2;
+        x.beginPath(); x.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0); x.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1); x.stroke();
+      }
+      x.restore();
+    }
+    return;
+  }
+  const dt = t - shot.s;
+  if (dt < 0.36) {
+    const p = dt / 0.36;
+    x.save(); x.globalCompositeOperation = 'lighter';
+    const a = Math.pow(1 - p, 2);
+    x.fillStyle = `rgba(255,238,196,${0.40 * a})`; x.fillRect(0, 0, W, H);
+    const cx = -300 + (W + 600) * easeOut(p);
+    x.save(); x.translate(cx, H * 0.5); x.rotate(-0.30);
+    const grd = x.createLinearGradient(-280, 0, 280, 0);
+    grd.addColorStop(0, 'rgba(255,180,40,0)'); grd.addColorStop(0.32, 'rgba(255,206,80,0.55)');
+    grd.addColorStop(0.5, 'rgba(255,252,236,0.95)'); grd.addColorStop(0.68, 'rgba(255,206,80,0.55)'); grd.addColorStop(1, 'rgba(255,180,40,0)');
+    x.fillStyle = grd; x.fillRect(-280, -H, 560, H * 2);
+    for (let i = 0; i < 16; i++) {
+      const yy = -H * 0.5 + ((i * 379) % H);
+      const xx = -190 + Math.sin(i * 2.3) * 130;
+      const rr = 4 + (i % 4) * 3.5;
+      x.fillStyle = `rgba(255,248,210,${(1 - p) * 0.9})`;
+      x.beginPath(); x.arc(xx, yy, rr, 0, 6.3); x.fill();
+    }
+    x.restore(); x.restore();
   }
 }
 function drawOverlay(x, t) {
@@ -123,9 +235,14 @@ function drawOverlay(x, t) {
   vg.addColorStop(0, 'rgba(4,6,18,0.55)'); vg.addColorStop(0.75, 'rgba(4,6,18,0.18)'); vg.addColorStop(1, 'rgba(4,6,18,0)');
   x.fillStyle = vg; x.fillRect(0, 0, W, 560);
   const si = shotIndexAt(t), shot = SHOTS[si];
-  drawLogo(x);
+  drawLogo(x, t);
   drawScoreboard(x, t);
   drawCaption(x, t, shot);
+  drawCut(x, t, si, shot);
+  // bottom shade for UI safe area
+  const bg = x.createLinearGradient(0, H - 260, 0, H);
+  bg.addColorStop(0, 'rgba(0,0,0,0)'); bg.addColorStop(1, 'rgba(0,0,0,0.42)');
+  x.fillStyle = bg; x.fillRect(0, H - 260, W, 260);
 }
 
 // =========================================================================
@@ -133,14 +250,15 @@ function drawOverlay(x, t) {
 // =========================================================================
 export async function boot(canvas, loadEl) {
   const ctx = canvas.getContext('2d');
-  try {
-    await Promise.all([
-      document.fonts.load('900 100px Cairo'), document.fonts.load('800 44px Cairo'),
-      document.fonts.load('900 100px CairoLocal'),
-    ]);
-  } catch (e) { }
+  const fonts = Promise.all([
+    document.fonts.load('900 100px Cairo').catch(() => { }),
+    document.fonts.load('800 44px Cairo').catch(() => { }),
+    document.fonts.load('900 100px CairoLocal').catch(() => { }),
+  ]);
+  const assets = await loadAssets();
+  await fonts;
   await document.fonts.ready.catch(() => { });
-  const world = buildWorld();
+  const world = buildWorld(assets);
   let curT = 0;
   function renderFrame(t) {
     t = clamp(t, 0, DUR);
@@ -151,13 +269,14 @@ export async function boot(canvas, loadEl) {
   }
   window.__seek = (t) => { curT = t; renderFrame(t); };
   window.__probe = (t) => { renderFrame(t); return { t, shot: SHOTS[shotIndexAt(t)].cam }; };
-  window.__diag = () => ({ calls: world.renderer.info.render.calls, tris: world.renderer.info.render.triangles, size: [W, H] });
+  window.__diag = () => ({ calls: world.renderer.info.render.calls, tris: world.renderer.info.render.triangles, size: [W, H], missing: assets.missing });
   window.ARENA_DUR = DUR;
 
-  window.__offlineAudio = async () => {
+  window.__offlineAudio = async (seconds) => {
+    const dur = (seconds && seconds > 0) ? Math.min(seconds, DUR) : DUR;
     const sr = 48000;
-    const oac = new OfflineAudioContext(2, Math.ceil(sr * (DUR + 0.3)), sr);
-    const ev = scheduleAudio(oac, oac.destination, 0, 0);
+    const oac = new OfflineAudioContext(2, Math.ceil(sr * (dur + 0.3)), sr);
+    const ev = scheduleAudio(oac, oac.destination, 0, 0, dur);
     const buf = await oac.startRendering();
     const L = buf.getChannelData(0), R = buf.getChannelData(1), n = L.length;
     let peak = 0; for (let i = 0; i < n; i++) { const a = Math.max(Math.abs(L[i]), Math.abs(R[i])); if (a > peak) peak = a; }
@@ -186,7 +305,7 @@ export async function boot(canvas, loadEl) {
       if (actx.state === 'suspended') actx.resume();
       stopAudio();
       liveGain = actx.createGain(); liveGain.connect(actx.destination);
-      scheduleAudio(actx, liveGain, actx.currentTime + 0.1, from);
+      scheduleAudio(actx, liveGain, actx.currentTime + 0.1, from, 0);
     } catch (e) { }
   }
   function fmt(t) { const m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ':' + (s < 10 ? '0' : '') + s; }

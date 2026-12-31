@@ -1,4 +1,4 @@
-// arena-messi-cr7: final frame-by-frame render + offline music/SFX track.
+// arena-messi-cr7 v2: frame-by-frame render + offline music/SFX track. Runs in GitHub Actions.
 import fs from 'node:fs';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
@@ -9,6 +9,7 @@ const FRAMES = path.join(OUT, 'frames');
 const FPS = 30;
 const JPEG_Q = 0.95;
 const MAX_FRAMES = parseInt(process.env.MAX_FRAMES || '0', 10);
+const CLIP = parseFloat(process.env.CLIP_SECONDS || '0');
 
 function chromePath() {
   for (const p of ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium-browser', '/usr/bin/chromium', '/opt/google/chrome/chrome']) {
@@ -38,21 +39,23 @@ page.on('console', m => { if (m.type() === 'error') consoleErrors.push('console:
 page.on('pageerror', e => consoleErrors.push('pageerror: ' + String(e.message || e).slice(0, 400)));
 
 const t0 = Date.now();
-await page.goto(BASE + '/arena-messi-cr7/index.html', { waitUntil: 'load', timeout: 240000 });
+await page.goto(BASE + '/arena-messi-cr7/index.html?v=2', { waitUntil: 'load', timeout: 240000 });
 await page.waitForFunction('window.__ready === true', { timeout: 300000 });
 report.bootMs = Date.now() - t0;
 report.diag = await page.evaluate(() => window.__diag && window.__diag());
-const DUR = Number(await page.evaluate(() => (window.ARENA_DUR) || 64.0));
-if (!isFinite(DUR) || DUR < 5) throw new Error('bad duration: ' + DUR);
+const FULL = Number(await page.evaluate(() => (window.ARENA_DUR) || 64.0));
+const DUR = CLIP > 0 ? Math.min(CLIP, FULL) : FULL;
+if (!isFinite(DUR) || DUR < 2) throw new Error('bad duration: ' + DUR);
 report.duration = DUR;
+report.clip = CLIP > 0;
 
 report.probes = {};
-for (const tt of [0.5, DUR * 0.3, DUR * 0.55, DUR - 1.0]) {
+for (const tt of [0.3, DUR * 0.3, DUR * 0.55, DUR - 0.5]) {
   report.probes[tt.toFixed(2)] = await page.evaluate(t => window.__probe(t), tt);
 }
 
-log('rendering music + SFX offline');
-const sfx = await page.evaluate(async () => await window.__offlineAudio());
+log('rendering music + SFX offline', DUR);
+const sfx = await page.evaluate(async (sec) => await window.__offlineAudio(sec), CLIP > 0 ? DUR : 0);
 fs.writeFileSync(path.join(OUT, 'music_sfx.wav'), Buffer.from(sfx.b64, 'base64'));
 delete sfx.b64;
 report.sfx = sfx;
@@ -86,7 +89,7 @@ for (let i = 0; i < N; i++) {
   if (buf.length < 4000) blank++;
   minBytes = Math.min(minBytes, buf.length); maxBytes = Math.max(maxBytes, buf.length); sumBytes += buf.length;
   fs.writeFileSync(path.join(FRAMES, 'f_' + String(i + 1).padStart(5, '0') + '.jpg'), buf);
-  if (i === 0 || i % 60 === 0 || i === N - 1) {
+  if (i === 0 || i % 30 === 0 || i === N - 1) {
     const el = (Date.now() - started) / 1000;
     log('frame', i + 1, '/', N, 't=' + t.toFixed(2), 'ms/frame=' + (el * 1000 / (i + 1)).toFixed(0), 'eta=' + Math.round(el / (i + 1) * (N - i - 1)) + 's');
   }

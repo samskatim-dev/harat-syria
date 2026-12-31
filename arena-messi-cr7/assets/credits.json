@@ -1,0 +1,163 @@
+{
+ "crests": {
+  "bar": {
+   "file": "football-zero/logos/barcelona.png",
+   "source": "repo asset (Wikimedia crest)",
+   "size": [
+    395,
+    400
+   ]
+  },
+  "rm": {
+   "file": "football-zero/logos/realmadrid.png",
+   "source": "repo asset (Wikimedia crest)",
+   "size": [
+    304,
+    400
+   ]
+  },
+  "mu": {
+   "file": "football-zero/logos/manutd.png",
+   "source": "repo asset (Wikimedia crest)",
+   "size": [
+    394,
+    400
+   ]
+  },
+  "juv": {
+   "file": "football-zero/logos/juventus.png",
+   "source": "repo asset (Wikimedia crest)",
+   "size": [
+    262,
+    400
+   ]
+  },
+  "psg": {
+   "label": "Paris Saint-Germain FC",
+   "file": "File:Paris Saint-Germain F.C..svg",
+   "artist": "Paris Saint-Germain Football Club",
+   "license": "PD",
+   "license_url": "",
+   "source": "https://en.wikipedia.org/wiki/File:Paris_Saint-Germain_F.C..svg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a7/Paris_Saint-Germain_F.C..svg/960px-Paris_Saint-Germain_F.C..svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "size": [
+    400,
+    400
+   ]
+  },
+  "mia": {
+   "label": "Inter Miami CF",
+   "file": "File:Inter Miami CF logo.svg",
+   "artist": "Inter Miami CF",
+   "license": "Fair use",
+   "license_url": "",
+   "source": "https://en.wikipedia.org/wiki/File:Inter_Miami_CF_logo.svg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5c/Inter_Miami_CF_logo.svg/960px-Inter_Miami_CF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "size": [
+    400,
+    400
+   ]
+  },
+  "arg": {
+   "label": "Argentina national football team",
+   "file": "File:Argentina national football team logo.svg",
+   "artist": "The logo may be obtained from Argentina national football team.",
+   "license": "Fair use",
+   "license_url": "",
+   "source": "https://en.wikipedia.org/wiki/File:Argentina_national_football_team_logo.svg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c1/Argentina_national_football_team_logo.svg/960px-Argentina_national_football_team_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "size": [
+    261,
+    400
+   ]
+  },
+  "por": {
+   "label": "Portugal national football team",
+   "file": "File:Portugal national football team logo.svg",
+   "artist": "Portuguese Football Federation",
+   "license": "Fair use",
+   "license_url": "",
+   "source": "https://en.wikipedia.org/wiki/File:Portugal_national_football_team_logo.svg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e4/Portugal_national_football_team_logo.svg/960px-Portugal_national_football_team_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "size": [
+    306,
+    400
+   ]
+  },
+  "nas": {
+   "label": "Al-Nassr FC",
+   "file": "File:Nassr FC Logo.svg",
+   "artist": "Al Nassr FC",
+   "license": "Public domain",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Nassr_FC_Logo.svg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Nassr_FC_Logo.svg/960px-Nassr_FC_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "size": [
+    400,
+    400
+   ]
+  },
+  "ahl": {
+   "label": "Al-Ahli Saudi FC",
+   "file": "File:Al Ahli Saudi FC logo.svg",
+   "artist": "https://en.alahlifc.sa/",
+   "license": "Fair use",
+   "license_url": "",
+   "source": "https://en.wikipedia.org/wiki/File:Al_Ahli_Saudi_FC_logo.svg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/Al_Ahli_Saudi_FC_logo.svg/960px-Al_Ahli_Saudi_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "size": [
+    355,
+    400
+   ]
+  }
+ },
+ "players": {
+  "m": {
+   "label": "Lionel Messi",
+   "file": "File:Leo Messi Argentina v Egypt 7 July 2026-1.jpg",
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/1280px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop_box": [
+    141,
+    76,
+    1139,
+    1074
+   ],
+   "orig": [
+    1280,
+    1920
+   ],
+   "size": [
+    720,
+    720
+   ]
+  },
+  "r": {
+   "label": "Cristiano Ronaldo",
+   "file": "File:Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg",
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg",
+   "source_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/1280px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "crop_box": [
+    141,
+    76,
+    1139,
+    1074
+   ],
+   "orig": [
+    1280,
+    1919
+   ],
+   "size": [
+    720,
+    720
+   ]
+  }
+ },
+ "when": "2026-12-31T18:03:08Z"
+}

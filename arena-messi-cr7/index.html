@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ARENA LIVE — ميسي × رونالدو | معاينة</title>
+<title>ARENA LIVE v2 — ميسي × رونالدو | معاينة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@
 </div>
 <div id="load">جاري التحميل…</div>
 <script type="module">
-  import { boot } from './app.js';
+  import { boot } from './app.js?v=2';
   const c = document.getElementById('c'), l = document.getElementById('load');
   boot(c, l).catch(function (e) {
     if (l) { l.style.display = 'flex'; l.textContent = 'خطأ: ' + (e && e.message ? e.message : e); }
