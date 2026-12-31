@@ -1,0 +1,22 @@
+{
+ "when": "2026-12-31T07:33:14.329Z",
+ "duration": 7.6,
+ "fps": 30,
+ "frames": 228,
+ "diag": {
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "three": "160",
+  "fontsLalezar": true,
+  "errors": []
+ },
+ "errors": [
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "framesBytes": [],
+ "captureSec": 148,
+ "audioPeak": 0.64,
+ "finishedAt": "2026-12-31T07:35:42.123Z"
+}
