@@ -48,8 +48,8 @@ def yt_attempt(args, dl_args, url, outdir, idx):
     files = [p for p in d.glob('v.*') if p.suffix.lower() in ('.mp4', '.mkv', '.webm') and p.stat().st_size > 10000]
     if r.returncode == 0 and files:
         f = max(files, key=lambda p: p.stat().st_size)
-        return f, 'ok', tail[-600:]
-    return None, f'rc={r.returncode}', tail[-600:]
+        return f, 'ok', tail[-1500:]
+    return None, f'rc={r.returncode}', tail[-1500:]
 
 
 def main():
@@ -160,8 +160,18 @@ def main():
         note = f"نزّل فيديو يوتيوب{title_part}{dur_part} وحوّلناه 1080×1920 (٥ ث) — الطريقة: {yt_label}."
         extra = {'الإصدار': ver, 'يوتيوب': 'نجح', 'الطريقة': yt_label, 'JS': js_info}
     else:
-        note = f"نزّل من {src_host} وحوّلناه 1080×1920 (٥ ث). يوتيوب: فشل — {last_err}"
-        extra = {'الإصدار': ver, 'المصدر': src_host, 'يوتيوب': 'فشل', 'JS': js_info}
+        all_log = '\n'.join(attempts_log)
+        if 'Sign in to confirm' in all_log:
+            why = 'انمنع — YouTube ردّ «Sign in to confirm you’re not a bot» على IP سيرفر GitHub (جربنا Deno+Node وكل العملاء)'
+            yt_state = 'انمنع (bot check)'
+        elif 'This video is unavailable' in all_log:
+            why = 'الفيديوهات ما كانت متاحة من السيرفر'
+            yt_state = 'فشل'
+        else:
+            why = last_err or 'فشل'
+            yt_state = 'فشل'
+        note = f"نزّل من {src_host} وحوّلناه 1080×1920 (٥ ث). يوتيوب: {why}"
+        extra = {'الإصدار': ver, 'المصدر': src_host, 'يوتيوب': yt_state, 'JS': js_info, 'المحاولات': str(len(attempts_log))}
 
     common.emit(TID, True, NAME, CAT, WHAT, note,
                 media=[{'type': 'video', 'file': 'yt-dlp.mp4', 'poster': 'yt-dlp.jpg'}],
