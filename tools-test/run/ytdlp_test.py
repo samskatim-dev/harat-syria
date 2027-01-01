@@ -7,8 +7,11 @@ NAME = 'yt-dlp'
 CAT = 'تنزيل فيديو'
 WHAT = 'تنزيل فيديو/صوت من مئات المواقع بأمر واحد — Unlicense.'
 
-# youtube-dl classic 10s test video (public, short, stable)
-YT_URL = 'https://www.youtube.com/watch?v=BaW_jenozKc'
+# Short public YouTube videos to test (first one that works wins)
+YT_TARGETS = [
+    ('Me at the zoo', 'https://www.youtube.com/watch?v=jNQXAC9IVRw', []),
+    ('Big Buck Bunny', 'https://www.youtube.com/watch?v=aqz-KE-bpKQ', ['--download-sections', '*0-10']),
+]
 
 
 def ver_of(cmd):
@@ -20,14 +23,23 @@ def ver_of(cmd):
         return ''
 
 
-def yt_attempt(label, args, outdir, idx):
+def short_err(tail):
+    lines = [l.strip() for l in (tail or '').splitlines() if l.strip()]
+    for l in reversed(lines):
+        low = l.lower()
+        if 'error' in low or 'unavailable' in low or 'bot' in low or 'sign in' in low:
+            return l[-180:]
+    return lines[-1][-180:] if lines else ''
+
+
+def yt_attempt(args, dl_args, url, outdir, idx):
     d = outdir / f'attempt{idx}'
     if d.exists():
         shutil.rmtree(d)
     d.mkdir(parents=True, exist_ok=True)
     cmd = ['yt-dlp', '--no-playlist', '--no-progress', '--socket-timeout', '20',
            '-f', 'bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720][ext=mp4]/b[height<=720]/b',
-           '--merge-output-format', 'mp4', '-o', str(d / 'v.%(ext)s')] + args + [YT_URL]
+           '--merge-output-format', 'mp4', '-o', str(d / 'v.%(ext)s')] + args + dl_args + [url]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=150)
     except subprocess.TimeoutExpired:
@@ -69,25 +81,30 @@ def main():
     yt_file = None
     yt_label = None
     yt_args = None
+    yt_url = None
     last_err = ''
-    for i, (label, args) in enumerate(strategies, 1):
-        f, status, tail = yt_attempt(label, args, out, i)
-        line = f'[{i}/{len(strategies)}] {label}: {status}'
-        attempts_log.append(line + ('\n' + tail if tail else ''))
-        print('[YT-TRY] ' + line + (' :: ' + tail[-300:].replace('\n', ' | ') if tail else ''), flush=True)
-        if f is not None:
-            yt_file, yt_label, yt_args = f, label, args
+    idx = 0
+    for tname, url, dl_args in YT_TARGETS:
+        for label, args in strategies:
+            idx += 1
+            f, status, tail = yt_attempt(args, dl_args, url, out, idx)
+            line = f'[{idx}] {tname} | {label}: {status}'
+            attempts_log.append(line + ('\n' + tail if tail else ''))
+            print('[YT-TRY] ' + line + (' :: ' + tail[-260:].replace('\n', ' | ') if tail else ''), flush=True)
+            if f is not None:
+                yt_file, yt_label, yt_args, yt_url = f, label, args, url
+                break
+            if tail:
+                last_err = short_err(tail)
+        if yt_file is not None:
             break
-        # keep the most informative error (prefer non-empty tail)
-        if tail:
-            last_err = tail.replace('\n', ' ')[-220:]
 
     yt_title = ''
     yt_dur = ''
     if yt_file is not None:
         try:
             mr = subprocess.run(['yt-dlp', '--skip-download', '--no-playlist', '--print',
-                                 '%(title)s|%(duration_string)s'] + yt_args + [YT_URL],
+                                 '%(title)s|%(duration_string)s'] + yt_args + [yt_url],
                                 capture_output=True, text=True, timeout=120)
             if mr.returncode == 0 and mr.stdout.strip():
                 parts = mr.stdout.strip().splitlines()[0].split('|')
@@ -136,7 +153,7 @@ def main():
         note = f"نزّل فيديو يوتيوب{title_part}{dur_part} وحوّلناه 1080×1920 (٥ ث) — الطريقة: {yt_label}."
         extra = {'الإصدار': ver, 'يوتيوب': 'نجح', 'الطريقة': yt_label, 'JS': js_info}
     else:
-        note = f"نزّل من {src_host} وحوّلناه 1080×1920 (٥ ث). يوتيوب: فشل — {last_err[:160]}"
+        note = f"نزّل من {src_host} وحوّلناه 1080×1920 (٥ ث). يوتيوب: فشل — {last_err}"
         extra = {'الإصدار': ver, 'المصدر': src_host, 'يوتيوب': 'فشل', 'JS': js_info}
 
     common.emit(TID, True, NAME, CAT, WHAT, note,
