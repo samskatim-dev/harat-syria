@@ -270,7 +270,7 @@
     "category": "تنزيل فيديو",
     "what": "تنزيل فيديو/صوت من مئات المواقع بأمر واحد — Unlicense.",
     "ok": true,
-    "note": "نزّل من test-videos.co.uk وحوّلناه 1080×1920 (٥ ث). يوتيوب: فشل — outube] BaW_jenozKc: This video is unavailable  [youtube] Extracting URL: https://www.youtube.com/watch?v=BaW_jenozKc [youtube] BaW_jenozKc: Downloading webpage",
+    "note": "نزّل من test-videos.co.uk وحوّلناه 1080×1920 (٥ ث). يوتيوب: فشل — to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies",
     "media": [
       {
         "type": "video",
@@ -284,6 +284,6 @@
       "يوتيوب": "فشل",
       "JS": "node v22.24.0 · deno deno 2.9.10 (stable, release, x86_64-unknown-linux-gnu)"
     },
-    "seconds": 12.7
+    "seconds": 31.2
   }
 ]
