@@ -171,7 +171,7 @@ jobs:
               .replace('{{RENDER_SECONDS}}', rt)
               .replace('{{LINT}}', f"{lint.get('errorCount','?')} errors / {lint.get('warningCount','?')} warnings")
               .replace('{{RUN_URL}}', run_url)
-              .replace('{{DATE}}', datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')))
+              .replace('{{DATE}}', datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')))
           (root/'index.html').write_text(html, encoding='utf-8')
           PY
           git config user.name "github-actions[bot]"
@@ -191,19 +191,21 @@ jobs:
           root = pathlib.Path('hf-test')
           s = json.loads((root/'stats.json').read_text())
           v = s['video']; a = s['audio']; f = s['format']
-          notes = f"""HyperFrames CLI test render - 1080x1920, 8 s, Arabic kinetic typography (Lalezar + Cairo), gradient background, wipe transitions, music + SFX generated with ffmpeg.
-
-- HyperFrames version: {s['tags'].get('hyperframes_version','?')}
-- Node: 22 (GitHub Actions ubuntu-latest)
-- Resolution: {v['width']}x{v['height']} @ {v['r_frame_rate']} fps, {v['nb_frames']} frames, {v['codec_name']} ({v['pix_fmt']})
-- Duration: {float(f['duration']):.2f} s, size {int(f['size'])/1048576:.2f} MB, video bitrate {float(v.get('bit_rate') or 0)/1e6:.2f} Mbps
-- Audio: {a.get('codec_name')} {a.get('sample_rate')} Hz {a.get('channels')} ch
-- Render time: {s['render_seconds']} s
-- Lint: {s['lint']}
-- Preview page: https://samskatim-dev.github.io/harat-syria/hf-test/
-- Workflow run: {s['run']}
-"""
-          pathlib.Path('hf-test/project/out/release-notes.md').write_text(notes, encoding='utf-8')
+          lines = [
+              'HyperFrames CLI test render - 1080x1920, 8 s, Arabic kinetic typography (Lalezar + Cairo), gradient background, wipe transitions, music + SFX generated with ffmpeg.',
+              '',
+              '- HyperFrames version: ' + str(s['tags'].get('hyperframes_version','?')),
+              '- Node: 22 (GitHub Actions ubuntu-latest)',
+              f"- Resolution: {v['width']}x{v['height']} @ {v['r_frame_rate']} fps, {v['nb_frames']} frames, {v['codec_name']} ({v['pix_fmt']})",
+              f"- Duration: {float(f['duration']):.2f} s, size {int(f['size'])/1048576:.2f} MB, video bitrate {float(v.get('bit_rate') or 0)/1e6:.2f} Mbps",
+              f"- Audio: {a.get('codec_name')} {a.get('sample_rate')} Hz {a.get('channels')} ch",
+              f"- Render time: {s['render_seconds']} s",
+              '- Lint: ' + json.dumps(s['lint']),
+              '- Preview page: https://samskatim-dev.github.io/harat-syria/hf-test/',
+              f"- Workflow run: {s['run']}",
+              '',
+          ]
+          pathlib.Path('hf-test/project/out/release-notes.md').write_text('\n'.join(lines), encoding='utf-8')
           PY
           gh release delete "$TAG" -y --cleanup-tag >/dev/null 2>&1 || true
           gh release create "$TAG" \
