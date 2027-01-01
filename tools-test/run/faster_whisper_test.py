@@ -22,9 +22,12 @@ def main():
     t0 = time.time()
     out = common.outdir(TID)
     asyncio.run(synth(out))
+    import numpy as np
+    common.run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', str(out / 'input.mp3'), '-ar', '16000', '-ac', '1', '-f', 's16le', str(out / 'input.pcm')])
+    pcm = np.frombuffer((out / 'input.pcm').read_bytes(), dtype=np.int16).astype(np.float32) / 32768.0
     from faster_whisper import WhisperModel
     model = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=4)
-    segments, info = model.transcribe(str(out / 'input.mp3'), language='ar', word_timestamps=True)
+    segments, info = model.transcribe(pcm, language='ar', word_timestamps=True)
     words = []
     for seg in segments:
         for w in (seg.words or []):

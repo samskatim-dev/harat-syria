@@ -34,7 +34,8 @@ def main():
         (out / 'render.log').write_text((r.stdout or '') + '\n' + (r.stderr or ''), encoding='utf-8')
         print((r.stdout or '')[-800:])
         if r.returncode != 0:
-            raise RuntimeError('render.mjs فشل: ' + ((r.stderr or r.stdout or '')[-500:]))
+            tail = ((r.stdout or '') + ' | ' + (r.stderr or ''))[-450:]
+            raise RuntimeError('render.mjs فشل: ' + tail)
     finally:
         try:
             os.killpg(os.getpgid(server.pid), signal.SIGTERM)

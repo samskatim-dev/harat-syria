@@ -81,7 +81,14 @@ def make_bg(path, w=1080, h=1920):
     return path
 
 def draw_ar(img, xy, text, size, fill=(255, 255, 255), bold=True, anchor='ma'):
-    from PIL import ImageDraw
+    from PIL import ImageDraw, features
     d = ImageDraw.Draw(img)
-    d.text(xy, ar(text), font=font(size, bold), fill=fill, anchor=anchor)
+    f = font(size, bold)
+    try:
+        if features.check('raqm'):
+            d.text(xy, text, font=f, fill=fill, anchor=anchor, direction='rtl', language='ar')
+            return img
+    except Exception:
+        pass
+    d.text(xy, ar(text), font=f, fill=fill, anchor=anchor)
     return img
