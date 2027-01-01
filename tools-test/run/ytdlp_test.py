@@ -25,11 +25,11 @@ def ver_of(cmd):
 
 def short_err(tail):
     lines = [l.strip() for l in (tail or '').splitlines() if l.strip()]
-    for l in reversed(lines):
-        low = l.lower()
-        if 'error' in low or 'unavailable' in low or 'bot' in low or 'sign in' in low:
-            return l[-180:]
-    return lines[-1][-180:] if lines else ''
+    for l in lines:
+        if 'ERROR:' in l or 'Sign in to confirm' in l:
+            i = l.find('ERROR:')
+            return (l[i:] if i >= 0 else l)[:200]
+    return lines[-1][:200] if lines else ''
 
 
 def yt_attempt(args, dl_args, url, outdir, idx):
@@ -72,6 +72,10 @@ def main():
         strategies.append(('Node + tv', node_base + ['--extractor-args', 'youtube:player_client=tv']))
         strategies.append(('Node + web_safari,ios', node_base + ['--extractor-args', 'youtube:player_client=web_safari,ios']))
         strategies.append(('Node + android', node_base + ['--extractor-args', 'youtube:player_client=android']))
+        strategies.append(('Node + web_embedded', node_base + ['--extractor-args', 'youtube:player_client=web_embedded']))
+        strategies.append(('Node + mweb', node_base + ['--extractor-args', 'youtube:player_client=mweb']))
+        strategies.append(('Node + tv_embedded', node_base + ['--extractor-args', 'youtube:player_client=tv_embedded']))
+        strategies.append(('Node + android_vr', node_base + ['--extractor-args', 'youtube:player_client=android_vr']))
         strategies.append(('Node + default,-web + throttle', node_base + [
             '--extractor-args', 'youtube:player_client=default,-web',
             '--throttled-rate', '100K', '--sleep-requests', '1']))
@@ -84,13 +88,16 @@ def main():
     yt_url = None
     last_err = ''
     idx = 0
-    for tname, url, dl_args in YT_TARGETS:
-        for label, args in strategies:
+    for ti, (tname, url, dl_args) in enumerate(YT_TARGETS):
+        # first target: all strategies; later targets: only the default tv/node ones
+        tries = strategies if ti == 0 else [x for x in strategies if x[0] in (
+            'Deno + العميل الافتراضي', 'Node + العميل الافتراضي', 'Node + web_embedded', 'Node + mweb', 'Node + tv')]
+        for label, args in tries:
             idx += 1
             f, status, tail = yt_attempt(args, dl_args, url, out, idx)
             line = f'[{idx}] {tname} | {label}: {status}'
             attempts_log.append(line + ('\n' + tail if tail else ''))
-            print('[YT-TRY] ' + line + (' :: ' + tail[-260:].replace('\n', ' | ') if tail else ''), flush=True)
+            print('[YT-TRY] ' + line + (' :: ' + tail[-600:].replace('\n', ' | ') if tail else ''), flush=True)
             if f is not None:
                 yt_file, yt_label, yt_args, yt_url = f, label, args, url
                 break
