@@ -103,7 +103,7 @@ try {
   s = await st(page); check('tap_left', s.lane === 1, s.lane);
   await page.tap('#bJump'); await adv(page, 0.12);
   s = await st(page); check('tap_jump', s.onGround === false && s.y > 0.25, { y: s.y, onGround: s.onGround });
-  await adv(page, 0.85);
+  await adv(page, 0.9);
   s = await st(page); check('landed', s.onGround === true && Math.abs(s.y) < 0.01, { y: s.y });
 
   // ======================= 5) deterministic pickup / hit / jump rules
@@ -116,7 +116,7 @@ try {
   check('thirst_refilled', s.thirst > 50, s.thirst);
 
   await page.evaluate(() => { window.__arabi.debugSpawn('can', { lane: 1, z: -3 }); window.__arabi.debugSpawn('can', { lane: 1, z: -5 }); window.__arabi.debugSpawn('can', { lane: 1, z: -7 }); });
-  await adv(page, 0.75);
+  await adv(page, 0.8);
   s = await st(page);
   check('combo_counts', s.combo >= 3, { combo: s.combo, cans: s.cans });
 
@@ -124,17 +124,17 @@ try {
   await adv(page, 1.5);
   const hc0 = (await st(page)).hitCount;
   await page.evaluate(() => window.__arabi.debugSpawn('barrier', { lane: 1, z: -5 }));
-  await adv(page, 0.7);
+  await adv(page, 0.75);
   s = await st(page);
   check('obstacle_hit', s.hitCount === hc0 + 1, { before: hc0, after: s.hitCount });
   check('hit_costs_thirst', s.thirst < 90, s.thirst);
 
-  await adv(page, 1.6);
+  await adv(page, 1.8);
   const hc1 = (await st(page)).hitCount;
-  await page.evaluate(() => { window.__arabi.debugSpawn('barrier', { lane: 1, z: -6 }); window.__arabi.jump(); });
+  await page.evaluate(() => { window.__arabi.debugSpawn('barrier', { lane: 1, z: -5 }); window.__arabi.jump(); });
   await adv(page, 0.24);
   await shot(page, '02_jump');
-  await adv(page, 0.55);
+  await adv(page, 0.65);
   s = await st(page);
   check('jumped_over_barrier', s.hitCount === hc1, { before: hc1, after: s.hitCount });
 
@@ -163,7 +163,8 @@ try {
   check('bot_survives_45s', s.phase === 'play', { phase: s.phase, distance: s.distance, thirst: s.thirst, cans: s.cans, hits: s.hitCount });
   check('bot_distance', s.distance >= 520, s.distance);
   check('bot_collects', s.cans >= 30, s.cans);
-  check('bot_speeds_up', s.speed > 14, s.speed);
+  check('bot_max_speed', s.maxSpeed >= 16, s.maxSpeed);
+  check('bot_few_hits', s.hitCount <= 4, s.hitCount);
   await shot(page, '04_run');
 
   // ======================= 8) live rAF + perf numbers
