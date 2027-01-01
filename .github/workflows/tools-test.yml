@@ -288,17 +288,22 @@ jobs:
 
   yt-dlp:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Setup
         continue-on-error: true
         run: |
           bash tools-test/run/get_assets.sh
-          python3 -m pip install --quiet --disable-pip-version-check yt-dlp pillow arabic-reshaper python-bidi
+          python3 -m pip install --quiet --disable-pip-version-check -U "yt-dlp[default]" pillow arabic-reshaper python-bidi
+          curl -fsSL https://deno.land/install.sh | sh || true
+          echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
       - name: Test
         run: python3 tools-test/run/ytdlp_test.py
       - uses: actions/upload-artifact@v4
