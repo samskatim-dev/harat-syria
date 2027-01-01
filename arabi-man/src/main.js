@@ -11,14 +11,14 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[(Math.random() * arr.length) | 0];
 
 const LANES = [-2.7, 0, 2.7];
-const GRAV = 34, JUMP_V = 11.4;
+const GRAV = 30, JUMP_V = 12.4;
 const BASE_SPEED = 13, MAX_SPEED = 30;
 const LS_BEST = 'arabi-man-best-v1';
 const LS_MUTE = 'arabi-man-mute-v1';
 
 const G = {
   phase: 'loading', time: 0, dist: 0, cans: 0, combo: 0, comboT: 0, thirst: 100,
-  speed: BASE_SPEED, lane: 1, x: 0, y: 0, vy: 0, onGround: true, landT: 0,
+  speed: BASE_SPEED, maxSpeed: BASE_SPEED, lane: 1, x: 0, y: 0, vy: 0, onGround: true, landT: 0,
   invulnT: 0, stumbleT: 0, hitCount: 0, missed: 0,
   best: 0, bestCans: 0, timePlayed: 0,
   frames: 0, fps: 60, errors: [],
@@ -885,7 +885,7 @@ function collide(sp, dt) {
     if (e.type === 'can') {
       if (Math.abs(e.z) < 0.95 && Math.abs(e.x - px) < 0.9 && Math.abs((py + 1.05) - e.y) < 1.2) collectCan(i);
     } else {
-      const hz = e.len / 2 + 0.42 + sp * dt * 0.5;
+      const hz = e.len / 2 + 0.34 + sp * dt * 0.5;
       const hx = e.w / 2 + 0.34;
       if (G.invulnT <= 0 && Math.abs(e.z) < hz && Math.abs(e.x - px) < hx && py < e.h - 0.12) {
         hitObstacle();
@@ -917,6 +917,7 @@ function step(dt) {
   const maxNow = BASE_SPEED + Math.min(MAX_SPEED - BASE_SPEED, G.dist * 0.0115);
   G.speed = Math.min(maxNow, G.speed + dt * 0.3);
   const sp = G.speed;
+  if (sp > G.maxSpeed) G.maxSpeed = sp;
   G.dist += sp * dt;
   G.timePlayed += dt;
 
@@ -989,7 +990,7 @@ function startGame() {
   clearActive();
   G.phase = 'play';
   G.dist = 0; G.cans = 0; G.combo = 0; G.comboT = 0; G.thirst = 100;
-  G.speed = BASE_SPEED; G.lane = 1; G.x = 0; G.y = 0; G.vy = 0; G.onGround = true; G.landT = 0;
+  G.speed = BASE_SPEED; G.maxSpeed = BASE_SPEED; G.lane = 1; G.x = 0; G.y = 0; G.vy = 0; G.onGround = true; G.landT = 0;
   G.invulnT = 0; G.stumbleT = 0; G.hitCount = 0; G.shake = 0;
   G.spawnAcc = 0; G.spawnGap = 20; G.timePlayed = 0; G.autoSpawn = true;
   spawnCanLine(1, -24, 4);
@@ -1138,31 +1139,25 @@ function botThink() {
     const ln = Math.abs(e.x) < 1.35 ? 1 : (e.x > 0 ? 2 : 0);
     if (e.type === 'can') {
       if (dz < bestCanDz && dz < 34) { bestCanDz = dz; bestCan = e; bestCanLane = ln; }
-    } else if (dz < obst[ln]) {
-      obst[ln] = dz;
-      obstLow[ln] = e;
+    } else {
+      const d = dz - e.len / 2;
+      if (d < obst[ln]) { obst[ln] = d; obstLow[ln] = e; }
     }
   }
-  if (obst[cur] < sp * 0.55 + 3.5 && obst[cur] < 30) {
+  const o = obstLow[cur];
+  if (o && o.h > 1.3 && obst[cur] < sp * 0.55 + 3) {
     const opts = [cur - 1, cur + 1].filter((l) => l >= 0 && l <= 2);
     opts.sort((a, b) => obst[b] - obst[a]);
-    if (opts.length && (obst[opts[0]] > obst[cur] + 5 || obst[opts[0]] > 30)) { G.lane = opts[0]; return; }
+    if (opts.length && obst[opts[0]] > obst[cur] + 1) { G.lane = opts[0]; return; }
   }
-  if (obst[cur] < 40 && obstLow[cur] && G.onGround) {
-    const o = obstLow[cur];
-    if (o.h <= 1.3) {
-      const dwin = sp * 0.3 + 1.2;
-      const dwinMin = sp * 0.05;
-      if (o.z < -dwinMin && o.z > -dwin) { doJump(); return; }
-    }
+  if (o && o.h <= 1.3 && G.onGround) {
+    const clear = obst[cur];
+    if (clear > sp * 0.09 && clear < sp * 0.34) { doJump(); return; }
   }
-  if (bestCan) {
-    const l = bestCanLane;
-    if (l !== cur) {
-      const stepDir = l > cur ? 1 : -1;
-      const nxt = cur + stepDir;
-      if ((obst[nxt] > 16 || obst[nxt] > bestCanDz + 5) && Math.abs(bestCan.z) < 26) { G.lane = nxt; return; }
-    }
+  if (bestCan && bestCanLane !== cur && Math.abs(bestCan.z) < 24) {
+    const stepDir = bestCanLane > cur ? 1 : -1;
+    const nxt = cur + stepDir;
+    if (obst[nxt] > sp * 0.9 + 4) { G.lane = nxt; return; }
   }
 }
 
@@ -1178,7 +1173,8 @@ const API = {
   freeze: (v) => { frozen = !!v; last = performance.now(); },
   state: () => ({
     ready: API.ready, phase: G.phase, cans: G.cans, distance: Math.round(G.dist), thirst: Math.round(G.thirst * 10) / 10,
-    speed: Math.round(G.speed * 100) / 100, lane: G.lane, x: Math.round(G.x * 100) / 100, y: Math.round(G.y * 100) / 100,
+    speed: Math.round(G.speed * 100) / 100, maxSpeed: Math.round(G.maxSpeed * 100) / 100, lane: G.lane,
+    x: Math.round(G.x * 100) / 100, y: Math.round(G.y * 100) / 100,
     onGround: G.onGround, combo: G.combo, hitCount: G.hitCount, best: G.best,
     frames: G.frames, fps: Math.round(G.fps), calls: renderer.info.render.calls, tris: renderer.info.render.triangles,
     errors: G.errors.slice(0, 8), active: active.length
