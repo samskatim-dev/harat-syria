@@ -1,0 +1,46 @@
+name: arabi-man-patch1
+
+on:
+  push:
+    paths:
+      - '.github/workflows/arabi-man-patch1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch main.js cull + commit + self-remove
+        run: |
+          python3 - <<'PY'
+          p = 'arabi-man/src/main.js'
+          s = open(p, encoding='utf-8').read()
+          old = """    if (e.z > 16) {
+              releaseEntity(e);
+              active.splice(i, 1);
+            }"""
+          old = old.replace('    if (e.z > 16) {', '    if (e.z > 16) {')
+          new = """    const limit = e.type === 'can' ? 5.2 : (e.len / 2 + 5.6);
+            if (e.z > limit) {
+              if (e.type === 'can') G.missed++;
+              releaseEntity(e);
+              active.splice(i, 1);
+            }"""
+          if old not in s:
+              raise SystemExit('OLD NOT FOUND')
+          s = s.replace(old, new, 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('patched')
+          PY
+          grep -n "const limit = e.type" arabi-man/src/main.js
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -q .github/workflows/arabi-man-patch1.yml
+          git add arabi-man/src/main.js
+          git commit -q -m "arabi-man: cull cans/obstacles as they pass the camera (fix giant can in view) [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && break || sleep 3; done
+          git push origin HEAD:main
