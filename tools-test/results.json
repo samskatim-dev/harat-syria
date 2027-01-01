@@ -270,7 +270,7 @@
     "category": "تنزيل فيديو",
     "what": "تنزيل فيديو/صوت من مئات المواقع بأمر واحد — Unlicense.",
     "ok": true,
-    "note": "يوتيوب انمنع من سيرفر GitHub (bot check) حتى مع po_token وبلا كوكيز. yt-dlp شغّال على مواقع تانية: تيك توك نجح «Jailbreak - Clue 5» → حوّلناه 1080×1920 (٥ ث).",
+    "note": "يوتيوب مباشر انمنع (bot check)، بس تنزيل فيديو يوتيوب نجح عبر إنفيديوس العامة (yt.chocolatemoo53.com) «Me at the zoo» وحوّلناه 1080×1920 (٥ ث).",
     "media": [
       {
         "type": "video",
@@ -283,15 +283,16 @@
       "يوتيوب": "انمنع (bot check)",
       "po_token": "تنصّب وما نجح",
       "كوكيز": "ما في جلسة محفوظة",
-      "إنفيديوس": "ما نجح",
+      "إنفيديوس": "yt.chocolatemoo53.com",
       "Piped": "ما نجح",
+      "cobalt": "ما نجح",
       "تيك توك": "نجح",
       "فيسبوك": "نجح",
       "إنستغرام": "نجح",
       "vimeo": "فشل",
-      "المصدر": "tiktok",
+      "المصدر": "https://yt.chocolatemoo53.com",
       "JS": "node v22.24.0 · deno deno 2.9.10 (stable, release, x86_64-unknown-linux-gnu)"
     },
-    "seconds": 76.3
+    "seconds": 40.0
   }
 ]
