@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>tt render</title></head>
+<body>
+<script type="module">
+import {Renderer, RendererResult} from '@motion-canvas/core';
+import project from '/src/project.ts?project';
+
+window.__render = async () => {
+  try { await document.fonts.load("104px 'Amiri'"); } catch (e) {}
+  await document.fonts.ready;
+  const settings = project.meta.getFullRenderingSettings();
+  const renderer = new Renderer(project);
+  const finished = new Promise(resolve => renderer.onFinished.subscribe(resolve));
+  await renderer.render({...settings, name: project.name});
+  return RendererResult[await finished];
+};
+window.__ready = true;
+</script>
+</body>
+</html>

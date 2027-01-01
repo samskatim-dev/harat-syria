@@ -1,8 +1,13 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {loadFont} from '@remotion/google-fonts/Cairo';
+import {AbsoluteFill, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
-const {fontFamily} = loadFont('700');
+const fontCss = `@font-face { font-family: 'Amiri'; src: url('${staticFile('Amiri-Bold.ttf')}') format('truetype'); font-weight: 700; font-style: normal; }`;
+const fontHandle = delayRender('load Amiri');
+document.fonts
+  .load("700 104px 'Amiri'")
+  .then(() => document.fonts.ready)
+  .then(() => continueRender(fontHandle))
+  .catch(() => continueRender(fontHandle));
 
 export const Intro: React.FC = () => {
   const frame = useCurrentFrame();
@@ -14,9 +19,10 @@ export const Intro: React.FC = () => {
     <AbsoluteFill
       style={{
         background: 'linear-gradient(160deg,#07101f 0%,#12234d 60%,#0b1220 100%)',
-        fontFamily,
+        fontFamily: "'Amiri', sans-serif",
       }}
     >
+      <style>{fontCss}</style>
       <div
         style={{
           position: 'absolute',

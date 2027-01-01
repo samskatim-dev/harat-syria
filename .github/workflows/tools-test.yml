@@ -191,6 +191,8 @@ jobs:
         run: |
           bash tools-test/run/get_assets.sh
           python3 -m pip install --quiet --disable-pip-version-check pillow arabic-reshaper python-bidi
+          mkdir -p tools-test/remotion/public
+          cp tools-test/assets/Amiri-Bold.ttf tools-test/remotion/public/Amiri-Bold.ttf
           cd tools-test/remotion
           npm install --no-audit --no-fund 2>&1 | tail -5
       - name: Test
