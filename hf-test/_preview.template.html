@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>اختبار HyperFrames — فيديو عربي ١٠٨٠×١٩٢٠</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0a0807; color:#f3e9dd; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 18px 60px; }
+  h1 { font-size: 28px; margin: 0 0 6px; color:#f2a65a; }
+  p.lead { color:#c9b6a2; margin: 0 0 22px; line-height:1.7; }
+  .player { display:flex; gap:22px; align-items:flex-start; flex-wrap:wrap; }
+  video { width: 340px; max-width: 100%; border-radius: 16px; background:#000; border:1px solid #3a2415; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  .stats { flex:1 1 320px; display:grid; grid-template-columns: 1fr; gap:8px; }
+  .row { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:10px 14px; background:#16100c; border:1px solid #2a1c12; border-radius:10px; font-size:15px; }
+  .row b { color:#e8c9a6; font-weight:600; }
+  .row span { color:#fff; direction:ltr; font-variant-numeric: tabular-nums; }
+  h2 { font-size:18px; margin: 28px 0 10px; color:#e8c9a6; }
+  img.montage { width:100%; border-radius:12px; border:1px solid #2a1c12; }
+  .links a { color:#f2a65a; margin-inline-end:16px; text-decoration:none; border-bottom:1px dashed #7a4a22; }
+  .frames { display:grid; grid-template-columns: repeat(auto-fill, minmax(120px,1fr)); gap:8px; }
+  .frames figure { margin:0; }
+  .frames img { width:100%; border-radius:8px; border:1px solid #2a1c12; display:block; }
+  .frames figcaption { font-size:12px; color:#8f7a66; text-align:center; padding-top:4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>اختبار HyperFrames — فيديو عربي ١٠٨٠×١٩٢٠</h1>
+  <p class="lead">٨ ثواني: طباعة حركية عربية بخط Lalezar و Cairo مع RTL صحيح، خلفية متدرجة داكنة، انتقالين Wipe، وموسيقى ومؤثرات مولّدة بـffmpeg. الرندر صار على GitHub Actions بـ Chrome headless + ffmpeg.</p>
+  <div class="player">
+    <video src="media/hf-test-1080x1920.mp4" poster="media/poster.jpg" controls autoplay muted loop playsinline></video>
+    <div class="stats">
+      <div class="row"><b>نسخة HyperFrames</b><span>{{VERSION}}</span></div>
+      <div class="row"><b>الأبعاد</b><span>{{RESOLUTION}} · {{FPS}} fps</span></div>
+      <div class="row"><b>المدة</b><span>{{DURATION}} ث</span></div>
+      <div class="row"><b>الحجم</b><span>{{SIZE_MB}} MB</span></div>
+      <div class="row"><b>فيديو</b><span>{{VCODEC}} · {{VBR}} Mbps</span></div>
+      <div class="row"><b>صوت</b><span>{{ACODEC}} · {{ASR}} Hz · {{ACH}} ch · {{ABR}} kbps</span></div>
+      <div class="row"><b>وقت الرندر</b><span>{{RENDER_SECONDS}} ث</span></div>
+      <div class="row"><b>Lint</b><span>{{LINT}}</span></div>
+      <div class="row"><b>تاريخ الرندر</b><span>{{DATE}}</span></div>
+    </div>
+  </div>
+  <h2>لقطات من الفيديو</h2>
+  <img class="montage" src="media/montage.jpg" alt="montage" />
+  <h2>إطارات (كل ~١ ثانية)</h2>
+  <div class="frames">
+    <figure><img src="media/frames/f01_0.0.jpg" alt="0.0s" loading="lazy" /><figcaption>0.0s</figcaption></figure>
+    <figure><img src="media/frames/f02_0.5.jpg" alt="0.5s" loading="lazy" /><figcaption>0.5s</figcaption></figure>
+    <figure><img src="media/frames/f03_1.2.jpg" alt="1.2s" loading="lazy" /><figcaption>1.2s</figcaption></figure>
+    <figure><img src="media/frames/f04_2.0.jpg" alt="2.0s" loading="lazy" /><figcaption>2.0s</figcaption></figure>
+    <figure><img src="media/frames/f05_2.87.jpg" alt="2.87s" loading="lazy" /><figcaption>2.87s wipe</figcaption></figure>
+    <figure><img src="media/frames/f06_3.3.jpg" alt="3.3s" loading="lazy" /><figcaption>3.3s</figcaption></figure>
+    <figure><img src="media/frames/f07_4.0.jpg" alt="4.0s" loading="lazy" /><figcaption>4.0s</figcaption></figure>
+    <figure><img src="media/frames/f08_5.0.jpg" alt="5.0s" loading="lazy" /><figcaption>5.0s</figcaption></figure>
+    <figure><img src="media/frames/f09_5.72.jpg" alt="5.72s" loading="lazy" /><figcaption>5.72s wipe</figcaption></figure>
+    <figure><img src="media/frames/f10_6.5.jpg" alt="6.5s" loading="lazy" /><figcaption>6.5s</figcaption></figure>
+    <figure><img src="media/frames/f11_7.4.jpg" alt="7.4s" loading="lazy" /><figcaption>7.4s</figcaption></figure>
+  </div>
+  <h2>روابط</h2>
+  <p class="links">
+    <a href="{{RUN_URL}}">GitHub Actions run</a>
+    <a href="https://github.com/samskatim-dev/harat-syria/releases/tag/hf-test-v1">Release + MP4</a>
+    <a href="https://github.com/samskatim-dev/harat-syria/blob/main/hf-test/project/index.html">Composition source</a>
+    <a href="stats.json">stats.json</a>
+  </p>
+</main>
+</body>
+</html>
