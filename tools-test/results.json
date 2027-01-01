@@ -24,21 +24,44 @@
     "id": "motion-canvas",
     "name": "Motion Canvas",
     "category": "فيديو بالكود",
-    "what": "موشن غرافيكس بالكود (TypeScript) مع محرر وتايم لاين.",
-    "ok": false,
-    "note": "فشل: RuntimeError: render.mjs فشل: node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nlocator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByText('RENDER', { exact: true }).first()\n\n    at /home/runner/work/harat-syria/harat-syria/tools-test/motion-canvas/render.mjs:35:57 {\n  log: [ \"  - waiting for getByText('RENDER', { exact: true }).first()\" ],\n  name: 'TimeoutError'\n}\n\nNode.js v22.24.0\n",
-    "media": [],
-    "extra": {}
+    "what": "موشن غرافيكس بالكود: محرر بصري، تايم لاين، ونظام signals — MIT.",
+    "ok": true,
+    "note": "محرر Motion Canvas اشتغل بكروم بلا واجهة وضغطنا RENDER برمجياً — 151 فريم → 1080×1920 · 5.0 ث. النص العربي Amiri اشتغل. الوقت 15 ث.",
+    "media": [
+      {
+        "type": "video",
+        "file": "motion-canvas.mp4",
+        "poster": "motion-canvas.jpg"
+      }
+    ],
+    "extra": {
+      "الفريمات": "151",
+      "الدقة": "1080×1920",
+      "المدة": "5.0 ث",
+      "الوقت": "15 ث"
+    },
+    "seconds": 15.1
   },
   {
     "id": "remotion",
     "name": "Remotion",
     "category": "فيديو بالكود",
-    "what": "فيديو برمجياً بـ React.",
-    "ok": false,
-    "note": "فشل: RuntimeError: remotion render فشل: \u001b[31m\u001b[41m\u001b[37m Error \u001b[39m\u001b[31m\u001b[49m\u001b[39m \u001b[31mThe font Cairo does not have a style 700\u001b[39m\n",
-    "media": [],
-    "extra": {}
+    "what": "فيديو بـ React: مكوّنات، spring، interpolate، وplayer للمعاينة.",
+    "ok": true,
+    "note": "طلع 1080×1920 · 5.0 ث · 264 ك.ب — رندر React بمتصفح نزّلتو Remotion لحالو. الوقت 19 ث.",
+    "media": [
+      {
+        "type": "video",
+        "file": "remotion.mp4",
+        "poster": "remotion.jpg"
+      }
+    ],
+    "extra": {
+      "الدقة": "1080×1920",
+      "المدة": "5.0 ث",
+      "الوقت": "19 ث"
+    },
+    "seconds": 19.0
   },
   {
     "id": "manim",
@@ -59,7 +82,7 @@
       "المدة": "5.0 ث",
       "الوقت": "3 ث"
     },
-    "seconds": 3.3
+    "seconds": 2.9
   },
   {
     "id": "three",
@@ -67,7 +90,7 @@
     "category": "3D ويب",
     "what": "3D داخل المتصفح (WebGL) — مستعمل عنا بألعاب ومجسمات.",
     "ok": true,
-    "note": "طلع 1080×1920 · 5.0 ث — مشهد 3D حقيقي (WebGL برمجي بكروم بلا واجهة) والتقطنا 150 فريم عبر Puppeteer. الوقت 56 ث.",
+    "note": "طلع 1080×1920 · 5.0 ث — مشهد 3D حقيقي (WebGL برمجي بكروم بلا واجهة) والتقطنا 150 فريم عبر Puppeteer. الوقت 45 ث.",
     "media": [
       {
         "type": "video",
@@ -78,9 +101,9 @@
     "extra": {
       "الدقة": "1080×1920",
       "المدة": "5.0 ث",
-      "الوقت": "56 ث"
+      "الوقت": "45 ث"
     },
-    "seconds": 56.4
+    "seconds": 45.0
   },
   {
     "id": "babylon",
@@ -88,7 +111,7 @@
     "category": "3D ويب",
     "what": "محرّك 3D وألعاب كامل بالمتصفح (Apache-2.0).",
     "ok": true,
-    "note": "طلع 1080×1920 · 5.0 ث — مشهد 3D حقيقي (WebGL برمجي بكروم بلا واجهة) والتقطنا 150 فريم عبر Puppeteer. الوقت 49 ث.",
+    "note": "طلع 1080×1920 · 5.0 ث — مشهد 3D حقيقي (WebGL برمجي بكروم بلا واجهة) والتقطنا 150 فريم عبر Puppeteer. الوقت 26 ث.",
     "media": [
       {
         "type": "video",
@@ -99,9 +122,9 @@
     "extra": {
       "الدقة": "1080×1920",
       "المدة": "5.0 ث",
-      "الوقت": "49 ث"
+      "الوقت": "26 ث"
     },
-    "seconds": 49.0
+    "seconds": 26.3
   },
   {
     "id": "edge-tts",
@@ -109,7 +132,7 @@
     "category": "صوت عربي TTS",
     "what": "نص عربي → كلام بصوت بشري بأصوات مايكروسوفت، بلا حساب ولا مفتاح.",
     "ok": true,
-    "note": "الصوت ar-LB-LaylaNeural — المدة 8.93 ث — 32 صوت عربي متاح (2 لبناني: ar-LB-LaylaNeural, ar-LB-RamiNeural).",
+    "note": "الصوت ar-LB-LaylaNeural — المدة 6.48 ث — 32 صوت عربي متاح (2 لبناني: ar-LB-LaylaNeural, ar-LB-RamiNeural).",
     "media": [
       {
         "type": "audio",
@@ -123,21 +146,35 @@
     ],
     "extra": {
       "الصوت": "ar-LB-LaylaNeural",
-      "المدة": "8.93 ث",
+      "المدة": "6.48 ث",
       "أصوات ar": "32",
       "لبناني": "ar-LB-LaylaNeural, ar-LB-RamiNeural"
     },
-    "seconds": 5.3
+    "seconds": 6.7
   },
   {
     "id": "faster-whisper",
     "name": "faster-whisper",
     "category": "تفريغ صوت",
-    "what": "تفريغ الكلام العربي لنص مع توقيت الكلمات.",
-    "ok": false,
-    "note": "فشل: TypeError: open() got an unexpected keyword argument 'metadata_errors'",
-    "media": [],
-    "extra": {}
+    "what": "تفريغ الكلام العربي لنص مع توقيت كل كلمة — أسرع من Whisper العادي على CPU.",
+    "ok": true,
+    "note": "فرّغ: «مرحب بكم في أرية الفواكة اليوم لحنجرب تفريز السوت بالعربي» — 10 كلمة بتوقيتات — موديل small — الوقت 8 ث.",
+    "media": [
+      {
+        "type": "image",
+        "file": "faster-whisper.png"
+      },
+      {
+        "type": "audio",
+        "file": "input.mp3"
+      }
+    ],
+    "extra": {
+      "النص": "مرحب بكم في أرية الفواكة اليوم لحنجرب تفريز السوت بالعربي",
+      "الكلمات": "10",
+      "الموديل": "small · int8 · CPU"
+    },
+    "seconds": 7.5
   },
   {
     "id": "rembg",
@@ -145,7 +182,7 @@
     "category": "تحرير صور",
     "what": "إزالة خلفية أي صورة بضغطة — صور منتجات، ستيكرز، تركيب.",
     "ok": true,
-    "note": "مسح الخلفية من صورة 1024×902 — 69.5% من الصورة صار شفاف — الوقت 45 ث.",
+    "note": "مسح الخلفية من صورة 1024×902 — 69.5% من الصورة صار شفاف — الوقت 49 ث.",
     "media": [
       {
         "type": "image",
@@ -157,7 +194,7 @@
       "الحجم": "1024×902",
       "الموديل": "u2net"
     },
-    "seconds": 45.5
+    "seconds": 49.0
   },
   {
     "id": "Real-ESRGAN",
@@ -165,7 +202,7 @@
     "category": "تحرير صور",
     "what": "رفع دقة الصور ×4 وترميم التفاصيل — يشتغل على CPU بس بطيء.",
     "ok": true,
-    "note": "رفع 270×480 → 1080×1920 بجودة ×4 على CPU — الوقت 26 ث.",
+    "note": "رفع 270×480 → 1080×1920 بجودة ×4 على CPU — الوقت 32 ث.",
     "media": [
       {
         "type": "image",
@@ -180,9 +217,9 @@
       "الدخل": "270×480",
       "الناتج": "1080×1920",
       "الموديل": "RealESRGAN_x4plus",
-      "الوقت": "26 ث"
+      "الوقت": "32 ث"
     },
-    "seconds": 26.0
+    "seconds": 32.2
   },
   {
     "id": "playwright",
@@ -203,7 +240,7 @@
       "المدة": "5.0 ث",
       "الوقت": "9 ث"
     },
-    "seconds": 9.0
+    "seconds": 9.3
   },
   {
     "id": "ffmpeg",
@@ -225,7 +262,7 @@
       "الحجم": "327 KB",
       "الترميز": "h264 / aac"
     },
-    "seconds": 1.2
+    "seconds": 1.3
   },
   {
     "id": "yt-dlp",
@@ -246,6 +283,6 @@
       "المصدر": "test-videos.co.uk",
       "يوتيوب": "انمنع"
     },
-    "seconds": 4.3
+    "seconds": 4.2
   }
 ]

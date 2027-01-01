@@ -46,8 +46,8 @@ h1{font-size:30px;margin:0 0 6px;color:#fff}
 <div class="sub">كل التجارب انجرّت على GitHub Actions (CPU، بلا GPU) — مخرج ١٠٨٠×١٩٢٠ · ٥ ثواني · عربي وين ما بينطبق · 2027-01-01</div>
 <div class="stats">
 <span class="stat">مجرّبة<b>13</b></span>
-<span class="stat">نجحت<b style="color:#4ade80">10</b></span>
-<span class="stat">فشلت<b style="color:#fb7185">3</b></span>
+<span class="stat">نجحت<b style="color:#4ade80">13</b></span>
+<span class="stat">فشلت<b style="color:#fb7185">0</b></span>
 <span class="stat">من التقرير لسا<b>60</b></span>
 </div>
 <div class="grid">
@@ -60,37 +60,22 @@ h1{font-size:30px;margin:0 0 6px;color:#fff}
 <div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 8 ث</span><span class="kv"><b>الطريقة</b> Puppeteer + ffmpeg</span></div>
 <a class="link" href="https://samskatim-dev.github.io/harat-syria/hf-test/" target="_blank" rel="noopener">صفحة التيست ↗</a>
 </article>
-<article class="card bad">
-<div class="head"><h3 dir="ltr">Motion Canvas</h3><span class="pill bad">فشلت</span></div>
+<article class="card">
+<div class="head"><h3 dir="ltr">Motion Canvas</h3><span class="pill ok">نجحت</span></div>
 <div class="cat">فيديو بالكود</div>
-<p class="what">موشن غرافيكس بالكود (TypeScript) مع محرر وتايم لاين.</p>
-
-<p class="note">فشل: RuntimeError: render.mjs فشل: node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-locator.click: Timeout 30000ms exceeded.
-Call log:
-  - waiting for getByText(&#x27;RENDER&#x27;, { exact: true }).first()
-
-    at /home/runner/work/harat-syria/harat-syria/tools-test/motion-canvas/render.mjs:35:57 {
-  log: [ &quot;  - waiting for getByText(&#x27;RENDER&#x27;, { exact: true }).first()&quot; ],
-  name: &#x27;TimeoutError&#x27;
-}
-
-Node.js v22.24.0
-</p>
-<div class="meta"></div>
+<p class="what">موشن غرافيكس بالكود: محرر بصري، تايم لاين، ونظام signals — MIT.</p>
+<div class="media"><video src="media/motion-canvas.mp4" poster="motion-canvas.jpg" controls muted loop playsinline preload="metadata"></video></div>
+<p class="note">محرر Motion Canvas اشتغل بكروم بلا واجهة وضغطنا RENDER برمجياً — 151 فريم → 1080×1920 · 5.0 ث. النص العربي Amiri اشتغل. الوقت 15 ث.</p>
+<div class="meta"><span class="kv"><b>الفريمات</b> 151</span><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 15 ث</span><span class="kv"><b>الوقت</b> 15.1 ث</span></div>
 
 </article>
-<article class="card bad">
-<div class="head"><h3 dir="ltr">Remotion</h3><span class="pill bad">فشلت</span></div>
+<article class="card">
+<div class="head"><h3 dir="ltr">Remotion</h3><span class="pill ok">نجحت</span></div>
 <div class="cat">فيديو بالكود</div>
-<p class="what">فيديو برمجياً بـ React.</p>
-
-<p class="note">فشل: RuntimeError: remotion render فشل: [31m[41m[37m Error [39m[31m[49m[39m [31mThe font Cairo does not have a style 700[39m
-</p>
-<div class="meta"></div>
+<p class="what">فيديو بـ React: مكوّنات، spring، interpolate، وplayer للمعاينة.</p>
+<div class="media"><video src="media/remotion.mp4" poster="remotion.jpg" controls muted loop playsinline preload="metadata"></video></div>
+<p class="note">طلع 1080×1920 · 5.0 ث · 264 ك.ب — رندر React بمتصفح نزّلتو Remotion لحالو. الوقت 19 ث.</p>
+<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 19 ث</span><span class="kv"><b>الوقت</b> 19.0 ث</span></div>
 
 </article>
 <article class="card">
@@ -99,7 +84,7 @@ Node.js v22.24.0
 <p class="what">أنيميشن رياضيات وشرح بالكود (Python) بستايل 3Blue1Brown.</p>
 <div class="media"><video src="media/manim.mp4" poster="manim.jpg" controls muted loop playsinline preload="metadata"></video></div>
 <p class="note">طلع 1080×1920 · 5.0 ث · 59 ك.ب — دائرة تتحول مربع + نص عربي (Amiri) عبر Pango. الوقت 3 ث.</p>
-<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 3 ث</span><span class="kv"><b>الوقت</b> 3.3 ث</span></div>
+<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 3 ث</span><span class="kv"><b>الوقت</b> 2.9 ث</span></div>
 
 </article>
 <article class="card">
@@ -107,8 +92,8 @@ Node.js v22.24.0
 <div class="cat">3D ويب</div>
 <p class="what">3D داخل المتصفح (WebGL) — مستعمل عنا بألعاب ومجسمات.</p>
 <div class="media"><video src="media/three.mp4" poster="three.jpg" controls muted loop playsinline preload="metadata"></video></div>
-<p class="note">طلع 1080×1920 · 5.0 ث — مشهد 3D حقيقي (WebGL برمجي بكروم بلا واجهة) والتقطنا 150 فريم عبر Puppeteer. الوقت 56 ث.</p>
-<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 56 ث</span><span class="kv"><b>الوقت</b> 56.4 ث</span></div>
+<p class="note">طلع 1080×1920 · 5.0 ث — مشهد 3D حقيقي (WebGL برمجي بكروم بلا واجهة) والتقطنا 150 فريم عبر Puppeteer. الوقت 45 ث.</p>
+<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 45 ث</span><span class="kv"><b>الوقت</b> 45.0 ث</span></div>
 
 </article>
 <article class="card">
@@ -116,8 +101,8 @@ Node.js v22.24.0
 <div class="cat">3D ويب</div>
 <p class="what">محرّك 3D وألعاب كامل بالمتصفح (Apache-2.0).</p>
 <div class="media"><video src="media/babylon.mp4" poster="babylon.jpg" controls muted loop playsinline preload="metadata"></video></div>
-<p class="note">طلع 1080×1920 · 5.0 ث — مشهد 3D حقيقي (WebGL برمجي بكروم بلا واجهة) والتقطنا 150 فريم عبر Puppeteer. الوقت 49 ث.</p>
-<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 49 ث</span><span class="kv"><b>الوقت</b> 49.0 ث</span></div>
+<p class="note">طلع 1080×1920 · 5.0 ث — مشهد 3D حقيقي (WebGL برمجي بكروم بلا واجهة) والتقطنا 150 فريم عبر Puppeteer. الوقت 26 ث.</p>
+<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 26 ث</span><span class="kv"><b>الوقت</b> 26.3 ث</span></div>
 
 </article>
 <article class="card">
@@ -125,17 +110,17 @@ Node.js v22.24.0
 <div class="cat">صوت عربي TTS</div>
 <p class="what">نص عربي → كلام بصوت بشري بأصوات مايكروسوفت، بلا حساب ولا مفتاح.</p>
 <div class="media"><audio src="media/voice.mp3" controls preload="metadata"></audio><video src="media/edge-tts.mp4" poster="edge-tts.jpg" controls muted loop playsinline preload="metadata"></video></div>
-<p class="note">الصوت ar-LB-LaylaNeural — المدة 8.93 ث — 32 صوت عربي متاح (2 لبناني: ar-LB-LaylaNeural, ar-LB-RamiNeural).</p>
-<div class="meta"><span class="kv"><b>الصوت</b> ar-LB-LaylaNeural</span><span class="kv"><b>المدة</b> 8.93 ث</span><span class="kv"><b>أصوات ar</b> 32</span><span class="kv"><b>لبناني</b> ar-LB-LaylaNeural, ar-LB-RamiNeural</span><span class="kv"><b>الوقت</b> 5.3 ث</span></div>
+<p class="note">الصوت ar-LB-LaylaNeural — المدة 6.48 ث — 32 صوت عربي متاح (2 لبناني: ar-LB-LaylaNeural, ar-LB-RamiNeural).</p>
+<div class="meta"><span class="kv"><b>الصوت</b> ar-LB-LaylaNeural</span><span class="kv"><b>المدة</b> 6.48 ث</span><span class="kv"><b>أصوات ar</b> 32</span><span class="kv"><b>لبناني</b> ar-LB-LaylaNeural, ar-LB-RamiNeural</span><span class="kv"><b>الوقت</b> 6.7 ث</span></div>
 
 </article>
-<article class="card bad">
-<div class="head"><h3 dir="ltr">faster-whisper</h3><span class="pill bad">فشلت</span></div>
+<article class="card">
+<div class="head"><h3 dir="ltr">faster-whisper</h3><span class="pill ok">نجحت</span></div>
 <div class="cat">تفريغ صوت</div>
-<p class="what">تفريغ الكلام العربي لنص مع توقيت الكلمات.</p>
-
-<p class="note">فشل: TypeError: open() got an unexpected keyword argument &#x27;metadata_errors&#x27;</p>
-<div class="meta"></div>
+<p class="what">تفريغ الكلام العربي لنص مع توقيت كل كلمة — أسرع من Whisper العادي على CPU.</p>
+<div class="media"><img src="media/faster-whisper.png" loading="lazy" alt=""><audio src="media/input.mp3" controls preload="metadata"></audio></div>
+<p class="note">فرّغ: «مرحب بكم في أرية الفواكة اليوم لحنجرب تفريز السوت بالعربي» — 10 كلمة بتوقيتات — موديل small — الوقت 8 ث.</p>
+<div class="meta"><span class="kv"><b>النص</b> مرحب بكم في أرية الفواكة اليوم لحنجرب تفريز السوت بالعربي</span><span class="kv"><b>الكلمات</b> 10</span><span class="kv"><b>الموديل</b> small · int8 · CPU</span><span class="kv"><b>الوقت</b> 7.5 ث</span></div>
 
 </article>
 <article class="card">
@@ -143,8 +128,8 @@ Node.js v22.24.0
 <div class="cat">تحرير صور</div>
 <p class="what">إزالة خلفية أي صورة بضغطة — صور منتجات، ستيكرز، تركيب.</p>
 <div class="media"><img src="media/rembg.png" loading="lazy" alt=""></div>
-<p class="note">مسح الخلفية من صورة 1024×902 — 69.5% من الصورة صار شفاف — الوقت 45 ث.</p>
-<div class="meta"><span class="kv"><b>الشفاف</b> 69.5%</span><span class="kv"><b>الحجم</b> 1024×902</span><span class="kv"><b>الموديل</b> u2net</span><span class="kv"><b>الوقت</b> 45.5 ث</span></div>
+<p class="note">مسح الخلفية من صورة 1024×902 — 69.5% من الصورة صار شفاف — الوقت 49 ث.</p>
+<div class="meta"><span class="kv"><b>الشفاف</b> 69.5%</span><span class="kv"><b>الحجم</b> 1024×902</span><span class="kv"><b>الموديل</b> u2net</span><span class="kv"><b>الوقت</b> 49.0 ث</span></div>
 
 </article>
 <article class="card">
@@ -152,8 +137,8 @@ Node.js v22.24.0
 <div class="cat">تحرير صور</div>
 <p class="what">رفع دقة الصور ×4 وترميم التفاصيل — يشتغل على CPU بس بطيء.</p>
 <div class="media"><img src="media/realesrgan-compare.png" loading="lazy" alt=""><img src="media/realesrgan.png" loading="lazy" alt=""></div>
-<p class="note">رفع 270×480 → 1080×1920 بجودة ×4 على CPU — الوقت 26 ث.</p>
-<div class="meta"><span class="kv"><b>الدخل</b> 270×480</span><span class="kv"><b>الناتج</b> 1080×1920</span><span class="kv"><b>الموديل</b> RealESRGAN_x4plus</span><span class="kv"><b>الوقت</b> 26 ث</span><span class="kv"><b>الوقت</b> 26.0 ث</span></div>
+<p class="note">رفع 270×480 → 1080×1920 بجودة ×4 على CPU — الوقت 32 ث.</p>
+<div class="meta"><span class="kv"><b>الدخل</b> 270×480</span><span class="kv"><b>الناتج</b> 1080×1920</span><span class="kv"><b>الموديل</b> RealESRGAN_x4plus</span><span class="kv"><b>الوقت</b> 32 ث</span><span class="kv"><b>الوقت</b> 32.2 ث</span></div>
 
 </article>
 <article class="card">
@@ -162,7 +147,7 @@ Node.js v22.24.0
 <p class="what">أتمتة كروم: فتح صفحات، تصوير، تعبئة نماذج، وتسجيل فيديو — Apache-2.0.</p>
 <div class="media"><video src="media/playwright.mp4" poster="playwright.jpg" controls muted loop playsinline preload="metadata"></video></div>
 <p class="note">سجّل فيديو المتصفح مباشرة (webm) وحوّلناه mp4 — 1080×1920 · 5.0 ث. الوقت 9 ث.</p>
-<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 9 ث</span><span class="kv"><b>الوقت</b> 9.0 ث</span></div>
+<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 9 ث</span><span class="kv"><b>الوقت</b> 9.3 ث</span></div>
 
 </article>
 <article class="card">
@@ -171,7 +156,7 @@ Node.js v22.24.0
 <p class="what">مقصّ وفلاتر وترميز الفيديو: يبني فيديو كامل من الصفر بأمر واحد.</p>
 <div class="media"><video src="media/ffmpeg.mp4" poster="ffmpeg.jpg" controls muted loop playsinline preload="metadata"></video></div>
 <p class="note">طلع 1080×1920 · 5.0 ث · 327 ك.ب · h264/aac — zoompan + drawtext عربي + صندوق متحرك + صوت مولّد. الوقت 1 ث.</p>
-<div class="meta"><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>الحجم</b> 327 KB</span><span class="kv"><b>الترميز</b> h264 / aac</span><span class="kv"><b>الوقت</b> 1.2 ث</span></div>
+<div class="meta"><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>الحجم</b> 327 KB</span><span class="kv"><b>الترميز</b> h264 / aac</span><span class="kv"><b>الوقت</b> 1.3 ث</span></div>
 
 </article>
 <article class="card">
@@ -180,7 +165,7 @@ Node.js v22.24.0
 <p class="what">تنزيل فيديو/صوت من مئات المواقع بأمر واحد — Unlicense.</p>
 <div class="media"><video src="media/yt-dlp.mp4" poster="yt-dlp.jpg" controls muted loop playsinline preload="metadata"></video></div>
 <p class="note">نزّل من test-videos.co.uk وحوّلناه 1080×1920 (٥ ث). يوتيوب: انمنع — a JS runtime has been deprecated, and some formats may be missing. See  https://github.com.</p>
-<div class="meta"><span class="kv"><b>الإصدار</b> 2026.12.12</span><span class="kv"><b>المصدر</b> test-videos.co.uk</span><span class="kv"><b>يوتيوب</b> انمنع</span><span class="kv"><b>الوقت</b> 4.3 ث</span></div>
+<div class="meta"><span class="kv"><b>الإصدار</b> 2026.12.12</span><span class="kv"><b>المصدر</b> test-videos.co.uk</span><span class="kv"><b>يوتيوب</b> انمنع</span><span class="kv"><b>الوقت</b> 4.2 ث</span></div>
 
 </article>
 </div>
