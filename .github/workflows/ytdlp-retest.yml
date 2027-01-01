@@ -9,7 +9,7 @@ permissions:
 jobs:
   yt-dlp:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,16 +23,36 @@ jobs:
         run: |
           bash tools-test/run/get_assets.sh
           python3 -m pip install --quiet --disable-pip-version-check -U "yt-dlp[default]" pillow arabic-reshaper python-bidi
+          python3 -m pip install --quiet --disable-pip-version-check bgutil-ytdlp-pot-provider || true
           curl -fsSL https://deno.land/install.sh | sh || true
           echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
           if [ -x "$HOME/.deno/bin/deno" ]; then echo "deno ok"; else npm install -g deno || true; fi
+      - name: POT provider (po_token)
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/Brainicism/bgutil-ytdlp-pot-provider.git /tmp/bgutil || true
+          if [ -d /tmp/bgutil/server ]; then
+            cd /tmp/bgutil/server
+            npm install --no-audit --no-fund || true
+            npx tsc || true
+            ls -la build || true
+          fi
+          if [ -f /tmp/bgutil/server/build/main.js ]; then
+            nohup node /tmp/bgutil/server/build/main.js > /tmp/bgutil-server.log 2>&1 &
+            sleep 3
+            curl -s -m 5 http://127.0.0.1:4416/ping || true
+          fi
       - name: Versions
         run: |
           yt-dlp --version
           node --version || true
           deno --version || true
+          python3 -m pip show bgutil-ytdlp-pot-provider | head -3 || true
       - name: Test
-        run: python3 tools-test/run/ytdlp_test.py
+        run: python3 tools-test/run/ytdlp_alt_test.py
+      - name: POT server log
+        if: always()
+        run: cat /tmp/bgutil-server.log || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -64,6 +84,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            git commit -m "tools-test: yt-dlp retest with JS runtime (Node/Deno) — YouTube result"
+            git commit -m "tools-test: yt-dlp — po_token / Invidious / Piped / non-YouTube sites"
             git push
           fi
