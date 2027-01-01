@@ -1,0 +1,251 @@
+[
+  {
+    "id": "hyperframes",
+    "name": "HyperFrames",
+    "category": "فيديو بالكود",
+    "what": "HTML + GSAP → MP4 بـ Puppeteer وffmpeg (من HeyGen).",
+    "ok": true,
+    "note": "مجرّبة قبل هيك منا: ٨ ثواني 1080×1920، نص عربي متحرك، موسيقى ومؤثرات مولّدة بـ ffmpeg.",
+    "media": [
+      {
+        "type": "video",
+        "file": "hyperframes.mp4",
+        "poster": "hyperframes.jpg"
+      }
+    ],
+    "extra": {
+      "الدقة": "1080×1920",
+      "المدة": "8 ث",
+      "الطريقة": "Puppeteer + ffmpeg"
+    },
+    "link": "https://samskatim-dev.github.io/harat-syria/hf-test/"
+  },
+  {
+    "id": "motion-canvas",
+    "name": "Motion Canvas",
+    "category": "فيديو بالكود",
+    "what": "موشن غرافيكس بالكود (TypeScript) مع محرر وتايم لاين.",
+    "ok": false,
+    "note": "فشل: RuntimeError: render.mjs فشل: node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nlocator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByText('RENDER', { exact: true }).first()\n\n    at /home/runner/work/harat-syria/harat-syria/tools-test/motion-canvas/render.mjs:35:57 {\n  log: [ \"  - waiting for getByText('RENDER', { exact: true }).first()\" ],\n  name: 'TimeoutError'\n}\n\nNode.js v22.24.0\n",
+    "media": [],
+    "extra": {}
+  },
+  {
+    "id": "remotion",
+    "name": "Remotion",
+    "category": "فيديو بالكود",
+    "what": "فيديو برمجياً بـ React.",
+    "ok": false,
+    "note": "فشل: RuntimeError: remotion render فشل: \u001b[31m\u001b[41m\u001b[37m Error \u001b[39m\u001b[31m\u001b[49m\u001b[39m \u001b[31mThe font Cairo does not have a style 700\u001b[39m\n",
+    "media": [],
+    "extra": {}
+  },
+  {
+    "id": "manim",
+    "name": "Manim",
+    "category": "أنيميشن شرح",
+    "what": "أنيميشن رياضيات وشرح بالكود (Python) بستايل 3Blue1Brown.",
+    "ok": true,
+    "note": "طلع 1080×1920 · 5.0 ث · 59 ك.ب — دائرة تتحول مربع + نص عربي (Amiri) عبر Pango. الوقت 3 ث.",
+    "media": [
+      {
+        "type": "video",
+        "file": "manim.mp4",
+        "poster": "manim.jpg"
+      }
+    ],
+    "extra": {
+      "الدقة": "1080×1920",
+      "المدة": "5.0 ث",
+      "الوقت": "3 ث"
+    },
+    "seconds": 3.3
+  },
+  {
+    "id": "three",
+    "name": "three.js",
+    "category": "3D ويب",
+    "what": "3D داخل المتصفح (WebGL) — مستعمل عنا بألعاب ومجسمات.",
+    "ok": true,
+    "note": "طلع 1080×1920 · 5.0 ث — مشهد 3D حقيقي (WebGL برمجي بكروم بلا واجهة) والتقطنا 150 فريم عبر Puppeteer. الوقت 56 ث.",
+    "media": [
+      {
+        "type": "video",
+        "file": "three.mp4",
+        "poster": "three.jpg"
+      }
+    ],
+    "extra": {
+      "الدقة": "1080×1920",
+      "المدة": "5.0 ث",
+      "الوقت": "56 ث"
+    },
+    "seconds": 56.4
+  },
+  {
+    "id": "babylon",
+    "name": "Babylon.js",
+    "category": "3D ويب",
+    "what": "محرّك 3D وألعاب كامل بالمتصفح (Apache-2.0).",
+    "ok": true,
+    "note": "طلع 1080×1920 · 5.0 ث — مشهد 3D حقيقي (WebGL برمجي بكروم بلا واجهة) والتقطنا 150 فريم عبر Puppeteer. الوقت 49 ث.",
+    "media": [
+      {
+        "type": "video",
+        "file": "babylon.mp4",
+        "poster": "babylon.jpg"
+      }
+    ],
+    "extra": {
+      "الدقة": "1080×1920",
+      "المدة": "5.0 ث",
+      "الوقت": "49 ث"
+    },
+    "seconds": 49.0
+  },
+  {
+    "id": "edge-tts",
+    "name": "edge-tts",
+    "category": "صوت عربي TTS",
+    "what": "نص عربي → كلام بصوت بشري بأصوات مايكروسوفت، بلا حساب ولا مفتاح.",
+    "ok": true,
+    "note": "الصوت ar-LB-LaylaNeural — المدة 8.93 ث — 32 صوت عربي متاح (2 لبناني: ar-LB-LaylaNeural, ar-LB-RamiNeural).",
+    "media": [
+      {
+        "type": "audio",
+        "file": "voice.mp3"
+      },
+      {
+        "type": "video",
+        "file": "edge-tts.mp4",
+        "poster": "edge-tts.jpg"
+      }
+    ],
+    "extra": {
+      "الصوت": "ar-LB-LaylaNeural",
+      "المدة": "8.93 ث",
+      "أصوات ar": "32",
+      "لبناني": "ar-LB-LaylaNeural, ar-LB-RamiNeural"
+    },
+    "seconds": 5.3
+  },
+  {
+    "id": "faster-whisper",
+    "name": "faster-whisper",
+    "category": "تفريغ صوت",
+    "what": "تفريغ الكلام العربي لنص مع توقيت الكلمات.",
+    "ok": false,
+    "note": "فشل: TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+    "media": [],
+    "extra": {}
+  },
+  {
+    "id": "rembg",
+    "name": "rembg",
+    "category": "تحرير صور",
+    "what": "إزالة خلفية أي صورة بضغطة — صور منتجات، ستيكرز، تركيب.",
+    "ok": true,
+    "note": "مسح الخلفية من صورة 1024×902 — 69.5% من الصورة صار شفاف — الوقت 45 ث.",
+    "media": [
+      {
+        "type": "image",
+        "file": "rembg.png"
+      }
+    ],
+    "extra": {
+      "الشفاف": "69.5%",
+      "الحجم": "1024×902",
+      "الموديل": "u2net"
+    },
+    "seconds": 45.5
+  },
+  {
+    "id": "Real-ESRGAN",
+    "name": "Real-ESRGAN",
+    "category": "تحرير صور",
+    "what": "رفع دقة الصور ×4 وترميم التفاصيل — يشتغل على CPU بس بطيء.",
+    "ok": true,
+    "note": "رفع 270×480 → 1080×1920 بجودة ×4 على CPU — الوقت 26 ث.",
+    "media": [
+      {
+        "type": "image",
+        "file": "realesrgan-compare.png"
+      },
+      {
+        "type": "image",
+        "file": "realesrgan.png"
+      }
+    ],
+    "extra": {
+      "الدخل": "270×480",
+      "الناتج": "1080×1920",
+      "الموديل": "RealESRGAN_x4plus",
+      "الوقت": "26 ث"
+    },
+    "seconds": 26.0
+  },
+  {
+    "id": "playwright",
+    "name": "Playwright",
+    "category": "أتمتة متصفح",
+    "what": "أتمتة كروم: فتح صفحات، تصوير، تعبئة نماذج، وتسجيل فيديو — Apache-2.0.",
+    "ok": true,
+    "note": "سجّل فيديو المتصفح مباشرة (webm) وحوّلناه mp4 — 1080×1920 · 5.0 ث. الوقت 9 ث.",
+    "media": [
+      {
+        "type": "video",
+        "file": "playwright.mp4",
+        "poster": "playwright.jpg"
+      }
+    ],
+    "extra": {
+      "الدقة": "1080×1920",
+      "المدة": "5.0 ث",
+      "الوقت": "9 ث"
+    },
+    "seconds": 9.0
+  },
+  {
+    "id": "ffmpeg",
+    "name": "FFmpeg",
+    "category": "ميديا",
+    "what": "مقصّ وفلاتر وترميز الفيديو: يبني فيديو كامل من الصفر بأمر واحد.",
+    "ok": true,
+    "note": "طلع 1080×1920 · 5.0 ث · 327 ك.ب · h264/aac — zoompan + drawtext عربي + صندوق متحرك + صوت مولّد. الوقت 1 ث.",
+    "media": [
+      {
+        "type": "video",
+        "file": "ffmpeg.mp4",
+        "poster": "ffmpeg.jpg"
+      }
+    ],
+    "extra": {
+      "المدة": "5.0 ث",
+      "الدقة": "1080×1920",
+      "الحجم": "327 KB",
+      "الترميز": "h264 / aac"
+    },
+    "seconds": 1.2
+  },
+  {
+    "id": "yt-dlp",
+    "name": "yt-dlp",
+    "category": "تنزيل فيديو",
+    "what": "تنزيل فيديو/صوت من مئات المواقع بأمر واحد — Unlicense.",
+    "ok": true,
+    "note": "نزّل من test-videos.co.uk وحوّلناه 1080×1920 (٥ ث). يوتيوب: انمنع — a JS runtime has been deprecated, and some formats may be missing. See  https://github.com.",
+    "media": [
+      {
+        "type": "video",
+        "file": "yt-dlp.mp4",
+        "poster": "yt-dlp.jpg"
+      }
+    ],
+    "extra": {
+      "الإصدار": "2026.12.12",
+      "المصدر": "test-videos.co.uk",
+      "يوتيوب": "انمنع"
+    },
+    "seconds": 4.3
+  }
+]

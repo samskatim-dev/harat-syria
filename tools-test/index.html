@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار أدوات GitHub — ٥ ثواني لكل أداة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070b16;color:#e2e8f0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 16px 70px}
+h1{font-size:30px;margin:0 0 6px;color:#fff}
+.sub{color:#94a3b8;font-size:14px;margin-bottom:18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.stat{background:#0f1a33;border:1px solid #1e2d52;border-radius:12px;padding:8px 14px;font-size:14px}
+.stat b{color:#fff;font-size:18px;margin-inline-start:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:#0d1730;border:1px solid #1d2c50;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card.bad{border-color:#5b1f2a}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.head h3{margin:0;font-size:19px;color:#fff;direction:ltr}
+.pill{font-size:12px;border-radius:999px;padding:2px 10px;font-weight:700}
+.pill.ok{background:#123b2a;color:#4ade80;border:1px solid #1f6b4a}
+.pill.bad{background:#3b1220;color:#fb7185;border:1px solid #7f2840}
+.cat{font-size:12px;color:#7dd3fc}
+.what{margin:0;font-size:14px;color:#cbd5e1}
+.media{background:#060a14;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;gap:6px;align-items:center;padding:4px}
+.media video{max-height:420px;width:auto;max-width:100%;border-radius:10px;background:#000}
+.media audio{width:100%;margin:8px 0}
+.media img{max-height:420px;width:auto;max-width:100%;border-radius:10px}
+.note{margin:0;font-size:13.5px;color:#e2e8f0}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.kv{font-size:11.5px;background:#111e3d;border:1px solid #1e2d52;border-radius:8px;padding:2px 8px;color:#b6c2da}
+.kv b{color:#7dd3fc;font-weight:600;margin-inline-end:4px}
+.link{font-size:13px;color:#38bdf8;text-decoration:none}
+.sec-title{margin:34px 0 12px;font-size:21px;color:#fff}
+.ubox{background:#0b1328;border:1px solid #1a2748;border-radius:14px;padding:14px;margin-bottom:12px}
+.ubox h4{margin:0 0 10px;font-size:15px;color:#93c5fd}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;background:#0f1a35;border:1px solid #1e2d52;border-radius:999px;padding:3px 10px;color:#a8b6d4}
+.foot{margin-top:28px;color:#64748b;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>اختبار أدوات GitHub — ٥ ثواني لكل أداة</h1>
+<div class="sub">كل التجارب انجرّت على GitHub Actions (CPU، بلا GPU) — مخرج ١٠٨٠×١٩٢٠ · ٥ ثواني · عربي وين ما بينطبق · 2027-01-01</div>
+<div class="stats">
+<span class="stat">مجرّبة<b>13</b></span>
+<span class="stat">نجحت<b style="color:#4ade80">10</b></span>
+<span class="stat">فشلت<b style="color:#fb7185">3</b></span>
+<span class="stat">من التقرير لسا<b>60</b></span>
+</div>
+<div class="grid">
+<article class="card">
+<div class="head"><h3 dir="ltr">HyperFrames</h3><span class="pill ok">نجحت</span></div>
+<div class="cat">فيديو بالكود</div>
+<p class="what">HTML + GSAP → MP4 بـ Puppeteer وffmpeg (من HeyGen).</p>
+<div class="media"><video src="media/hyperframes.mp4" poster="hyperframes.jpg" controls muted loop playsinline preload="metadata"></video></div>
+<p class="note">مجرّبة قبل هيك منا: ٨ ثواني 1080×1920، نص عربي متحرك، موسيقى ومؤثرات مولّدة بـ ffmpeg.</p>
+<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 8 ث</span><span class="kv"><b>الطريقة</b> Puppeteer + ffmpeg</span></div>
+<a class="link" href="https://samskatim-dev.github.io/harat-syria/hf-test/" target="_blank" rel="noopener">صفحة التيست ↗</a>
+</article>
+<article class="card bad">
+<div class="head"><h3 dir="ltr">Motion Canvas</h3><span class="pill bad">فشلت</span></div>
+<div class="cat">فيديو بالكود</div>
+<p class="what">موشن غرافيكس بالكود (TypeScript) مع محرر وتايم لاين.</p>
+
+<p class="note">فشل: RuntimeError: render.mjs فشل: node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByText(&#x27;RENDER&#x27;, { exact: true }).first()
+
+    at /home/runner/work/harat-syria/harat-syria/tools-test/motion-canvas/render.mjs:35:57 {
+  log: [ &quot;  - waiting for getByText(&#x27;RENDER&#x27;, { exact: true }).first()&quot; ],
+  name: &#x27;TimeoutError&#x27;
+}
+
+Node.js v22.24.0
+</p>
+<div class="meta"></div>
+
+</article>
+<article class="card bad">
+<div class="head"><h3 dir="ltr">Remotion</h3><span class="pill bad">فشلت</span></div>
+<div class="cat">فيديو بالكود</div>
+<p class="what">فيديو برمجياً بـ React.</p>
+
+<p class="note">فشل: RuntimeError: remotion render فشل: [31m[41m[37m Error [39m[31m[49m[39m [31mThe font Cairo does not have a style 700[39m
+</p>
+<div class="meta"></div>
+
+</article>
+<article class="card">
+<div class="head"><h3 dir="ltr">Manim</h3><span class="pill ok">نجحت</span></div>
+<div class="cat">أنيميشن شرح</div>
+<p class="what">أنيميشن رياضيات وشرح بالكود (Python) بستايل 3Blue1Brown.</p>
+<div class="media"><video src="media/manim.mp4" poster="manim.jpg" controls muted loop playsinline preload="metadata"></video></div>
+<p class="note">طلع 1080×1920 · 5.0 ث · 59 ك.ب — دائرة تتحول مربع + نص عربي (Amiri) عبر Pango. الوقت 3 ث.</p>
+<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 3 ث</span><span class="kv"><b>الوقت</b> 3.3 ث</span></div>
+
+</article>
+<article class="card">
+<div class="head"><h3 dir="ltr">three.js</h3><span class="pill ok">نجحت</span></div>
+<div class="cat">3D ويب</div>
+<p class="what">3D داخل المتصفح (WebGL) — مستعمل عنا بألعاب ومجسمات.</p>
+<div class="media"><video src="media/three.mp4" poster="three.jpg" controls muted loop playsinline preload="metadata"></video></div>
+<p class="note">طلع 1080×1920 · 5.0 ث — مشهد 3D حقيقي (WebGL برمجي بكروم بلا واجهة) والتقطنا 150 فريم عبر Puppeteer. الوقت 56 ث.</p>
+<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 56 ث</span><span class="kv"><b>الوقت</b> 56.4 ث</span></div>
+
+</article>
+<article class="card">
+<div class="head"><h3 dir="ltr">Babylon.js</h3><span class="pill ok">نجحت</span></div>
+<div class="cat">3D ويب</div>
+<p class="what">محرّك 3D وألعاب كامل بالمتصفح (Apache-2.0).</p>
+<div class="media"><video src="media/babylon.mp4" poster="babylon.jpg" controls muted loop playsinline preload="metadata"></video></div>
+<p class="note">طلع 1080×1920 · 5.0 ث — مشهد 3D حقيقي (WebGL برمجي بكروم بلا واجهة) والتقطنا 150 فريم عبر Puppeteer. الوقت 49 ث.</p>
+<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 49 ث</span><span class="kv"><b>الوقت</b> 49.0 ث</span></div>
+
+</article>
+<article class="card">
+<div class="head"><h3 dir="ltr">edge-tts</h3><span class="pill ok">نجحت</span></div>
+<div class="cat">صوت عربي TTS</div>
+<p class="what">نص عربي → كلام بصوت بشري بأصوات مايكروسوفت، بلا حساب ولا مفتاح.</p>
+<div class="media"><audio src="media/voice.mp3" controls preload="metadata"></audio><video src="media/edge-tts.mp4" poster="edge-tts.jpg" controls muted loop playsinline preload="metadata"></video></div>
+<p class="note">الصوت ar-LB-LaylaNeural — المدة 8.93 ث — 32 صوت عربي متاح (2 لبناني: ar-LB-LaylaNeural, ar-LB-RamiNeural).</p>
+<div class="meta"><span class="kv"><b>الصوت</b> ar-LB-LaylaNeural</span><span class="kv"><b>المدة</b> 8.93 ث</span><span class="kv"><b>أصوات ar</b> 32</span><span class="kv"><b>لبناني</b> ar-LB-LaylaNeural, ar-LB-RamiNeural</span><span class="kv"><b>الوقت</b> 5.3 ث</span></div>
+
+</article>
+<article class="card bad">
+<div class="head"><h3 dir="ltr">faster-whisper</h3><span class="pill bad">فشلت</span></div>
+<div class="cat">تفريغ صوت</div>
+<p class="what">تفريغ الكلام العربي لنص مع توقيت الكلمات.</p>
+
+<p class="note">فشل: TypeError: open() got an unexpected keyword argument &#x27;metadata_errors&#x27;</p>
+<div class="meta"></div>
+
+</article>
+<article class="card">
+<div class="head"><h3 dir="ltr">rembg</h3><span class="pill ok">نجحت</span></div>
+<div class="cat">تحرير صور</div>
+<p class="what">إزالة خلفية أي صورة بضغطة — صور منتجات، ستيكرز، تركيب.</p>
+<div class="media"><img src="media/rembg.png" loading="lazy" alt=""></div>
+<p class="note">مسح الخلفية من صورة 1024×902 — 69.5% من الصورة صار شفاف — الوقت 45 ث.</p>
+<div class="meta"><span class="kv"><b>الشفاف</b> 69.5%</span><span class="kv"><b>الحجم</b> 1024×902</span><span class="kv"><b>الموديل</b> u2net</span><span class="kv"><b>الوقت</b> 45.5 ث</span></div>
+
+</article>
+<article class="card">
+<div class="head"><h3 dir="ltr">Real-ESRGAN</h3><span class="pill ok">نجحت</span></div>
+<div class="cat">تحرير صور</div>
+<p class="what">رفع دقة الصور ×4 وترميم التفاصيل — يشتغل على CPU بس بطيء.</p>
+<div class="media"><img src="media/realesrgan-compare.png" loading="lazy" alt=""><img src="media/realesrgan.png" loading="lazy" alt=""></div>
+<p class="note">رفع 270×480 → 1080×1920 بجودة ×4 على CPU — الوقت 26 ث.</p>
+<div class="meta"><span class="kv"><b>الدخل</b> 270×480</span><span class="kv"><b>الناتج</b> 1080×1920</span><span class="kv"><b>الموديل</b> RealESRGAN_x4plus</span><span class="kv"><b>الوقت</b> 26 ث</span><span class="kv"><b>الوقت</b> 26.0 ث</span></div>
+
+</article>
+<article class="card">
+<div class="head"><h3 dir="ltr">Playwright</h3><span class="pill ok">نجحت</span></div>
+<div class="cat">أتمتة متصفح</div>
+<p class="what">أتمتة كروم: فتح صفحات، تصوير، تعبئة نماذج، وتسجيل فيديو — Apache-2.0.</p>
+<div class="media"><video src="media/playwright.mp4" poster="playwright.jpg" controls muted loop playsinline preload="metadata"></video></div>
+<p class="note">سجّل فيديو المتصفح مباشرة (webm) وحوّلناه mp4 — 1080×1920 · 5.0 ث. الوقت 9 ث.</p>
+<div class="meta"><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الوقت</b> 9 ث</span><span class="kv"><b>الوقت</b> 9.0 ث</span></div>
+
+</article>
+<article class="card">
+<div class="head"><h3 dir="ltr">FFmpeg</h3><span class="pill ok">نجحت</span></div>
+<div class="cat">ميديا</div>
+<p class="what">مقصّ وفلاتر وترميز الفيديو: يبني فيديو كامل من الصفر بأمر واحد.</p>
+<div class="media"><video src="media/ffmpeg.mp4" poster="ffmpeg.jpg" controls muted loop playsinline preload="metadata"></video></div>
+<p class="note">طلع 1080×1920 · 5.0 ث · 327 ك.ب · h264/aac — zoompan + drawtext عربي + صندوق متحرك + صوت مولّد. الوقت 1 ث.</p>
+<div class="meta"><span class="kv"><b>المدة</b> 5.0 ث</span><span class="kv"><b>الدقة</b> 1080×1920</span><span class="kv"><b>الحجم</b> 327 KB</span><span class="kv"><b>الترميز</b> h264 / aac</span><span class="kv"><b>الوقت</b> 1.2 ث</span></div>
+
+</article>
+<article class="card">
+<div class="head"><h3 dir="ltr">yt-dlp</h3><span class="pill ok">نجحت</span></div>
+<div class="cat">تنزيل فيديو</div>
+<p class="what">تنزيل فيديو/صوت من مئات المواقع بأمر واحد — Unlicense.</p>
+<div class="media"><video src="media/yt-dlp.mp4" poster="yt-dlp.jpg" controls muted loop playsinline preload="metadata"></video></div>
+<p class="note">نزّل من test-videos.co.uk وحوّلناه 1080×1920 (٥ ث). يوتيوب: انمنع — a JS runtime has been deprecated, and some formats may be missing. See  https://github.com.</p>
+<div class="meta"><span class="kv"><b>الإصدار</b> 2026.12.12</span><span class="kv"><b>المصدر</b> test-videos.co.uk</span><span class="kv"><b>يوتيوب</b> انمنع</span><span class="kv"><b>الوقت</b> 4.3 ث</span></div>
+
+</article>
+</div>
+<h2 class="sec-title">أدوات من التقرير ما انجرّبت بعد</h2>
+<div class="ubox"><h4>بدها GPU — ما فينا نجربها على GitHub Actions</h4><div class="chips"><span class="chip" dir="ltr">ComfyUI</span><span class="chip" dir="ltr">Stable Diffusion WebUI</span><span class="chip" dir="ltr">Fooocus</span><span class="chip" dir="ltr">diffusers</span><span class="chip" dir="ltr">FLUX</span><span class="chip" dir="ltr">ControlNet</span><span class="chip" dir="ltr">Wan2.1</span><span class="chip" dir="ltr">LTX-Video</span><span class="chip" dir="ltr">HunyuanVideo</span><span class="chip" dir="ltr">Open-Sora</span><span class="chip" dir="ltr">AnimateDiff</span><span class="chip" dir="ltr">SadTalker</span><span class="chip" dir="ltr">Wav2Lip</span><span class="chip" dir="ltr">LatentSync</span><span class="chip" dir="ltr">EchoMimic</span><span class="chip" dir="ltr">TripoSR</span><span class="chip" dir="ltr">TRELLIS</span><span class="chip" dir="ltr">Hunyuan3D-2</span><span class="chip" dir="ltr">Audiocraft (MusicGen)</span><span class="chip" dir="ltr">RVC</span><span class="chip" dir="ltr">F5-TTS</span><span class="chip" dir="ltr">fish-speech</span></div></div>
+<div class="ubox"><h4>تطبيق سطح مكتب — مش للسيرفر</h4><div class="chips"><span class="chip" dir="ltr">Blender (headless بطيء على CPU)</span><span class="chip" dir="ltr">Godot</span><span class="chip" dir="ltr">OpenToonz</span><span class="chip" dir="ltr">Upscayl</span><span class="chip" dir="ltr">LosslessCut</span><span class="chip" dir="ltr">Subtitle Edit</span><span class="chip" dir="ltr">IOPaint (مؤرشف)</span></div></div>
+<div class="ubox"><h4>CPU بس لسا ما انجرّبت</h4><div class="chips"><span class="chip" dir="ltr">Revideo</span><span class="chip" dir="ltr">Theatre.js</span><span class="chip" dir="ltr">GSAP</span><span class="chip" dir="ltr">anime.js</span><span class="chip" dir="ltr">Lottie</span><span class="chip" dir="ltr">Rive</span><span class="chip" dir="ltr">Remocn</span><span class="chip" dir="ltr">nexu-io/html-video</span><span class="chip" dir="ltr">anything2explainer</span><span class="chip" dir="ltr">claude-animation-skills</span><span class="chip" dir="ltr">brag</span><span class="chip" dir="ltr">Whisper</span><span class="chip" dir="ltr">WhisperX</span><span class="chip" dir="ltr">Kokoro</span><span class="chip" dir="ltr">Piper</span><span class="chip" dir="ltr">SILMA TTS</span><span class="chip" dir="ltr">VoiceTuT-TTS</span><span class="chip" dir="ltr">Klaam</span><span class="chip" dir="ltr">Coqui XTTS v2</span><span class="chip" dir="ltr">Demucs</span><span class="chip" dir="ltr">moviepy</span><span class="chip" dir="ltr">auto-editor</span><span class="chip" dir="ltr">OpenCut</span><span class="chip" dir="ltr">RobustVideoMatting</span><span class="chip" dir="ltr">Segment Anything</span><span class="chip" dir="ltr">Puppeteer (مستعمل جوّا تجارب three وbabylon)</span><span class="chip" dir="ltr">browser-use</span><span class="chip" dir="ltr">Stagehand</span><span class="chip" dir="ltr">Skyvern</span><span class="chip" dir="ltr">Crawlee</span><span class="chip" dir="ltr">n8n</span></div></div>
+
+<div class="foot">المصدر: docs/github-tools-open-source-2027-01.md — الصفحة تنبني لحالها من GitHub Actions، كل بطاقة إلها نتيجة JSON وميديا.</div>
+</div>
+</body>
+</html>
