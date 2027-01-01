@@ -1,0 +1,342 @@
+name: tools-test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ffmpeg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup
+        continue-on-error: true
+        run: |
+          bash tools-test/run/get_assets.sh
+          python3 -m pip install --quiet --disable-pip-version-check pillow arabic-reshaper python-bidi
+      - name: Test
+        run: python3 tools-test/run/ffmpeg_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-ffmpeg
+          path: dist/ffmpeg
+          if-no-files-found: ignore
+
+  edge-tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup
+        continue-on-error: true
+        run: |
+          bash tools-test/run/get_assets.sh
+          python3 -m pip install --quiet --disable-pip-version-check edge-tts pillow arabic-reshaper python-bidi
+      - name: Test
+        run: python3 tools-test/run/edge_tts_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-edge-tts
+          path: dist/edge-tts
+          if-no-files-found: ignore
+
+  faster-whisper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup
+        continue-on-error: true
+        run: |
+          bash tools-test/run/get_assets.sh
+          python3 -m pip install --quiet --disable-pip-version-check faster-whisper edge-tts pillow arabic-reshaper python-bidi
+      - name: Test
+        run: python3 tools-test/run/faster_whisper_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-faster-whisper
+          path: dist/faster-whisper
+          if-no-files-found: ignore
+
+  rembg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup
+        continue-on-error: true
+        run: |
+          bash tools-test/run/get_assets.sh
+          curl -fsSL --retry 2 -A "Mozilla/5.0" https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg -o tools-test/assets/rembg-input.jpg || true
+          python3 -m pip install --quiet --disable-pip-version-check "rembg[cpu]" pillow arabic-reshaper python-bidi
+      - name: Test
+        run: python3 tools-test/run/rembg_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-rembg
+          path: dist/rembg
+          if-no-files-found: ignore
+
+  realesrgan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup
+        continue-on-error: true
+        run: |
+          bash tools-test/run/get_assets.sh
+          python3 -m pip install --quiet --disable-pip-version-check torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install --quiet --disable-pip-version-check "numpy<2" pillow arabic-reshaper python-bidi
+          python3 -m pip install --quiet --disable-pip-version-check realesrgan
+      - name: Test
+        run: python3 tools-test/run/realesrgan_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-realesrgan
+          path: dist/Real-ESRGAN
+          if-no-files-found: ignore
+
+  manim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup
+        continue-on-error: true
+        run: |
+          bash tools-test/run/get_assets.sh
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libcairo2-dev libpango1.0-dev pkg-config build-essential libegl1 libgl1 libgl1-mesa-dri libgles2
+          mkdir -p ~/.fonts
+          cp tools-test/assets/Amiri-*.ttf ~/.fonts/ 2>/dev/null || true
+          fc-cache -f >/dev/null 2>&1 || true
+          python3 -m pip install --quiet --disable-pip-version-check manim
+      - name: Test
+        run: python3 tools-test/run/manim_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-manim
+          path: dist/manim
+          if-no-files-found: ignore
+
+  motion-canvas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup
+        continue-on-error: true
+        run: |
+          bash tools-test/run/get_assets.sh
+          python3 -m pip install --quiet --disable-pip-version-check pillow arabic-reshaper python-bidi
+          cd tools-test/motion-canvas
+          npm install --no-audit --no-fund 2>&1 | tail -5
+          npx playwright install --with-deps chromium 2>&1 | tail -5
+      - name: Test
+        run: python3 tools-test/run/motioncanvas_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-motion-canvas
+          path: dist/motion-canvas
+          if-no-files-found: ignore
+
+  remotion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup
+        continue-on-error: true
+        run: |
+          bash tools-test/run/get_assets.sh
+          python3 -m pip install --quiet --disable-pip-version-check pillow arabic-reshaper python-bidi
+          cd tools-test/remotion
+          npm install --no-audit --no-fund 2>&1 | tail -5
+      - name: Test
+        run: python3 tools-test/run/remotion_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-remotion
+          path: dist/remotion
+          if-no-files-found: ignore
+
+  three:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup
+        continue-on-error: true
+        run: |
+          bash tools-test/run/get_assets.sh
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+          cd tools-test/three
+          npm install --no-audit --no-fund 2>&1 | tail -5
+      - name: Test
+        run: python3 tools-test/run/web3d_test.py three
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-three
+          path: dist/three
+          if-no-files-found: ignore
+
+  babylon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup
+        continue-on-error: true
+        run: |
+          bash tools-test/run/get_assets.sh
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+          cd tools-test/babylon
+          npm install --no-audit --no-fund 2>&1 | tail -5
+      - name: Test
+        run: python3 tools-test/run/web3d_test.py babylon
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-babylon
+          path: dist/babylon
+          if-no-files-found: ignore
+
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup
+        continue-on-error: true
+        run: |
+          bash tools-test/run/get_assets.sh
+          python3 -m pip install --quiet --disable-pip-version-check pillow arabic-reshaper python-bidi
+          cd tools-test/playwright
+          npm install --no-audit --no-fund 2>&1 | tail -5
+          npx playwright install --with-deps chromium 2>&1 | tail -5
+      - name: Test
+        run: python3 tools-test/run/playwright_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-playwright
+          path: dist/playwright
+          if-no-files-found: ignore
+
+  yt-dlp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup
+        continue-on-error: true
+        run: |
+          bash tools-test/run/get_assets.sh
+          python3 -m pip install --quiet --disable-pip-version-check yt-dlp pillow arabic-reshaper python-bidi
+      - name: Test
+        run: python3 tools-test/run/ytdlp_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-yt-dlp
+          path: dist/yt-dlp
+          if-no-files-found: ignore
+
+  publish:
+    needs: [ffmpeg, edge-tts, faster-whisper, rembg, realesrgan, manim, motion-canvas, remotion, three, babylon, playwright, yt-dlp]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: collected
+          pattern: tt-*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build page
+        run: python3 tools-test/run/build_page.py
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools-test
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "tools-test: 5s test per tool — preview page with cards, media and verdicts"
+            git push
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-publish-collected
+          path: collected
+          if-no-files-found: ignore
