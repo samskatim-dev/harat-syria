@@ -1,0 +1,23 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Amiri';src:url('Amiri-Bold.ttf');}
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(160deg,#07101f,#12234d 60%,#0b1220);font-family:Amiri,sans-serif}
+.wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px}
+h1{color:#fff;font-size:96px;margin:0;opacity:0;animation:up 1.2s .3s forwards}
+p{color:#93c5fd;font-size:54px;margin:0;opacity:0;animation:up 1.2s .8s forwards}
+.box{width:260px;height:260px;border-radius:60px;background:linear-gradient(135deg,#0ea5e9,#22d3ee);animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="box"></div>
+  <h1>أهلاً من Playwright</h1>
+  <p>تسجيل فيديو 1080×1920 · 5 ثواني</p>
+</div>
+</body>
+</html>

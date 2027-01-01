@@ -1,0 +1,7 @@
+{
+  "name": "tt-playwright",
+  "private": true,
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
+}

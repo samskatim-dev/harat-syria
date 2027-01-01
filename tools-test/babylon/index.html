@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#0b1220;overflow:hidden}canvas{display:block}</style>
+<script src="/node_modules/babylonjs/babylon.js"></script>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const canvas = document.getElementById('c');
+const engine = new BABYLON.Engine(canvas, true, {preserveDrawingBuffer: true, stencil: true}, true);
+const scene = new BABYLON.Scene(engine);
+scene.clearColor = new BABYLON.Color4(0.043, 0.07, 0.125, 1);
+
+const cam = new BABYLON.ArcRotateCamera('cam', -Math.PI / 2, Math.PI / 2.2, 7, BABYLON.Vector3.Zero(), scene);
+cam.attachControl(canvas, true);
+
+const hemi = new BABYLON.HemisphericLight('h', new BABYLON.Vector3(0.2, 1, 0), scene);
+hemi.intensity = 0.9;
+const pl = new BABYLON.PointLight('p', new BABYLON.Vector3(4, 5, 4), scene);
+pl.intensity = 1.8;
+
+const sphere = BABYLON.MeshBuilder.CreateSphere('s', {diameter: 2.6, segments: 48}, scene);
+const mat = new BABYLON.StandardMaterial('m', scene);
+mat.diffuseColor = new BABYLON.Color3(0.05, 0.5, 0.8);
+mat.specularColor = new BABYLON.Color3(1, 1, 1);
+sphere.material = mat;
+
+const torus = BABYLON.MeshBuilder.CreateTorus('t', {diameter: 4.4, thickness: 0.16, tessellation: 96}, scene);
+torus.rotation.x = Math.PI / 2.6;
+const tmat = new BABYLON.StandardMaterial('tm', scene);
+tmat.emissiveColor = new BABYLON.Color3(0.9, 0.5, 0.05);
+torus.material = tmat;
+
+const ground = BABYLON.MeshBuilder.CreateDisc('g', {radius: 3.4, tessellation: 64}, scene);
+ground.rotation.x = Math.PI / 2;
+ground.position.y = -2.6;
+const gmat = new BABYLON.StandardMaterial('gm', scene);
+gmat.diffuseColor = new BABYLON.Color3(0.08, 0.14, 0.3);
+ground.material = gmat;
+
+window.__setFrame = (i) => {
+  const t = i / 30;
+  sphere.rotation.y = t * 1.2;
+  sphere.rotation.x = t * 0.6;
+  torus.rotation.z = t * 0.9;
+  cam.alpha = -Math.PI / 2 + Math.sin(t * 0.6) * 0.5;
+  scene.render();
+  return canvas.toDataURL('image/png');
+};
+window.__setFrame(0);
+window.__ready = true;
+</script>
+</body>
+</html>

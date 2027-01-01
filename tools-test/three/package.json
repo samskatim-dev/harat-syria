@@ -1,0 +1,9 @@
+{
+  "name": "tt-three",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "puppeteer": "^23.0.0",
+    "three": "^0.170.0"
+  }
+}

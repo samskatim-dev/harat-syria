@@ -1,0 +1,9 @@
+{
+  "name": "tt-babylon",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "babylonjs": "^7.0.0",
+    "puppeteer": "^23.0.0"
+  }
+}
