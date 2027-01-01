@@ -1,94 +1,29 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-composition-variables='[{"id":"hook","type":"string","label":"الكلمة الأولى","default":"اكتب"}]'>
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=1080, height=1920" />
   <title>hf-test</title>
   <script src="assets/vendor/gsap.min.js"></script>
   <style>
-    @font-face { font-family:'Lalezar'; font-style:normal; font-weight:400; font-display:block; src:url('assets/fonts/lalezar-arabic.woff2') format('woff2'); unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1; }
-    @font-face { font-family:'Lalezar'; font-style:normal; font-weight:400; font-display:block; src:url('assets/fonts/lalezar-latin.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-    @font-face { font-family:'Cairo'; font-style:normal; font-weight:700; font-display:block; src:url('assets/fonts/cairo-arabic-700.woff2') format('woff2'); unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1; }
-    @font-face { font-family:'Cairo'; font-style:normal; font-weight:700; font-display:block; src:url('assets/fonts/cairo-latin-700.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-    @font-face { font-family:'Cairo'; font-style:normal; font-weight:900; font-display:block; src:url('assets/fonts/cairo-arabic-900.woff2') format('woff2'); unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1; }
-    @font-face { font-family:'Cairo'; font-style:normal; font-weight:900; font-display:block; src:url('assets/fonts/cairo-latin-900.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-
     html, body { margin:0; padding:0; width:1080px; height:1920px; overflow:hidden; background:#07060a; }
-    #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#07060a; color:#fff; font-family:'Cairo', sans-serif; }
+    #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#07060a; color:#fff; }
     .clip { position:absolute; }
-
-    #bg { inset:0; z-index:1; }
-    .bg-base { position:absolute; inset:0; background: radial-gradient(120% 90% at 50% 18%, #3a1508 0%, #1a0a05 45%, #07060a 100%); }
-    #blob-cu { position:absolute; width:1150px; height:1150px; left:-320px; top:-380px; border-radius:50%; background: radial-gradient(circle at 50% 50%, rgba(201,123,60,.55) 0%, rgba(201,123,60,.18) 35%, rgba(201,123,60,0) 70%); }
-    #blob-rd { position:absolute; width:1250px; height:1250px; right:-400px; bottom:-440px; border-radius:50%; background: radial-gradient(circle at 50% 50%, rgba(179,38,30,.5) 0%, rgba(179,38,30,.16) 40%, rgba(179,38,30,0) 72%); }
-    #blob-am { position:absolute; width:760px; height:760px; left:180px; top:1120px; border-radius:50%; background: radial-gradient(circle at 50% 50%, rgba(232,160,90,.35) 0%, rgba(232,160,90,0) 70%); }
-    .vignette { position:absolute; inset:0; background: radial-gradient(100% 80% at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); }
-
-    .scene { inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:5; padding: 0 40px 150px; box-sizing:border-box; }
-    .stack { display:flex; flex-direction:column; align-items:center; text-align:center; width:100%; }
-    .ln { white-space:nowrap; }
-    .sub { font-family:'Cairo', sans-serif; font-weight:700; color:#f3dcc4; }
-
-    #a1 { font-family:'Cairo', sans-serif; font-weight:900; font-size:150px; line-height:1.15; color:#fff; margin-bottom:6px; text-shadow: 0 10px 44px rgba(0,0,0,.55); }
-    #a2 { font-family:'Lalezar', sans-serif; font-weight:400; font-size:330px; line-height:1.0; padding:0 24px; color:#f2a65a; text-shadow: 0 0 70px rgba(232,160,90,.45), 0 12px 40px rgba(0,0,0,.5); opacity:0; }
-    #a3 { font-size:78px; line-height:1.45; margin-top:4px; }
-    #a3 .w { display:inline-block; opacity:0; }
-
-    #b1 { font-family:'Lalezar', sans-serif; font-weight:400; font-size:132px; line-height:1.1; color:#fff; opacity:0; text-shadow: 0 0 50px rgba(255,255,255,.18), 0 10px 40px rgba(0,0,0,.5); }
-    #b2 { width:340px; height:10px; border-radius:5px; margin:26px 0 22px; background: linear-gradient(90deg,#c97b3c,#f2a65a,#b3261e); }
-    #b3 { font-size:72px; line-height:1.4; opacity:0; }
-
-    #c1, #c3 { font-family:'Lalezar', sans-serif; font-weight:400; font-size:236px; line-height:1.02; opacity:0; }
-    #c1 { color:#fff; text-shadow: 0 10px 40px rgba(0,0,0,.5); }
-    #c3 { color:#f2a65a; text-shadow: 0 0 70px rgba(232,160,90,.45), 0 12px 40px rgba(0,0,0,.5); }
-    #c2 { width:280px; height:14px; border-radius:7px; margin:10px 0 4px; background: linear-gradient(90deg,#c97b3c,#f2a65a,#b3261e); }
-    #c4 { font-size:64px; line-height:1.4; margin-top:14px; opacity:0; }
-
-    .wipe { inset:0; z-index:9; overflow:hidden; }
-    .wipe-panel { position:absolute; top:-20%; left:50%; width:1500px; height:140%; margin-left:-750px; background: linear-gradient(100deg,#1c0c06 0%, #7a3b12 30%, #e8a05a 55%, #b3261e 85%, #1c0c06 100%); box-shadow: 0 0 140px rgba(232,160,90,.5); }
   </style>
 </head>
 <body>
-  <div id="root" data-composition-id="hf-test" data-start="0" data-duration="8" data-width="1080" data-height="1920" data-fps="30">
-    <div id="bg" class="clip" data-start="0" data-duration="8" data-track-index="0" data-layout-allow-overflow>
-      <div class="bg-base"></div>
-      <div id="blob-cu" class="blob" data-layout-ignore></div>
-      <div id="blob-rd" class="blob" data-layout-ignore></div>
-      <div id="blob-am" class="blob" data-layout-ignore></div>
-      <div class="vignette"></div>
-    </div>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1920" data-fps="30">
+    <div id="bg" data-composition-id="bg" data-composition-src="compositions/bg.html" data-start="0" data-duration="8" data-track-index="0" data-width="1080" data-height="1920"></div>
 
-    <div id="sceneA" class="clip scene" data-start="0" data-duration="2.7" data-track-index="1">
-      <div class="stack" id="stackA">
-        <div class="ln" id="a1" data-var-text="hook">اكتب</div>
-        <div class="ln" id="a2" dir="ltr">HTML</div>
-        <div class="ln sub" id="a3"><span class="w" id="a3w1">وخلّيه</span> <span class="w" id="a3w2">فيديو</span></div>
-      </div>
-    </div>
+    <div id="sceneA" data-composition-id="sceneA" data-composition-src="compositions/sceneA.html" data-start="0" data-duration="2.7" data-track-index="1" data-width="1080" data-height="1920"></div>
 
-    <div id="sceneB" class="clip scene" data-start="2.75" data-duration="2.75" data-track-index="1">
-      <div class="stack" id="stackB">
-        <div class="ln" id="b1" dir="ltr">HyperFrames</div>
-        <div id="b2"></div>
-        <div class="ln sub" id="b3">عربي · RTL · ١٠٨٠×١٩٢٠</div>
-      </div>
-    </div>
+    <div id="sceneB" data-composition-id="sceneB" data-composition-src="compositions/sceneB.html" data-start="2.75" data-duration="2.75" data-track-index="1" data-width="1080" data-height="1920"></div>
 
-    <div id="sceneC" class="clip scene" data-start="5.6" data-duration="2.4" data-track-index="1">
-      <div class="stack" id="stackC">
-        <div class="ln" id="c1" dir="ltr">HTML</div>
-        <div id="c2"></div>
-        <div class="ln" id="c3" dir="ltr">MP4</div>
-        <div class="ln sub" id="c4">تحويل مباشر من المتصفح</div>
-      </div>
-    </div>
+    <div id="sceneC" data-composition-id="sceneC" data-composition-src="compositions/sceneC.html" data-start="5.6" data-duration="2.4" data-track-index="1" data-width="1080" data-height="1920"></div>
 
-    <div id="wipe1" class="clip wipe" data-start="2.45" data-duration="0.85" data-track-index="2">
-      <div class="wipe-panel" id="wp1" data-layout-ignore></div>
-    </div>
-    <div id="wipe2" class="clip wipe" data-start="5.3" data-duration="0.85" data-track-index="2">
-      <div class="wipe-panel" id="wp2" data-layout-ignore></div>
-    </div>
+    <div id="wipe1" data-composition-id="wipe1" data-composition-src="compositions/wipe1.html" data-start="2.45" data-duration="0.85" data-track-index="2" data-width="1080" data-height="1920"></div>
+
+    <div id="wipe2" data-composition-id="wipe2" data-composition-src="compositions/wipe2.html" data-start="5.3" data-duration="0.85" data-track-index="2" data-width="1080" data-height="1920"></div>
 
     <audio id="music" class="clip" data-start="0" data-duration="8" data-track-index="3" data-volume="0.6" src="assets/music.wav"></audio>
     <audio id="impact" class="clip" data-start="0" data-duration="0.7" data-track-index="4" data-volume="0.8" src="assets/impact.wav"></audio>
@@ -98,47 +33,7 @@
 
   <script>
     window.__timelines = window.__timelines || {};
-    const tl = gsap.timeline({ paused: true });
-    const OUT = 'power3.out';
-    const BACK = 'back.out(1.7)';
-
-    // Background drift across the full 8s
-    tl.fromTo('#blob-cu', { x: -40, y: -30, scale: 1 }, { x: 60, y: 50, scale: 1.12, duration: 8, ease: 'none' }, 0);
-    tl.fromTo('#blob-rd', { x: 30, y: 40, scale: 1 }, { x: -50, y: -60, scale: 1.1, duration: 8, ease: 'none' }, 0);
-    tl.fromTo('#blob-am', { x: -30, y: 20, scale: 0.95 }, { x: 40, y: -40, scale: 1.15, duration: 8, ease: 'none' }, 0);
-
-    // Scene A (0 - 2.7)
-    tl.fromTo('#stackA', { scale: 1 }, { scale: 1.045, duration: 2.7, ease: 'none' }, 0);
-    tl.fromTo('#a1', { y: 90, scale: 0.94 }, { y: 0, scale: 1, duration: 0.6, ease: OUT }, 0);
-    tl.fromTo('#a2', { y: 170, opacity: 0, scale: 0.55, rotation: -5 }, { y: 0, opacity: 1, scale: 1, rotation: 0, duration: 0.7, ease: BACK }, 0.32);
-    tl.fromTo('#a3w1', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: OUT }, 0.8);
-    tl.fromTo('#a3w2', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: OUT }, 0.98);
-    tl.to('#a2', { scale: 1.08, duration: 0.22, ease: 'power2.out' }, 1.5);
-    tl.to('#a2', { scale: 1, duration: 0.3, ease: 'power2.inOut' }, 1.72);
-    tl.to('#stackA', { y: -90, opacity: 0, duration: 0.45, ease: 'power2.in' }, 2.2);
-
-    // Wipe 1 (2.45 - 3.3)
-    tl.fromTo('#wp1', { x: 1500, skewX: -16 }, { x: -1500, skewX: -6, duration: 0.85, ease: 'power2.inOut' }, 2.45);
-
-    // Scene B (2.75 - 5.5)
-    tl.fromTo('#stackB', { scale: 1 }, { scale: 1.035, duration: 2.5, ease: 'none' }, 3.0);
-    tl.fromTo('#b1', { y: 120, opacity: 0, scale: 0.82, filter: 'blur(12px)' }, { y: 0, opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.65, ease: 'power4.out' }, 3.02);
-    tl.fromTo('#b2', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: OUT }, 3.32);
-    tl.fromTo('#b3', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: OUT }, 3.45);
-    tl.to('#stackB', { y: -70, opacity: 0, duration: 0.38, ease: 'power2.in' }, 5.12);
-
-    // Wipe 2 (5.3 - 6.15)
-    tl.fromTo('#wp2', { x: 1500, skewX: -16 }, { x: -1500, skewX: -6, duration: 0.85, ease: 'power2.inOut' }, 5.3);
-
-    // Scene C (5.6 - 8.0)
-    tl.fromTo('#c1', { y: 130, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: BACK }, 5.85);
-    tl.fromTo('#c2', { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: OUT }, 6.15);
-    tl.fromTo('#c3', { y: 130, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: BACK }, 6.3);
-    tl.fromTo('#c4', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: OUT }, 6.75);
-    tl.to('#c3', { scale: 1.06, duration: 0.25, ease: 'power2.out' }, 7.2);
-    tl.to('#c3', { scale: 1, duration: 0.3, ease: 'power2.inOut' }, 7.45);
-
-    window.__timelines['hf-test'] = tl;
+    window.__timelines['main'] = gsap.timeline({ paused: true });
   </script>
 </body>
 </html>
