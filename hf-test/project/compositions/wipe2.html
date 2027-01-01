@@ -1,0 +1,17 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; }
+    .panel { position:absolute; top:-20%; left:50%; width:1500px; height:140%; margin-left:-750px; background: linear-gradient(100deg,#1c0c06 0%, #7a3b12 30%, #e8a05a 55%, #b3261e 85%, #1c0c06 100%); box-shadow: 0 0 140px rgba(232,160,90,.5); }
+  </style>
+  <div id="root" data-composition-id="wipe2" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="panel" id="wp2" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo('#wp2', { x: 1500, skewX: -16 }, { x: -1500, skewX: -6, duration: 0.85, ease: 'power2.inOut' }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['wipe2'] = tl;
+    })();
+  </script>
+</template>
