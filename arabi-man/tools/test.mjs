@@ -51,6 +51,7 @@ async function shot(page, name) {
   report.shots.push('arabi-man/shots/' + name + '.jpg');
 }
 const adv = (page, sec, bot = false) => page.evaluate((s, b) => window.__arabi.advance(s, b), sec, bot);
+const freeze = (page, v) => page.evaluate((x) => window.__arabi.freeze(x), v);
 
 let exitCode = 0;
 try {
@@ -70,7 +71,8 @@ try {
 
   // ======================= 2) start + controls
   await page.tap('#bStart');
-  await sleep(450);
+  await freeze(page, true);
+  await sleep(200);
   await adv(page, 0.3);
   s = await st(page);
   check('phase_play', s.phase === 'play', s.phase);
@@ -127,7 +129,7 @@ try {
   check('obstacle_hit', s.hitCount === hc0 + 1, { before: hc0, after: s.hitCount });
   check('hit_costs_thirst', s.thirst < 90, s.thirst);
 
-  await adv(page, 1.6); // invulnerability ends
+  await adv(page, 1.6);
   const hc1 = (await st(page)).hitCount;
   await page.evaluate(() => { window.__arabi.debugSpawn('barrier', { lane: 1, z: -6 }); window.__arabi.jump(); });
   await adv(page, 0.24);
@@ -148,7 +150,7 @@ try {
   await shot(page, '03_over');
 
   await page.tap('#bAgain');
-  await sleep(300);
+  await sleep(200);
   await adv(page, 0.2);
   s = await st(page);
   check('restart', s.phase === 'play' && s.cans === 0 && s.distance < 40 && s.thirst > 95, s);
@@ -165,6 +167,7 @@ try {
   await shot(page, '04_run');
 
   // ======================= 8) live rAF + perf numbers
+  await freeze(page, false);
   const f0 = (await st(page)).frames;
   await sleep(2500);
   s = await st(page);
@@ -183,7 +186,8 @@ try {
   check('landscape_menu_fits', cardBox.top >= -1 && cardBox.bottom <= cardBox.vh + 1, cardBox);
   await shot(p2, '05_landscape_menu');
   await p2.tap('#bStart');
-  await sleep(400);
+  await freeze(p2, true);
+  await sleep(200);
   await adv(p2, 1.3);
   s2 = await st(p2);
   check('landscape_play', s2.phase === 'play', s2.phase);

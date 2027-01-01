@@ -238,7 +238,7 @@ function makeBusFront() {
 const metalMat = new THREE.MeshStandardMaterial({ color: 0x2b3448, metalness: 0.85, roughness: 0.35 });
 const barrierMat = new THREE.MeshStandardMaterial({ map: makeStripeTexture(), roughness: 0.55, metalness: 0.25, emissive: 0x552200, emissiveIntensity: 0.25 });
 const woodMat = new THREE.MeshStandardMaterial({ map: makeWoodTexture(), roughness: 0.8, metalness: 0.05 });
-const busSideMat = new THREE.MeshStandardMaterial({ map: makeBusSide(), roughness: 0.4, metalness: 0.35, emissiveMap: null, emissive: 0x0a1f50, emissiveIntensity: 0.35 });
+const busSideMat = new THREE.MeshStandardMaterial({ map: makeBusSide(), roughness: 0.4, metalness: 0.35, emissive: 0x0a1f50, emissiveIntensity: 0.35 });
 const busFrontMat = new THREE.MeshStandardMaterial({ map: makeBusFront(), roughness: 0.45, metalness: 0.3 });
 const busRoofMat = new THREE.MeshStandardMaterial({ color: 0xdfe4ee, roughness: 0.5, metalness: 0.3 });
 
@@ -469,10 +469,10 @@ const OBST = {
   cone: { w: 0.7, len: 0.7, h: 0.55 },
   bus: { w: 2.5, len: 8.0, h: 2.6 }
 };
-const canSideMat = new THREE.MeshStandardMaterial({ map: makeCanTexture(), metalness: 0.85, roughness: 0.22, emissive: 0xffffff, emissiveMap: null, emissiveIntensity: 0.28 });
-const canSideMat2 = new THREE.MeshStandardMaterial({ map: canSideMat.map, metalness: 0.85, roughness: 0.22, emissive: 0x2a6cff, emissiveIntensity: 0.35 });
+const canSideMat = new THREE.MeshStandardMaterial({ map: makeCanTexture(), metalness: 0.85, roughness: 0.22 });
+const canSideMat2 = new THREE.MeshStandardMaterial({ map: canSideMat.map, metalness: 0.85, roughness: 0.22, emissive: 0x2a6cff, emissiveIntensity: 0.16 });
 const canTopMat = new THREE.MeshStandardMaterial({ color: 0xdfe7f2, metalness: 0.95, roughness: 0.2 });
-const canGlowMat = new THREE.SpriteMaterial({ map: glowTex, color: 0x5fb4ff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
+const canGlowMat = new THREE.SpriteMaterial({ map: glowTex, color: 0x5fb4ff, transparent: true, opacity: 0.26, blending: THREE.AdditiveBlending, depthWrite: false });
 const coneMat = new THREE.MeshStandardMaterial({ map: makeStripeTexture(), roughness: 0.6, metalness: 0.1, emissive: 0x662200, emissiveIntensity: 0.2 });
 const canGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.72, 20, 1, false);
 
@@ -481,7 +481,7 @@ function createMesh(type) {
     const g = new THREE.Group();
     const body = new THREE.Mesh(canGeo, [canSideMat2, canTopMat, canTopMat]);
     body.castShadow = true; g.add(body);
-    const glow = new THREE.Sprite(canGlowMat); glow.scale.set(1.9, 1.9, 1); g.add(glow);
+    const glow = new THREE.Sprite(canGlowMat); glow.scale.set(1.45, 1.45, 1); g.add(glow);
     return g;
   }
   if (type === 'barrier') {
@@ -503,7 +503,6 @@ function createMesh(type) {
     const cone = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.55, 14), coneMat); cone.position.y = 0.33; cone.castShadow = true; g.add(cone);
     return g;
   }
-  // bus
   const g = new THREE.Group();
   const body = new THREE.Mesh(new THREE.BoxGeometry(2.45, 2.45, 7.8), [busSideMat, busSideMat, busRoofMat, metalMat, busFrontMat, busFrontMat]);
   body.position.y = 1.78; body.castShadow = true; g.add(body);
@@ -601,7 +600,7 @@ function initParticles() {
   for (let i = 0; i < 26; i++) {
     const m = new THREE.SpriteMaterial({ map: glowTex, color: 0xbfae9a, transparent: true, opacity: 0, depthWrite: false });
     const s = new THREE.Sprite(m); s.visible = false; scene.add(s);
-    dustPool.push({ s, life: 0, max: 0.5, vx: 0, vy: 0, vz: 0, s0: 0.4, s1: 1.2, op: 0.3 });
+    dustPool.push({ s, life: 0, max: 0.34, vx: 0, vy: 0, vz: 0, s0: 0.3, s1: 1.0, op: 0.22 });
   }
   for (let i = 0; i < 44; i++) {
     const m = new THREE.SpriteMaterial({ map: glowTex, color: 0xffd76a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -612,10 +611,10 @@ function initParticles() {
 function emitDust() {
   for (const p of dustPool) {
     if (p.life > 0) continue;
-    p.life = p.max = rnd(0.3, 0.52);
-    p.vx = rnd(-0.7, 0.7); p.vy = rnd(0.5, 1.3); p.vz = rnd(1.2, 2.8);
-    p.s0 = rnd(0.32, 0.5); p.s1 = rnd(1.0, 1.6); p.op = 0.26;
-    p.s.position.set(G.x + rnd(-0.25, 0.25), 0.08, 0.35);
+    p.life = p.max = rnd(0.24, 0.36);
+    p.vx = rnd(-0.5, 0.5); p.vy = rnd(0.4, 1.0); p.vz = rnd(0, 0.6);
+    p.s0 = rnd(0.28, 0.42); p.s1 = rnd(0.85, 1.2); p.op = 0.2;
+    p.s.position.set(G.x + rnd(-0.22, 0.22), 0.07, -0.2);
     p.s.scale.setScalar(p.s0);
     p.s.material.opacity = p.op;
     p.s.visible = true;
@@ -623,7 +622,7 @@ function emitDust() {
   }
 }
 function emitDustBurst() {
-  for (let i = 0; i < 4; i++) emitDust();
+  for (let i = 0; i < 3; i++) emitDust();
 }
 function emitSparks(x, y, z, n, cA, cB) {
   for (let i = 0; i < n; i++) {
@@ -638,12 +637,15 @@ function emitSparks(x, y, z, n, cA, cB) {
     slot.s.visible = true;
   }
 }
-function updateParticles(dt) {
+function updateParticles(dt, sp) {
+  const drift = sp || 0;
   for (const p of dustPool) {
     if (p.life <= 0) continue;
     p.life -= dt;
     if (p.life <= 0) { p.s.visible = false; continue; }
-    p.s.position.x += p.vx * dt; p.s.position.y += p.vy * dt; p.s.position.z += p.vz * dt;
+    p.s.position.x += p.vx * dt;
+    p.s.position.y += p.vy * dt;
+    p.s.position.z += (drift * 0.6 + p.vz) * dt;
     const t = 1 - p.life / p.max;
     p.s.scale.setScalar(lerp(p.s0, p.s1, t));
     p.s.material.opacity = p.op * (1 - t);
@@ -653,7 +655,7 @@ function updateParticles(dt) {
     p.life -= dt;
     if (p.life <= 0) { p.s.visible = false; continue; }
     p.vy -= p.g * dt;
-    p.s.position.x += p.vx * dt; p.s.position.y += p.vy * dt; p.s.position.z += p.vz * dt;
+    p.s.position.x += p.vx * dt; p.s.position.y += p.vy * dt; p.s.position.z += (p.vz + drift * 0.5) * dt;
     const t = p.life / p.max;
     p.s.material.opacity = 0.95 * t;
     p.s.scale.setScalar(lerp(p.s1, p.s0, t));
@@ -707,7 +709,6 @@ class Sfx {
     }
   }
   playStep(s, t) {
-    const c = this.ctx;
     if (s % 4 === 0) this.kick(t, 1);
     if (s % 16 === 14) this.kick(t, 0.65);
     if (s % 8 === 4) this.snare(t);
@@ -720,7 +721,6 @@ class Sfx {
       const note = arp[((s / 2) | 0) % 8];
       this.lead(t, 220 * Math.pow(2, note / 12), 0.085);
     }
-    void c;
   }
   kick(t, v) {
     const o = this.ctx.createOscillator(), g = this.ctx.createGain();
@@ -778,13 +778,15 @@ const ui = {
 };
 function addPopup(text, big) {
   try {
+    while (ui.popups.children.length >= 2) ui.popups.removeChild(ui.popups.firstChild);
     const d = document.createElement('div');
     d.className = 'pop';
     d.textContent = text;
     if (big) d.style.fontSize = '30px';
-    d.style.left = (44 + Math.random() * 12) + '%';
+    d.style.left = '50%';
+    d.style.top = (58 + Math.random() * 5) + '%';
     ui.popups.appendChild(d);
-    setTimeout(() => { if (d.parentNode) d.parentNode.removeChild(d); }, 780);
+    setTimeout(() => { if (d.parentNode) d.parentNode.removeChild(d); }, 760);
   } catch (e) {}
 }
 let flashT = null;
@@ -805,7 +807,8 @@ function updateHud(force) {
   if (force || low !== G.hudLow) { G.hudLow = low; ui.thirstWrap.classList.toggle('low', low); }
   if (G.combo >= 2) {
     ui.combo.classList.remove('hidden');
-    if (G.comboShown !== G.combo) { G.comboShown = G.combo; ui.hCombo.textContent = String(G.combo); }
+    const shown = G.combo > 99 ? '99+' : String(G.combo);
+    if (G.comboShown !== G.combo) { G.comboShown = G.combo; ui.hCombo.textContent = shown; }
   } else if (G.comboShown !== 0) {
     G.comboShown = 0; ui.combo.classList.add('hidden');
   }
@@ -857,7 +860,7 @@ function collectCan(idx) {
   G.shake = Math.max(G.shake, 0.16);
   emitSparks(e.x, e.y, e.z, 7, 0xffd44a, 0x6fd0ff);
   sound.collect(G.combo);
-  addPopup(G.combo >= 3 ? '×' + G.combo : '+1', G.combo >= 3);
+  if (G.combo <= 1 || G.combo % 5 === 0) addPopup(G.combo >= 5 ? '×' + G.combo : '+1', G.combo >= 5);
   updateHud();
 }
 
@@ -905,13 +908,12 @@ function step(dt) {
     G.x = damp(G.x, 0, 5, dt);
     G.dustT -= dt;
     if (G.dustT <= 0) { G.dustT = 0.1; emitDust(); }
-    updateParticles(dt);
+    updateParticles(dt, 9);
     return;
   }
 
-  if (G.phase === 'over') { updateParticles(dt); return; }
+  if (G.phase === 'over') { updateParticles(dt, 0); return; }
 
-  // --- play
   const maxNow = BASE_SPEED + Math.min(MAX_SPEED - BASE_SPEED, G.dist * 0.0115);
   G.speed = Math.min(maxNow, G.speed + dt * 0.3);
   const sp = G.speed;
@@ -950,7 +952,7 @@ function step(dt) {
   scrollWorld(sp * dt);
   moveEntities(dt, sp);
   collide(sp, dt);
-  updateParticles(dt);
+  updateParticles(dt, sp);
   updateHud();
 }
 
@@ -990,7 +992,6 @@ function startGame() {
   G.speed = BASE_SPEED; G.lane = 1; G.x = 0; G.y = 0; G.vy = 0; G.onGround = true; G.landT = 0;
   G.invulnT = 0; G.stumbleT = 0; G.hitCount = 0; G.shake = 0;
   G.spawnAcc = 0; G.spawnGap = 20; G.timePlayed = 0; G.autoSpawn = true;
-  // first cans close so the opening is friendly
   spawnCanLine(1, -24, 4);
   spawnCanLine(0, -48, 4);
   spawnObstacle('barrier', 2, -72);
@@ -1142,22 +1143,19 @@ function botThink() {
       obstLow[ln] = e;
     }
   }
-  // 1) dodge a tall obstacle in our lane
   if (obst[cur] < sp * 0.55 + 3.5 && obst[cur] < 30) {
     const opts = [cur - 1, cur + 1].filter((l) => l >= 0 && l <= 2);
     opts.sort((a, b) => obst[b] - obst[a]);
     if (opts.length && (obst[opts[0]] > obst[cur] + 5 || obst[opts[0]] > 30)) { G.lane = opts[0]; return; }
   }
-  // 2) jump low obstacles
-  if (obstLiving(cur) && G.onGround) {
-    const o = nearestObst(cur);
-    if (o && o.h <= 1.3) {
+  if (obst[cur] < 40 && obstLow[cur] && G.onGround) {
+    const o = obstLow[cur];
+    if (o.h <= 1.3) {
       const dwin = sp * 0.3 + 1.2;
       const dwinMin = sp * 0.05;
       if (o.z < -dwinMin && o.z > -dwin) { doJump(); return; }
     }
   }
-  // 3) chase cans in a safe lane
   if (bestCan) {
     const l = bestCanLane;
     if (l !== cur) {
@@ -1166,18 +1164,18 @@ function botThink() {
       if ((obst[nxt] > 16 || obst[nxt] > bestCanDz + 5) && Math.abs(bestCan.z) < 26) { G.lane = nxt; return; }
     }
   }
-  function obstLiving(l) { return obst[l] < 40 && obstLow[l] !== null; }
-  function nearestObst(l) { return obstLow[l]; }
 }
 
 // ---------------------------------------------------------------- boot
 await loadFonts();
 initParticles();
 
+let frozen = false;
 const API = {
   ready: false,
   fps: 60,
   start: () => startGame(),
+  freeze: (v) => { frozen = !!v; last = performance.now(); },
   state: () => ({
     ready: API.ready, phase: G.phase, cans: G.cans, distance: Math.round(G.dist), thirst: Math.round(G.thirst * 10) / 10,
     speed: Math.round(G.speed * 100) / 100, lane: G.lane, x: Math.round(G.x * 100) / 100, y: Math.round(G.y * 100) / 100,
@@ -1232,10 +1230,10 @@ function frame(now) {
   last = now;
   if (!(dt > 0)) dt = 0.016;
   if (dt > 0.05) dt = 0.05;
-  step(dt);
-  render(dt);
+  if (frozen) dt = 0;
+  if (!frozen) { step(dt); render(dt); }
   G.frames++;
-  G.fps = lerp(G.fps, 1 / Math.max(dt, 0.0001), 0.06);
+  if (!frozen) G.fps = lerp(G.fps, 1 / Math.max(dt, 0.0001), 0.06);
   if ((G.frames & 31) === 0) API.fps = Math.round(G.fps);
 }
 requestAnimationFrame(frame);
