@@ -1,0 +1,16 @@
+{
+  "name": "hf-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "hyperframes lint",
+    "check": "hyperframes check",
+    "render": "hyperframes render --output out/hf-test.mp4"
+  },
+  "dependencies": {
+    "gsap": "^3.14.2"
+  },
+  "devDependencies": {
+    "hyperframes": "^0.8.192"
+  }
+}
