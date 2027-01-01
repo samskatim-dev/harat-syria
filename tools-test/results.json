@@ -270,7 +270,7 @@
     "category": "تنزيل فيديو",
     "what": "تنزيل فيديو/صوت من مئات المواقع بأمر واحد — Unlicense.",
     "ok": true,
-    "note": "نزّل من test-videos.co.uk وحوّلناه 1080×1920 (٥ ث). يوتيوب: فشل — [youtube] aqz-KE-bpKQ: Downloading mweb player API JSON",
+    "note": "نزّل من test-videos.co.uk وحوّلناه 1080×1920 (٥ ث). يوتيوب: انمنع — YouTube ردّ «Sign in to confirm you’re not a bot» على IP سيرفر GitHub (جربنا Deno+Node وكل العملاء)",
     "media": [
       {
         "type": "video",
@@ -281,9 +281,10 @@
     "extra": {
       "الإصدار": "2026.12.12",
       "المصدر": "test-videos.co.uk",
-      "يوتيوب": "فشل",
-      "JS": "node v22.24.0 · deno deno 2.9.10 (stable, release, x86_64-unknown-linux-gnu)"
+      "يوتيوب": "انمنع (bot check)",
+      "JS": "node v22.24.0 · deno deno 2.9.10 (stable, release, x86_64-unknown-linux-gnu)",
+      "المحاولات": "17"
     },
-    "seconds": 29.7
+    "seconds": 302.0
   }
 ]
