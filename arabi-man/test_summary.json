@@ -1,37 +1,36 @@
 {
-  "when": "2027-01-01T15:31:01.471Z",
+  "when": "2027-01-01T15:34:36.336Z",
   "ok": false,
-  "checks": 40,
+  "checks": 41,
   "failed": [
-    "jumped_over_barrier",
-    "bot_speeds_up"
+    "bot_max_speed"
   ],
   "bot": {
     "ready": true,
     "phase": "play",
-    "cans": 129,
-    "distance": 628,
-    "thirst": 98.8,
-    "speed": 10.62,
-    "lane": 1,
-    "x": 0.08,
+    "cans": 119,
+    "distance": 687,
+    "thirst": 94.2,
+    "speed": 20.42,
+    "lane": 0,
+    "x": -2.7,
     "y": 0,
     "onGround": true,
-    "combo": 5,
-    "hitCount": 3,
-    "best": 133,
-    "frames": 69,
-    "fps": 39,
-    "calls": 329,
-    "tris": 14973,
+    "combo": 92,
+    "hitCount": 1,
+    "best": 139,
+    "frames": 63,
+    "fps": 43,
+    "calls": 305,
+    "tris": 14465,
     "errors": [],
-    "active": 38
+    "active": 31
   },
   "perf": {
-    "frames": 7,
+    "frames": 6,
     "fps": 42,
-    "calls": 328,
-    "tris": 14897
+    "calls": 312,
+    "tris": 14203
   },
   "buttons": {
     "jump": {

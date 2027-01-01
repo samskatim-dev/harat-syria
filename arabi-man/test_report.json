@@ -1,5 +1,5 @@
 {
-  "when": "2027-01-01T15:31:01.471Z",
+  "when": "2027-01-01T15:34:36.336Z",
   "url": "http://127.0.0.1:8123/arabi-man/",
   "checks": {
     "ready": true,
@@ -25,7 +25,7 @@
     "combo_counts": true,
     "obstacle_hit": true,
     "hit_costs_thirst": true,
-    "jumped_over_barrier": false,
+    "jumped_over_barrier": true,
     "thirst_game_over": true,
     "over_overlay": true,
     "over_title_arabic": true,
@@ -33,7 +33,8 @@
     "bot_survives_45s": true,
     "bot_distance": true,
     "bot_collects": true,
-    "bot_speeds_up": false,
+    "bot_max_speed": false,
+    "bot_few_hits": true,
     "raf_running": true,
     "draw_calls_sane": true,
     "no_console_errors": true,
@@ -132,10 +133,10 @@
       "before": 0,
       "after": 1
     },
-    "hit_costs_thirst": 61.8,
+    "hit_costs_thirst": 61.5,
     "jumped_over_barrier": {
       "before": 1,
-      "after": 2
+      "after": 1
     },
     "thirst_game_over": "over",
     "over_title_arabic": "عطشت!",
@@ -152,26 +153,26 @@
       "onGround": true,
       "combo": 0,
       "hitCount": 0,
-      "best": 133,
-      "frames": 67,
-      "fps": 39,
-      "calls": 239,
-      "tris": 13181,
+      "best": 139,
+      "frames": 60,
+      "fps": 43,
+      "calls": 236,
+      "tris": 13145,
       "errors": [],
       "active": 14
     },
     "bot_survives_45s": {
       "phase": "play",
-      "distance": 628,
-      "thirst": 98.8,
-      "cans": 129,
-      "hits": 3
+      "distance": 687,
+      "thirst": 94.2,
+      "cans": 119,
+      "hits": 1
     },
-    "bot_distance": 628,
-    "bot_collects": 129,
-    "bot_speeds_up": 10.62,
-    "raf_running": 7,
-    "draw_calls_sane": 328,
+    "bot_distance": 687,
+    "bot_collects": 119,
+    "bot_few_hits": 1,
+    "raf_running": 6,
+    "draw_calls_sane": 312,
     "no_console_errors": [],
     "landscape_menu_fits": {
       "top": 92,
@@ -243,33 +244,32 @@
   "bot": {
     "ready": true,
     "phase": "play",
-    "cans": 129,
-    "distance": 628,
-    "thirst": 98.8,
-    "speed": 10.62,
-    "lane": 1,
-    "x": 0.08,
+    "cans": 119,
+    "distance": 687,
+    "thirst": 94.2,
+    "speed": 20.42,
+    "lane": 0,
+    "x": -2.7,
     "y": 0,
     "onGround": true,
-    "combo": 5,
-    "hitCount": 3,
-    "best": 133,
-    "frames": 69,
-    "fps": 39,
-    "calls": 329,
-    "tris": 14973,
+    "combo": 92,
+    "hitCount": 1,
+    "best": 139,
+    "frames": 63,
+    "fps": 43,
+    "calls": 305,
+    "tris": 14465,
     "errors": [],
-    "active": 38
+    "active": 31
   },
   "perf": {
-    "frames": 7,
+    "frames": 6,
     "fps": 42,
-    "calls": 328,
-    "tris": 14897
+    "calls": 312,
+    "tris": 14203
   },
   "ok": false,
   "failed": [
-    "jumped_over_barrier",
-    "bot_speeds_up"
+    "bot_max_speed"
   ]
 }
