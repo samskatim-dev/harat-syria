@@ -193,25 +193,37 @@ def try_invidious(outdir, log):
         if host in seen:
             continue
         seen.add(host)
-        if tried >= 14:
+        if tried >= 30:
             break
         tried += 1
-        if time.time() - t_start > 330:
+        if time.time() - t_start > 480:
             log.append('[INV] وقّفنا — خلص الوقت المخصص')
             break
         try:
-            j = jget(host + '/api/v1/videos/' + YT_VID + '?fields=title,lengthSeconds,formatStreams', timeout=12)
+            j = jget(host + '/api/v1/videos/' + YT_VID + '?fields=title,lengthSeconds,formatStreams,adaptiveFormats', timeout=12)
         except Exception as e:
             log.append(f'[INV] {host}: api fail {type(e).__name__}')
             continue
         title = j.get('title') or ''
         fmts = [f for f in (j.get('formatStreams') or []) if f.get('url')]
         if not fmts:
-            log.append(f'[INV] {host}: بلا formatStreams')
+            fmts = [f for f in (j.get('adaptiveFormats') or []) if f.get('url') and 'mp4' in (f.get('type') or f.get('mimeType') or '')][:6]
+        if not fmts:
+            tgt = outdir / 'invidious.mp4'
+            ok, err = curl_dl(host + f'/latest_version?id={YT_VID}&itag=18&local=true', tgt, timeout=60)
+            if ok:
+                log.append(f'[INV] {host}: نجح (latest_version itag 18) «{title}»')
+                return tgt, {'host': host, 'itag': 18, 'title': title, 'length': j.get('lengthSeconds')}
+            log.append(f'[INV] {host}: بلا streams — {err[:100]}')
             continue
         def score(f):
             it = str(f.get('itag', ''))
-            return (0 if it == '18' else 1, int(f.get('height') or 9999))
+            h = f.get('height') or f.get('resolution') or 9999
+            try:
+                h = int(str(h).replace('p', ''))
+            except Exception:
+                h = 9999
+            return (0 if it == '18' else 1, h)
         fmts.sort(key=score)
         for f in fmts[:2]:
             it = f.get('itag')
@@ -264,6 +276,41 @@ def try_piped(outdir, log):
                 log.append(f'[PIPED] {api}: نجح ({v.get("height")}p) «{title}»')
                 return tgt, {'host': api, 'height': v.get('height'), 'title': title}
             log.append(f'[PIPED] {api}: {err[:120]}')
+    return None, None
+
+
+def try_cobalt(outdir, log):
+    apis = []
+    try:
+        data = jget('https://instances.cobalt.best/api/instances.json', timeout=20)
+        for it in data:
+            u = (it.get('api') or '').rstrip('/')
+            if u and u not in apis:
+                apis.append(u)
+    except Exception as e:
+        log.append(f'[COBALT] قائمة النسخ فشلت: {type(e).__name__}')
+    t_start = time.time()
+    for api in apis[:10]:
+        if time.time() - t_start > 240:
+            break
+        body = json.dumps({'url': YT_URL, 'videoQuality': '360', 'downloadMode': 'auto'}).encode()
+        req = urllib.request.Request(api + '/', data=body, headers={'User-Agent': UA, 'Accept': 'application/json', 'Content-Type': 'application/json'})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                res = json.loads(r.read().decode('utf-8', 'replace'))
+        except Exception as e:
+            log.append(f'[COBALT] {api}: {type(e).__name__}')
+            continue
+        st = res.get('status')
+        if st in ('tunnel', 'redirect') and res.get('url'):
+            tgt = outdir / 'cobalt.mp4'
+            ok, err = curl_dl(res['url'], tgt, timeout=90)
+            if ok:
+                log.append(f'[COBALT] {api}: نجح ({st})')
+                return tgt, {'host': api, 'mode': st}
+            log.append(f'[COBALT] {api}: {err[:100]}')
+        else:
+            log.append(f'[COBALT] {api}: {st} {str(res.get("error") or res.get("text") or "")[:80]}')
     return None, None
 
 
@@ -350,12 +397,15 @@ def main():
 
     inv_file = inv_info = None
     pip_file = pip_info = None
+    cob_file = cob_info = None
     if yt_file is None:
         inv_file, inv_info = try_invidious(out, log)
         if inv_file is None:
             pip_file, pip_info = try_piped(out, log)
+        if inv_file is None and pip_file is None:
+            cob_file, cob_info = try_cobalt(out, log)
         for l in log:
-            if l.startswith('[INV]') or l.startswith('[PIPED]'):
+            if l.startswith('[INV]') or l.startswith('[PIPED]') or l.startswith('[COBALT]'):
                 print(l, flush=True)
 
     nonyt_res, nonyt_files = try_nonyt(out, log)
@@ -371,6 +421,8 @@ def main():
         source, src_host = inv_file, inv_info['host']
     elif pip_file is not None:
         source, src_host = pip_file, pip_info['host']
+    elif cob_file is not None:
+        source, src_host = cob_file, cob_info['host']
     else:
         for plat in ('tiktok', 'facebook', 'instagram', 'vimeo'):
             if plat in nonyt_files:
@@ -395,6 +447,7 @@ def main():
 
     inv_state = ('نجح' if inv_file is not None else ('ما نجح' if log else 'ما انجرّب'))
     pip_state = ('نجح' if pip_file is not None else 'ما نجح')
+    cob_state = ('نجح' if cob_file is not None else 'ما نجح')
 
     extra = {
         'الإصدار': ver,
@@ -403,6 +456,7 @@ def main():
         'كوكيز': ('نجح' if ck_file is not None else ('ما في جلسة محفوظة' if not ck_had else 'ما نجح')),
         'إنفيديوس': (inv_info['host'].replace('https://', '') if inv_info else inv_state),
         'Piped': (pip_info['host'].replace('https://', '') if pip_info else pip_state),
+        'cobalt': (cob_info['host'].replace('https://', '') if cob_info else cob_state),
         'تيك توك': plat_state('tiktok'),
         'فيسبوك': plat_state('facebook'),
         'إنستغرام': plat_state('instagram'),
@@ -413,8 +467,13 @@ def main():
 
     if yt_file is not None:
         note = f"نزّل فيديو يوتيوب «{yt_title}»{(' (' + yt_dur + ')') if yt_dur else ''} وحوّلناه 1080×1920 (٥ ث) — الطريقة: {yt_method}."
-    elif inv_file is not None or pip_file is not None:
-        via = f"إنفيديوس العامة ({inv_info['host'].replace('https://', '')})" if inv_info else f"Piped ({pip_info['host'].replace('https://', '')})"
+    elif inv_file is not None or pip_file is not None or cob_file is not None:
+        if inv_info:
+            via = f"إنفيديوس العامة ({inv_info['host'].replace('https://', '')})"
+        elif pip_info:
+            via = f"Piped ({pip_info['host'].replace('https://', '')})"
+        else:
+            via = f"cobalt ({cob_info['host'].replace('https://', '')})"
         ttl = (inv_info or pip_info or {}).get('title') or ''
         note = f"يوتيوب مباشر انمنع (bot check)، بس تنزيل فيديو يوتيوب نجح عبر {via}{(' «' + ttl + '»') if ttl else ''} وحوّلناه 1080×1920 (٥ ث)."
     elif source is not None and src_host in ('tiktok', 'facebook', 'instagram', 'vimeo'):
