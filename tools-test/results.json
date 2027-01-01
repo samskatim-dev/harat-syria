@@ -270,7 +270,7 @@
     "category": "تنزيل فيديو",
     "what": "تنزيل فيديو/صوت من مئات المواقع بأمر واحد — Unlicense.",
     "ok": true,
-    "note": "نزّل من test-videos.co.uk وحوّلناه 1080×1920 (٥ ث). يوتيوب: انمنع — YouTube ردّ «Sign in to confirm you’re not a bot» على IP سيرفر GitHub (جربنا Deno+Node وكل العملاء)",
+    "note": "يوتيوب انمنع من سيرفر GitHub (bot check) حتى مع po_token وبلا كوكيز. yt-dlp شغّال على مواقع تانية: تيك توك نجح «Jailbreak - Clue 5» → حوّلناه 1080×1920 (٥ ث).",
     "media": [
       {
         "type": "video",
@@ -280,11 +280,18 @@
     ],
     "extra": {
       "الإصدار": "2026.12.12",
-      "المصدر": "test-videos.co.uk",
       "يوتيوب": "انمنع (bot check)",
-      "JS": "node v22.24.0 · deno deno 2.9.10 (stable, release, x86_64-unknown-linux-gnu)",
-      "المحاولات": "17"
+      "po_token": "تنصّب وما نجح",
+      "كوكيز": "ما في جلسة محفوظة",
+      "إنفيديوس": "ما نجح",
+      "Piped": "ما نجح",
+      "تيك توك": "نجح",
+      "فيسبوك": "نجح",
+      "إنستغرام": "نجح",
+      "vimeo": "فشل",
+      "المصدر": "tiktok",
+      "JS": "node v22.24.0 · deno deno 2.9.10 (stable, release, x86_64-unknown-linux-gnu)"
     },
-    "seconds": 302.0
+    "seconds": 76.3
   }
 ]
