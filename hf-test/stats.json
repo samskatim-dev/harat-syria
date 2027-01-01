@@ -10,26 +10,26 @@
     "r_frame_rate": "30/1",
     "avg_frame_rate": "30/1",
     "nb_frames": "240",
-    "bit_rate": "3519286",
+    "bit_rate": "3486586",
     "pix_fmt": "yuv420p"
   },
   "audio": {
     "codec_name": "aac",
     "sample_rate": "48000",
     "channels": 2,
-    "bit_rate": "194812"
+    "bit_rate": "194412"
   },
   "format": {
     "duration": "8.000000",
-    "size": "3723278",
-    "bit_rate": "3723278",
+    "size": "3690177",
+    "bit_rate": "3690177",
     "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
   },
-  "render_seconds": "24",
+  "render_seconds": "17",
   "lint": {
     "errorCount": 0,
     "warningCount": 0,
     "infoCount": 0
   },
-  "run": "https://github.com/samskatim-dev/harat-syria/actions/runs/53085298068"
+  "run": "https://github.com/samskatim-dev/harat-syria/actions/runs/53085718866"
 }
