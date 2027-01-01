@@ -1,0 +1,74 @@
+{
+  "when": "2027-01-01T15:25:46.474Z",
+  "ok": false,
+  "checks": 40,
+  "failed": [
+    "jumped_over_barrier"
+  ],
+  "bot": {
+    "ready": true,
+    "phase": "play",
+    "cans": 140,
+    "distance": 691,
+    "thirst": 99.9,
+    "speed": 20.86,
+    "lane": 1,
+    "x": 1.88,
+    "y": 0,
+    "onGround": true,
+    "combo": 125,
+    "hitCount": 1,
+    "best": 150,
+    "frames": 55,
+    "fps": 25,
+    "calls": 312,
+    "tris": 14347,
+    "errors": [],
+    "active": 30
+  },
+  "perf": {
+    "frames": 3,
+    "fps": 26,
+    "calls": 308,
+    "tris": 14625
+  },
+  "buttons": {
+    "jump": {
+      "x": 272,
+      "y": 734,
+      "w": 104,
+      "h": 96,
+      "right": 376,
+      "bottom": 830
+    },
+    "left": {
+      "x": 14,
+      "y": 758,
+      "w": 72,
+      "h": 72,
+      "right": 86,
+      "bottom": 830
+    },
+    "right": {
+      "x": 96,
+      "y": 758,
+      "w": 72,
+      "h": 72,
+      "right": 168,
+      "bottom": 830
+    },
+    "vw": 390,
+    "vh": 844
+  },
+  "shots": [
+    "arabi-man/shots/00_menu.jpg",
+    "arabi-man/shots/01_play.jpg",
+    "arabi-man/shots/02_jump.jpg",
+    "arabi-man/shots/03_over.jpg",
+    "arabi-man/shots/04_run.jpg",
+    "arabi-man/shots/05_landscape_menu.jpg",
+    "arabi-man/shots/06_landscape_play.jpg"
+  ],
+  "errors": [],
+  "fatal": null
+}

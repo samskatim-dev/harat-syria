@@ -1,0 +1,274 @@
+{
+  "when": "2027-01-01T15:25:46.474Z",
+  "url": "http://127.0.0.1:8123/arabi-man/",
+  "checks": {
+    "ready": true,
+    "title_brand": true,
+    "menu_shown": true,
+    "loader_hidden": true,
+    "logo_name": true,
+    "hud_brand": true,
+    "phase_play": true,
+    "hud_visible": true,
+    "controls_visible": true,
+    "buttons_big": true,
+    "buttons_in_viewport": true,
+    "arrow_right": true,
+    "arrow_left": true,
+    "lane_center": true,
+    "tap_right": true,
+    "tap_left": true,
+    "tap_jump": true,
+    "landed": true,
+    "can_collected": true,
+    "thirst_refilled": true,
+    "combo_counts": true,
+    "obstacle_hit": true,
+    "hit_costs_thirst": true,
+    "jumped_over_barrier": false,
+    "thirst_game_over": true,
+    "over_overlay": true,
+    "over_title_arabic": true,
+    "restart": true,
+    "bot_survives_45s": true,
+    "bot_distance": true,
+    "bot_collects": true,
+    "bot_speeds_up": true,
+    "raf_running": true,
+    "draw_calls_sane": true,
+    "no_console_errors": true,
+    "landscape_ready": true,
+    "landscape_menu_fits": true,
+    "landscape_play": true,
+    "landscape_controls": true,
+    "landscape_no_errors": true
+  },
+  "detail": {
+    "title_brand": "عربي مان — Arabi Man",
+    "logo_name": "عربي مان ع",
+    "hud_brand": "عربي مان",
+    "phase_play": "play",
+    "buttons_big": {
+      "jump": {
+        "x": 272,
+        "y": 734,
+        "w": 104,
+        "h": 96,
+        "right": 376,
+        "bottom": 830
+      },
+      "left": {
+        "x": 14,
+        "y": 758,
+        "w": 72,
+        "h": 72,
+        "right": 86,
+        "bottom": 830
+      },
+      "right": {
+        "x": 96,
+        "y": 758,
+        "w": 72,
+        "h": 72,
+        "right": 168,
+        "bottom": 830
+      },
+      "vw": 390,
+      "vh": 844
+    },
+    "buttons_in_viewport": {
+      "jump": {
+        "x": 272,
+        "y": 734,
+        "w": 104,
+        "h": 96,
+        "right": 376,
+        "bottom": 830
+      },
+      "left": {
+        "x": 14,
+        "y": 758,
+        "w": 72,
+        "h": 72,
+        "right": 86,
+        "bottom": 830
+      },
+      "right": {
+        "x": 96,
+        "y": 758,
+        "w": 72,
+        "h": 72,
+        "right": 168,
+        "bottom": 830
+      },
+      "vw": 390,
+      "vh": 844
+    },
+    "arrow_right": 2,
+    "arrow_left": {
+      "lane": 0,
+      "x": -2.69
+    },
+    "lane_center": 1,
+    "tap_right": 2,
+    "tap_left": 1,
+    "tap_jump": {
+      "y": 1.55,
+      "onGround": false
+    },
+    "landed": {
+      "y": 0
+    },
+    "can_collected": {
+      "before": 2,
+      "after": 3
+    },
+    "thirst_refilled": 52.1,
+    "combo_counts": {
+      "combo": 4,
+      "cans": 6
+    },
+    "obstacle_hit": {
+      "before": 0,
+      "after": 1
+    },
+    "hit_costs_thirst": 61.7,
+    "jumped_over_barrier": {
+      "before": 1,
+      "after": 2
+    },
+    "thirst_game_over": "over",
+    "over_title_arabic": "عطشت!",
+    "restart": {
+      "ready": true,
+      "phase": "play",
+      "cans": 0,
+      "distance": 3,
+      "thirst": 98.9,
+      "speed": 13.03,
+      "lane": 1,
+      "x": 0,
+      "y": 0,
+      "onGround": true,
+      "combo": 0,
+      "hitCount": 0,
+      "best": 150,
+      "frames": 55,
+      "fps": 25,
+      "calls": 230,
+      "tris": 13054,
+      "errors": [],
+      "active": 14
+    },
+    "bot_survives_45s": {
+      "phase": "play",
+      "distance": 691,
+      "thirst": 99.9,
+      "cans": 140,
+      "hits": 1
+    },
+    "bot_distance": 691,
+    "bot_collects": 140,
+    "bot_speeds_up": 20.86,
+    "raf_running": 3,
+    "draw_calls_sane": 308,
+    "no_console_errors": [],
+    "landscape_menu_fits": {
+      "top": 92,
+      "bottom": 298,
+      "h": 205,
+      "vh": 390
+    },
+    "landscape_play": "play",
+    "landscape_controls": {
+      "jump": {
+        "x": 738,
+        "y": 298,
+        "w": 92,
+        "h": 78,
+        "right": 830,
+        "bottom": 376
+      },
+      "left": {
+        "x": 14,
+        "y": 312,
+        "w": 64,
+        "h": 64,
+        "right": 78,
+        "bottom": 376
+      },
+      "vh": 390,
+      "vw": 844
+    },
+    "landscape_no_errors": []
+  },
+  "shots": [
+    "arabi-man/shots/00_menu.jpg",
+    "arabi-man/shots/01_play.jpg",
+    "arabi-man/shots/02_jump.jpg",
+    "arabi-man/shots/03_over.jpg",
+    "arabi-man/shots/04_run.jpg",
+    "arabi-man/shots/05_landscape_menu.jpg",
+    "arabi-man/shots/06_landscape_play.jpg"
+  ],
+  "errors": [],
+  "buttons": {
+    "jump": {
+      "x": 272,
+      "y": 734,
+      "w": 104,
+      "h": 96,
+      "right": 376,
+      "bottom": 830
+    },
+    "left": {
+      "x": 14,
+      "y": 758,
+      "w": 72,
+      "h": 72,
+      "right": 86,
+      "bottom": 830
+    },
+    "right": {
+      "x": 96,
+      "y": 758,
+      "w": 72,
+      "h": 72,
+      "right": 168,
+      "bottom": 830
+    },
+    "vw": 390,
+    "vh": 844
+  },
+  "bot": {
+    "ready": true,
+    "phase": "play",
+    "cans": 140,
+    "distance": 691,
+    "thirst": 99.9,
+    "speed": 20.86,
+    "lane": 1,
+    "x": 1.88,
+    "y": 0,
+    "onGround": true,
+    "combo": 125,
+    "hitCount": 1,
+    "best": 150,
+    "frames": 55,
+    "fps": 25,
+    "calls": 312,
+    "tris": 14347,
+    "errors": [],
+    "active": 30
+  },
+  "perf": {
+    "frames": 3,
+    "fps": 26,
+    "calls": 308,
+    "tris": 14625
+  },
+  "ok": false,
+  "failed": [
+    "jumped_over_barrier"
+  ]
+}
