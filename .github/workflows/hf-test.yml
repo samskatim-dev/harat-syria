@@ -1,0 +1,227 @@
+name: hf-test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: System tools
+        run: |
+          set +e
+          node -v; npm -v
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+          (google-chrome --version || google-chrome-stable --version || chromium --version || chromium-browser --version || echo "no system chrome") | head -1
+
+      - name: Fonts (Lalezar + Cairo)
+        working-directory: hf-test/project
+        run: |
+          set -euo pipefail
+          mkdir -p assets/fonts assets/vendor
+          B=https://cdn.jsdelivr.net/npm
+          curl -fsSL --retry 3 "$B/@fontsource/lalezar@5.2.6/files/lalezar-arabic-400-normal.woff2" -o assets/fonts/lalezar-arabic.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/lalezar@5.2.6/files/lalezar-latin-400-normal.woff2" -o assets/fonts/lalezar-latin.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-arabic-700-normal.woff2" -o assets/fonts/cairo-arabic-700.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-latin-700-normal.woff2" -o assets/fonts/cairo-latin-700.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-arabic-900-normal.woff2" -o assets/fonts/cairo-arabic-900.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-latin-900-normal.woff2" -o assets/fonts/cairo-latin-900.woff2
+          ls -la assets/fonts
+
+      - name: Audio (music + whoosh + impact via ffmpeg)
+        working-directory: hf-test/project
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          ffmpeg -y -hide_banner -loglevel error \
+            -f lavfi -i "sine=frequency=55:duration=8:sample_rate=48000" \
+            -f lavfi -i "sine=frequency=82.41:duration=8:sample_rate=48000" \
+            -f lavfi -i "sine=frequency=110:duration=8:sample_rate=48000" \
+            -f lavfi -i "sine=frequency=164.81:duration=8:sample_rate=48000" \
+            -f lavfi -i "sine=frequency=220:duration=8:sample_rate=48000" \
+            -filter_complex "[0:a]volume=0.55[a0];[1:a]volume=0.35,tremolo=f=1.5:d=0.35[a1];[2:a]volume=0.30,tremolo=f=2:d=0.4[a2];[3:a]volume=0.16,tremolo=f=3:d=0.5[a3];[4:a]volume=0.10,tremolo=f=4:d=0.55[a4];[a0][a1][a2][a3][a4]amix=inputs=5:normalize=0,lowpass=f=950,aecho=0.8:0.7:60:0.3,afade=t=in:st=0:d=0.5,afade=t=out:st=7.0:d=1.0,alimiter=limit=0.9[a]" \
+            -map "[a]" -t 8 -ac 2 -ar 48000 -c:a pcm_s16le assets/music.wav
+          ffmpeg -y -hide_banner -loglevel error -f lavfi -i "anoisesrc=d=0.85:c=pink:r=48000:a=0.8" \
+            -af "highpass=f=220,lowpass=f=5200,afade=t=in:st=0:d=0.38,afade=t=out:st=0.4:d=0.45,volume=0.75" \
+            -ac 2 -ar 48000 -c:a pcm_s16le assets/whoosh.wav
+          ffmpeg -y -hide_banner -loglevel error -f lavfi -i "anoisesrc=d=0.85:c=pink:r=48000:a=0.8" \
+            -af "highpass=f=350,lowpass=f=3200,afade=t=in:st=0:d=0.38,afade=t=out:st=0.4:d=0.45,volume=0.7" \
+            -ac 2 -ar 48000 -c:a pcm_s16le assets/whoosh2.wav
+          ffmpeg -y -hide_banner -loglevel error \
+            -f lavfi -i "sine=frequency=64:duration=0.7:sample_rate=48000" \
+            -f lavfi -i "anoisesrc=d=0.08:c=white:r=48000:a=0.6" \
+            -filter_complex "[0:a]afade=t=out:st=0:d=0.65,volume=1.4[a0];[1:a]afade=t=out:st=0:d=0.08,lowpass=f=2200,volume=0.4[a1];[a0][a1]amix=inputs=2:normalize=0,alimiter=limit=0.9[a]" \
+            -map "[a]" -t 0.7 -ac 2 -ar 48000 -c:a pcm_s16le assets/impact.wav
+          ls -la assets
+
+      - name: Install HyperFrames + GSAP
+        working-directory: hf-test/project
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund 2>&1 | tail -20
+          cp node_modules/gsap/dist/gsap.min.js assets/vendor/gsap.min.js
+          ls -la assets/vendor
+          npx hyperframes --version
+          npx hyperframes browser ensure || true
+
+      - name: Gate (doctor / lint / check)
+        working-directory: hf-test/project
+        run: |
+          mkdir -p out
+          set +e
+          timeout 120 npx hyperframes doctor --json > out/doctor.json 2>&1; echo "doctor exit: $?"
+          timeout 180 npx hyperframes lint --json > out/lint.json 2>&1; echo "lint exit: $?"
+          timeout 300 npx hyperframes check --json > out/check.json 2>&1; echo "check exit: $?"
+          echo "--- doctor ---"; head -c 2500 out/doctor.json; echo
+          echo "--- lint ---"; head -c 5000 out/lint.json; echo
+          echo "--- check ---"; head -c 6000 out/check.json; echo
+          set -e
+
+      - name: Render MP4
+        working-directory: hf-test/project
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          npx hyperframes render --output out/hf-test.mp4 --fps 30 --quality high 2>&1 | tee out/render.log | tail -60
+          end=$(date +%s)
+          echo "RENDER_SECONDS=$((end - start))" | tee out/render_time.txt
+          ls -la out
+          ffprobe -v error -show_entries stream=codec_name,codec_type,width,height,r_frame_rate,avg_frame_rate,nb_frames,sample_rate,channels,bit_rate,pix_fmt -show_entries format=duration,size,bit_rate,format_name:format_tags=hyperframes_renderer,hyperframes_version -of json out/hf-test.mp4 > out/probe.json
+          cat out/probe.json
+
+      - name: Extract frames
+        working-directory: hf-test/project
+        run: |
+          set -euo pipefail
+          mkdir -p out/frames
+          i=1
+          for t in 0.0 0.5 1.2 2.0 2.87 3.3 4.0 5.0 5.72 6.5 7.4; do
+            n=$(printf "%02d" $i)
+            ffmpeg -y -hide_banner -loglevel error -ss "$t" -i out/hf-test.mp4 -frames:v 1 -q:v 2 "out/frames/f${n}_${t}.jpg"
+            i=$((i+1))
+          done
+          ffmpeg -y -hide_banner -loglevel error -pattern_type glob -i 'out/frames/f*.jpg' -filter_complex "scale=320:-1,tile=4x3:padding=6:margin=6:color=0x111111" out/frames/montage.jpg || true
+          ls -la out/frames
+
+      - name: Publish preview page + media (GitHub Pages)
+        run: |
+          set -euo pipefail
+          mkdir -p hf-test/media/frames
+          cp hf-test/project/out/hf-test.mp4 hf-test/media/hf-test-1080x1920.mp4
+          cp hf-test/project/out/frames/montage.jpg hf-test/media/montage.jpg
+          cp hf-test/project/out/frames/f03_1.2.jpg hf-test/media/poster.jpg
+          cp hf-test/project/out/frames/f*.jpg hf-test/media/frames/
+          python3 - <<'PY'
+          import json, pathlib, datetime
+          root = pathlib.Path('hf-test')
+          probe = json.loads((root/'project/out/probe.json').read_text())
+          streams = probe.get('streams', [])
+          v = next((s for s in streams if s.get('codec_type') == 'video'), {})
+          a = next((s for s in streams if s.get('codec_type') == 'audio'), {})
+          fmt = probe.get('format', {})
+          tags = fmt.get('tags', {}) or {}
+          rt = (root/'project/out/render_time.txt').read_text().strip().split('=')[-1]
+          try:
+              lint = json.loads((root/'project/out/lint.json').read_text())
+          except Exception:
+              lint = {}
+          run_url = f"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          stats = {
+              'tags': tags,
+              'video': {k: v.get(k) for k in ('codec_name','width','height','r_frame_rate','avg_frame_rate','nb_frames','bit_rate','pix_fmt')},
+              'audio': {k: a.get(k) for k in ('codec_name','sample_rate','channels','bit_rate')},
+              'format': {k: fmt.get(k) for k in ('duration','size','bit_rate','format_name')},
+              'render_seconds': rt,
+              'lint': {k: lint.get(k) for k in ('errorCount','warningCount','infoCount')},
+              'run': run_url,
+          }
+          (root/'stats.json').write_text(json.dumps(stats, ensure_ascii=False, indent=2), encoding='utf-8')
+          tpl = (root/'_preview.template.html').read_text(encoding='utf-8')
+          size_mb = f"{int(fmt.get('size', 0))/1048576:.2f}"
+          dur = f"{float(fmt.get('duration', 0)):.2f}"
+          vbr = f"{float(v.get('bit_rate') or 0)/1e6:.2f}"
+          abr = f"{float(a.get('bit_rate') or 0)/1000:.0f}"
+          html = (tpl
+              .replace('{{VERSION}}', str(tags.get('hyperframes_version', '?')))
+              .replace('{{SIZE_MB}}', size_mb)
+              .replace('{{DURATION}}', dur)
+              .replace('{{RESOLUTION}}', f"{v.get('width')}×{v.get('height')}")
+              .replace('{{FPS}}', str(v.get('r_frame_rate')))
+              .replace('{{VCODEC}}', str(v.get('codec_name')))
+              .replace('{{VBR}}', vbr)
+              .replace('{{ACODEC}}', str(a.get('codec_name')))
+              .replace('{{ASR}}', str(a.get('sample_rate')))
+              .replace('{{ACH}}', str(a.get('channels')))
+              .replace('{{ABR}}', abr)
+              .replace('{{RENDER_SECONDS}}', rt)
+              .replace('{{LINT}}', f"{lint.get('errorCount','?')} errors / {lint.get('warningCount','?')} warnings")
+              .replace('{{RUN_URL}}', run_url)
+              .replace('{{DATE}}', datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')))
+          (root/'index.html').write_text(html, encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hf-test
+          git commit -m "hf-test: render 1080x1920 8s (mp4, poster, frames, preview page)" || echo "nothing to commit"
+          git push
+
+      - name: Release MP4 + frames + logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG=hf-test-v1
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('hf-test')
+          s = json.loads((root/'stats.json').read_text())
+          v = s['video']; a = s['audio']; f = s['format']
+          notes = f"""HyperFrames CLI test render - 1080x1920, 8 s, Arabic kinetic typography (Lalezar + Cairo), gradient background, wipe transitions, music + SFX generated with ffmpeg.
+
+- HyperFrames version: {s['tags'].get('hyperframes_version','?')}
+- Node: 22 (GitHub Actions ubuntu-latest)
+- Resolution: {v['width']}x{v['height']} @ {v['r_frame_rate']} fps, {v['nb_frames']} frames, {v['codec_name']} ({v['pix_fmt']})
+- Duration: {float(f['duration']):.2f} s, size {int(f['size'])/1048576:.2f} MB, video bitrate {float(v.get('bit_rate') or 0)/1e6:.2f} Mbps
+- Audio: {a.get('codec_name')} {a.get('sample_rate')} Hz {a.get('channels')} ch
+- Render time: {s['render_seconds']} s
+- Lint: {s['lint']}
+- Preview page: https://samskatim-dev.github.io/harat-syria/hf-test/
+- Workflow run: {s['run']}
+"""
+          pathlib.Path('hf-test/project/out/release-notes.md').write_text(notes, encoding='utf-8')
+          PY
+          gh release delete "$TAG" -y --cleanup-tag >/dev/null 2>&1 || true
+          gh release create "$TAG" \
+            "hf-test/media/hf-test-1080x1920.mp4#hf-test-1080x1920.mp4" \
+            "hf-test/media/montage.jpg#frames-montage.jpg" \
+            "hf-test/media/poster.jpg#poster.jpg" \
+            "hf-test/project/out/lint.json#lint.json" \
+            "hf-test/project/out/check.json#check.json" \
+            "hf-test/project/out/doctor.json#doctor.json" \
+            "hf-test/project/out/render.log#render.log" \
+            "hf-test/project/out/probe.json#probe.json" \
+            --title "HyperFrames test - 1080x1920 8s Arabic kinetic type" \
+            --notes-file hf-test/project/out/release-notes.md
+
+      - name: Upload logs artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hf-test-out
+          path: hf-test/project/out/
+          if-no-files-found: ignore
