@@ -1,5 +1,5 @@
 {
-  "when": "2027-01-01T15:36:54.391Z",
+  "when": "2027-01-01T15:44:23.547Z",
   "url": "http://127.0.0.1:8123/arabi-man/",
   "checks": {
     "ready": true,
@@ -121,13 +121,13 @@
       "y": 0
     },
     "can_collected": {
-      "before": 2,
-      "after": 3
+      "before": 1,
+      "after": 2
     },
     "thirst_refilled": 52.1,
     "combo_counts": {
       "combo": 4,
-      "cans": 6
+      "cans": 5
     },
     "obstacle_hit": {
       "before": 0,
@@ -154,27 +154,27 @@
       "onGround": true,
       "combo": 0,
       "hitCount": 0,
-      "best": 140,
-      "frames": 70,
-      "fps": 39,
-      "calls": 232,
-      "tris": 13087,
+      "best": 139,
+      "frames": 61,
+      "fps": 43,
+      "calls": 237,
+      "tris": 13157,
       "errors": [],
       "active": 14
     },
     "bot_survives_45s": {
       "phase": "play",
-      "distance": 614,
-      "thirst": 99.1,
-      "cans": 107,
-      "hits": 3
+      "distance": 678,
+      "thirst": 95.2,
+      "cans": 133,
+      "hits": 2
     },
-    "bot_distance": 614,
-    "bot_collects": 107,
-    "bot_max_speed": 17.12,
-    "bot_few_hits": 3,
-    "raf_running": 6,
-    "draw_calls_sane": 280,
+    "bot_distance": 678,
+    "bot_collects": 133,
+    "bot_max_speed": 19.5,
+    "bot_few_hits": 2,
+    "raf_running": 7,
+    "draw_calls_sane": 332,
     "no_console_errors": [],
     "landscape_menu_fits": {
       "top": 92,
@@ -246,30 +246,30 @@
   "bot": {
     "ready": true,
     "phase": "play",
-    "cans": 107,
-    "distance": 614,
-    "thirst": 99.1,
-    "speed": 11.7,
-    "maxSpeed": 17.12,
-    "lane": 1,
-    "x": 0,
+    "cans": 133,
+    "distance": 678,
+    "thirst": 95.2,
+    "speed": 14.39,
+    "maxSpeed": 19.5,
+    "lane": 0,
+    "x": -2.7,
     "y": 0,
     "onGround": true,
-    "combo": 7,
-    "hitCount": 3,
-    "best": 140,
-    "frames": 71,
-    "fps": 39,
-    "calls": 293,
-    "tris": 14091,
+    "combo": 4,
+    "hitCount": 2,
+    "best": 139,
+    "frames": 62,
+    "fps": 43,
+    "calls": 326,
+    "tris": 15025,
     "errors": [],
-    "active": 32
+    "active": 33
   },
   "perf": {
-    "frames": 6,
-    "fps": 49,
-    "calls": 280,
-    "tris": 13945
+    "frames": 7,
+    "fps": 39,
+    "calls": 332,
+    "tris": 14879
   },
   "ok": true,
   "failed": []
