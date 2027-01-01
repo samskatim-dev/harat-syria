@@ -841,7 +841,9 @@ function moveEntities(dt, sp) {
     } else {
       e.mesh.position.z = e.z;
     }
-    if (e.z > 16) {
+    const limit = e.type === 'can' ? 5.2 : (e.len / 2 + 5.6);
+    if (e.z > limit) {
+      if (e.type === 'can') G.missed++;
       releaseEntity(e);
       active.splice(i, 1);
     }
