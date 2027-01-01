@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070d22">
+<meta name="description" content="عربي مان — لعبة جري ثلاثية الأبعاد: اجمع العلب قبل ما تعطش">
+<title>عربي مان — Arabi Man</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='6' width='36' height='52' rx='8' fill='%231f7bff'/%3E%3Crect x='16' y='4' width='32' height='9' rx='4' fill='%23e9effa'/%3E%3Ccircle cx='32' cy='34' r='11' fill='%23e8102c'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Cairo';src:url('fonts/Cairo-900.ttf') format('truetype');font-weight:900;font-display:swap}
+@font-face{font-family:'Cairo';src:url('fonts/Cairo-700.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{--blue:#1f7bff;--cyan:#63c8ff;--red:#ff2b3a;--gold:#ffcb47;--ink:#050a1c;--paper:#eaf2ff;--line:rgba(120,180,255,.35);--font:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#050a1c;color:var(--paper);font-family:var(--font);user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(2,5,16,.55) 100%)}
+.hidden{display:none !important}
+
+/* HUD */
+#hud{position:fixed;inset:0;z-index:8;pointer-events:none}
+.hud-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 14px;background:linear-gradient(180deg,rgba(3,7,20,.72),rgba(3,7,20,0))}
+.stat{display:flex;align-items:center;gap:6px;font-weight:900;font-size:20px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.75);min-width:74px}
+.stat small{font-size:12px;font-weight:700;opacity:.85}
+.can-ico{width:17px;height:25px;border-radius:4px;background:linear-gradient(180deg,#e9effa 0 14%,#1f7bff 14% 86%,#e9effa 86% 100%);box-shadow:0 0 10px rgba(90,170,255,.85);flex:none}
+.thirst{display:flex;align-items:center;gap:6px;flex:1;max-width:200px;justify-content:center}
+.thirst svg{width:22px;height:22px;flex:none;filter:drop-shadow(0 0 6px rgba(90,190,255,.8))}
+.t-bar{flex:1;height:12px;border-radius:8px;background:rgba(255,255,255,.16);border:1px solid rgba(140,200,255,.5);overflow:hidden}
+.t-bar i{display:block;height:100%;width:100%;border-radius:8px;background:linear-gradient(90deg,#1f7bff,#6fe0ff)}
+.thirst.low .t-bar i{background:linear-gradient(90deg,#ff3b3b,#ff9a3b)}
+.thirst.low{animation:pulseT .45s infinite alternate}
+@keyframes pulseT{to{transform:scale(1.07)}}
+.hud-mid{position:absolute;top:50px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+#brand{font-weight:900;font-size:13px;color:rgba(255,255,255,.55);text-shadow:0 1px 4px #000}
+.combo{font-weight:900;font-size:27px;color:#ffd84a;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 18px rgba(255,200,60,.75)}
+.hud-btns{position:absolute;top:52px;left:12px;display:flex;gap:6px;pointer-events:auto}
+.pill{font-family:var(--font);font-weight:700;font-size:12.5px;color:#dbeaff;background:rgba(10,22,52,.7);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.pill.off{opacity:.5}
+.pill:active{transform:scale(.95)}
+#popups{position:absolute;inset:0;overflow:hidden}
+.pop{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-weight:900;font-size:22px;color:#ffe27a;text-shadow:0 2px 8px #000,0 0 16px rgba(255,200,60,.7);animation:popUp .75s ease-out forwards;white-space:nowrap}
+@keyframes popUp{0%{opacity:0;margin-top:12px;transform:translate(-50%,-50%) scale(.8)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;margin-top:-64px;transform:translate(-50%,-50%) scale(1)}}
+#flash{position:absolute;inset:0;background:radial-gradient(circle,transparent 38%,rgba(255,40,40,.6));opacity:0;transition:opacity .14s}
+#flash.on{opacity:1}
+
+/* controls */
+#controls{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:flex-end;justify-content:space-between;direction:ltr;padding:8px 14px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,rgba(3,7,20,.75),rgba(3,7,20,0));pointer-events:none}
+#controls button{pointer-events:auto}
+.pad{display:flex;gap:10px}
+.pad-btn{width:72px;height:72px;border-radius:20px;border:2px solid rgba(130,190,255,.55);background:rgba(10,22,52,.68);color:#cfe8ff;font-size:24px;font-family:var(--font);font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.45);touch-action:none}
+.pad-btn:active{transform:scale(.94);background:rgba(31,123,255,.55)}
+.jump-btn{width:104px;height:96px;border-radius:28px;border:2px solid rgba(255,220,140,.75);background:radial-gradient(circle at 35% 28%,#ffe08a,#ff9a2e 70%);color:#2a1404;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 6px 0 #8a4a12,0 8px 20px rgba(0,0,0,.45);font-family:var(--font);touch-action:none}
+.jump-btn b{font-size:21px;font-weight:900}
+.jump-btn small{font-size:9.5px;font-weight:700;opacity:.75}
+.jump-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #8a4a12}
+
+/* overlays */
+.overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px;background:radial-gradient(120% 120% at 50% 25%,rgba(28,60,140,.6),rgba(3,6,18,.9));backdrop-filter:blur(2px)}
+.card{width:min(430px,94vw);max-height:98vh;overflow:auto;text-align:center;padding:16px 16px 14px;border-radius:24px;background:linear-gradient(180deg,rgba(10,20,48,.95),rgba(5,10,26,.97));border:1.5px solid var(--line);box-shadow:0 16px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+#logo{width:100%;max-width:330px;height:auto;display:block;margin:0 auto 2px;filter:drop-shadow(0 6px 18px rgba(30,110,255,.35))}
+.tag{font-weight:700;font-size:15px;color:#bfe0ff;margin:2px 0 10px}
+.how{display:flex;gap:8px;margin:0 0 12px}
+.h-item{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(120,180,255,.22);border-radius:14px;padding:8px 6px;font-size:11.5px;line-height:1.4;color:#dceaff}
+.h-item b{display:block;font-size:17px;color:var(--gold);margin-bottom:2px}
+.btn-main{font-family:var(--font);font-weight:900;font-size:20px;color:#04122c;padding:12px 46px;border-radius:999px;border:0;cursor:pointer;background:linear-gradient(180deg,#ffe08a,#ff9a2e);box-shadow:0 5px 0 #a85a10,0 10px 24px rgba(0,0,0,.45)}
+.btn-main:active{transform:translateY(3px);box-shadow:0 2px 0 #a85a10}
+.best{margin-top:10px;font-size:13px;color:#a8c4e8}
+.best b{color:#fff}
+.keys{margin-top:8px;font-size:11px;opacity:.65;line-height:1.6}
+.over-title{font-weight:900;font-size:36px;color:#fff;text-shadow:0 3px 14px rgba(30,120,255,.6)}
+.over-sub{font-size:13.5px;color:#b8d2f2;margin:2px 0 12px}
+.score-row{display:flex;gap:8px;margin-bottom:14px}
+.sc{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(120,180,255,.22);border-radius:14px;padding:8px 4px}
+.sc span{display:block;font-size:11px;color:#9dbbe0}
+.sc b{font-size:19px;font-weight:900;color:#fff}
+.mini-logo{margin-top:12px;font-weight:900;font-size:13px;color:rgba(255,255,255,.45)}
+#loader .lbar{width:min(280px,70vw);height:12px;border-radius:8px;background:rgba(255,255,255,.14);margin:14px auto 6px;overflow:hidden}
+#loader .lbar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#1f7bff,#6fe0ff);border-radius:8px;animation:ld 1s infinite alternate}
+@keyframes ld{from{width:18%}to{width:88%}}
+#loaderTitle{font-weight:900;font-size:34px;color:#fff}
+
+@media (max-height: 560px){
+  .card{padding:8px 14px 10px}
+  #logo{max-width:210px}
+  .how,.keys{display:none}
+  .tag{margin:0 0 6px;font-size:13px}
+  .btn-main{padding:9px 36px;font-size:17px}
+  .over-title{font-size:26px}
+  .over-sub{margin:0 0 8px}
+  .pad-btn{width:64px;height:64px}
+  .jump-btn{width:92px;height:78px}
+  .jump-btn b{font-size:18px}
+  .best{margin-top:6px}
+  .mini-logo{margin-top:6px}
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"./lib/three.module.js"}}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="vignette"></div>
+
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="stat"><i class="can-ico"></i><b id="hCans">0</b></div>
+    <div class="thirst" id="thirstWrap">
+      <svg viewBox="0 0 24 24"><path d="M12 2C12 2 5 10.2 5 15a7 7 0 0 0 14 0C19 10.2 12 2 12 2Z" fill="#63c8ff"/></svg>
+      <div class="t-bar"><i id="hThirst"></i></div>
+    </div>
+    <div class="stat" style="justify-content:flex-end"><span id="hDist">0 م</span></div>
+  </div>
+  <div class="hud-mid">
+    <div id="brand">عربي مان</div>
+    <div id="combo" class="combo hidden">×<span id="hCombo">2</span></div>
+  </div>
+  <div class="hud-btns">
+    <button id="bPause" class="pill">إيقاف</button>
+    <button id="bMute" class="pill">صوت</button>
+  </div>
+  <div id="popups"></div>
+  <div id="flash"></div>
+</div>
+
+<div id="controls" class="hidden">
+  <div class="pad">
+    <button id="bLeft" class="pad-btn" aria-label="يسار">◀</button>
+    <button id="bRight" class="pad-btn" aria-label="يمين">▶</button>
+  </div>
+  <button id="bJump" class="jump-btn"><b>قفز</b><small>اضغط لفوق</small></button>
+</div>
+
+<div id="menu" class="overlay hidden">
+  <div class="card">
+    <svg id="logo" viewBox="0 0 460 160" role="img" aria-label="عربي مان">
+      <defs>
+        <linearGradient id="lgT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#a8dcff"/><stop offset="1" stop-color="#1f7bff"/></linearGradient>
+        <linearGradient id="lgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9bff"/><stop offset="1" stop-color="#0b3fc4"/></linearGradient>
+        <linearGradient id="lgR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#e8102c"/></linearGradient>
+        <filter id="fsh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="0" flood-color="#081c56" flood-opacity=".95"/><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".55"/></filter>
+      </defs>
+      <g filter="url(#fsh)"><text x="268" y="94" text-anchor="middle" direction="rtl" font-family="Cairo, sans-serif" font-weight="900" font-size="84" fill="url(#lgT)" stroke="#0a2a78" stroke-width="3" paint-order="stroke">عربي مان</text></g>
+      <path d="M90 118 Q250 150 432 110" fill="none" stroke="url(#lgR)" stroke-width="10" stroke-linecap="round"/>
+      <g transform="translate(20 16) rotate(-9)">
+        <rect x="0" y="10" width="56" height="96" rx="12" fill="url(#lgC)"/>
+        <rect x="3" y="0" width="50" height="16" rx="7" fill="#e9effa"/>
+        <rect x="3" y="98" width="50" height="12" rx="6" fill="#e9effa"/>
+        <path d="M2 66 Q28 44 54 62 L54 78 Q28 58 2 80 Z" fill="#fff" opacity=".95"/>
+        <circle cx="28" cy="66" r="15" fill="#e8102c"/>
+        <text x="28" y="72" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="900" font-size="17" fill="#fff">ع</text>
+      </g>
+    </svg>
+    <div class="tag">اجمع العلب قبل ما يعطش!</div>
+    <div class="how">
+      <div class="h-item"><b>١</b>بدّل المسار يمين ويسار</div>
+      <div class="h-item"><b>٢</b>اقفز فوق العوائق</div>
+      <div class="h-item"><b>٣</b>اجمع العلب وعبّي العطش</div>
+    </div>
+    <button id="bStart" class="btn-main">ابدأ اللعب</button>
+    <div class="best">أفضل مسافة: <b id="mBest">0 م</b></div>
+    <div class="keys">موبايل: اسحب يمين/يسار أو استعمل الأزرار · كيبورد: ← → ومسافة</div>
+  </div>
+</div>
+
+<div id="paused" class="overlay hidden">
+  <div class="card">
+    <div class="over-title" style="font-size:28px">وقفة قصيرة</div>
+    <div class="over-sub">خذ نفس وكمّل</div>
+    <button id="bResume" class="btn-main">استمرار</button>
+  </div>
+</div>
+
+<div id="over" class="overlay hidden">
+  <div class="card">
+    <div class="over-title" id="overTitle">عطشت!</div>
+    <div class="over-sub" id="overSub">خلصت الطاقة وجوعت للعلب… جرّب مرة تانية</div>
+    <div class="score-row">
+      <div class="sc"><span>العلب</span><b id="oCans">0</b></div>
+      <div class="sc"><span>المسافة</span><b id="oDist">0 م</b></div>
+      <div class="sc"><span>الأفضل</span><b id="oBest">0 م</b></div>
+    </div>
+    <button id="bAgain" class="btn-main">إعادة</button>
+    <div class="mini-logo">عربي مان · Arabi Man</div>
+  </div>
+</div>
+
+<div id="loader" class="overlay">
+  <div class="card">
+    <div id="loaderTitle">عربي مان</div>
+    <div class="tag">عم نجهّز الشارع…</div>
+    <div class="lbar"><i></i></div>
+    <div id="loaderMsg" style="font-size:12px;color:#9dbbe0">…</div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

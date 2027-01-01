@@ -1,0 +1,69 @@
+name: arabi-man
+
+on:
+  push:
+    paths:
+      - 'arabi-man/**'
+      - '.github/workflows/arabi-man.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arabi-man-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: vendor three.js + fonts
+        run: |
+          mkdir -p arabi-man/lib arabi-man/fonts
+          if [ ! -s arabi-man/lib/three.module.js ]; then
+            curl -fsSL --retry 3 -o arabi-man/lib/three.module.js https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js
+          fi
+          cp -f football-zero/fonts/Cairo-900.ttf arabi-man/fonts/Cairo-900.ttf
+          cp -f football-zero/fonts/Cairo-700.ttf arabi-man/fonts/Cairo-700.ttf
+          ls -la arabi-man/lib arabi-man/fonts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: install puppeteer-core
+        run: |
+          mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null 2>&1 && npm i puppeteer-core@23 >/dev/null 2>&1
+          cp "$GITHUB_WORKSPACE/arabi-man/tools/test.mjs" /tmp/pt/test.mjs
+      - name: serve repo
+        run: |
+          (cd "$GITHUB_WORKSPACE" && nohup python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/http.log 2>&1 &)
+          sleep 1.5
+          curl -fsS -o /dev/null http://127.0.0.1:8123/arabi-man/index.html && echo served
+      - name: run tests + shots
+        env:
+          ARABI_ROOT: ${{ github.workspace }}
+          ARABI_URL: http://127.0.0.1:8123/arabi-man/
+        run: node /tmp/pt/test.mjs
+      - name: commit lib/fonts/shots/report
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add arabi-man/lib arabi-man/fonts arabi-man/shots arabi-man/test_report.json arabi-man/test_summary.json || true
+          git diff --cached --quiet || git commit -m "arabi-man: test report + shots [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && break || sleep 4; done
+          git push origin main || true
+      - name: upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arabi-man-report
+          path: |
+            arabi-man/test_report.json
+            arabi-man/test_summary.json
+            arabi-man/shots
