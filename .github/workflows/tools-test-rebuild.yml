@@ -1,0 +1,44 @@
+name: tools-test-rebuild
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Patch yt-dlp card summary
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('tools-test/results.json')
+          items = json.loads(p.read_text(encoding='utf-8'))
+          for it in items:
+              if it.get('id') == 'yt-dlp':
+                  it['note'] = "يوتيوب مباشر من سيرفر GitHub انمنع (bot check) حتى مع po_token وبلا كوكيز. الطريق اللي نجح: إنفيديوس عامة (yt.chocolatemoo53.com) نزّلت «Me at the zoo» — نجح مرتين وبعدين نفس النسخة ردّت HTTPError (حجب مؤقت). yt-dlp شغّال على تيك توك وفيسبوك وإنستغرام؛ Piped وcobalt ما نجحوا."
+                  it['extra']['إنفيديوس'] = 'نجح مرتين ثم HTTPError'
+                  break
+          p.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding='utf-8')
+          PY
+      - name: Rebuild page
+        run: python3 tools-test/run/rebuild_page.py
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools-test
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "tools-test: yt-dlp card — combined summary (Invidious worked 2x then HTTPError)"
+            git push
+          fi
