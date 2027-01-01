@@ -1,0 +1,69 @@
+name: ytdlp-retest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  yt-dlp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Setup
+        continue-on-error: true
+        run: |
+          bash tools-test/run/get_assets.sh
+          python3 -m pip install --quiet --disable-pip-version-check -U "yt-dlp[default]" pillow arabic-reshaper python-bidi
+          curl -fsSL https://deno.land/install.sh | sh || true
+          echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
+          if [ -x "$HOME/.deno/bin/deno" ]; then echo "deno ok"; else npm install -g deno || true; fi
+      - name: Versions
+        run: |
+          yt-dlp --version
+          node --version || true
+          deno --version || true
+      - name: Test
+        run: python3 tools-test/run/ytdlp_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tt-yt-dlp
+          path: dist/yt-dlp
+
+  publish:
+    needs: [yt-dlp]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: collected
+          pattern: tt-yt-dlp
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Merge into page
+        run: python3 tools-test/run/merge_page.py
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools-test
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "tools-test: yt-dlp retest with JS runtime (Node/Deno) — YouTube result"
+            git push
+          fi
