@@ -1,0 +1,42 @@
+name: kaak-mg-v3-fetch
+
+on:
+  push:
+    paths:
+      - '.github/workflows/kaak-mg-v3-fetch.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kaak-mg-v3-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: download v3 page + preview mp4 + poster from release
+        run: |
+          set -e
+          base="https://github.com/samskatim-dev/harat-syria/releases/download/kaak-mg-v3"
+          mkdir -p kaak-abu-arab-mg-v3/media
+          curl -fsSL --retry 3 -o kaak-abu-arab-mg-v3/index.html "$base/index.html"
+          curl -fsSL --retry 3 -o kaak-abu-arab-mg-v3/media/kaak-abu-arab-mg-v3.mp4 "$base/kaak-abu-arab-mg-v3.mp4"
+          curl -fsSL --retry 3 -o kaak-abu-arab-mg-v3/media/poster.jpg "$base/poster.jpg"
+          ls -l kaak-abu-arab-mg-v3 kaak-abu-arab-mg-v3/media
+          sha256sum kaak-abu-arab-mg-v3/index.html kaak-abu-arab-mg-v3/media/*
+      - name: commit
+        run: |
+          set -e
+          git config user.name "pally-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add kaak-abu-arab-mg-v3/index.html kaak-abu-arab-mg-v3/media
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "kaak-abu-arab-mg v3: preview page, video and poster from release"
+          git pull --rebase origin main || true
+          git push origin main
