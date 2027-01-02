@@ -1,5 +1,5 @@
 {
- "when": "2026-12-31T18:03:17.641Z",
+ "when": "2027-01-02T18:01:45.273Z",
  "browser": "Chrome/159.0.8154.112",
  "frames": [
   {
@@ -557,7 +557,7 @@
   "diagVoice": true,
   "src": true
  },
- "bootMs": 546,
+ "bootMs": 502,
  "frameCount": 59,
  "nonblackAvg": 94
 }
