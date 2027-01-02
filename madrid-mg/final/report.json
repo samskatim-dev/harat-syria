@@ -1,10 +1,10 @@
 {
- "when": "2026-12-31T18:03:01.448Z",
+ "when": "2027-01-02T18:01:28.637Z",
  "fps": 30,
  "jpegQuality": 0.95,
  "errors": [],
  "browser": "Chrome/159.0.8154.112",
- "bootMs": 364,
+ "bootMs": 389,
  "diag": {
   "t": 0,
   "ready": true,
@@ -53,11 +53,11 @@
  },
  "sfx": {
   "events": 931,
-  "peak": 0.261,
+  "peak": 0.236,
   "samples": 4224000
  },
  "frames": 2640,
- "captureSec": 1898,
+ "captureSec": 2762,
  "frameBytes": {
   "min": 59284,
   "max": 420487,
@@ -69,5 +69,5 @@
   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
  ],
  "pageErrors": [],
- "finishedAt": "2026-12-31T18:34:54.038Z"
+ "finishedAt": "2027-01-02T18:47:49.912Z"
 }
