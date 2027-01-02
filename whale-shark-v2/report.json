@@ -1,5 +1,5 @@
 {
- "when": "2026-12-31T18:02:44.588Z",
+ "when": "2027-01-02T18:01:17.120Z",
  "browser": "Chrome/159.0.8154.112",
  "v2": {
   "frames": [
@@ -212,7 +212,7 @@
    "style": "whale-shark-v2-canvas2d",
    "dur": 151.22
   },
-  "bootMs": 421,
+  "bootMs": 401,
   "consoleErrors": [
    "console: Failed to load resource: the server responded with a status of 404 (File not found)"
   ]
