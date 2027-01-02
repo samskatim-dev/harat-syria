@@ -1,10 +1,10 @@
 {
- "when": "2026-12-31T18:03:03.617Z",
+ "when": "2027-01-02T18:01:30.144Z",
  "fps": 30,
  "jpegQuality": 0.95,
  "errors": [],
- "browser": "Chrome/159.0.8154.58",
- "bootMs": 511,
+ "browser": "Chrome/159.0.8154.112",
+ "bootMs": 1144,
  "diag": {
   "duration": 64.71,
   "lines": 16,
@@ -14,7 +14,7 @@
   "crests": 6,
   "audio": true,
   "audioReady": true,
-  "audioDuration": 64.713563,
+  "audioDuration": 64.714063,
   "font900": true,
   "err": []
  },
@@ -29,31 +29,31 @@
    "nonblack": 0.76
   },
   "38.83": {
-   "mean": 39.3,
+   "mean": 39.1,
    "nonblack": 0.83
   },
   "63.71": {
-   "mean": 40.6,
+   "mean": 40.7,
    "nonblack": 0.83
   }
  },
  "sfx": {
   "events": 54,
-  "peak": 0.416,
+  "peak": 0.413,
   "samples": 3106080
  },
  "frames": 1941,
- "captureSec": 879,
+ "captureSec": 1341,
  "frameBytes": {
-  "min": 420229,
-  "max": 791558,
-  "avg": 713847,
-  "totalMB": 1321.4,
+  "min": 421315,
+  "max": 790610,
+  "avg": 713057,
+  "totalMB": 1319.9,
   "blankSuspicious": 0
  },
  "consoleErrors": [
   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
  ],
  "pageErrors": [],
- "finishedAt": "2026-12-31T18:17:48.237Z"
+ "finishedAt": "2027-01-02T18:24:05.985Z"
 }
