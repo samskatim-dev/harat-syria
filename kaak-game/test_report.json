@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-31T18:02:58.315Z",
+  "when": "2027-01-02T18:01:16.922Z",
   "url": "http://127.0.0.1:8123/kaak-game/",
   "viewport": "844x390 @1x (landscape, isMobile/hasTouch)",
   "checks": {
@@ -14,15 +14,15 @@
     "customer_waiting": true,
     "bake_started_by_pointer": true,
     "bake_button_down_state": true,
-    "bake_progress_in_zone": false,
-    "bar_marker_in_zone": false,
-    "golden_after_release": false,
-    "topping_applied_by_touch": false,
-    "wrap_flight_visible": false,
-    "served": false,
-    "money_paid": false,
-    "satisfaction_up": false,
-    "customer_happy": false,
+    "bake_progress_in_zone": true,
+    "bar_marker_in_zone": true,
+    "golden_after_release": true,
+    "topping_applied_by_touch": true,
+    "wrap_flight_visible": true,
+    "served": true,
+    "money_paid": true,
+    "satisfaction_up": true,
+    "customer_happy": true,
     "kbd_bake_started": true,
     "kbd_golden": true,
     "burnt_when_overheld": true,
@@ -171,12 +171,19 @@
         "age": 0
       }
     ],
-    "bar_marker_in_zone": 0,
+    "bake_progress_in_zone": {
+      "p": 0.792,
+      "zone": {
+        "lo": 0.5,
+        "hi": 0.82
+      }
+    },
+    "bar_marker_in_zone": 79.2308,
     "golden_after_release": [
       {
         "slot": 0,
-        "state": "burnt",
-        "progress": 1,
+        "state": "golden",
+        "progress": 0.792,
         "topping": null,
         "age": 0
       },
@@ -212,9 +219,9 @@
     "topping_applied_by_touch": [
       {
         "slot": 0,
-        "state": "burnt",
-        "progress": 1,
-        "topping": null,
+        "state": "topped",
+        "progress": 0.792,
+        "topping": "zaatar",
         "age": 0
       },
       {
@@ -246,19 +253,19 @@
         "age": 0
       }
     ],
-    "wrap_flight_visible": 0,
-    "served": 0,
-    "money_paid": 0,
-    "satisfaction_up": 53,
+    "wrap_flight_visible": 1,
+    "served": 1,
+    "money_paid": 110000,
+    "satisfaction_up": 68,
     "customer_happy": [
       {
         "id": 1,
         "order": "zaatar",
-        "state": "waiting",
-        "patience": 16,
+        "state": "happy",
+        "patience": 22.3,
         "patienceMax": 26,
         "walkT": 1,
-        "paid": 0
+        "paid": 110000
       }
     ],
     "kbd_bake_started": [
@@ -336,7 +343,7 @@
       }
     ],
     "burnt_when_overheld": {
-      "burnt": 2,
+      "burnt": 1,
       "kaaks": [
         {
           "slot": 0,
@@ -423,8 +430,8 @@
       "helper": true
     },
     "upgrade_cost_deducted": {
-      "before": 3000000,
-      "after": 600000
+      "before": 3110000,
+      "after": 710000
     },
     "panel_closed_resumes": {
       "panel": false,
@@ -440,15 +447,15 @@
       "lo": 0.4,
       "hi": 0.9
     },
-    "soak_180s_clock": 180.12,
-    "soak_served": 36,
-    "soak_earned": 5437000,
+    "soak_180s_clock": 180.06,
+    "soak_served": 34,
+    "soak_earned": 5122000,
     "soak_spawned": 35,
     "soak_sat_valid": 100,
-    "soak_money_valid": 6037000,
+    "soak_money_valid": 5832000,
     "soak_max_waiting": 2,
     "soak_few_burnt": 0,
-    "raf_loop_running": 36,
+    "raf_loop_running": 15,
     "no_console_errors": [],
     "no_page_errors": [],
     "fallback_glb": "fallback",
@@ -517,29 +524,29 @@
     "vh": 390
   },
   "cycle": {
-    "served": 0,
-    "money": 0,
-    "usd": 0,
-    "satisfaction": 53,
-    "paid": 0
+    "served": 1,
+    "money": 110000,
+    "usd": 1.23,
+    "satisfaction": 68,
+    "paid": 110000
   },
   "soak": {
-    "dTime": 180.12,
-    "dServed": 36,
-    "dEarned": 5437000,
+    "dTime": 180.06,
+    "dServed": 34,
+    "dEarned": 5122000,
     "dSpawned": 35,
     "dBurnt": 0,
     "missed": 0,
     "wrong": 0,
     "satisfaction": 100,
-    "money": 6037000,
-    "usd": 67.45,
-    "level": 5,
+    "money": 5832000,
+    "usd": 65.16,
+    "level": 4,
     "stats": {
       "spawned": 36,
-      "served": 36,
-      "earned": 5437000,
-      "burnt": 2,
+      "served": 35,
+      "earned": 5232000,
+      "burnt": 1,
       "missed": 0,
       "wrong": 0,
       "upgraded": 4,
@@ -547,21 +554,11 @@
     }
   },
   "perf": {
-    "framesIn3s": 36,
-    "fps": 13,
-    "calls": 74,
-    "tris": 12606
+    "framesIn3s": 15,
+    "fps": 12,
+    "calls": 75,
+    "tris": 27966
   },
-  "ok": false,
-  "failed": [
-    "bake_progress_in_zone",
-    "bar_marker_in_zone",
-    "golden_after_release",
-    "topping_applied_by_touch",
-    "wrap_flight_visible",
-    "served",
-    "money_paid",
-    "satisfaction_up",
-    "customer_happy"
-  ]
+  "ok": true,
+  "failed": []
 }
