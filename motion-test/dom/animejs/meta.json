@@ -1,0 +1,8 @@
+{
+  "id": "animejs", "name": "Anime.js v4", "pkg": "animejs", "repo": "juliangarnier/anime",
+  "category": "مكتبة موشن (DOM)",
+  "what": "محرك أنيميشن خفيف MIT: createTimeline، stagger، SVG، وتقسيم نص جوّا المكتبة. النسخة 4.5 (نسخة 5 لسا جديدة).",
+  "license": "MIT",
+  "verdict": "خفيف وسريع وسهل، بس API أقل ثراءً من GSAP (نص عربي لازم تقسيم كلمات مو حروف). منيح لمشاريع خفيفة.",
+  "best_for": "أنيميشن واجهات ومقاطع قصيرة بلا اعتماديات"
+}

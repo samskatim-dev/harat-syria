@@ -1,0 +1,11 @@
+{
+  "id": "revideo",
+  "name": "Revideo",
+  "category": "فيديو بالكود (TypeScript)",
+  "what": "فورك من Motion Canvas بتركيز على الرندر الهيدلس: renderVideo() بيطلع MP4 مباشرة بلا محرر. MIT (Midrender).",
+  "license": "MIT",
+  "repo": "midrender/revideo",
+  "version_pin": "0.11.0",
+  "verdict": "نفس فكرة Motion Canvas بس برندر أوتوماتيكي بسطر واحد — مناسب للسيرفر/الأتمتة. نفس منحنى التعلّم.",
+  "best_for": "توليد فيديوهات أوتوماتيكياً من بيانات (سيرفر/دفعات)"
+}

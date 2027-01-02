@@ -1,0 +1,8 @@
+{
+  "id": "gsap", "name": "GSAP + SplitText", "pkg": "gsap", "repo": "greensock/GSAP",
+  "category": "مكتبة موشن (DOM)",
+  "what": "أقوى مكتبة تايم لاين بالويب: SplitText للكلمات، timelines، easing، وكل البلجنز صارت مجانية 100% (Webflow، 2025).",
+  "license": "GSAP Standard — مجانية تجارياً",
+  "verdict": "الأقوى والأسرع للتحكم: تايم لاين دقيق، SplitText عربي/إنجليزي، صفر مفاجآت. هيدا الخيار الأول لفيديوهات الكتابة الفخمة.",
+  "best_for": "كل فيديوهات الكود: عناوين متحركة، انتقالات، شغل مع HTML"
+}

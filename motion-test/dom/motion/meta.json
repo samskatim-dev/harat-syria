@@ -1,0 +1,8 @@
+{
+  "id": "motion", "name": "Motion (motion.dev)", "pkg": "motion", "repo": "motiondivision/motion",
+  "category": "مكتبة موشن (DOM)",
+  "what": "خليفة Motion One / Framer Motion: animate() بواجهة WAAPI مع تحكم كامل بالوقت (time)، stagger، وتايم لاين.",
+  "license": "MIT",
+  "verdict": "سريعة ونضيفة، بس تعدد الأنيميشن عالعنصر الواحد بيخربط (لازم دمج الخصائص بتايم لاين واحد) — أقل مرونة من GSAP للفيديو.",
+  "best_for": "أنيميشن واجهات React/DOM"
+}

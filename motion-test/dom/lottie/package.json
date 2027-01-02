@@ -1,0 +1,6 @@
+{
+  "name": "mt-lottie", "private": true, "version": "0.0.0",
+  "scripts": { "bundle": "esbuild main.js --bundle --format=iife --minify --outfile=dist/bundle.js" },
+  "dependencies": { "lottie-web": "^5.12.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

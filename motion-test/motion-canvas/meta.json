@@ -1,0 +1,7 @@
+{
+  "id": "motion-canvas", "name": "Motion Canvas", "category": "فيديو بالكود (TypeScript)",
+  "what": "موشن غرافيكس بالكود: مشاهد generator-style، محرر بصري مع تايم لاين، ونظام signals. MIT من community.",
+  "license": "MIT", "repo": "motion-canvas/motion-canvas", "version_pin": "3.17.2",
+  "verdict": "ستايل مختلف (بتكتب yield* وبتتحكم بكل خاصية) — قوي جداً للمشاهد المركبة والأنيميشن الدقيق، بس منحنى التعلّم أعلى من GSAP وما فيه SplitText.",
+  "best_for": "أنيميشن شرح/مشاهد مركبة طويلة بالكود الصافي"
+}

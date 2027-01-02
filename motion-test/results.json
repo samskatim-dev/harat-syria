@@ -1,0 +1,366 @@
+{
+  "items": [
+    {
+      "id": "gsap",
+      "name": "GSAP + SplitText",
+      "category": "مكتبة موشن (DOM)",
+      "what": "أقوى مكتبة تايم لاين بالويب: SplitText للكلمات، timelines، easing، وكل البلجنز صارت مجانية 100% (Webflow، 2025).",
+      "license": "GSAP Standard — مجانية تجارياً",
+      "repo": "greensock/GSAP",
+      "verdict": "الأقوى والأسرع للتحكم: تايم لاين دقيق، SplitText عربي/إنجليزي، صفر مفاجآت. هيدا الخيار الأول لفيديوهات الكتابة الفخمة.",
+      "best_for": "كل فيديوهات الكود: عناوين متحركة، انتقالات، شغل مع HTML",
+      "ok": true,
+      "note": "طلع 1080×1920 · 5.0 ث · 502 ك.ب — الوقت الكلي 83 ث",
+      "media": [
+        {
+          "type": "video",
+          "file": "gsap.mp4",
+          "poster": "gsap.jpg"
+        }
+      ],
+      "extra": {
+        "الإصدار": "3.15.1",
+        "الأحدث": "3.15.1",
+        "الرخصة": "GSAP Standard — مجانية تجارياً",
+        "الوقت": "83 ث",
+        "كلفة الفريم": "0.1 ms",
+        "حجم الحزمة": "80 KB",
+        "أسطر الكود": "46"
+      },
+      "seconds": 83.7,
+      "version": "3.15.1",
+      "latest": "3.15.1",
+      "bench_ms": 0.05,
+      "loc": "46",
+      "bundle_kb": 80,
+      "stars": 33622
+    },
+    {
+      "id": "animejs",
+      "name": "Anime.js v4",
+      "category": "مكتبة موشن (DOM)",
+      "what": "محرك أنيميشن خفيف MIT: createTimeline، stagger، SVG، وتقسيم نص جوّا المكتبة. النسخة 4.5 (نسخة 5 لسا جديدة).",
+      "license": "MIT",
+      "repo": "juliangarnier/anime",
+      "verdict": "خفيف وسريع وسهل، بس API أقل ثراءً من GSAP (نص عربي لازم تقسيم كلمات مو حروف). منيح لمشاريع خفيفة.",
+      "best_for": "أنيميشن واجهات ومقاطع قصيرة بلا اعتماديات",
+      "ok": true,
+      "note": "طلع 1080×1920 · 5.0 ث · 612 ك.ب — الوقت الكلي 58 ث",
+      "media": [
+        {
+          "type": "video",
+          "file": "animejs.mp4",
+          "poster": "animejs.jpg"
+        }
+      ],
+      "extra": {
+        "الإصدار": "4.5.0",
+        "الأحدث": "5.1.0",
+        "الرخصة": "MIT",
+        "الوقت": "58 ث",
+        "كلفة الفريم": "0.0 ms",
+        "حجم الحزمة": "41 KB",
+        "أسطر الكود": "45"
+      },
+      "seconds": 58.9,
+      "version": "4.5.0",
+      "latest": "5.1.0",
+      "bench_ms": 0.03,
+      "loc": "45",
+      "bundle_kb": 41,
+      "stars": 76865
+    },
+    {
+      "id": "motion",
+      "name": "Motion (motion.dev)",
+      "category": "مكتبة موشن (DOM)",
+      "what": "خليفة Motion One / Framer Motion: animate() بواجهة WAAPI مع تحكم كامل بالوقت (time)، stagger، وتايم لاين.",
+      "license": "MIT",
+      "repo": "motiondivision/motion",
+      "verdict": "سريعة ونضيفة، بس تعدد الأنيميشن عالعنصر الواحد بيخربط (لازم دمج الخصائص بتايم لاين واحد) — أقل مرونة من GSAP للفيديو.",
+      "best_for": "أنيميشن واجهات React/DOM",
+      "ok": true,
+      "note": "طلع 1080×1920 · 5.0 ث · 531 ك.ب — الوقت الكلي 85 ث",
+      "media": [
+        {
+          "type": "video",
+          "file": "motion.mp4",
+          "poster": "motion.jpg"
+        }
+      ],
+      "extra": {
+        "الإصدار": "12.43.0",
+        "الأحدث": "15.1.0",
+        "الرخصة": "MIT",
+        "الوقت": "85 ث",
+        "كلفة الفريم": "0.0 ms",
+        "حجم الحزمة": "65 KB",
+        "أسطر الكود": "45"
+      },
+      "seconds": 85.2,
+      "version": "12.43.0",
+      "latest": "15.1.0",
+      "bench_ms": 0.04,
+      "loc": "45",
+      "bundle_kb": 65,
+      "stars": 38113
+    },
+    {
+      "id": "motion-canvas",
+      "name": "Motion Canvas",
+      "category": "فيديو بالكود (TypeScript)",
+      "what": "موشن غرافيكس بالكود: مشاهد generator-style، محرر بصري مع تايم لاين، ونظام signals. MIT من community.",
+      "license": "MIT",
+      "repo": "motion-canvas/motion-canvas",
+      "verdict": "ستايل مختلف (بتكتب yield* وبتتحكم بكل خاصية) — قوي جداً للمشاهد المركبة والأنيميشن الدقيق، بس منحنى التعلّم أعلى من GSAP وما فيه SplitText.",
+      "best_for": "أنيميشن شرح/مشاهد مركبة طويلة بالكود الصافي",
+      "ok": true,
+      "note": "طلع 1080×1920 · 5.0 ث · 276 ك.ب — الوقت الكلي 42 ث · 150 فريم",
+      "media": [
+        {
+          "type": "video",
+          "file": "motion-canvas.mp4",
+          "poster": "motion-canvas.jpg"
+        }
+      ],
+      "extra": {
+        "الإصدار": "3.17.2",
+        "الرخصة": "MIT",
+        "الوقت": "42 ث",
+        "الفريمات": "150"
+      },
+      "seconds": 42.5,
+      "version": "3.17.2",
+      "stars": 21904
+    },
+    {
+      "id": "remotion",
+      "name": "Remotion",
+      "category": "فيديو بالكود (React)",
+      "what": "فيديو برمجياً بمكوّنات React: كل فريم دالة بالـframe، مع spring/interpolate وplayer للمعاينة.",
+      "license": "مجاني للأفراد وفرق ≤٣ أشخاص (شركة أكبر = ترخيص مدفوع)",
+      "repo": "remotion-dev/remotion",
+      "verdict": "قوي ومنظّم لمشاريع React، رندر مضمون بـ CLI — بس بدك React/TS، وما فيه SplitText جاهز (بتقسم النص بيدك).",
+      "best_for": "فيديوهات مولّدة بالبيانات وقوالب React",
+      "ok": true,
+      "note": "طلع 1080×1920 · 5.0 ث · 561 ك.ب — الوقت الكلي 31 ث ",
+      "media": [
+        {
+          "type": "video",
+          "file": "remotion.mp4",
+          "poster": "remotion.jpg"
+        }
+      ],
+      "extra": {
+        "الإصدار": "4.x",
+        "الرخصة": "مجاني للأفراد وفرق ≤٣ أشخاص (شركة أكبر = ترخيص مدفوع)",
+        "الوقت": "31 ث"
+      },
+      "seconds": 31.1,
+      "version": "4.x",
+      "stars": 83077
+    },
+    {
+      "id": "revideo",
+      "name": "Revideo",
+      "category": "فيديو بالكود (TypeScript)",
+      "what": "فورك من Motion Canvas بتركيز على الرندر الهيدلس: renderVideo() بيطلع MP4 مباشرة بلا محرر. MIT (Midrender).",
+      "license": "MIT",
+      "repo": "midrender/revideo",
+      "verdict": "نفس فكرة Motion Canvas بس برندر أوتوماتيكي بسطر واحد — مناسب للسيرفر/الأتمتة. نفس منحنى التعلّم.",
+      "best_for": "توليد فيديوهات أوتوماتيكياً من بيانات (سيرفر/دفعات)",
+      "ok": false,
+      "note": "فشل: RuntimeError: revideo render فشل: odules/puppeteer-core/lib/puppeteer/cdp/Browser.js:92:35)\n      at CdpBrowser._create (file:///home/runner/work/harat-syria/harat-syria/motion-test/revideo/node_modules/puppeteer-core/lib/puppeteer/cdp/Browser.js:34:23)\n      at ChromeLauncher.launch (file:///home/runner/work/harat-syria/harat-syria/motion-test/revideo/node_modules/puppeteer-core/lib/puppeteer/node/BrowserLauncher.js:215:48)\n      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n}\n\nNode.js v22.24.0\n",
+      "media": [],
+      "extra": {},
+      "seconds": 16.4,
+      "stars": 4324
+    },
+    {
+      "id": "pixi",
+      "name": "PixiJS v8",
+      "category": "محرك 2D (WebGL)",
+      "what": "أسرع محرك رسم 2D بالمتصفح (WebGL/WebGPU): نصوص، أشكال، فلاتر، جزيئات بالمئات.",
+      "license": "MIT",
+      "repo": "pixijs/pixijs",
+      "verdict": "أداء ممتاز للجزيئات والمشاهد الكبيرة، بس ما فيه تايم لاين — إنت بتكتب الحركة بيدك (دالة draw(t)).",
+      "best_for": "مشاهد مليانة جزيئات/فلاتر وتفاصيل كتير على الشاشة",
+      "ok": true,
+      "note": "طلع 1080×1920 · 5.0 ث · 573 ك.ب — الوقت الكلي 1400 ث",
+      "media": [
+        {
+          "type": "video",
+          "file": "pixi.mp4",
+          "poster": "pixi.jpg"
+        }
+      ],
+      "extra": {
+        "الإصدار": "8.24.0",
+        "الأحدث": "8.24.0",
+        "الرخصة": "MIT",
+        "الوقت": "1400 ث",
+        "كلفة الفريم": "0.2 ms",
+        "حجم الحزمة": "574 KB",
+        "أسطر الكود": "134"
+      },
+      "seconds": 1400.4,
+      "version": "8.24.0",
+      "latest": "8.24.0",
+      "bench_ms": 0.2,
+      "loc": "134",
+      "bundle_kb": 574,
+      "stars": 49436
+    },
+    {
+      "id": "konva",
+      "name": "Konva",
+      "category": "مكتبة 2D (Canvas)",
+      "what": "سين-غراف ثنائي الأبعاد على Canvas 2D: عقد (نص/شكل/مجموعة) مع سحب وحركة وتصدير. مستعملة بأدوات الرسم.",
+      "license": "MIT",
+      "repo": "konvajs/konva",
+      "verdict": "بسيطة وسهلة للرسم والتحريك البرمجي، بدون تايم لاين — بتحرك بالكود. منيحة لتصميم ثابت متحرك، أضعف من GSAP للتايبوغرافي الدقيق.",
+      "best_for": "سين-غراف 2D وتصاميم متحركة بسيطة",
+      "ok": true,
+      "note": "طلع 1080×1920 · 5.0 ث · 490 ك.ب — الوقت الكلي 100 ث",
+      "media": [
+        {
+          "type": "video",
+          "file": "konva.mp4",
+          "poster": "konva.jpg"
+        }
+      ],
+      "extra": {
+        "الإصدار": "9.3.22",
+        "الأحدث": "10.14.0",
+        "الرخصة": "MIT",
+        "الوقت": "100 ث",
+        "كلفة الفريم": "0.3 ms",
+        "حجم الحزمة": "193 KB",
+        "أسطر الكود": "129"
+      },
+      "seconds": 100.2,
+      "version": "9.3.22",
+      "latest": "10.14.0",
+      "bench_ms": 0.29,
+      "loc": "129",
+      "bundle_kb": 193,
+      "stars": 15620
+    },
+    {
+      "id": "lottie",
+      "name": "Lottie (lottie-web)",
+      "category": "مشغّل أنيميشن (After Effects)",
+      "what": "مشغّل ملفات Lottie (JSON من After Effects) على الويب — خفيف ومنتشر. الحركة تُصنع بالتصميم مو بالكود.",
+      "license": "MIT",
+      "repo": "airbnb/lottie-web",
+      "verdict": "ممتاز لمشغّل حركات جاهزة، بس للتايبوغرافي المتحرك بالكود مو مناسب: ممنوع كي فريمز نص من الكود، والنص العربي بالـJSON وجع. هون حرّكنا الأشكال بملف JSON بإيدنا والنص بجافاسكربت.",
+      "best_for": "تشغيل أيقونات/حركات جاهزة من After Effects",
+      "ok": true,
+      "note": "طلع 1080×1920 · 5.0 ث · 375 ك.ب — الوقت الكلي 64 ث",
+      "media": [
+        {
+          "type": "video",
+          "file": "lottie.mp4",
+          "poster": "lottie.jpg"
+        }
+      ],
+      "extra": {
+        "الإصدار": "5.13.0",
+        "الأحدث": "5.13.0",
+        "الرخصة": "MIT",
+        "الوقت": "64 ث",
+        "كلفة الفريم": "0.0 ms",
+        "حجم الحزمة": "306 KB",
+        "أسطر الكود": "136"
+      },
+      "seconds": 64.1,
+      "version": "5.13.0",
+      "latest": "5.13.0",
+      "bench_ms": 0.01,
+      "loc": "136",
+      "bundle_kb": 306,
+      "stars": 33599
+    },
+    {
+      "id": "typed",
+      "name": "Typed.js",
+      "category": "مكتبة كتابة (typing)",
+      "what": "آلة كاتبة على الشاشة: تكتب وتمسح النص حرف حرف مع مؤشر. مكتبة صغيرة قديمة ومنتشرة.",
+      "license": "MIT",
+      "repo": "mattboldt/typed.js",
+      "verdict": "بتعمل بس تأثير الكتابة/المسح — ما فيها تايم لاين ولا انتقالات ولا تحكم فخم بالحروف. منيحة لسطر كتابة بسيط، مو لفيديو فخم.",
+      "best_for": "سطر كتابة حرف-حرف بواجهة موقع",
+      "ok": true,
+      "note": "طلع 1080×1920 · 5.0 ث · 262 ك.ب — الوقت الكلي 15 ث",
+      "media": [
+        {
+          "type": "video",
+          "file": "typed.mp4",
+          "poster": "typed.jpg"
+        }
+      ],
+      "extra": {
+        "الإصدار": "2.1.0",
+        "الأحدث": "3.0.0",
+        "الرخصة": "MIT",
+        "الوقت": "15 ث",
+        "كلفة الفريم": "22.1 ms",
+        "حجم الحزمة": "12 KB",
+        "أسطر الكود": "41"
+      },
+      "seconds": 15.3,
+      "version": "2.1.0",
+      "latest": "3.0.0",
+      "bench_ms": 22.07,
+      "loc": "41",
+      "bundle_kb": 12,
+      "stars": 16312
+    }
+  ],
+  "refs": [
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames",
+      "category": "فيديو بالكود (HTML+GSAP)",
+      "what": "إطار من HeyGen يحوّل HTML+GSAP إلى MP4 بـ Chrome وffmpeg — جرّبناه قبل بـ٨ ثواني عربي فخم.",
+      "license": "Apache-2.0",
+      "repo": "heygen-com/hyperframes",
+      "ok": true,
+      "note": "مجرّب من قبل: 1080×1920 · 8 ث · نص عربي Lalezar/Cairo · خط عربي RTL صح · رندر ~٢٣ ث.",
+      "verdict": "الأنسب إلنا حالياً: نفس ستايل GSAP + رندر جاهز بأمر واحد.",
+      "best_for": "فيديوهات الكود الفخمة عندنا",
+      "media": [
+        {
+          "type": "video",
+          "file": "hyperframes.mp4",
+          "poster": "hyperframes.jpg"
+        }
+      ],
+      "link": "https://samskatim-dev.github.io/harat-syria/hf-test/",
+      "source_mp4": "hf-test/media/hf-test-1080x1920.mp4",
+      "source_jpg": "hf-test/media/poster.jpg"
+    },
+    {
+      "id": "manim",
+      "name": "Manim",
+      "category": "أنيميشن شرح (Python)",
+      "what": "أنيميشن رياضيات وشرح بالكود (Python) بستايل 3Blue1Brown.",
+      "license": "MIT",
+      "repo": "ManimCommunity/manim",
+      "ok": true,
+      "note": "مجرّب من قبل بصفحة الأدوات: 1080×1920 · 5 ث · دائرة تتحول مربع + نص عربي Amiri.",
+      "verdict": "حلو للشرح والرياضيات، مش للتايبوغرافي الفخم.",
+      "best_for": "مقاطع شرح تعليمية",
+      "media": [
+        {
+          "type": "video",
+          "file": "manim.mp4",
+          "poster": "manim.jpg"
+        }
+      ],
+      "link": "https://samskatim-dev.github.io/harat-syria/tools-test/",
+      "source_mp4": "tools-test/media/manim.mp4",
+      "source_jpg": "tools-test/media/manim.jpg"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "lottie", "name": "Lottie (lottie-web)", "pkg": "lottie-web", "repo": "airbnb/lottie-web",
+  "category": "مشغّل أنيميشن (After Effects)",
+  "what": "مشغّل ملفات Lottie (JSON من After Effects) على الويب — خفيف ومنتشر. الحركة تُصنع بالتصميم مو بالكود.",
+  "license": "MIT",
+  "verdict": "ممتاز لمشغّل حركات جاهزة، بس للتايبوغرافي المتحرك بالكود مو مناسب: ممنوع كي فريمز نص من الكود، والنص العربي بالـJSON وجع. هون حرّكنا الأشكال بملف JSON بإيدنا والنص بجافاسكربت.",
+  "best_for": "تشغيل أيقونات/حركات جاهزة من After Effects"
+}

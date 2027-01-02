@@ -1,0 +1,30 @@
+@font-face{font-family:'Lalezar';src:url('./fonts/lalezar-arabic.woff2') format('woff2');font-display:block}
+@font-face{font-family:'Lalezar';src:url('./fonts/lalezar-latin.woff2') format('woff2');unicode-range:U+0000-00FF;font-display:block}
+@font-face{font-family:'Cairo';src:url('./fonts/cairo-arabic-700.woff2') format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:'Cairo';src:url('./fonts/cairo-arabic-900.woff2') format('woff2');font-weight:900;font-display:block}
+@font-face{font-family:'Cairo';src:url('./fonts/cairo-latin-700.woff2') format('woff2');font-weight:700;unicode-range:U+0000-00FF;font-display:block}
+@font-face{font-family:'Cairo';src:url('./fonts/cairo-latin-900.woff2') format('woff2');font-weight:900;unicode-range:U+0000-00FF;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070403}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(900px 1100px at 50% 38%,#2a130b 0%,#150906 45%,#080403 78%,#050202 100%);font-family:'Cairo',sans-serif}
+.bg-glow{position:absolute;left:50%;top:40%;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;background:radial-gradient(circle,rgba(217,138,74,.24),rgba(138,36,36,.10) 45%,rgba(0,0,0,0) 70%)}
+.streak{position:absolute;top:-240px;left:-740px;width:460px;height:2500px;transform:rotate(24deg);background:linear-gradient(90deg,rgba(243,192,122,0),rgba(243,192,122,.34) 50%,rgba(243,192,122,0));filter:blur(8px);opacity:0}
+.particles{position:absolute;inset:0}
+.pt{position:absolute;border-radius:50%;background:#f3c07a;box-shadow:0 0 12px 3px rgba(243,192,122,.5);opacity:0}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#sceneB{opacity:0}
+.mask,.mask2{overflow:hidden;padding:0 30px}
+.big{font-family:'Lalezar',sans-serif;font-size:340px;line-height:1.05;color:#f6e7d3;letter-spacing:2px;padding-top:50px;text-shadow:0 20px 70px rgba(0,0,0,.65),0 0 80px rgba(217,138,74,.32);transform:translateY(120%);opacity:0}
+.rule{height:8px;width:0;border-radius:4px;margin:0 0 34px;background:linear-gradient(90deg,#8a2424,#d98a4a,#f3c07a,#d98a4a,#8a2424)}
+.sub{font-family:'Cairo',sans-serif;font-weight:900;font-size:108px;color:#e8b47c;letter-spacing:36px;opacity:0;transform:translateY(70px)}
+.cap{font-family:'Cairo',sans-serif;font-weight:700;font-size:34px;letter-spacing:10px;color:#a67c5b;direction:ltr;margin-top:46px;opacity:0}
+.frame{position:absolute;width:120px;height:120px;border:6px solid rgba(243,192,122,.85);opacity:0}
+#c1{top:270px;right:120px;border-left:0;border-bottom:0}
+#c2{top:270px;left:120px;border-right:0;border-bottom:0}
+#c3{bottom:270px;right:120px;border-left:0;border-top:0}
+#c4{bottom:270px;left:120px;border-right:0;border-top:0}
+.halo{position:absolute;left:50%;top:50%;width:1000px;height:1000px;margin:-500px 0 0 -500px;border-radius:50%;background:radial-gradient(circle,rgba(243,192,122,.30),rgba(217,138,74,.08) 45%,rgba(0,0,0,0) 70%);opacity:0}
+.bigB{font-family:'Lalezar',sans-serif;font-size:310px;line-height:1.02;letter-spacing:2px;padding-top:44px;opacity:0}
+.gold{background:linear-gradient(100deg,#8a5a2b 0%,#f3c07a 30%,#fff3d8 45%,#d98a4a 60%,#8a5a2b 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold2{color:#f6e7d3;text-shadow:0 20px 70px rgba(0,0,0,.65),0 0 80px rgba(217,138,74,.32)}
+.wipe{position:absolute;top:-300px;left:0;width:1200px;height:2520px;z-index:50;background:linear-gradient(90deg,#2a0f0a,#7a1f1f 40%,#d98a4a 55%,#7a1f1f 70%,#2a0f0a);transform:translateX(-1250px)}

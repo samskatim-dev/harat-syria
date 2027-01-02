@@ -1,0 +1,215 @@
+name: motion-test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [gsap, animejs, motion, pixi, konva, lottie, typed]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack sources
+        run: |
+          set -e
+          if [ -f motion-test/run/capture.py ]; then echo 'sources already in repo'; exit 0; fi
+          curl -fsSL --retry 3 "__URL__" -o /tmp/mt.b64
+          base64 -d /tmp/mt.b64 | tar -xJf - -C .
+          rm -f motion-test/bundle.b64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fonts + ffmpeg
+        run: |
+          set -e
+          mkdir -p motion-test/assets/fonts
+          B=https://cdn.jsdelivr.net/npm
+          cd motion-test/assets/fonts
+          curl -fsSL --retry 3 "$B/@fontsource/lalezar@5.2.6/files/lalezar-arabic-400-normal.woff2" -o lalezar-arabic.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/lalezar@5.2.6/files/lalezar-latin-400-normal.woff2" -o lalezar-latin.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-arabic-700-normal.woff2" -o cairo-arabic-700.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-arabic-900-normal.woff2" -o cairo-arabic-900.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-latin-700-normal.woff2" -o cairo-latin-700.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-latin-900-normal.woff2" -o cairo-latin-900.woff2
+          cd -
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - name: Python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check playwright pillow
+      - name: Chromium
+        run: python3 -m playwright install --with-deps chromium
+      - name: Test ${{ matrix.id }}
+        run: python3 motion-test/run/render_dom.py ${{ matrix.id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mt-${{ matrix.id }}
+          path: dist/${{ matrix.id }}
+          if-no-files-found: ignore
+
+  remotion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack sources
+        run: |
+          set -e
+          if [ -f motion-test/run/capture.py ]; then echo 'sources already in repo'; exit 0; fi
+          curl -fsSL --retry 3 "__URL__" -o /tmp/mt.b64
+          base64 -d /tmp/mt.b64 | tar -xJf - -C .
+          rm -f motion-test/bundle.b64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fonts + ffmpeg
+        run: |
+          set -e
+          mkdir -p motion-test/assets/fonts
+          B=https://cdn.jsdelivr.net/npm
+          cd motion-test/assets/fonts
+          curl -fsSL --retry 3 "$B/@fontsource/lalezar@5.2.6/files/lalezar-arabic-400-normal.woff2" -o lalezar-arabic.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-arabic-700-normal.woff2" -o cairo-arabic-700.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-arabic-900-normal.woff2" -o cairo-arabic-900.woff2
+          cd -
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - name: Python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow
+      - name: Test remotion
+        run: python3 motion-test/run/render_framework.py remotion
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mt-remotion
+          path: dist/remotion
+          if-no-files-found: ignore
+
+  motion-canvas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack sources
+        run: |
+          set -e
+          if [ -f motion-test/run/capture.py ]; then echo 'sources already in repo'; exit 0; fi
+          curl -fsSL --retry 3 "__URL__" -o /tmp/mt.b64
+          base64 -d /tmp/mt.b64 | tar -xJf - -C .
+          rm -f motion-test/bundle.b64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fonts + ffmpeg
+        run: |
+          set -e
+          mkdir -p motion-test/assets/fonts
+          B=https://cdn.jsdelivr.net/npm
+          cd motion-test/assets/fonts
+          curl -fsSL --retry 3 "$B/@fontsource/lalezar@5.2.6/files/lalezar-arabic-400-normal.woff2" -o lalezar-arabic.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-arabic-700-normal.woff2" -o cairo-arabic-700.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-arabic-900-normal.woff2" -o cairo-arabic-900.woff2
+          cd -
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - name: Python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow
+      - name: Test motion-canvas
+        run: python3 motion-test/run/render_framework.py motion-canvas
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mt-motion-canvas
+          path: dist/motion-canvas
+          if-no-files-found: ignore
+
+  revideo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack sources
+        run: |
+          set -e
+          if [ -f motion-test/run/capture.py ]; then echo 'sources already in repo'; exit 0; fi
+          curl -fsSL --retry 3 "__URL__" -o /tmp/mt.b64
+          base64 -d /tmp/mt.b64 | tar -xJf - -C .
+          rm -f motion-test/bundle.b64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fonts + ffmpeg
+        run: |
+          set -e
+          mkdir -p motion-test/assets/fonts
+          B=https://cdn.jsdelivr.net/npm
+          cd motion-test/assets/fonts
+          curl -fsSL --retry 3 "$B/@fontsource/lalezar@5.2.6/files/lalezar-arabic-400-normal.woff2" -o lalezar-arabic.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-arabic-700-normal.woff2" -o cairo-arabic-700.woff2
+          curl -fsSL --retry 3 "$B/@fontsource/cairo@5.2.6/files/cairo-arabic-900-normal.woff2" -o cairo-arabic-900.woff2
+          cd -
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - name: Python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow
+      - name: Test revideo
+        run: python3 motion-test/run/render_framework.py revideo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mt-revideo
+          path: dist/revideo
+          if-no-files-found: ignore
+
+  publish:
+    needs: [dom, remotion, motion-canvas, revideo]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack sources
+        run: |
+          set -e
+          if [ -f motion-test/run/capture.py ]; then echo 'sources already in repo'; exit 0; fi
+          curl -fsSL --retry 3 "__URL__" -o /tmp/mt.b64
+          base64 -d /tmp/mt.b64 | tar -xJf - -C .
+          rm -f motion-test/bundle.b64
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download results
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          path: collected
+          pattern: mt-*
+      - name: Build page
+        run: python3 motion-test/run/build_page.py
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add motion-test
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "motion-test: 5s test per motion library — gallery page with verdicts"
+            git push
+          fi

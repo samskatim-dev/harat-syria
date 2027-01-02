@@ -1,0 +1,6 @@
+{
+  "name": "mt-typed", "private": true, "version": "0.0.0",
+  "scripts": { "bundle": "esbuild main.js --bundle --format=iife --minify --outfile=dist/bundle.js" },
+  "dependencies": { "typed.js": "^2.1.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

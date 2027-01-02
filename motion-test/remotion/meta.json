@@ -1,0 +1,7 @@
+{
+  "id": "remotion", "name": "Remotion", "category": "فيديو بالكود (React)",
+  "what": "فيديو برمجياً بمكوّنات React: كل فريم دالة بالـframe، مع spring/interpolate وplayer للمعاينة.",
+  "license": "مجاني للأفراد وفرق ≤٣ أشخاص (شركة أكبر = ترخيص مدفوع)", "repo": "remotion-dev/remotion", "version_pin": "4.x",
+  "verdict": "قوي ومنظّم لمشاريع React، رندر مضمون بـ CLI — بس بدك React/TS، وما فيه SplitText جاهز (بتقسم النص بيدك).",
+  "best_for": "فيديوهات مولّدة بالبيانات وقوالب React"
+}
