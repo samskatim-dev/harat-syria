@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كعك أبو عرب — النسخة ٣ (معالجة جديدة)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0705;--panel:#140d09;--copper:#d69554;--copper-l:#f6d3a0;--crimson:#c42226;--dim:#8d7a68}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:#f8eddc;font-family:Cairo,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+  #wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 14px calc(14px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 0%,#1c110a 0%,var(--bg) 60%)}
+  .card{width:min(100%,460px);display:flex;flex-direction:column;gap:12px}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px}
+  .head h1{margin:0;font-size:18px;font-weight:900;background:linear-gradient(180deg,#ffe8be,#c98a4c);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.2px}
+  .head span{font-size:12px;color:var(--dim);font-weight:700}
+  .stage{position:relative;width:100%;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(214,149,84,.35) inset}
+  video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;background:#000}
+  #big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.34));border:0;padding:0;cursor:pointer;transition:opacity .2s;opacity:1}
+  #big.hide{opacity:0;pointer-events:none}
+  #big i{width:78px;height:78px;border-radius:50%;background:rgba(16,9,5,.62);border:2px solid rgba(246,211,160,.85);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+  #big svg{width:30px;height:30px;margin-right:-3px;fill:#f6d3a0}
+  .bar{background:var(--panel);border:1px solid rgba(214,149,84,.28);border-radius:16px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;align-items:center;gap:12px}
+  #pp{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:0;background:linear-gradient(180deg,#e2a967,#a86430);color:#1a0e06;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+  #pp:active{transform:scale(.96)}
+  #pp svg{width:22px;height:22px;fill:#1a0e06}
+  #t{flex:1;height:32px;margin:0;accent-color:var(--copper);background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
+  #t::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--crimson) 0%,var(--copper) var(--p,0%),rgba(214,149,84,.22) var(--p,0%))}
+  #t::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fbe7c6;border:2px solid #c98a4c;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  #t::-moz-range-track{height:6px;border-radius:6px;background:rgba(214,149,84,.22)}
+  #t::-moz-range-progress{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--copper),var(--crimson))}
+  #t::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fbe7c6;border:2px solid #c98a4c}
+  #tm{font-variant-numeric:tabular-nums;font-size:13px;font-weight:700;color:var(--copper-l);min-width:86px;text-align:left;direction:ltr}
+  .note{font-size:12px;color:var(--dim);font-weight:500;text-align:center;padding:0 6px;line-height:1.7}
+  #err{display:none;position:absolute;inset:auto 16px 16px;background:rgba(40,10,8,.92);border:1px solid rgba(232,74,58,.6);border-radius:12px;padding:10px 12px;font-size:13px;color:#ffd9d2;text-align:center}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div class="card">
+    <div class="head"><h1>كعك أبو عرب — فرع الدامور</h1><span>معاينة · نسخة ٣ (قصّ سكتات + زوم + معايرة صوت)</span></div>
+    <div class="stage">
+      <video id="v" src="media/kaak-abu-arab-mg-v3.mp4?v=3" poster="media/poster.jpg?v=3" playsinline preload="metadata"></video>
+      <button id="big" aria-label="تشغيل"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button>
+      <div id="err"></div>
+    </div>
+    <div class="bar">
+      <div class="row">
+        <button id="pp" aria-label="تشغيل / إيقاف"><svg id="ic" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <input id="t" type="range" min="0" max="1000" step="1" value="0" aria-label="شريط الوقت">
+        <span id="tm">0:00 / 0:00</span>
+      </div>
+    </div>
+    <div class="note">نفس موشن النسخة ٢ (العناوين، الانتقالات، اللقطات السريعة مع الموسيقى، الإند-كارد) + المعالجة الجديدة: قصّ السكتات (٦ مقاطع، ٤٫٣٥ ث انشالوا)، زوم تلقائي على كل مقطع (٧/٧)، ١٠٨٠×١٩٢٠، ومعايرة صوت −١٤ LUFS. الكلام الأصلي متل ما هو. ٤١ ثانية.</div>
+  </div>
+</div>
+<script>
+(function(){
+  var v=document.getElementById('v'),pp=document.getElementById('pp'),ic=document.getElementById('ic'),
+      big=document.getElementById('big'),t=document.getElementById('t'),tm=document.getElementById('tm'),err=document.getElementById('err');
+  var PLAY='M8 5v14l11-7z', PAUSE='M6 5h4v14H6zm8 0h4v14h-4z';
+  function fmt(s){s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r;}
+  function setIcon(){ic.firstChild.setAttribute('d',v.paused?PLAY:PAUSE);big.classList.toggle('hide',!v.paused);}
+  function toggle(){ if(v.paused){ var p=v.play(); if(p&&p.catch)p.catch(function(){showErr('المتصفح منع التشغيل — اضغط مرة تانية');}); } else v.pause(); }
+  function showErr(msg){ err.textContent=msg; err.style.display='block'; setTimeout(function(){err.style.display='none';},4500); }
+  pp.onclick=toggle; big.onclick=toggle; v.onclick=toggle;
+  v.addEventListener('play',setIcon); v.addEventListener('pause',setIcon); v.addEventListener('ended',setIcon);
+  v.addEventListener('loadedmetadata',function(){ tm.textContent='0:00 / '+fmt(v.duration); });
+  v.addEventListener('timeupdate',function(){
+    if(!v.duration) return;
+    var p=v.currentTime/v.duration;
+    if(!seeking){ t.value=Math.round(p*1000); }
+    t.style.setProperty('--p',(p*100).toFixed(1)+'%');
+    tm.textContent=fmt(v.currentTime)+' / '+fmt(v.duration);
+  });
+  var seeking=false;
+  t.addEventListener('input',function(){ seeking=true; if(v.duration){ v.currentTime=(t.value/1000)*v.duration; } t.style.setProperty('--p',(t.value/10).toFixed(1)+'%'); tm.textContent=fmt((t.value/1000)*v.duration)+' / '+fmt(v.duration); });
+  t.addEventListener('change',function(){ seeking=false; if(v.duration){ v.currentTime=(t.value/1000)*v.duration; } });
+  v.addEventListener('error',function(){ showErr('الفيديو ما وصل — جرّب تحديث الصفحة'); });
+  setIcon();
+})();
+</script>
+</body>
+</html>
