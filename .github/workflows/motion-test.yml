@@ -17,7 +17,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack sources
-        run: base64 -d motion-test/bundle.b64 | tar -xJf - -C .
+        run: |
+          set -e
+          if [ -f motion-test/run/capture.py ]; then echo 'sources already in repo'; exit 0; fi
+          curl -fsSL --retry 3 "[[file-download-link-2AKT]]" -o /tmp/mt.b64
+          base64 -d /tmp/mt.b64 | tar -xJf - -C .
+          rm -f motion-test/bundle.b64
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -57,7 +62,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack sources
-        run: base64 -d motion-test/bundle.b64 | tar -xJf - -C .
+        run: |
+          set -e
+          if [ -f motion-test/run/capture.py ]; then echo 'sources already in repo'; exit 0; fi
+          curl -fsSL --retry 3 "[[file-download-link-2AKT]]" -o /tmp/mt.b64
+          base64 -d /tmp/mt.b64 | tar -xJf - -C .
+          rm -f motion-test/bundle.b64
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -92,7 +102,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack sources
-        run: base64 -d motion-test/bundle.b64 | tar -xJf - -C .
+        run: |
+          set -e
+          if [ -f motion-test/run/capture.py ]; then echo 'sources already in repo'; exit 0; fi
+          curl -fsSL --retry 3 "[[file-download-link-2AKT]]" -o /tmp/mt.b64
+          base64 -d /tmp/mt.b64 | tar -xJf - -C .
+          rm -f motion-test/bundle.b64
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -127,7 +142,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack sources
-        run: base64 -d motion-test/bundle.b64 | tar -xJf - -C .
+        run: |
+          set -e
+          if [ -f motion-test/run/capture.py ]; then echo 'sources already in repo'; exit 0; fi
+          curl -fsSL --retry 3 "[[file-download-link-2AKT]]" -o /tmp/mt.b64
+          base64 -d /tmp/mt.b64 | tar -xJf - -C .
+          rm -f motion-test/bundle.b64
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -164,7 +184,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack sources
-        run: base64 -d motion-test/bundle.b64 | tar -xJf - -C .
+        run: |
+          set -e
+          if [ -f motion-test/run/capture.py ]; then echo 'sources already in repo'; exit 0; fi
+          curl -fsSL --retry 3 "[[file-download-link-2AKT]]" -o /tmp/mt.b64
+          base64 -d /tmp/mt.b64 | tar -xJf - -C .
+          rm -f motion-test/bundle.b64
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
